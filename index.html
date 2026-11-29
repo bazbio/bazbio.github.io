@@ -92,6 +92,7 @@
 
   .card--hero { grid-row:span 2; padding:26px 26px 28px; }
   .card--ieum, .card--boosterjet, .card--flowdesk, .card--board { grid-column:1 / -1; min-height:184px; }
+  .card--haesigye { grid-column:2 / -1; }
   .card__status { font-size:11px; font-weight:700; padding:6px 10px; border:1px solid rgba(8,19,31,.24); border-radius:999px; }
 
   .card__top { display:flex; align-items:flex-start; justify-content:space-between; }
@@ -159,6 +160,7 @@
       grid-template-rows:auto;
     }
     .card--hero { grid-row:auto; grid-column:span 2; min-height:186px; }
+    .card--haesigye { grid-column:auto; }
     .card { min-height:184px; }
   }
   @media (max-width:620px) {
@@ -274,6 +276,26 @@
         <span class="card__cat">경영현황</span>
         <h2 class="card__name">등대</h2>
         <p class="card__desc">월별 손익 · 국가별 · 제품별</p>
+      </div>
+    </a>
+
+    <!-- 해시계: 근태관리 파일럿, 가입 승인된 사람만 -->
+    <a class="card t3 card--haesigye" href="https://bazbio.github.io/haesigye/" target="_blank" rel="noopener">
+      <div class="card__top">
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.5 16.5a8.5 8.5 0 0 1 17 0z"/>
+            <path d="M12 16.5V8.5l4.5 8"/>
+            <path d="M6.2 11.6l1 .7M17.8 11.6l-1 .7M12 6.2v.1"/>
+            <path d="M3 19.5h18"/>
+          </svg>
+        </span>
+        <span class="card__status">파일럿 · 승인된 분만</span>
+      </div>
+      <div>
+        <span class="card__cat">근태관리</span>
+        <h2 class="card__name">해시계</h2>
+        <p class="card__desc">휴대폰으로 열면 회사 위치를 확인해 출근 등록 · 가입 신청 후 승인</p>
       </div>
     </a>
 
