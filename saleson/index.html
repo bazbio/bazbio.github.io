@@ -1944,7 +1944,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202611270113-2d3f663';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202611290335-78fcaf0';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -9711,7 +9711,7 @@ function renderProp() {
     html += '<p class="memo" style="margin:6px 0 12px;">' + (run.stage === '식별' ? '병원 홈페이지를 찾는 중입니다.' : '홈페이지를 분석하는 중입니다.')
       + ' 보통 5~10분이면 결과가 나옵니다. 입력을 바꾸면 처음부터 다시 합니다.</p>';
   } else if (run && run.state === '완료') {
-    html += '<p class="memo" style="margin:6px 0 8px;">같은 입력으로 만든 초안이 있습니다. 성함·홈페이지·주소를 바꾸면 새로 만듭니다.</p>'
+    html += '<p class="memo" style="margin:6px 0 8px;">같은 입력으로 만든 초안이 있습니다. 성함·홈페이지·주소를 바꾸거나 가격표 캡처를 올리면 새로 만듭니다.</p>'
       + (run.결과있음 ? '<button class="btn pri" style="width:100%;margin-bottom:12px;" onclick="var r=PROP.row;closeProp();openPropView(r);">제안서 보기·고치기</button>' : '');
   }
   var 제안 = (s.주소제안 || []).map(function(a, i) {
@@ -9723,6 +9723,17 @@ function renderProp() {
     + '<input type="text" id="propDoctor" placeholder="예: 홍길동" autocomplete="off" value="' + esc(입력.doctorName || '') + '">'
     + '<label class="f">홈페이지 (선택)</label>'
     + '<input type="text" id="propUrl" placeholder="비워 두면 자동으로 찾습니다" autocomplete="off" value="' + esc(입력.url || '') + '">'
+    /* 가격표 캡처(11-29) — 블로그·인스타그램 병원은 홈페이지를 자동으로 읽지 않는다. 캡처를 올리면 가격표 판독에 맨 먼저 넣는다 */
+    + '<label class="f">가격표 캡처 (선택, 4장까지)</label>'
+    + '<input type="file" id="propCaps" accept="image/png,image/jpeg,image/webp" multiple>'
+    + '<p class="memo" style="color:#5f6b7a;margin:2px 0 8px;">홈페이지가 블로그·인스타그램이거나 가격표가 그림뿐이면 가격표 화면을 캡처해 올려 주세요. 올리면 새로 만듭니다.'
+    + (입력.가격캡처수 ? ' 지금 올려 둔 캡처 ' + 입력.가격캡처수 + '장 — 새로 고르면 바뀝니다.' : '') + '</p>'
+    /* 지난번에 실제로 읽은 장수(11-29 반증리뷰 3판) — 다 못 읽었으면 그대로 다시 만들면 다시 읽는다 */
+    /* 끝난 run에서만 보인다. 같은 캡처로 다시 만들어도 같으니(서버 409) 다른 캡처를 권한다 — 반증리뷰 캡처 2판 채택1·5 */
+    + (입력.가격캡처수 && run && run.state === '완료' && run.캡처 ? '<p class="memo" style="margin:-4px 0 8px;' + (run.캡처.읽음 < 입력.가격캡처수 || run.캡처.판독오류 ? 'color:#d22030;' : 'color:#5f6b7a;') + '">'
+      + '지난번 캡처 ' + 입력.가격캡처수 + '장 중 ' + run.캡처.읽음 + '장 읽음'
+      + (run.캡처.읽음 < 입력.가격캡처수 || run.캡처.판독오류 ? ' — 다 읽지 못했습니다(' + esc([].concat(run.캡처.오류 || [], run.캡처.판독오류 ? [run.캡처.판독오류] : []).join(', ') || '사유 미상') + '). 같은 캡처로는 다시 만들어도 같습니다 — 다른 캡처를 올려 주세요.' : '') + '</p>' : '')
+    + (입력.가격캡처수 ? '<label style="display:flex;gap:6px;align-items:center;font-size:13px;margin:0 0 8px;"><input type="checkbox" id="propCapsClear"> 올려 둔 캡처 지우기</label>' : '')
     + '<label class="f">병원 주소 (선택)</label>'
     + '<input type="text" id="propAddr" placeholder="모르시면 비워 두세요" autocomplete="off" value="' + esc(입력.address || '') + '">'
     + (제안 ? '<div class="memo" style="margin:-4px 0 8px;">심평원 등록 주소(눌러서 넣기): ' + 제안 + '</div>' : '')
@@ -9733,18 +9744,59 @@ function renderProp() {
   document.getElementById('propBody').innerHTML = html;
 }
 function 제안메시지_(m) { var el = document.getElementById('propMsg'); if (el) el.textContent = m || ''; }
+/* 가격표 캡처 한 장을 긴 변 2400px JPEG로 줄인다(휴대폰 사진은 수 MB — 서버 한도 2MB). 판독은 긴 변 2576px까지 읽는다 */
+function 캡처줄이기_(file) {
+  return new Promise(function(ok, no) {
+    if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return no(new Error('가격표 캡처는 PNG·JPG·WebP 그림만 올릴 수 있습니다.'));
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function() {
+      URL.revokeObjectURL(url);
+      var w0 = img.naturalWidth, h0 = img.naturalHeight;
+      // 판독기는 긴 변 2576px·375만 화소로 줄여 읽는다 — 그때 짧은 변이 560px 밑이면 글자를 못 읽는다(서버 판독짧은변_과 같은 셈).
+      // 여기서 먼저 줄이면 서버 검사를 지나쳐 버리므로 원래 크기로 따진다
+      var 판독배 = Math.min(1, 2576 / Math.max(w0, h0), Math.sqrt(3750000 / (w0 * h0)));
+      if (Math.floor(Math.min(w0, h0) * 판독배) < Math.min(560, w0, h0)) return no(new Error('가격표 캡처가 너무 길어 글자를 읽을 수 없습니다. 화면 한두 개 크기로 나눠서 캡처해 주세요.'));
+      if (Math.min(w0, h0) < 200) return no(new Error('가격표 캡처가 너무 작습니다.'));
+      var 배 = Math.min(1, 2400 / Math.max(w0, h0));
+      var c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(w0 * 배)); c.height = Math.max(1, Math.round(h0 * 배));
+      var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      /* 서버·저장소 한도 1MB(data URL 약 139만 자) — 품질을 낮추고, 그래도 크면 판독 가능한 크기(짧은 변 560px)까지 줄인다 */
+      var 품질 = 0.85, d = c.toDataURL('image/jpeg', 품질);
+      while (d.length > 1380000 && 품질 > 0.5) { 품질 -= 0.1; d = c.toDataURL('image/jpeg', 품질); }
+      while (d.length > 1380000 && Math.min(c.width, c.height) * 0.85 >= 560) {
+        var 작은 = document.createElement('canvas'); 작은.width = Math.round(c.width * 0.85); 작은.height = Math.round(c.height * 0.85);
+        var g2 = 작은.getContext('2d'); g2.fillStyle = '#fff'; g2.fillRect(0, 0, 작은.width, 작은.height); g2.drawImage(c, 0, 0, 작은.width, 작은.height);
+        c = 작은; d = c.toDataURL('image/jpeg', 품질);
+      }
+      if (d.length > 1380000) return no(new Error('가격표 캡처가 너무 큽니다(1MB까지). 화면을 나눠 캡처해 주세요.'));
+      ok(d);
+    };
+    img.onerror = function() { URL.revokeObjectURL(url); no(new Error('가격표 캡처 그림을 열 수 없습니다.')); };
+    img.src = url;
+  });
+}
 function propSubmit() {
   if (!PROP || PROP.busy) return;
   var 주소 = document.getElementById('propAddr').value.trim();   // 선택 — 형식은 서버가 본다
   var 홈 = document.getElementById('propUrl').value.trim();
   if (홈) { var 검증 = 홈페이지검증_(홈); if (!검증.ok) return 제안메시지_(검증.msg); 홈 = 검증.url; }
+  var 파일 = Array.prototype.slice.call((document.getElementById('propCaps') || {}).files || []);
+  if (파일.length > 4) return 제안메시지_('가격표 캡처는 4장까지 올릴 수 있습니다.');
   var 번호 = PROP번호, token = TOKEN, row = PROP.row;
-  PROP.busy = true; 제안메시지_('');
-  관문호출_('/saleson-clinic-intel', JSON.stringify({
-    토큰: token, 동작: '제안서요청', no: PROP.no, address: 주소, url: 홈,
-    doctorName: document.getElementById('propDoctor').value.trim(),
-    expectedVersion: (PROP.state.입력 || {}).version || 0,
-  })).then(function(r) {
+  var 원장 = document.getElementById('propDoctor').value.trim();
+  PROP.busy = true; 제안메시지_(파일.length ? '가격표 캡처를 준비하는 중입니다…' : '');
+  /* 몇 번째 캡처가 거절됐는지 알린다(반증리뷰 캡처 2판 채택6) */
+  Promise.all(파일.map(function(f, i) { return 캡처줄이기_(f).catch(function(e) { throw new Error((i + 1) + '번째 캡처(' + f.name + '): ' + e.message); }); })).then(function(캡처) {
+    if (번호 !== PROP번호 || token !== TOKEN) return Promise.reject(null);
+    제안메시지_('');
+    var 몸 = { 토큰: token, 동작: '제안서요청', no: PROP.no, address: 주소, url: 홈, doctorName: 원장,
+      expectedVersion: (PROP.state.입력 || {}).version || 0 };
+    var 지움 = document.getElementById('propCapsClear');
+    if (캡처.length) 몸.가격캡처 = 캡처;   // 안 고르면 보내지 않는다 — 서버가 지난 캡처를 그대로 쓴다
+    else if (지움 && 지움.checked) 몸.가격캡처 = [];   // 지우기 — 빈 목록이면 서버가 지운다(입력이 바뀐 것이라 새로 만든다)
+    return 관문호출_('/saleson-clinic-intel', JSON.stringify(몸));
+  }).then(function(r) {
     if (번호 !== PROP번호 || token !== TOKEN) return;
     var l = 제안리드_(row);
     if (l) {
@@ -9755,7 +9807,7 @@ function propSubmit() {
     브리핑추적_(row);
     toast('병원 홈페이지를 찾기 시작했습니다. 보통 5~10분이면 제안서와 브리핑이 나옵니다.');
   }, function(e) {
-    if (번호 !== PROP번호 || token !== TOKEN) return;
+    if (e === null || 번호 !== PROP번호 || token !== TOKEN) return;
     PROP.busy = false; 제안메시지_(e.message || '요청하지 못했습니다.');
   });
 }
