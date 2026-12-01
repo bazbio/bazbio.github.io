@@ -1944,7 +1944,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202611290427-202dcd8';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612010356-07b527f';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -9670,6 +9670,11 @@ function propFindList() {
       + '<div class="memo" style="margin:2px 0 0;">' + esc([l.contact, l.stage, 관리자 ? l.rep : ''].filter(Boolean).join(' · ')) + esc(상태) + '</div></div>';
   }).join('') + (찾음.length > 8 ? '<p class="memo" style="margin:8px 0 0;">' + (찾음.length - 8) + '곳 더 있습니다. 이름을 더 넣어 주세요.</p>' : '');
 }
+// 병원 확인 후보의 「이름불일치」 — _공유/병원식별.mjs 이름불일치후보_와 같은 식. 응답 표지가 없어도(옛 관문) 근거로 다시 본다
+function 이름불일치표_(c) {
+  var g = c.근거 || {};
+  return !!c.이름불일치 || (c.출처 !== '입력' && c.읽기 === '정상' && !!(g.주소 || g.전화) && !g.원장 && !g.병원명);
+}
 function 제안근거_(c) {
   var g = c.근거 || {}, 칩 = [];
   if (g.주소) 칩.push('주소 일치'); if (g.원장) 칩.push('원장님 성함 일치'); if (g.전화) 칩.push('전화 일치');
@@ -9689,10 +9694,12 @@ function renderProp() {
       + (run.검색오류 ? '<br><span style="color:#5f6b7a;">자동 검색을 하지 못했습니다(' + esc(run.검색오류) + ').</span>' : '') + '</p>';
     html += 후보.map(function(c, i) {
       return '<label class="card" style="display:block;margin:0 0 8px;padding:10px;cursor:pointer;">'
-        + '<input type="radio" name="propPick" value="' + i + '"' + (i === 0 && !c.목록의심 ? ' checked' : '') + '> '
+        + '<input type="radio" name="propPick" value="' + i + '"' + (i === 0 && !c.목록의심 && !이름불일치표_(c) ? ' checked' : '') + '> '
         + '<strong>' + esc(c.title || c.url) + '</strong>'
         + '<div class="m" style="word-break:break-all;"><a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.url) + '</a></div>'
         + '<div class="memo">' + esc(제안근거_(c)) + (c.발견주소 && c.발견주소.length ? ' · 페이지 주소: ' + esc(c.발견주소.join(', ')) : '') + '</div>'
+        + (이름불일치표_(c) ? '<div class="memo" style="color:#d22030;margin-top:2px;">병원명·원장님 성함이 페이지에 없습니다 — '
+          + ((c.근거 || {}).주소 ? '같은 건물의 다른 병원일 수 있습니다' : '다른 병원일 수 있습니다') + '</div>' : '')
         + '</label>';
     }).join('');
     html += '<label class="f">' + (후보.length ? '목록에 없으면 직접 입력' : '홈페이지 주소') + '</label>'
@@ -9824,6 +9831,12 @@ function propPick(취소) {
       var 고름 = document.querySelector('input[name="propPick"]:checked');
       if (!고름) return 제안메시지_('후보를 고르거나 주소를 넣어 주세요.');
       body.후보번호 = Number(고름.value);
+      // 이름이 하나도 안 맞는 후보는 한 번 더 묻는다 — 서버도 이 확인 없이는 받지 않는다(같은 건물의 다른 병원 · 11-29 뽀드베베)
+      var 고른후보 = (PROP.state.run.후보 || [])[body.후보번호];
+      if (고른후보 && 이름불일치표_(고른후보)) {
+        if (!confirm('이 후보는 병원명·원장님 성함이 페이지에 없습니다. 다른 병원일 수 있습니다.\n\n그래도 이 병원의 공식 홈페이지가 맞습니까?')) return;
+        body.이름확인 = true;
+      }
     }
   }
   var 번호 = PROP번호, token = TOKEN, row = PROP.row;
