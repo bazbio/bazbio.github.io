@@ -1991,7 +1991,8 @@ function 결정누름(act, id, 판) {
   const r = ((APPR && APPR.rows) || []).find(x => String(x.id) === String(id));
   if (!r) return;
   if (act === '반려') return 반려창(r);
-  if (act === '승인') return 결정보내기(r.id, '승인', '', false);
+  // 승인 권고가 아닌 건도 되묻지 않는다(12/7 이사 요청 — 고르는 사람이 권고를 표에서 이미 본다). 서버에는 「확인」을 붙여 보낸다
+  if (act === '승인') return 결정보내기(r.id, '승인', '', true);
   if (act === '취소') return 결정보내기(r.id, '취소', '', false);
 }
 
