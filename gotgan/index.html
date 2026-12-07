@@ -613,7 +613,7 @@ el('btn-otp-back').onclick = () => {
 };
 el('login-code').addEventListener('keydown', e => { if (e.key === 'Enter') el('btn-verify').click(); });
 el('login-email').addEventListener('keydown', e => { if (e.key === 'Enter') el('btn-otp').click(); });
-el('btn-logout').onclick = () => { localStorage.removeItem(TOKEN_KEY); location.reload(); };
+el('btn-logout').onclick = () => { localStorage.removeItem(TOKEN_KEY); 일괄키지움(true); location.reload(); };
 
 // ─── 초기 로드 ───
 
@@ -1805,6 +1805,12 @@ const 결정색표 = { '처리 대기': 'b-warn', '처리 중': 'b-warn', '승�
 const 결정색 = 상태 => 결정색표[상태] || 'b-gray';
 // 고를 수 있는 문서 — 서버와 같은 규칙(지금 이사 결재 차례 · 참고 아님 · 금액을 읽음)
 const 고를수있음 = r => !!r && !!r.내차례 && r.권고 !== '참고' && r.amount !== '';
+/* 12/7 반증리뷰 2판 — 「이사 결정」은 서버(결재이사결정_)가 정한다. 화면의 배지·카드 수·처리 대기가 모두 이 한 판정을 쓴다.
+   고르기 계정(신지현)이 고른 결정은 이사가 [이 결정으로 확정]을 눌러야 처리 대상이 된다 */
+const 이사결정인가 = g => !!g && g.이사결정 !== false;
+const 이사승인인가 = g => 이사결정인가(g) && g.결정 === '승인';
+/** 이 계정이 ERP 처리(처리해 줘·확인 필요 풀기)를 하는가 — 서버 권한 표지. 옛 서버는 표지가 없어 예전처럼 본다 */
+const 처리계정인가 = () => !(APPR && APPR.권한 && APPR.권한.처리 === false);
 const 글 = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 /* 부트 때마다 결재 탭을 계정·권한에 맞춘다(반증리뷰 1판).
@@ -1813,7 +1819,7 @@ const 글 = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 function 결재탭권한(init) {
   const 계정바뀜 = APPR_EMAIL !== init.email;
   if (init.approvalBoard !== undefined || 계정바뀜) APPR_OK = !!init.approvalBoard;
-  if (계정바뀜 || !APPR_OK) { APPR = null; APPR_오류 = ''; APPR_결정중 = {}; APPR_결정오류 = {}; APPR_덮개 = {}; APPR_사유초안 = {}; APPR_세대++; APPR_부르는중 = false; el('tab-appr').innerHTML = ''; el('a-dlg-root').innerHTML = ''; }
+  if (계정바뀜 || !APPR_OK) { APPR = null; APPR_오류 = ''; APPR_결정중 = {}; APPR_결정오류 = {}; APPR_덮개 = {}; APPR_사유초안 = {}; APPR_일괄 = null; APPR_세대++; APPR_부르는중 = false; el('tab-appr').innerHTML = ''; el('a-dlg-root').innerHTML = ''; }
   APPR_EMAIL = init.email;
   el('nav-appr').style.display = APPR_OK ? '' : 'none';
   if (!APPR_OK && 현재탭 === 'appr') 탭이동('dash');
@@ -1879,8 +1885,9 @@ function drawApproval() {
   const 참고수 = 전부.length - rows.length;
   const 셈 = k => rows.filter(r => r.권고 === k).length;
   const 내차례 = rows.filter(r => r.내차례).length;
-  const 요청 = rows.filter(r => r.반려요청 === '반려 요청' && !(r.결정 && r.결정.결정 === '승인')).length;
-  const 대기 = 전부.filter(r => r.결정 && r.결정.상태 === '처리 대기');
+  const 요청 = rows.filter(r => r.반려요청 === '반려 요청' && !이사승인인가(r.결정)).length;
+  const 대기 = 전부.filter(r => r.결정 && r.결정.상태 === '처리 대기' && 이사결정인가(r.결정));
+  const 확정필요 = 전부.filter(r => r.결정 && r.결정.상태 === '처리 대기' && !이사결정인가(r.결정)).length;
   const 다시 = 전부.filter(r => r.결정 && (r.결정.상태 === '바뀜 — 다시 확인' || r.결정.상태 === '확인 필요'))
     .concat((d.결정만 || []).filter(g => g.상태 === '확인 필요'));
   const 처리중 = 전부.filter(r => r.결정 && r.결정.상태 === '처리 중').length + (d.결정만 || []).filter(g => g.상태 === '처리 중').length;
@@ -1903,14 +1910,14 @@ function drawApproval() {
       <div class="card"><div class="label">반려 권고</div><div class="value b-over">${셈('반려 권고')}</div><div class="extra">${요청 ? '점검 메일의 이사님 반려 요청 ' + 요청 + '건 처리 전 · ' : ''}코드 없음·잔액 부족·성격 불일치</div></div>
       <div class="card"><div class="label">확인 필요</div><div class="value b-warn">${셈('확인 필요')}</div><div class="extra">0원 예산·매출원가·주의·본문 미확인·기간 밖·보류</div></div>
       <div class="card"><div class="label">승인 권고</div><div class="value b-ok">${셈('승인 권고')}</div><div class="extra">예산상 문제없음</div></div>
-      <div class="card"><div class="label">고른 결정 · 처리 대기</div><div class="value">${대기.length}건</div><div class="extra">${대기.length ? `승인 ${대기.filter(r => r.결정.결정 === '승인').length} · 반려 ${대기.filter(r => r.결정.결정 === '반려').length} — PC 앞에서 Claude에게 「처리해 줘」` : '표의 승인·반려로 고릅니다(내 차례 지출결의서만)'}${처리중 ? ` · 처리 중 ${처리중}` : ''}${다시.length ? ` · <span class="b-over">다시 확인 ${다시.length}</span>` : ''}</div></div>
+      <div class="card"><div class="label">고른 결정 · 처리 대기</div><div class="value">${대기.length}건</div><div class="extra">${대기.length ? `승인 ${대기.filter(r => r.결정.결정 === '승인').length} · 반려 ${대기.filter(r => r.결정.결정 === '반려').length} — ${처리계정인가() ? 'PC 앞에서 Claude에게 「처리해 줘」' : '이사님이 ERP에서 처리합니다'}` : '표의 승인·반려로 고릅니다(내 차례 지출결의서만)'}${확정필요 ? ` · <span class="b-warn">이사 확정 필요 ${확정필요}</span>` : ''}${처리중 ? ` · 처리 중 ${처리중}` : ''}${다시.length ? ` · <span class="b-over">다시 확인 ${다시.length}</span>` : ''}</div></div>
     </div>
     <div class="filters"><select id="a-kind"><option value="">권고 전체</option>${Object.keys(권고순서).map(k => `<option${고른.권고 === k ? ' selected' : ''}>${k}</option>`).join('')}</select>
       <label class="muted" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="a-mine"${고른.내 ? ' checked' : ''}> 내 결재 차례만</label>
-      <button class="btn gray" id="a-reload">새로 불러오기</button><span class="muted" style="align-self:center">${APPR_받은 ? 글(APPR_받은) + '에 불러옴' : ''}</span></div>
+      <button class="btn gray" id="a-reload">새로 불러오기</button>${일괄글()}<span class="muted" style="align-self:center">${APPR_받은 ? 글(APPR_받은) + '에 불러옴' : ''}</span></div>
     ${APPR_오류 ? `<div class="alert warn" role="alert">새로 불러오지 못했습니다 — 아래는 앞서 받은 목록입니다: ${글(APPR_오류)}</div>` : ''}
     <p class="muted" style="margin-bottom:20px">Code YH는 권고만 합니다. 「승인 권고」는 <b>예산상 문제없음</b>이라는 뜻이며 거래 타당성·증빙·단가는 보지 않습니다.
-      표의 <b>승인·반려는 고른 것을 저장할 뿐</b> ERP에서 결재하지 않습니다 — PC 앞에서 Claude에게 「처리해 줘」라고 하시면 한 건씩 문서와 창을 열어 드리고, 결재 비밀번호와 [승인]·[반려]는 직접 누르십니다.
+      표의 <b>승인·반려는 고른 것을 저장할 뿐</b> ERP에서 결재하지 않습니다 — ${처리계정인가() ? 'PC 앞에서 Claude에게 「처리해 줘」라고 하시면 한 건씩 문서와 창을 열어 드리고, 결재 비밀번호와 [승인]·[반려]는 직접 누르십니다.' : '고르신 결정은 이사님이 확정한 뒤 ERP에서 처리합니다.'}
       잔액은 예산 − 종결 집행 − 아직 곳간에 없는 최근 종결 − 먼저 기안된 진행 건입니다. 다만 <b>이 화면이 반려를 권한 앞 건은 빼고</b> 셉니다(그 건이 반려되면 쓰지 않을 돈이라).
       그래서 점검 메일의 「초과」보다 잔액이 클 수 있습니다.</p>
     <div id="appr-body"></div>${결정만글(d.결정만 || [])}</section>`;
@@ -1918,6 +1925,8 @@ function drawApproval() {
   el('a-kind').onchange = drawApprovalBody;
   el('a-mine').onchange = drawApprovalBody;
   el('a-reload').onclick = () => renderApproval();
+  if (el('a-bulk')) el('a-bulk').onclick = () => 권고대로고르기();
+  if (el('a-bulk-undo')) el('a-bulk-undo').onclick = () => 권고대로취소();
   // 표 안 고르기·풀기 버튼은 탭 한 곳에서 받는다(행마다 다시 그려지고, 「목록에서 빠진 문서」 표에도 풀기 버튼이 있다)
   el('tab-appr').onclick = e => {
     const b = e && e.target && e.target.closest ? e.target.closest('[data-act]') : null;
@@ -1942,6 +1951,7 @@ function 결정오류글(id) {
 }
 /** 「확인 필요」 풀기 — ERP 미결문서·결재 문서함에서 본 대로 이사가 적는다 */
 function 풀기버튼(g) {
+  if (!처리계정인가()) return '<div class="b-gray" style="font-size:12px">이사님이 ERP에서 확인해 적습니다</div>';
   if (APPR_결정중[g.id]) return '<div class="muted">저장 중…</div>';
   const a = `data-id="${글(g.id)}" data-pan="${글(g.판)}"`;
   return `<div><button class="mini" data-act="풀기:처리됨" ${a}>ERP에서 처리됨</button> <button class="mini" data-act="풀기:안 됨" ${a}>처리 안 됨</button></div>`;
@@ -1959,10 +1969,17 @@ function 결정칸(r) {
   const 상태글 = 끝 ? g.상태 : `${g.결정} · ${g.상태}`;
   const 툴팁 = [g.결정 === '반려' ? '반려 사유: ' + g.사유 : '', g.처리메모 ? '메모: ' + g.처리메모 : '', g.결정시각 ? '고른 시각 ' + g.결정시각 : ''].filter(x => x).join('\n');
   let 아래 = g.풀이 ? `<div class="b-gray" style="font-size:12px">${글(g.풀이)}</div>` : '';
+  // 이사가 아닌 사람이 고른 결정은 누가 골랐는지 적는다(12/7 이사 결정 — 이사가 확정해야 처리한다)
+  const 확정전 = !이사결정인가(g);
+  if (확정전) 아래 = `<div class="${g.상태 === '처리 대기' ? 'b-warn' : 'b-gray'}" style="font-size:12px">${글(g.결정자 || '다른 계정')} 고름${g.상태 === '처리 대기' ? ' — 이사 확정 필요' : ''}</div>` + 아래;
+  else if (g.결정자 && g.결정자 !== '이사') 아래 = `<div class="b-gray" style="font-size:12px">${글(g.결정자)} 고름</div>` + 아래;
+  // 이사가 고른 결정은 이사만 바꾸거나 취소한다(서버가 막는다) — 고르기 계정 화면에는 버튼을 두지 않는다
+  const 손댈수있음 = 처리계정인가() || 확정전;
   if (g.상태 === '확인 필요') 아래 += 풀기버튼(g);
-  else if (!결정잠김[g.상태]) {
+  else if (!결정잠김[g.상태] && 손댈수있음) {
     // 바뀜·처리 불필요·확인 대기 → 다시 고르기. ERP에서 달랐던 결정(바뀜(ERP))은 다음 점검 회차 뒤에만 서버가 받는다
     const 회차뒤 = !(g.처리 === '바뀜(ERP)') || String((APPR && APPR.회차 && APPR.회차.성공시각) || '') > String(g.처리시각 || '');
+    if (g.상태 === '처리 대기' && 확정전 && 처리계정인가() && 고를수있음(r)) 아래 += `<div><button class="mini" data-act="확정" data-id="${id}">이 결정으로 확정</button></div>`;
     if (g.상태 !== '처리 대기' && 고르기 && 회차뒤) 아래 += `<div>${고르기}</div>`;
     아래 += `<div><button class="mini" data-act="취소" data-id="${id}">취소</button></div>`;
   }
@@ -1991,16 +2008,19 @@ function 결정누름(act, id, 판) {
   const r = ((APPR && APPR.rows) || []).find(x => String(x.id) === String(id));
   if (!r) return;
   if (act === '반려') return 반려창(r);
+  // 화면이 본 결정의 판 — 그사이 다른 계정·다른 창이 고른 결정을 덮지 않게 서버가 대 본다(12/7 반증리뷰)
+  const 앞판 = { 앞판: r.결정 && r.결정.상태 ? String(r.결정.판 || '') : '' };
   // 승인 권고가 아닌 건도 되묻지 않는다(12/7 이사 요청 — 고르는 사람이 권고를 표에서 이미 본다). 서버에는 「확인」을 붙여 보낸다
-  if (act === '승인') return 결정보내기(r.id, '승인', '', true);
-  if (act === '취소') return 결정보내기(r.id, '취소', '', false);
+  if (act === '승인') return 결정보내기(r.id, '승인', '', true, 앞판);
+  if (act === '취소') return 결정보내기(r.id, '취소', '', false, 앞판);
+  if (act === '확정' && r.결정 && r.결정.상태) return 결정보내기(r.id, r.결정.결정, r.결정.결정 === '반려' ? String(r.결정.사유 || '') : '', true, 앞판);
 }
 
 function 반려창(r) {
   // 대화 상자 자리는 결재 탭 밖이다 — 늦게 온 목록·저장 답이 탭을 다시 그려도 쓰던 사유가 날아가지 않는다(반증리뷰 1판)
   /* 창을 연 때 본 제목·금액을 붙잡는다 — 쓰는 동안 새 목록이 와서 행이 바뀌어도, 이사가 본 문서로 저장한다(반증리뷰 2판).
      서버는 그 제목·금액이 지금 시트와 다르면 받지 않는다 */
-  const 본 = { 본제목: r.title, 본금액: r.amount };
+  const 본 = { 본제목: r.title, 본금액: r.amount, 앞판: r.결정 && r.결정.상태 ? String(r.결정.판 || '') : '' };
   const 세대 = APPR_세대;
   el('a-dlg-root').innerHTML = `<div id="a-dlg" role="dialog" aria-modal="true"><div class="box">
     <h3 style="margin:0 0 6px">반려로 고르기</h3>
@@ -2019,6 +2039,104 @@ function 반려창(r) {
     el('a-dlg-root').innerHTML = '';
     결정보내기(r.id, '반려', 사유, false, 본);
   };
+}
+
+/* ── 권고대로 고르기 (12/7 이사 요청 · 반증리뷰 1판 뒤 이사 결정: **승인 권고만**) ──
+   고를 수 있고 아직 고르지 않은 「승인 권고」 문서를 한 건씩 승인으로 저장한다(서버 API 그대로 — 건마다 같은 검사).
+   반려 권고는 고르지 않는다 — 12/7 실측에서 이사가 반려 권고 10건 중 6건을 승인으로 뒤집었다. 확인 필요·참고도 이사가 본다.
+   누른 때 본 제목·금액·권고(본권고)와 결정 없음(앞판 '')을 실어 보낸다 — 그사이 권고가 바뀌었거나 다른 계정·다른 창이 고른 건은 서버가 거절한다.
+   보내기 직전에도 지금 표를 다시 본다. 기록에는 「고름(일괄)」으로 남는다. 저장만 하고 ERP에서는 아무것도 하지 않으니 되묻지 않고,
+   [모두 취소]가 권고대로 고른 것(문서·판·결정이 그대로인 것)만 되돌린다 — 그 목록은 이 브라우저에 하루 남는다 */
+let APPR_일괄 = null;
+const 일괄대상인가 = r => 고를수있음(r) && r.권고 === '승인 권고' && !(r.결정 && r.결정.상태) && !APPR_결정중[r.id];
+function 권고대로대상() { return ((APPR && APPR.rows) || []).filter(일괄대상인가); }
+/* 하루 = 한국 날짜(12/7 반증리뷰 2판 — UTC 날짜라 오전 9시에 목록이 사라졌다). 지난 날짜 키(어느 계정이든)는 불러올 때 지운다 */
+const 일괄앞 = 'gotgan_권고대로_';
+function 한국날짜() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
+function 일괄키() { return 일괄앞 + String(APPR_EMAIL || '') + '_' + 한국날짜(); }
+function 일괄키지움(모두) {
+  try {
+    const 지금 = 일괄키(), 지울 = [];
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf(일괄앞) === 0 && (모두 || k.slice(-10) !== 지금.slice(-10))) 지울.push(k); }
+    지울.forEach(k => localStorage.removeItem(k));
+  } catch (e) { /* 못 지워도 하루 지나면 쓰지 않는다 */ }
+}
+function 일괄불러오기() {
+  if (APPR_일괄 && APPR_일괄.세대 === APPR_세대) return APPR_일괄;
+  일괄키지움(false);
+  let 고른 = [];
+  try { 고른 = JSON.parse(localStorage.getItem(일괄키()) || '[]'); } catch (e) { 고른 = []; }
+  APPR_일괄 = { 진행중: false, 끝: 0, 전체: 0, 고른: Array.isArray(고른) ? 고른 : [], 세대: APPR_세대, 요약: '' };
+  return APPR_일괄;
+}
+function 일괄저장() { try { localStorage.setItem(일괄키(), JSON.stringify(APPR_일괄.고른)); } catch (e) { /* 저장 못 하면 이 화면에서만 되돌린다 */ } }
+/** 권고대로 고른 것 중 아직 그대로인 것 — 문서·판·결정이 일괄이 저장한 값과 같고 잠기지 않은 상태 */
+function 일괄되돌릴() {
+  const 일 = 일괄불러오기();
+  return ((APPR && APPR.rows) || []).filter(r => {
+    const g = r.결정;
+    if (!g || !g.상태 || 결정잠김[g.상태] || APPR_결정중[r.id]) return false;
+    return 일.고른.some(x => String(x.id) === String(r.id) && String(x.판) === String(g.판) && x.결정 === g.결정);
+  });
+}
+function 일괄글() {
+  const 일 = 일괄불러오기();
+  if (일.진행중) return `<span class="muted" style="align-self:center">${글(일.이름)} ${일.끝}/${일.전체}…</span>`;
+  const 대상 = 권고대로대상();
+  const 되돌 = 일괄되돌릴();
+  return (대상.length ? `<button class="btn" id="a-bulk">승인 권고 ${대상.length}건 모두 승인으로 고르기</button>` : '')
+    + (되돌.length ? `<span class="muted" style="align-self:center">권고대로 고른 ${되돌.length}건</span><button class="btn gray" id="a-bulk-undo">모두 취소</button>` : '')
+    + (일.요약 ? `<span class="muted" style="align-self:center" role="status">${글(일.요약)}</span>` : '');
+}
+async function 일괄돌기(이름, 할일) {
+  const 일 = 일괄불러오기();
+  if (일.진행중 || !할일.length) return;
+  const 세대 = APPR_세대;
+  Object.assign(일, { 이름, 진행중: true, 끝: 0, 전체: 할일.length, 요약: '' });
+  let 저장 = 0, 건너뜀 = 0, 실패 = 0, 멈춤 = '';
+  결재다시그림();
+  try {
+    for (const t of 할일) {
+      if (세대 !== APPR_세대) return;
+      // 보내기 직전 지금 표를 다시 본다 — 그사이 이사가 직접 고르거나 바꾼 건은 건드리지 않는다
+      const r = ((APPR && APPR.rows) || []).find(x => String(x.id) === String(t.id));
+      if (!t.지금도(r)) { 건너뜀++; 일.끝++; 결재다시그림(); continue; }
+      const 답 = await 결정보내기(t.id, t.결정, '', false, t.더);
+      if (세대 !== APPR_세대 || 답.중단) return;
+      if (답.로그인) { 멈춤 = '로그인이 풀려 멈췄습니다'; break; }
+      if (답.저장) {
+        저장++;
+        if (t.결정 === '취소') 일.고른 = 일.고른.filter(x => String(x.id) !== String(t.id));
+        else if (답.g) 일.고른.push({ id: String(t.id), 판: String(답.g.판 || ''), 결정: 답.g.결정 });
+        일괄저장();
+      } else if (답.오류) {
+        실패++;
+        if (/화면을 연 뒤 문서가 바뀌었습니다/.test(답.오류)) { 멈춤 = '새 점검 결과가 들어와 멈췄습니다 — 새로 불러오기 뒤 다시 눌러 주세요'; 일.끝++; break; }
+      } else 건너뜀++;
+      일.끝++;
+      결재다시그림();
+    }
+  } finally {
+    if (세대 === APPR_세대) {
+      일.진행중 = false;
+      일.요약 = (멈춤 ? 멈춤 + ' · ' : '') + `${이름 === '취소하는 중' ? '취소' : '저장'} ${저장}건` + (건너뜀 ? ` · 건너뜀 ${건너뜀}건(그사이 바뀜)` : '') + (실패 ? ` · 실패 ${실패}건(행 아래 까닭)` : '');
+    }
+  }
+  if (세대 === APPR_세대) 결재다시그림();
+}
+function 권고대로고르기() {
+  // 누른 때의 표로 정한다 — 그때 본 제목·금액·권고로 저장한다(서버가 지금 시트와 대 본다)
+  return 일괄돌기('권고대로 고르는 중', 권고대로대상().map(r => ({ id: r.id, 결정: '승인',
+    지금도: x => !!x && 일괄대상인가(x),
+    더: { 본제목: r.title, 본금액: r.amount, 본권고: r.권고, 앞판: '', 출처: '일괄', 일괄: true } })));
+}
+function 권고대로취소() {
+  return 일괄돌기('취소하는 중', 일괄되돌릴().map(r => {
+    const 판 = String(r.결정.판 || ''), 결정 = r.결정.결정;
+    return { id: r.id, 결정: '취소',
+      지금도: x => !!(x && x.결정 && x.결정.상태 && !결정잠김[x.결정.상태] && !APPR_결정중[x.id] && String(x.결정.판) === 판 && x.결정.결정 === 결정),
+      더: { 앞판: 판, 출처: '일괄', 일괄: true } };
+  }));
 }
 
 /** 결정 하나를 화면 목록에 얹는다 — 행에 있으면 행에, 없으면 「목록에서 빠진 문서」에 */
@@ -2051,36 +2169,43 @@ function 결재다시그림() {
 /** 서버에 저장 — 화면이 본 제목·금액을 함께 보낸다. 승인 권고가 아닌 건의 승인은 서버가 되묻는다(확인요청) → 한 번 더 물어 보낸다.
  *  결정 = '풀기'면 확인 필요 풀기(더 = { 판, 결과 }) */
 async function 결정보내기(id, 결정, 사유, 확인, 더) {
-  if (APPR_결정중[id]) { alert('앞서 누른 것을 저장하는 중입니다 — 끝나면 다시 눌러 주세요.'); return; }
+  const 일괄 = !!(더 && 더.일괄);
+  if (APPR_결정중[id]) { if (!일괄) alert('앞서 누른 것을 저장하는 중입니다 — 끝나면 다시 눌러 주세요.'); return { 건너뜀: '저장 중' }; }
   const 세대 = APPR_세대;
   const r = ((APPR && APPR.rows) || []).find(x => String(x.id) === String(id));
   APPR_결정중[id] = true; 결재다시그림();
-  let 다시물음 = '';
+  let 다시물음 = '', 결과 = {};
   try {
+    const 실을 = {};
+    ['앞판', '본권고', '출처'].forEach(k => { if (더 && 더[k] !== undefined) 실을[k] = 더[k]; });
     const g = 결정 === '풀기'
       ? await gsAuth('apiResolveApprovalDecision', { id, 판: 더.판, 결과: 더.결과 })
-      : await gsAuth('apiSetApprovalDecision', { id, 결정, 사유, 확인,
-        본제목: 더 && '본제목' in 더 ? 더.본제목 : (r ? r.title : ''), 본금액: 더 && '본금액' in 더 ? 더.본금액 : (r ? r.amount : '') });
-    if (세대 !== APPR_세대) return;
+      : await gsAuth('apiSetApprovalDecision', Object.assign({ id, 결정, 사유, 확인,
+        본제목: 더 && '본제목' in 더 ? 더.본제목 : (r ? r.title : ''), 본금액: 더 && '본금액' in 더 ? 더.본금액 : (r ? r.amount : '') }, 실을));
+    if (세대 !== APPR_세대) return { 중단: true };
     delete APPR_결정오류[id];
     if (결정 === '반려' && !(g && g.확인요청)) delete APPR_사유초안[id];
-    if (g && g.확인요청) 다시물음 = g.확인요청;
+    if (g && g.확인요청) { 다시물음 = g.확인요청; 결과 = { 확인요청: g.확인요청 }; }
     else {
       const 새 = !g || g.결정 === '취소' || !g.상태 ? null : g;
       APPR_덮개[id] = { 순번: ++APPR_쓰기순번, g: 새 };
       결정얹기(id, 새);
+      결과 = { 저장: true, g: 새 };
     }
   } catch (e) {
-    if (세대 !== APPR_세대) return;
+    if (세대 !== APPR_세대) return { 중단: true };
     // 로그인이 풀렸다 — 「저장 중…」이 남지 않게 다시 그린 뒤 로그인으로(쓰던 반려 사유는 초안에 남는다)
-    if (isAuthErr(e)) { delete APPR_결정중[id]; 결재다시그림(); showLogin(String(e.message || e).replace(/^Error:\s*/, '').replace('AUTH:', '')); return; }
-    APPR_결정오류[id] = { 글: String(e.message || e).replace(/^Error:\s*/, ''), 순번: ++APPR_쓰기순번 };
+    if (isAuthErr(e)) { delete APPR_결정중[id]; 결재다시그림(); showLogin(String(e.message || e).replace(/^Error:\s*/, '').replace('AUTH:', '')); return { 로그인: true }; }
+    const 글자 = String(e.message || e).replace(/^Error:\s*/, '');
+    APPR_결정오류[id] = { 글: 글자, 순번: ++APPR_쓰기순번 };
+    결과 = { 오류: 글자 };
   } finally {
     if (세대 === APPR_세대) delete APPR_결정중[id];
   }
-  if (세대 !== APPR_세대) return;
+  if (세대 !== APPR_세대) return { 중단: true };
   결재다시그림();
-  if (다시물음 && confirm(다시물음)) return 결정보내기(id, 결정, 사유, true, 더);
+  if (다시물음 && !일괄 && confirm(다시물음)) return 결정보내기(id, 결정, 사유, true, 더);
+  return 결과;
 }
 
 function drawApprovalBody() {
@@ -2096,7 +2221,7 @@ function drawApprovalBody() {
   /* 「이사 승인 고름」은 시트 칸에만 남긴다(5-2 반려가 그 건을 건너뛰게) — 화면은 결정 칸이 이미 「승인」을 보여 준다.
      이사가 승인을 고른 「반려 요청」도 배지를 내린다(서버가 다음 회차에 칸을 바꾸기 전에도) */
   const 요청색 = { '반려 요청': 'b-over', '반려됨': 'b-gray' };
-  const 요청글 = r => !r.반려요청 || r.반려요청 === '이사 승인 고름' || (r.반려요청 === '반려 요청' && r.결정 && r.결정.결정 === '승인') ? '' : `<br><span class="badge ${요청색[r.반려요청] || 'b-warn'}" title="${글(r.반려요청사유)}">${r.반려요청 === '반려 요청' ? '이사님 반려 요청' : 글(r.반려요청)}</span>`;
+  const 요청글 = r => !r.반려요청 || r.반려요청 === '이사 승인 고름' || (r.반려요청 === '반려 요청' && 이사승인인가(r.결정)) ? '' : `<br><span class="badge ${요청색[r.반려요청] || 'b-warn'}" title="${글(r.반려요청사유)}">${r.반려요청 === '반려 요청' ? '이사님 반려 요청' : 글(r.반려요청)}</span>`;
   const 양식 = r => r.form && r.form.indexOf('지출결의') < 0 ? `<br><span class="b-gray" style="font-size:12px">${글(r.form)}</span>` : '';
   el('appr-body').innerHTML = 부서들.map(dept => {
     const 목록 = 묶음[dept].slice().sort((a, b) => 권고순서[a.권고] - 권고순서[b.권고] || String(a.date).localeCompare(String(b.date)));
