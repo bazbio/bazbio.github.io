@@ -206,7 +206,7 @@ export function filterTasks(state, options = {}) {
     return !needle || [task.title, task.description, memberMap.get(task.assignee) || ''].some(value => value.toLocaleLowerCase('ko').includes(needle));
   });
   if (sort === 'due' || sort === 'dueDate') result.sort((a, b) => (a.dueDate || '9999-12-31').localeCompare(b.dueDate || '9999-12-31'));
-  else if (sort === 'priority') result.sort((a, b) => PRIORITIES.indexOf(a.priority) - PRIORITIES.indexOf(b.priority));
+  else if (sort === 'priority' || sort === 'manual') result.sort((a, b) => PRIORITIES.indexOf(a.priority) - PRIORITIES.indexOf(b.priority));
   else if (sort === 'name') result.sort((a, b) => a.title.localeCompare(b.title, 'ko'));
   else if (sort === 'created') result.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   return result;
@@ -217,6 +217,12 @@ export function filterTasks(state, options = {}) {
  * beforeId가 있으면 그 작업 바로 앞에, 없으면 sectionId 섹션의 마지막 작업 뒤에 둔다. 섹션이 비어 있으면 원래 자리를 지킨다.
  * 작업 객체는 그대로 두고 순서만 바꾼 새 배열을 돌려준다(섹션·상태 변경은 부르는 쪽 몫).
  */
+export function priorityDrop(cards, priority, y) {
+  const before = cards.find(card => card.priority === priority && y < card.middle)?.id ?? '';
+  const lower = cards.find(card => PRIORITIES.indexOf(card.priority) > PRIORITIES.indexOf(priority))?.id ?? '';
+  return { before, mark: before || lower };
+}
+
 export function reorderTask(tasks, id, sectionId, beforeId = '') {
   const from = tasks.findIndex(task => task.id === id);
   if (from < 0) return tasks.slice();
