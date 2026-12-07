@@ -1959,7 +1959,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612070121-c86a984';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612072159-208663c';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -4244,6 +4244,24 @@ function 참석요약_(ev) {
   var 색 = 한 === 참석수 ? ' green' : (오늘 ? ' amber' : ' red');
   return '<span class="pill' + 색 + '">' + ATT_NAME[지금] + ' 참석 확인 <b>' + 한 + '</b>/' + 참석수 + '</span>';
 }
+/* 학회 표의 데모 일정 칸 (2026-12-07) — 서버 `_공유/행사데모.mjs`가 행사일 이후 다녀온 데모(방문기록)와
+   잡힌 데모(「예정」 계획)를 날짜순으로 준다. 날이 지났는데 아직 「예정」인 계획은 「기록 전」으로 보인다 —
+   다녀왔으면 방문기록을, 미뤄졌으면 계획을 고칠 자리다. */
+function 데모칸_(l) {
+  var d = l.demo || { done: [], plan: [] };
+  var 오늘 = 행사오늘_();
+  var 짧게 = function(x) { return esc(String(x).slice(5).replace('-', '/')); };
+  var 줄 = [];
+  (d.done || []).forEach(function(x) {
+    줄.push('<div style="white-space:nowrap;"><span style="color:#047857;font-weight:700;">' + 짧게(x) + '</span> <span style="font-size:10.5px;color:#5f6b7a;">다녀옴</span></div>');
+  });
+  (d.plan || []).forEach(function(x) {
+    var 지남 = x < 오늘;
+    줄.push('<div style="white-space:nowrap;"><span style="color:' + (지남 ? '#8b95a1' : '#1b64da') + ';font-weight:700;">' + 짧게(x) + '</span> '
+      + '<span style="font-size:10.5px;color:' + (지남 ? '#d0223a' : '#5f6b7a') + ';">' + (지남 ? '예정 · 기록 전' : (x === 오늘 ? '오늘' : '예정')) + '</span></div>');
+  });
+  return '<td class="c" style="font-size:12px;line-height:1.5;">' + (줄.length ? 줄.join('') : '<span style="color:#8b95a1;">-</span>') + '</td>';
+}
 function 참석칸_(l, n, 상태, 내것) {
   // 불참으로 표시한 참석자는 확인할 것이 없다 — 칸을 잠근다 (체크 기록이 있었어도 안 그린다)
   if (l.absent) return '<td class="c ac' + (상태 === '오늘' ? ' ac-today' : '') + '"><span class="acn">불참</span></td>';
@@ -4540,7 +4558,7 @@ function renderEvt() {
           return '<span class="pill"' + (low ? ' style="background:#ffeaec;color:#d0223a;"' : '') + '>행사 후 방문 <b>'
             + ev.visited + '</b>/' + 참석수 + (vr === null ? '' : ' (' + vr + '%)') + '</span>';
         })()
-      + (ATTON && ev.group !== '기타' ? 참석요약_(ev) : '')
+      + (ATTON && ev.group === '세미나' ? 참석요약_(ev) : '')   // 학회는 확인 칸이 없다 (2026-12-07)
       + '</div>'
       /* 수정은 여태 「＋ 행사 등록」 폼 안의 드롭다운에만 있었다 — 기능은 있는데 닿을 수가
          없어서 「수정 기능이 없다」는 피드백이 나왔다(8/4). 카드에서 바로 열어 준다.
@@ -4583,8 +4601,12 @@ function renderEvt() {
       /* 날짜가 있는 학회·세미나는 **끝난 행사도** 칸을 그린다 (2026-09-21). 처음엔 끝났고 체크 기록이 없으면
          칸을 숨겼는데, 배포 직후 열어 본 화면이 마침 9/19에 끝난 행사뿐이라 「반영이 안 됐다」로 읽혔다.
          끝난 행사의 칸은 읽기 전용이다 (버튼 없음, 안 한 것은 「미확인」). */
-      var 확인열 = ATTON && ev.group !== '기타' && !!ev.date;
-      var 칸수 = 6 + (확인열 ? 3 : 0) + (admin ? 1 : 0);
+      /* 학회는 확인 칸 대신 「데모 일정」 (2026-12-07 차성민 요청) — 학회 확인 칸은 「미확인」으로만 남았고,
+         알고 싶은 것은 학회에서 만난 원장님께 데모를 **언제 다녀왔고 언제로 잡았는지**다.
+         세미나는 리마인드(메신저 D-7·D-3·D-1) 때문에 확인 칸을 그대로 둔다. */
+      var 확인열 = ATTON && ev.group === '세미나' && !!ev.date;
+      var 데모열 = !!(EVT && EVT.demoOn) && ev.group === '학회';
+      var 칸수 = 6 + (확인열 ? 3 : 0) + (데모열 ? 1 : 0) + (admin ? 1 : 0);
       var 확인머리 = '';
       if (확인열) {
         ATT_PTS.forEach(function(n) {
@@ -4593,8 +4615,9 @@ function renderEvt() {
             + '<div class="acd">' + 확인일표시_(ev.date, n) + (s === '오늘' ? ' · 오늘' : '') + '</div></th>';
         });
       }
+      if (데모열) 확인머리 += '<th class="c">데모 일정<div class="acd">행사 후</div></th>';
       h += '<div style="margin-top:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;">'
-        + '<table class="dt" style="min-width:' + (확인열 ? 700 : 520) + 'px;"><thead><tr><th>병원 · 참석자</th>'
+        + '<table class="dt" style="min-width:' + (확인열 ? 700 : 데모열 ? 620 : 520) + 'px;"><thead><tr><th>병원 · 참석자</th>'
         + 확인머리 + '<th class="c">담당</th><th class="c">단계</th><th>달성 목표</th><th class="c">행사 후 방문</th><th class="c">현황</th>'
         + (admin ? '<th></th>' : '') + '</tr></thead><tbody>';
       ev.leads.forEach(function(l) {
@@ -4676,6 +4699,7 @@ function renderEvt() {
               return 참석칸_(l, n, 확인시점상태_(ev.date, 행사오늘_(), n),
                 !DATA.me.viewer && (admin || l.rep === DATA.me.name));
             }).join('') : '')
+          + (데모열 ? 데모칸_(l) : '')
           + '<td class="c">' + (l.rep ? esc(l.rep) : '<span style="color:#d0223a;font-weight:600;">미배정</span>') + '</td>'
           + '<td class="c">' + (l.stage === '계약' ? '<b class="blue">계약</b>' : esc(l.stage || '-')) + '</td>'
           + '<td style="font-size:12.5px;">' + (l.target ? esc(l.target) : '<span style="color:#6b7684;">-</span>')
@@ -4698,7 +4722,7 @@ function renderEvt() {
     } else {
       h += '<div style="margin-top:12px;font-size:13px;color:#5f6b7a;">등록된 참석자(리드)가 없습니다.'
         // 표가 안 그려지니 칸이 있다는 것 자체가 안 보인다 — 행사 전이면 언제 어떤 칸이 열리는지 알린다
-        + (ATTON && ev.group !== '기타' && ev.date && 확인시점상태_(ev.date, 행사오늘_(), 1) !== '끝'
+        + (ATTON && ev.group === '세미나' && ev.date && 확인시점상태_(ev.date, 행사오늘_(), 1) !== '끝'
           ? ' 참석자를 등록하면 행사 1주 전·3일 전·1일 전 참석 확인 칸이 생깁니다.' : '')
         + '</div>';
     }
