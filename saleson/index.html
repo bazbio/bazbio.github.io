@@ -478,6 +478,16 @@
   /* 학회/세미나 탭 */
   .evt-sum { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
   .evt-sum .pill { font-size:12.5px; font-weight:600; padding:5px 12px; border-radius:999px; background:#f2f4f6; color:#4e5968; }
+  /* 학회 캘린더 (2026-12-07 차성민 요청) — 달력 칸에 행사명, 아래에 그 달 행사별 참석 원장님 */
+  .ecal { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; }
+  .ecal .dow { font-size:11.5px; font-weight:700; color:#6b7684; text-align:center; padding:4px 0; }
+  .ecal .day { min-height:62px; border-radius:8px; background:#f9fafb; padding:4px; font-size:11px; color:#4e5968; overflow:hidden; }
+  .ecal .day.off { background:transparent; }
+  .ecal .day.today { outline:2px solid #3182f6; }
+  .ecal .day .ev { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; margin-top:3px; padding:2px 3px; border-radius:5px; font-size:10px; line-height:1.25; font-weight:600; overflow:hidden; overflow-wrap:anywhere; word-break:break-all; cursor:pointer; }
+  .ecal .ev.g학회 { background:#F1EBFF; color:#7C3AED; }
+  .ecal .ev.g세미나 { background:#e8f3ff; color:#1b64da; }
+  .ecal .ev.g기타 { background:#f2f4f6; color:#4e5968; }
   .evt-sum .pill b { font-weight:700; }
   .evt-sum .pill.blue { background:#e8f3ff; color:#1b64da; }
   .evt-sum .pill.green { background:#e5f7ef; color:#05754a; }
@@ -1405,12 +1415,17 @@
 <div class="view" id="view-evt"><div class="wrap">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
     <span style="font-size:13px;color:#4e5968;">행사별 참석자 · 달성 현황</span>
-    <button class="refresh" onclick="EVT=null;loadEvt()">새로고침</button>
+    <span style="display:flex;gap:7px;">
+      <!-- 행사가 하나라도 있으면 이 탭에서 등록할 길이 없었다 — 기록 입력 탭 구석에만 있었다 (2026-12-07 차성민 요청) -->
+      <button class="btn" id="evtRegBtn" style="display:none;font-size:12.5px;padding:7px 13px;" onclick="openEvtReg()">＋ 행사 등록</button>
+      <button class="refresh" onclick="EVT=null;loadEvt()">새로고침</button>
+    </span>
   </div>
   <div class="seg" id="evtSeg">
     <div class="chip on" onclick="evtGrp('학회',this)">학회</div>
     <div class="chip" onclick="evtGrp('세미나',this)">세미나</div>
     <div class="chip" onclick="evtGrp('기타',this)">기타</div>
+    <div class="chip" onclick="evtGrp('캘린더',this)">캘린더</div>
   </div>
   <div id="evtBody"><div class="card empty">불러오는 중…</div></div>
 </div></div>
@@ -1944,7 +1959,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612010356-07b527f';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612070121-c86a984';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -2830,7 +2845,12 @@ function prefetch() {
 }
 function openEvtReg() {
   show('plan');
-  document.getElementById('evtRegCard').style.display = 'block';
+  var c = document.getElementById('evtRegCard');
+  c.style.display = 'block';
+  // 새 등록으로 연다 — 앞서 [행사 수정]으로 채운 값이 남아 있으면 수정으로 저장된다
+  var ee = document.getElementById('eEdit');
+  if (ee) { ee.value = ''; fillEvtForm(); }
+  c.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 var 토스트타이머_ = 0;
 function toast(msg, err) {
@@ -4411,7 +4431,80 @@ function evtPerson(k) {
   document.getElementById('evtPersonBody').innerHTML = h;
   document.getElementById('evtPersonModal').style.display = 'flex';
 }
+/* 학회 캘린더 (2026-12-07 차성민 요청) — 「학회에 참석하는 원장님을 미리 파악해 스케줄 정리」.
+   학회·세미나·기타를 한 달력에 모으고, 아래에 그 달 행사별 참석 원장님(병원·참석자·담당)을 펼친다.
+   불참 표시한 분은 줄을 긋고 수에서 뺀다 — 행사 카드의 「참석자」(등록−불참)와 같은 규칙. */
+var EVTCALM = '';   // 'yyyy-mm' — 비면 이번 달
+function evtCalMove(d) {
+  var p = EVTCALM.split('-'), y = +p[0], m = +p[1] + d;
+  if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; }
+  EVTCALM = y + '-' + (m < 10 ? '0' : '') + m;
+  renderEvt();
+}
+function evtCalPick(code) {
+  var el = document.getElementById('ecal-' + code);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function renderEvtCal() {
+  var 오늘 = new Date();
+  var 오늘s = 오늘.getFullYear() + '-' + ('0' + (오늘.getMonth() + 1)).slice(-2) + '-' + ('0' + 오늘.getDate()).slice(-2);
+  if (!EVTCALM) EVTCALM = 오늘s.slice(0, 7);
+  var y = +EVTCALM.slice(0, 4), m = +EVTCALM.slice(5, 7);
+  var 이달 = ((EVT && EVT.events) || []).filter(function(ev) { return String(ev.date || '').slice(0, 7) === EVTCALM; })
+    .sort(function(a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  var 날짜없음 = ((EVT && EVT.events) || []).filter(function(ev) { return !ev.date; }).length;
+  var 일별 = {};
+  이달.forEach(function(ev) { var d = +ev.date.slice(8, 10); (일별[d] = 일별[d] || []).push(ev); });
+  var h = '<div class="card">'
+    + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">'
+    + '<button class="btn ghost" style="padding:5px 12px;" onclick="evtCalMove(-1)" aria-label="이전 달">‹</button>'
+    + '<div style="font-size:16px;font-weight:700;color:#191f28;">' + y + '년 ' + m + '월</div>'
+    + '<button class="btn ghost" style="padding:5px 12px;" onclick="evtCalMove(1)" aria-label="다음 달">›</button></div>'
+    + '<div class="ecal">';
+  ['일', '월', '화', '수', '목', '금', '토'].forEach(function(w) { h += '<div class="dow">' + w + '</div>'; });
+  var 첫요일 = new Date(y, m - 1, 1).getDay(), 일수 = new Date(y, m, 0).getDate();
+  for (var i = 0; i < 첫요일; i++) h += '<div class="day off"></div>';
+  for (var d = 1; d <= 일수; d++) {
+    var ds = EVTCALM + '-' + ('0' + d).slice(-2);
+    h += '<div class="day' + (ds === 오늘s ? ' today' : '') + '">' + d;
+    (일별[d] || []).forEach(function(ev) {
+      h += '<span class="ev g' + esc(ev.group) + '" title="' + esc(ev.name) + '" onclick="evtCalPick(\'' + esc(ev.code) + '\')">' + esc(ev.name) + '</span>';
+    });
+    h += '</div>';
+  }
+  h += '</div></div>';
+  if (!이달.length) {
+    h += '<div class="card empty">' + m + '월에 잡힌 행사가 없습니다.'
+      + (DATA && DATA.me.viewer ? '' : '<br><br><button class="btn pri" onclick="openEvtReg()">+ 행사 등록하기</button>') + '</div>';
+  }
+  이달.forEach(function(ev) {
+    var 명단 = (ev.leads || []).slice().sort(function(a, b) { return (a.absent ? 1 : 0) - (b.absent ? 1 : 0); });
+    var 참석수 = 명단.filter(function(l) { return !l.absent; }).length;
+    h += '<div class="card" id="ecal-' + esc(ev.code) + '">'
+      + '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;">'
+      + '<div style="font-size:15.5px;font-weight:700;color:#191f28;">' + esc(ev.name) + '</div>'
+      + '<div style="font-size:12px;color:#4e5968;white-space:nowrap;">' + esc(ev.type) + ' · ' + esc(ev.date) + '</div></div>'
+      + '<div style="font-size:12.5px;color:#4e5968;margin-top:6px;">참석 예정 원장님 <b style="color:#191f28;">' + 참석수 + '</b>명</div>';
+    if (명단.length) {
+      h += '<table class="dt" style="margin-top:8px;"><thead><tr><th>병원</th><th>참석자</th><th>담당</th></tr></thead><tbody>';
+      명단.forEach(function(l) {
+        var 줄 = l.absent ? ' style="text-decoration:line-through;color:#8b95a1;"' : '';
+        h += '<tr' + 줄 + '><td><a href="javascript:void(0)" onclick="evtPerson(' + Number(l.k) + ')">' + esc(l.hname) + '</a>' + (l.absent ? ' (불참)' : '') + '</td>'
+          + '<td>' + esc(l.contact || '-') + '</td><td>' + esc(l.rep || '미배정') + '</td></tr>';
+      });
+      h += '</tbody></table>';
+    } else {
+      h += '<div style="font-size:12.5px;color:#8b95a1;margin-top:8px;">아직 등록된 참석자가 없습니다. 학회·세미나 칩에서 [＋ 참석자 등록]으로 넣어 주세요.</div>';
+    }
+    h += '</div>';
+  });
+  if (날짜없음) h += '<div style="font-size:12px;color:#8b95a1;margin:4px 2px;">일자가 없는 행사 ' + 날짜없음 + '건은 달력에 안 나옵니다 — [행사 수정]에서 일자를 넣어 주세요.</div>';
+  document.getElementById('evtBody').innerHTML = h;
+}
 function renderEvt() {
+  var 등록버튼 = document.getElementById('evtRegBtn');
+  if (등록버튼) 등록버튼.style.display = DATA && !DATA.me.viewer ? '' : 'none';
+  if (EVTGRP === '캘린더') return renderEvtCal();
   EVTSIM = [];   // 「이름만 다른 방문」 쌍 — [맞추기] 버튼이 번호로 집는다 (2026-08-16)
   var evs = ((EVT && EVT.events) || []).filter(function(ev) { return ev.group === EVTGRP; });
   if (!evs.length) {
