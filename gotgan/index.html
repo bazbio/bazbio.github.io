@@ -1815,10 +1815,20 @@ const 글 = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 
 /* 부트 때마다 결재 탭을 계정·권한에 맞춘다(반증리뷰 1판).
    관문 스냅샷에는 approvalBoard가 없다(undefined) — 같은 계정이면 거절로 읽지 않고 GAS 답을 기다린다.
-   계정이 바뀌었거나 권한이 없으면 지난 표(DOM 포함)를 지우고, 진행 중인 요청의 답은 세대로 버린다. */
+   계정이 바뀌었거나 권한이 없으면 지난 표(DOM 포함)를 지우고, 진행 중인 요청의 답은 세대로 버린다.
+   12/8: 첫 부트의 관문 스냅샷은 계정이 바뀐 것으로 읽혀 탭이 닫혔고, GAS 답이 늦거나 실패하면 탭이 끝내 안 보였다.
+   스냅샷의 설정 「결재대시보드 계정」으로 서버(결재대시보드허용_)와 같은 규칙으로 미리 판정한다.
+   탭 표시는 보조일 뿐 — 자료는 apiGetApprovalBoard가 다시 막고, GAS 답이 오면 그 판정으로 덮는다. */
+function 결재대시보드설정판정(init) {
+  const 값 = init.settings && init.settings['결재대시보드 계정'];
+  if (값 === undefined || 값 === null) return undefined;   // 설정이 안 실려 왔다 — 판정하지 않는다
+  const e = String(init.email || '').trim().toLowerCase();
+  return !!e && String(값).split(/[,，;\s]+/).map(x => x.trim().toLowerCase()).filter(x => x).indexOf(e) > -1;
+}
 function 결재탭권한(init) {
   const 계정바뀜 = APPR_EMAIL !== init.email;
-  if (init.approvalBoard !== undefined || 계정바뀜) APPR_OK = !!init.approvalBoard;
+  const 판정 = init.approvalBoard !== undefined ? init.approvalBoard : 결재대시보드설정판정(init);
+  if (판정 !== undefined || 계정바뀜) APPR_OK = !!판정;
   if (계정바뀜 || !APPR_OK) { APPR = null; APPR_오류 = ''; APPR_결정중 = {}; APPR_결정오류 = {}; APPR_덮개 = {}; APPR_사유초안 = {}; APPR_일괄 = null; APPR_세대++; APPR_부르는중 = false; el('tab-appr').innerHTML = ''; el('a-dlg-root').innerHTML = ''; }
   APPR_EMAIL = init.email;
   el('nav-appr').style.display = APPR_OK ? '' : 'none';
