@@ -1959,7 +1959,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612072159-208663c';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612080259-78cf6f7';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -9824,7 +9824,13 @@ function renderProp() {
       + '<p id="propMsg" class="memo" style="color:#d22030;"></p>'
       + '<div style="display:flex;gap:8px;margin-top:10px;">'
       + '<button class="btn" style="flex:1;" onclick="propPick(true)">이번 제안서 취소</button>'
-      + '<button class="btn pri" style="flex:1;" onclick="propPick(false)">이 병원이 맞습니다</button></div>';
+      + '<button class="btn pri" style="flex:1;" onclick="propPick(false)">이 병원이 맞습니다</button></div>'
+      /* 홈페이지 없는 병원(12-08 뽀드베베) — 후보가 전부 남의 병원이면 고를 것이 없었다. 굿닥·모두닥 등 병원정보 사이트와 외부 검색으로 만든다 */
+      /* 주소 없이 요청한 run(2판 채택8) — 병원정보 사이트는 주소로 찾는다. 여기서 주소를 받아야 409 뒤 같은 화면으로 돌아오지 않는다 */
+      + (입력.address ? '' : '<label class="f" style="margin-top:10px;">병원 주소 — 홈페이지 없이 만들 때 필요</label>'
+        + '<input type="text" id="propNoHomeAddr" placeholder="예: 서울 강남구 강남대로 598" autocomplete="off">')
+      + '<button class="btn" style="width:100%;margin-top:8px;" onclick="propPick(false, true)">홈페이지가 없는 병원입니다 — 병원정보 사이트 자료로 만들기</button>'
+      + '<p class="memo" style="color:#5f6b7a;margin-top:4px;">굿닥·모두닥·강남언니 등에 실린 진료·시술·가격으로 브리핑을 만듭니다. 가격표 캡처를 올려 두었으면 함께 읽습니다.</p>';
     document.getElementById('propBody').innerHTML = html;
     return;
   }
@@ -9832,7 +9838,8 @@ function renderProp() {
     html += '<p class="memo" style="margin:6px 0 8px;">만든 제안서의 AI 문장만 다시 쓰는 중입니다. 1~2분이면 끝납니다.</p>'
       + '<button class="btn pri" style="width:100%;margin-bottom:12px;" onclick="var r=PROP.row;closeProp();openPropView(r);">제안서 보기·고치기</button>';
   } else if (run && (run.state === '대기' || run.state === '실행중')) {
-    html += '<p class="memo" style="margin:6px 0 12px;">' + (run.stage === '식별' ? '병원 홈페이지를 찾는 중입니다.' : '홈페이지를 분석하는 중입니다.')
+    html += '<p class="memo" style="margin:6px 0 12px;">' + (run.stage === '식별' ? '병원 홈페이지를 찾는 중입니다.'
+      : 입력.홈페이지없음 ? '가격표 캡처와 병원정보 사이트 자료를 읽는 중입니다.' : '홈페이지를 분석하는 중입니다.')
       + ' 보통 5~10분이면 결과가 나옵니다. 입력을 바꾸면 처음부터 다시 합니다.</p>';
   } else if (run && run.state === '완료') {
     html += '<p class="memo" style="margin:6px 0 8px;">같은 입력으로 만든 초안이 있습니다. 성함·홈페이지·주소를 바꾸거나 가격표 캡처를 올리면 새로 만듭니다.</p>'
@@ -9846,7 +9853,9 @@ function renderProp() {
   html += '<label class="f">원장님 성함</label>'
     + '<input type="text" id="propDoctor" placeholder="예: 홍길동" autocomplete="off" value="' + esc(입력.doctorName || '') + '">'
     + '<label class="f">홈페이지 (선택)</label>'
-    + '<input type="text" id="propUrl" placeholder="비워 두면 자동으로 찾습니다" autocomplete="off" value="' + esc(입력.url || '') + '">'
+    + '<input type="text" id="propUrl" placeholder="' + (입력.홈페이지없음 ? '홈페이지 없음으로 정한 병원 — 주소를 넣으면 그 주소로 만듭니다' : '비워 두면 자동으로 찾습니다') + '" autocomplete="off" value="' + esc(입력.url || '') + '">'
+    /* 홈페이지 없음(12-08) — 비워 두면 식별 없이 병원정보 사이트 자료로 만든다. 해제는 홈페이지 주소를 넣는 것 */
+    + (입력.홈페이지없음 ? '<p class="memo" style="color:#5f6b7a;margin:2px 0 8px;">이 병원은 「홈페이지 없음」으로 정해 두었습니다. 주소를 넣고 홈페이지 칸을 비워 두면 굿닥·모두닥 등 병원정보 사이트 자료로 만들고(주소가 없으면 병원 찾기부터 다시 합니다), 홈페이지 주소를 넣으면 그 주소로 만듭니다.</p>' : '')
     /* 가격표 캡처(11-29) — 블로그·인스타그램 병원은 홈페이지를 자동으로 읽지 않는다. 캡처를 올리면 가격표 판독에 맨 먼저 넣는다 */
     + '<label class="f">가격표 캡처 (선택, 4장까지)</label>'
     + '<input type="file" id="propCaps" accept="image/png,image/jpeg,image/webp" multiple>'
@@ -9924,21 +9933,29 @@ function propSubmit() {
     if (번호 !== PROP번호 || token !== TOKEN) return;
     var l = 제안리드_(row);
     if (l) {
-      l.intelState = '대기'; l.intelPipeline = '제안서'; l.intelStage = '식별'; l.intelReason = null;
+      /* 첫 단계는 서버가 정한다(12-08) — 「홈페이지 없음」으로 정한 병원은 식별 없이 홈페이지 단계부터 간다 */
+      l.intelState = '대기'; l.intelPipeline = '제안서'; l.intelStage = r.stage || '식별'; l.intelReason = null;
       l.websiteVersion = r.version; if (홈) { l.websiteStatus = '등록'; l.websiteUrl = 홈; }
     }
     closeProp(); renderLeads(); renderHome();   // 계획 카드에도 같은 줄이 있다
     브리핑추적_(row);
-    toast('병원 홈페이지를 찾기 시작했습니다. 보통 5~10분이면 제안서와 브리핑이 나옵니다.');
+    toast(r.홈페이지없음 ? '홈페이지 없이 병원정보 사이트 자료로 만들기 시작했습니다. 보통 5~10분 걸립니다.'
+      : '병원 홈페이지를 찾기 시작했습니다. 보통 5~10분이면 제안서와 브리핑이 나옵니다.');
   }, function(e) {
     if (e === null || 번호 !== PROP번호 || token !== TOKEN) return;
     PROP.busy = false; 제안메시지_(e.message || '요청하지 못했습니다.');
   });
 }
-function propPick(취소) {
+function propPick(취소, 홈없음) {
   if (!PROP || PROP.busy || !PROP.state.run) return;
   var body = { 토큰: TOKEN, 동작: '식별선택', no: PROP.no, runId: PROP.state.run.runId };
-  if (취소) {
+  if (홈없음) {
+    var 주소칸 = document.getElementById('propNoHomeAddr');
+    if (주소칸 && !주소칸.value.trim()) return 제안메시지_('홈페이지 없이 만들려면 병원 주소를 넣어 주세요. 병원정보 사이트를 주소로 찾습니다.');
+    if (!confirm('이 병원은 공식 홈페이지가 없습니까?\n\n병원정보 사이트(굿닥·모두닥 등)와 외부 검색 자료로 브리핑을 만듭니다.')) return;
+    body.홈페이지없음 = true;
+    if (주소칸) body.address = 주소칸.value.trim();
+  } else if (취소) {
     if (!confirm('이번 제안서 만들기를 취소할까요? 같은 입력으로 다시 만들 수 있습니다.')) return;
     body.취소 = true;
   } else {
@@ -9963,11 +9980,12 @@ function propPick(취소) {
     var l = 제안리드_(row);
     if (l) {
       if (취소) { l.intelState = '취소'; l.intelReason = '사용자취소'; }
-      else { l.intelState = '대기'; l.intelStage = '분석'; l.websiteStatus = '등록'; l.websiteUrl = r.url; l.websiteVersion = r.version; }
+      /* 서버는 고른 뒤 홈페이지 단계로 보낸다(2판 채택8 — '분석'으로 적어 진행 문구가 틀렸다) */
+      else { l.intelState = '대기'; l.intelStage = r.stage || '홈페이지'; l.websiteStatus = 홈없음 ? '없음' : '등록'; l.websiteUrl = 홈없음 ? '' : r.url; l.websiteVersion = r.version; }
     }
     closeProp(); renderLeads(); renderHome();   // 계획 카드에도 같은 줄이 있다
     if (!취소) 브리핑추적_(row);
-    toast(취소 ? '취소했습니다.' : '홈페이지를 확정했습니다. 분석을 이어갑니다.');
+    toast(취소 ? '취소했습니다.' : 홈없음 ? '홈페이지 없이 병원정보 사이트 자료로 만듭니다.' : '홈페이지를 확정했습니다. 분석을 이어갑니다.');
   }, function(e) {
     if (번호 !== PROP번호 || token !== TOKEN) return;
     PROP.busy = false; 제안메시지_(e.message || '처리하지 못했습니다.');
@@ -10019,7 +10037,8 @@ function 브리핑상태_(l) {
   // 작성만 다시(0052) — 완료된 제안서를 빌려 문장만 다시 쓰는 중이라 열기는 그대로 둔다
   if (제안서열림_(l)) return { c: 'run', t: l.intelStage === '외부조사' ? '브리핑 준비됨 · 다시 조사하는 중' : '브리핑 준비됨 · AI 문장 다시 쓰는 중',
     b: '<button class="btn pri" onclick="openPropView(' + l.k + ',\'브리핑\')">브리핑 열기</button>' };
-  if (s === '대기' || s === '실행중') return { c: 'run', t: '브리핑 만드는 중' + (l.intelStage ? ' · ' + (단계이름_[l.intelStage] || l.intelStage) : ''), b: '' };
+  if (s === '대기' || s === '실행중') return { c: 'run', t: '브리핑 만드는 중' + (l.intelStage ? ' · ' + (l.intelStage === '홈페이지' && l.websiteStatus === '없음' ? '가격표 캡처 읽는 중'
+    : (단계이름_[l.intelStage] || l.intelStage)) : ''), b: '' };
   if (s) return { c: '', t: '만들지 못함', b: 버튼('다시 만들기', 'briefMake') };
   return { c: '', t: '브리핑 없음', b: 버튼('브리핑 만들기', 'briefMake') };
 }
@@ -10044,7 +10063,7 @@ function briefMake(row) {
     })).then(function(r) {
       끝();
       if (token !== TOKEN) return;
-      l.intelState = '대기'; l.intelPipeline = '제안서'; l.intelStage = '식별'; l.intelReason = null; l.websiteVersion = r.version;
+      l.intelState = '대기'; l.intelPipeline = '제안서'; l.intelStage = r.stage || '식별'; l.intelReason = null; l.websiteVersion = r.version;
       브리핑다시그리기_();
       브리핑추적_(row);
       toast('브리핑을 만들기 시작했습니다. 5~10분쯤 걸리고, 다 되면 [브리핑 열기]가 나옵니다.');
