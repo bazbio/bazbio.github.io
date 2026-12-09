@@ -769,6 +769,25 @@
 #view-performance .q4-rule>span:first-child{color:#5f6b7a}
 #view-performance .q4-rule:last-child{border:0}
 #q4Modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:65;align-items:center;justify-content:center;padding:18px}
+/* 워룸(12-09) — 등급 색: A 초록 · B 파랑 · C 주황 · D 빨강. 확정 전 제안은 점선 테두리 */
+#view-warroom .wr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:8px 0 18px}
+#view-warroom .wr-card{text-align:left;background:#fff;border:1px solid #e5e8eb;border-left:5px solid #b0b8c1;border-radius:0 12px 12px 0;padding:12px 14px;cursor:pointer;font:inherit;color:inherit;min-width:0}
+#view-warroom .wr-card:hover{border-color:#c9d3df}
+#view-warroom .wr-card.sug{border-left-style:dashed}
+#view-warroom .wr-card .wr-name{font-weight:700;font-size:15px;overflow-wrap:anywhere}
+#view-warroom .wr-card .wr-meta{font-size:12px;color:#5f6b7a;margin-top:6px}
+#view-warroom .wr-flags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+#view-warroom .wr-sec{font-weight:700;font-size:15px;margin:18px 0 4px}
+#view-warroom .wr-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.wr-gA{border-left-color:#05754a!important}.wr-gB{border-left-color:#1b64da!important}.wr-gC{border-left-color:#d08a1f!important}.wr-gD{border-left-color:#d0223a!important}
+.wr-badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.wr-bA{color:#05754a;background:#e5f7ef}.wr-bB{color:#1b64da;background:#e8f3ff}.wr-bC{color:#a35c11;background:#fff4e0}.wr-bD{color:#d0223a;background:#ffeaed}.wr-bN{color:#4e5968;background:#f2f4f6}
+#wrModal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;align-items:center;justify-content:center;padding:18px}
+#wrModal .wr-dialog{width:100%;max-width:680px;max-height:90vh;overflow:auto;margin:0}
+#wrModal h4{font-size:14px;margin:18px 0 6px;color:#333d4b}
+#wrModal textarea{width:100%;min-height:64px;margin-top:4px;box-sizing:border-box}
+#wrModal .wr-line{font-size:13px;padding:7px 0;border-bottom:1px solid #f2f4f6;overflow-wrap:anywhere}
+#wrModal .wr-gbtn[aria-pressed=true]{outline:2px solid #191f28}
 #q4Modal .q4-dialog{width:100%;max-width:620px;max-height:90vh;overflow:auto;margin:0}
 #q4Modal .q4-editor-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #q4Modal .q4-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}
@@ -1172,6 +1191,21 @@
 </div>
 
 <!-- Q4-MARKUP-END -->
+<div class="view" id="view-warroom"><div class="wrap">
+  <div class="kicker"><div class="bar"></div><div class="lbl">워룸 · 장비 데모 현황</div></div>
+  <div class="gnote">데모 중인 병원을 계약 가능성 등급 색으로 보여 줍니다. 등급은 시스템이 기록으로 제안하고, 담당자·관리자가 확정합니다. 점선 테두리는 아직 확정하지 않은 제안입니다.</div>
+  <div id="wrSummary" class="wr-chips" role="status"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+    <input id="wrQuery" type="text" aria-label="병원명 찾기" placeholder="병원명 찾기" oninput="renderWarRoom()" style="flex:1;min-width:140px;">
+    <select id="wrRep" onchange="renderWarRoom()" aria-label="담당자" style="width:auto;"><option value="">전체 담당</option></select>
+    <label style="font-size:13px;display:flex;gap:4px;align-items:center;"><input id="wrReview" type="checkbox" onchange="renderWarRoom()">확인 필요만</label>
+    <button class="btn ghost" onclick="loadWarRoom()">새로고침</button>
+  </div>
+  <div id="wrBody"><div class="card empty">불러오는 중…</div></div>
+</div></div>
+<div id="wrModal" style="display:none" role="dialog" aria-modal="true" aria-label="워룸 병원 현황판" onclick="if(event.target===this)wrClose()">
+  <div class="card wr-dialog" id="wrDetail"></div>
+</div>
 <div class="view" id="view-demofail"><div class="wrap">
   <div class="kicker"><div class="bar"></div><div class="lbl">데모 실패관리</div></div>
   <div class="gnote">과거 실패와 현재 재공략 상태를 함께 관리합니다. 재데모는 신규 데모 실적에 다시 더하지 않습니다.</div>
@@ -1469,7 +1503,7 @@
 <div class="kicker"><div class="bar"></div><div class="lbl">전체 메뉴</div></div>
 <section class="menu-group" data-menu-group="0"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-0" onclick="salesNavToggle('0')">성과·분석</button><div class="mlist" id="menu-items-0" hidden><button type="button" class="mrow" id="more-inbound" style="display:none" onclick="show('inbound')"><div class="mi" style="background:#2468cf">입</div><div class="mb2"><div class="mn">유입·데모 배정</div><div class="ms2">문의 연락 · 담당자 접수 · 예약</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-qudoli" style="display:none" onclick="show('qudoli')"><div class="mi" style="background:#2468cf">주</div><div class="mb2"><div class="mn">내 주간 목표</div><div class="ms2">큐돌이 배정 · 주간 목표 보고서 · 한 주 정리</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-performance" style="display:none" onclick="q4OpenGoals()"><div class="mi" style="background:#1b64da">성</div><div class="mb2"><div class="mn">성과관리</div><div class="ms2">직원 목표 · 4분기 달성 현황</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-dash" onclick="show('dash')"><div class="mi" style="background:#1b64da">현</div><div class="mb2"><div class="mn">현황</div><div class="ms2">방문 활동 · 영업 실적</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-flow" onclick="show('flow')"><div class="mi" style="background:#1b64da">흐</div><div class="mb2"><div class="mn">흐름</div><div class="ms2">월별 영업 퍼널 · 리드 유입</div></div><div class="mc">›</div></button></div></section>
 <section class="menu-group" data-menu-group="1"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-1" onclick="salesNavToggle('1')">영업활동</button><div class="mlist" id="menu-items-1" hidden><button type="button" class="mrow" id="more-plan" onclick="show('plan')"><div class="mi" style="background:#188d83">계</div><div class="mb2"><div class="mn">계획</div><div class="ms2">방문 계획 등록</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-log" onclick="show('log')"><div class="mi" style="background:#188d83">기</div><div class="mb2"><div class="mn">기록</div><div class="ms2">방문 결과 · 제품 · 실적 입력</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-mine" onclick="show('mine')"><div class="mi" style="background:#188d83">내</div><div class="mb2"><div class="mn">내 입력</div><div class="ms2">내가 쓴 기록 보기 · 수정</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-brief" style="display:none" onclick="show('brief')"><div class="mi" style="background:#188d83">브</div><div class="mb2"><div class="mn">병원 브리핑</div><div class="ms2">제안서 만들기 · 원장·병원 브리핑 보기</div></div><div class="mc">›</div></button></div></section>
-<section class="menu-group" data-menu-group="2"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-2" onclick="salesNavToggle('2')">고객관리</button><div class="mlist" id="menu-items-2" hidden><button type="button" class="mrow" id="more-hosp" style="display:none" onclick="show('hosp')"><div class="mi" style="background:#92703d">병</div><div class="mb2"><div class="mn">병원</div><div class="ms2">병원별 방문 · 데모 · 리드 이력</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-meta" onclick="show('meta')"><div class="mi" style="background:#92703d">M</div><div class="mb2"><div class="mn">Meta DB</div><div class="ms2">광고 문의 · 통화 · 리드 전환</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-ncare" onclick="show('ncare')"><div class="mi" style="background:#92703d">N</div><div class="mb2"><div class="mn">N-Care</div><div class="ms2">고객 케어 · 온보딩 · 노즐</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-demofail" style="display:none" onclick="show('demofail')"><div class="mi" style="background:#92703d">실</div><div class="mb2"><div class="mn">실패관리</div><div class="ms2">실패 이력 · 재접촉 · 재데모</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-mkt" onclick="show('mkt')"><div class="mi" style="background:#92703d">마</div><div class="mb2"><div class="mn">마케팅</div><div class="ms2">숙련도 · 마케팅 이력 · 인스타 순위</div></div><div class="mc">›</div></button></div></section>
+<section class="menu-group" data-menu-group="2"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-2" onclick="salesNavToggle('2')">고객관리</button><div class="mlist" id="menu-items-2" hidden><button type="button" class="mrow" id="more-hosp" style="display:none" onclick="show('hosp')"><div class="mi" style="background:#92703d">병</div><div class="mb2"><div class="mn">병원</div><div class="ms2">병원별 방문 · 데모 · 리드 이력</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-warroom" style="display:none" onclick="show('warroom')"><div class="mi" style="background:#92703d">워</div><div class="mb2"><div class="mn">워룸</div><div class="ms2">장비 데모 현황 · 계약 가능성 · 공략</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-meta" onclick="show('meta')"><div class="mi" style="background:#92703d">M</div><div class="mb2"><div class="mn">Meta DB</div><div class="ms2">광고 문의 · 통화 · 리드 전환</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-ncare" onclick="show('ncare')"><div class="mi" style="background:#92703d">N</div><div class="mb2"><div class="mn">N-Care</div><div class="ms2">고객 케어 · 온보딩 · 노즐</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-demofail" style="display:none" onclick="show('demofail')"><div class="mi" style="background:#92703d">실</div><div class="mb2"><div class="mn">실패관리</div><div class="ms2">실패 이력 · 재접촉 · 재데모</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-mkt" onclick="show('mkt')"><div class="mi" style="background:#92703d">마</div><div class="mb2"><div class="mn">마케팅</div><div class="ms2">숙련도 · 마케팅 이력 · 인스타 순위</div></div><div class="mc">›</div></button></div></section>
 <section class="menu-group" data-menu-group="3"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-3" onclick="salesNavToggle('3')">영업지원</button><div class="mlist" id="menu-items-3" hidden><button type="button" class="mrow" id="more-mat" onclick="show('mat')"><div class="mi" style="background:#7b61a8">자</div><div class="mb2"><div class="mn">자료</div><div class="ms2">공식 영업 자료실</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-evt" onclick="show('evt')"><div class="mi" style="background:#7b61a8">학</div><div class="mb2"><div class="mn">학회/세미나</div><div class="ms2">행사별 참석자 · 성과</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-guide" onclick="show('guide')"><div class="mi" style="background:#7b61a8">사</div><div class="mb2"><div class="mn">사용 가이드</div><div class="ms2">SalesOn 사용 안내</div></div><div class="mc">›</div></button></div></section>
 </div></div>
 
@@ -1486,8 +1520,9 @@
 <button id="nav-plan" data-nav-category="1" onclick="show('plan')">계획</button>
 <button id="nav-log" data-nav-category="1" onclick="show('log')">기록</button>
 <button id="nav-mine" data-nav-category="1" onclick="show('mine')">내 입력</button>
-<button type="button" class="nav-group-label" data-nav-group="2" aria-expanded="false" aria-controls="nav-hosp nav-meta nav-ncare nav-demofail nav-mkt" onclick="salesNavToggle(this.dataset.navGroup)">고객관리</button>
+<button type="button" class="nav-group-label" data-nav-group="2" aria-expanded="false" aria-controls="nav-hosp nav-warroom nav-meta nav-ncare nav-demofail nav-mkt" onclick="salesNavToggle(this.dataset.navGroup)">고객관리</button>
 <button id="nav-hosp" data-nav-category="2" style="display:none" onclick="show('hosp')">병원</button>
+<button id="nav-warroom" data-nav-category="2" style="display:none" onclick="show('warroom')">워룸</button>
 <button id="nav-meta" data-nav-category="2" onclick="show('meta')">Meta DB</button>
 <button id="nav-ncare" data-nav-category="2" onclick="show('ncare')">N-Care</button>
 <button id="nav-demofail" data-nav-category="2" style="display:none" onclick="show('demofail')">실패관리</button>
@@ -1959,7 +1994,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612080735-6848d02';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612091044-0bf13c2';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -1993,8 +2028,9 @@ try {
    부트가 스냅샷으로 0.3초대라 전체 새로고침이 가장 정직하다 — 탭별 부분 갱신은
    빠뜨린 캐시가 하나만 있어도 「새로고침했는데 그대로다」가 된다. */
 var 당김시작_ = 0, 당김중_ = false;
-function 모달열림_() {
-  return ['hospModal', 'failModal', 'intelModal', 'maModal', 'q4Modal', 'evtPersonModal', 'flowStageModal'].some(function(id) {
+function 모달열림_(워룸빼고) {
+  // 워룸 상세(wrModal, 12-09)도 모달이다 — 당겨서 새로고침·뒤로가기가 입력을 날리지 않게(반증리뷰 채택12)
+  return ['hospModal', 'failModal', 'intelModal', 'maModal', 'q4Modal', 'evtPersonModal', 'flowStageModal'].concat(워룸빼고 ? [] : ['wrModal']).some(function(id) {
     var m = document.getElementById(id);
     return m && m.style.display && m.style.display !== 'none';
   });
@@ -2318,6 +2354,7 @@ function onData(d) {
   ['nav-performance','more-performance'].forEach(function(id){document.getElementById(id).style.display=d.dbSrc&&!vw?'':'none';});
   // C-Labs 조회 계정(8/6) — Meta DB·자료·학회/세미나만 연다. 영업 지표(현황·흐름·KPI)는 숨긴다
   var cl = vw && String(d.me.team || '').trim() === 'C-Labs';
+  wrProbe(d);
   ['nav-demofail','more-demofail','quick-demofail'].forEach(function(id) {
     document.getElementById(id).style.display = DEMO_FAILURE_ON && d.dbSrc && !vw ? '' : 'none';
   });
@@ -2369,6 +2406,7 @@ function 세션비우기_() {
   if (typeof MKT_SEQ !== 'undefined') MKT_SEQ++;
   if (typeof 모달닫기_ === 'function') 모달닫기_();
   if (typeof HOSP !== 'undefined') { HOSP = null; HOSPQ = ''; HOSPSEG = '전체'; HOSPLIM = 50; var 찾기칸 = document.getElementById('hospQ'); if (찾기칸) 찾기칸.value = ''; }
+  if (typeof wrReset === 'function') wrReset();   // 워룸 목록·상세·늦은 응답(반증리뷰 채택12)
   // 앞 세션의 「갱신 중…」 셈을 끊는다 — 그 세션 응답이 늦게 와 내려도 0 아래로는 안 간다(Math.max)
   if (typeof 갱신중_ !== 'undefined') { 갱신중_ = 0; var 알약 = document.getElementById('refreshBar'); if (알약) 알약.style.display = 'none'; }
   // 행사 탭 쓰기 셈도 끊는다 — 앞 세션 쓰기가 걸린 채면 새 세션 목록 응답이 「쓰기 중」으로 버려져 뼈대에 멈춘다 (반증리뷰 2판)
@@ -2654,8 +2692,8 @@ function doOtp() {
 }
 /* 모바일 하단 탭에 자리가 없어 '더보기' 안으로 들어간 화면들.
    이 화면에 있을 때 활성 탭이 하나도 없으면 지금 어디인지 알 수 없다 — 더보기를 켠 채로 둔다. */
-var UNDER_MORE = ['plan', 'log', 'mat', 'evt', 'guide', 'mine', 'meta', 'flow', 'performance', 'dash', 'ncare', 'demofail', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp'];
-var 화면목록_ = ['home', 'plan', 'log', 'lead', 'mat', 'evt', 'flow', 'kpi', 'dash', 'guide', 'more', 'mine', 'meta', 'ncare', 'week', 'demofail', 'performance', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp'];
+var UNDER_MORE = ['plan', 'log', 'mat', 'evt', 'guide', 'mine', 'meta', 'flow', 'performance', 'dash', 'ncare', 'demofail', 'warroom', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp'];
+var 화면목록_ = ['home', 'plan', 'log', 'lead', 'mat', 'evt', 'flow', 'kpi', 'dash', 'guide', 'more', 'mine', 'meta', 'ncare', 'week', 'demofail', 'warroom', 'performance', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp'];
 var 현재뷰_ = 'home';
 function show(v) {
   if (v === 'inbound' && !ibAllowed()) { toast('장비영업 또는 관리자 계정으로 로그인해 주세요.'); return; }
@@ -2665,6 +2703,7 @@ function show(v) {
   if (['kpi','week','lead'].indexOf(v)>=0) v=기본화면_();
   if (v === 'performance' && !q4Allowed()) { toast('DB 연결된 영업 계정에서 사용할 수 있습니다.', true); return; }
   if (v === 'demofail' && (!DEMO_FAILURE_ON || !DATA || !DATA.dbSrc || DATA.me.viewer)) { toast('데모 실패관리는 아직 사용할 수 없습니다.', true); return; }
+  if (v === 'warroom' && !wrAllowed()) { toast('워룸은 아직 사용할 수 없습니다.', true); return; }
   if (v === 'brief' && !브리핑열람_()) { toast('병원 브리핑은 아직 사용할 수 없습니다.', true); return; }
   if (v === 'hosp' && !병원이력가능_()) { toast('병원 이력은 영업·관리자 계정에서 볼 수 있습니다.', true); return; }
   if (typeof wkFlush === 'function' && 현재뷰_ === 'week' && v !== 'week') wkFlush();
@@ -2709,6 +2748,7 @@ function show(v) {
   if (v === 'mkt') { if (MKT) { renderMkt(); MKTMODE === 'post' ? loadMktPosts(true) : MKTMODE === 'inf' ? (MKTI && loadMktInf(true)) : loadMkt(true); } else loadMkt(); }
   if (v === 'week') { if (WEEK) { renderWeek(); loadWeek(true); } else loadWeek(); }
   if (v === 'demofail') loadDemoFailures();
+  if (v === 'warroom') loadWarRoom();
   if (v === 'brief') renderBrief();
   if (v === 'performance') loadPerformance();
   if (v === 'qudoli') loadQudoli();
@@ -2789,7 +2829,9 @@ window.addEventListener('popstate', function(e) {
     /* 병원 이력은 상세로 돌아간다 — 단 이력 창이 **지금 보일 때만**. 바깥 누르기로 닫은 이력의 HH·hhRoot가 남아 있어
        다른 창(참석자 정보)에서 뒤로가기를 누르면 닫혔던 이력이 되살아났다 (반증리뷰 2판) */
     var 이력창 = document.getElementById('hospModal');
-    if (HH && (HH.back || HH.ret) && document.getElementById('hhRoot') && 이력창 && 이력창.style.display && 이력창.style.display !== 'none') hospHistBack();
+    // 워룸 상세만 열려 있으면 그것만 닫는다(저장 안 한 입력은 묻는다). 그 위에 이력 창이 떠 있으면 이력 창부터 닫힌다
+    if (typeof wr창열림_ === 'function' && wr창열림_() && !모달열림_(true)) wrClose();
+    else if (HH && (HH.back || HH.ret) && document.getElementById('hhRoot') && 이력창 && 이력창.style.display && 이력창.style.display !== 'none') hospHistBack();
     else 모달닫기_();
     try { history.pushState({ v: 현재뷰_ }, '', '#' + 현재뷰_); } catch (e2) {}
     return;
@@ -5781,7 +5823,8 @@ function 관문호출_(경로, 몸통) {
      방금 쓴 게 안 보이고, 「사라졌다」가 된다 (8/5 감사). `호출_`과 같은 60초. */
   var 제어 = (typeof AbortController !== 'undefined') ? new AbortController() : null;
   var 타이머 = 제어 ? setTimeout(function() { 제어.abort(); }, API_TIMEOUT) : 0;
-  var 읽기 = 경로 === '/saleson-inquiries' || 경로 === '/saleson-hospital';
+  var 읽기 = 경로 === '/saleson-inquiries' || 경로 === '/saleson-hospital'
+    || 경로 === '/saleson-war-room' && /"action":"(list|detail|probe)"/.test(String(몸통 || ''));   // 워룸 조회는 읽기(반증리뷰 채택18)
   return fetch(GATE_URL + 경로, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -7896,6 +7939,325 @@ function q4HomeRender(){
 }
 function Q4HomeSafeLabel(){return Q4H.period?q4HomePeriodLabel():'4분기';}
 /* Q4-HOME-END */
+
+/* 워룸(12-09, 유영환 이사) — 장비 데모 진행·대기 병원 현황판. 서버 saleson-war-room(_공유/워룸.mjs)이 대상·등급 제안·권한·회차를 판정한다.
+   GAS 폴백 없음. 서버 플래그가 꺼져 있으면 메뉴가 안 보인다(부팅 뒤 한 번 묻는다). 설계: docs/워룸_설계_261209.md */
+var WR = { data:null, gen:0, pgen:0, sgen:0, probed:false, open:null, dgen:0, pending:{}, saving:{}, 보관:{}, listing:false, available:false };
+var WR_줄 = { 진행:'데모 진행 중', 예정:'대기 · 첫 데모 예정', 보류:'대기 · 보류' };
+function wrAllowed() { return !!(WR.available && DATA && DATA.dbSrc && DATA.me && !DATA.me.viewer); }
+function wrCall(body) { body.토큰 = TOKEN; return 관문호출_('/saleson-war-room', JSON.stringify(body)); }
+function wrNav(on) {
+  WR.available = !!on;
+  ['nav-warroom','more-warroom'].forEach(function(id){ var el = document.getElementById(id); if (el) el.style.display = on ? '' : 'none'; });
+  if (on) {
+    var label = document.querySelector('.nav-group-label[data-nav-group="2"]'); if (label) label.style.display = '';
+    var group = document.querySelector('#view-more .menu-group[data-menu-group="2"]'); if (group) group.style.display = '';
+  }
+}
+/* 세션 경계 — 앞사람의 목록·상세·늦은 응답이 다음 사람 화면에 남지 않게(반증리뷰 채택12). 세션비우기_가 부른다.
+   sgen은 세션마다 오른다 — 쓰기 응답은 출발한 세션이 아니면 아무것도 하지 않는다(2판 채택9) */
+function wrReset() {
+  WR.gen++; WR.pgen++; WR.dgen++; WR.sgen++;
+  WR.data = null; WR.open = null; WR.pending = {}; WR.saving = {}; WR.보관 = {}; WR.listing = false; WR.probed = false; wrNav(false);
+  var m = document.getElementById('wrModal'); if (m) m.style.display = 'none';
+  ['wrDetail','wrBody','wrSummary'].forEach(function(id){ var el = document.getElementById(id); if (el) el.innerHTML = ''; });
+}
+function wr창열림_() { var m = document.getElementById('wrModal'); return !!(m && m.style.display && m.style.display !== 'none'); }
+/* 켜짐 확인 — 세션마다 한 번, 가벼운 probe로만 묻는다. 목록 불러오기(WR.gen)와 세대를 나눠 서로의 응답을 버리지 않는다(채택16).
+   확인이 실패하면 메뉴 상태를 바꾸지 않고 다음 onData 때 다시 묻는다. 서버가 판정해 거절한 것(4xx)은 다시 묻지 않는다(2판 채택1) */
+function wrProbe(d) {
+  if (!d || !d.dbSrc || !d.me || d.me.viewer) { WR.pgen++; wrNav(false); return; }
+  if (WR.probed) return;
+  WR.probed = true;
+  var gen = ++WR.pgen;
+  wrCall({ action:'probe' }).then(function(r) {
+    if (gen !== WR.pgen) return;
+    wrNav(!!(r && r.available));
+    if (!(r && r.available)) { WR.data = null; if (현재뷰_ === 'warroom') document.getElementById('wrBody').innerHTML = '<div class="card empty">워룸이 아직 활성화되지 않았습니다.</div>'; }
+  }, function(e) { if (gen === WR.pgen && !(e && e.결과 === '거절')) WR.probed = false; console.warn('[워룸]', e && e.message); });
+}
+function loadWarRoom() {
+  var gen = ++WR.gen, body = document.getElementById('wrBody');
+  WR.listing = true;
+  if (!WR.data) body.innerHTML = '<div class="card empty">불러오는 중…</div>';
+  wrCall({ action:'list' }).then(function(r) {
+    if (gen !== WR.gen) return;
+    WR.listing = false;
+    if (!r.available) { WR.data = null; wrNav(false); body.innerHTML = '<div class="card empty">워룸이 아직 활성화되지 않았습니다.</div>'; return; }
+    WR.data = r; renderWarRoom();
+  }, function(e) { if (gen === WR.gen) { WR.listing = false; 실패카드_('wrBody', e, function() { loadWarRoom(); }); } });
+}
+function wr일전(d) { var t = WR.data ? WR.data.today : (WR.open && WR.open.d && WR.open.d.today); if (!d || !t) return ''; var n = Math.round((Date.parse(t) - Date.parse(d)) / 86400000); return n <= 0 ? '오늘' : n + '일 전'; }
+function wrBadge(c) {
+  if (c.lane !== '진행') return '<span class="wr-badge wr-bN">' + (c.lane === '예정' ? '데모 예정' : '보류') + '</span>';
+  if (c.grade) return '<span class="wr-badge wr-b' + c.grade + '">' + c.grade + '등급</span>';
+  return '<span class="wr-badge wr-b' + c.suggested.grade + '" title="시스템 제안 — 아직 확정 전">제안 ' + c.suggested.grade + '</span>';
+}
+function wrFlags(c) {
+  var f = [];
+  if (c.ambiguous) f.push('<span class="tag tag-red" title="같은 이름의 거래처가 여럿이라 기록을 잇지 않았습니다. 리드에 거래처를 지정하세요.">병원 확인 필요</span>');
+  if (c.review.length) f.push('<span class="tag tag-red" title="' + mkiAttr_(c.review.join(' · ')) + '">확인 필요</span>');
+  if (c.suggested && c.suggested.noContact) f.push('<span class="tag tag-grey">접촉 기록 없음</span>');
+  if (c.overduePlan) f.push('<span class="tag tag-orange">지난 계획 미처리 ' + esc(c.overduePlan.slice(5)) + '</span>');
+  if (c.lane === '진행' && !c.nextPlan) f.push('<span class="tag tag-orange">다음 계획 없음</span>');
+  if (c.openRequests) f.push('<span class="tag tag-blue">요청 ' + c.openRequests + '</span>');
+  if (c.sameHospital) f.push('<span class="tag tag-grey">같은 병원 진행 리드 ' + (c.sameHospital + 1) + '건</span>');
+  if (c.sameOverlap) f.push('<span class="tag tag-grey" title="같은 병원 다른 리드와 함께 진행한 기간의 기록이 같이 세어집니다">다른 리드와 함께 진행됨</span>');
+  return f.length ? '<div class="wr-flags">' + f.join('') + '</div>' : '';
+}
+function wrCard(c) {
+  var g = c.lane === '진행' ? ' wr-g' + c.shownGrade + (c.grade ? '' : ' sug') : '';
+  return '<button type="button" class="wr-card' + g + '" onclick="wrOpen(' + c.leadId + ')">'
+    + '<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;"><span class="wr-name">' + esc(c.hospital) + '</span>' + wrBadge(c) + '</div>'
+    + '<div class="wr-meta">' + esc(c.repName || '담당 없음') + ' · ' + esc(c.stage) + ' · 데모 ' + c.demos + '회'
+    + (c.lastTouch ? ' · 최근 ' + esc(c.lastTouch.slice(5)) + '(' + wr일전(c.lastTouch) + ')' : '')
+    + (c.nextPlan ? '<br>다음 계획 ' + esc(c.nextPlan.slice(5)) : '') + '</div>' + wrFlags(c) + '</button>';
+}
+function renderWarRoom() {
+  var r = WR.data, body = document.getElementById('wrBody');
+  if (!r) return;
+  var repSel = document.getElementById('wrRep'), 고른 = repSel.value;
+  repSel.innerHTML = '<option value="">전체 담당</option><option value="me">내 담당</option>' + (r.reps || []).map(function(p){ return '<option value="' + p.id + '">' + esc(p.name) + '</option>'; }).join('');
+  repSel.value = 고른;
+  var q = document.getElementById('wrQuery').value.trim().replace(/ /g, ''), 확인만 = document.getElementById('wrReview').checked;
+  var rows = r.items.filter(function(c) {
+    if (q && c.hospital.replace(/ /g, '').indexOf(q) < 0) return false;
+    if (고른 === 'me' && c.repId !== r.me.id) return false;
+    if (고른 && 고른 !== 'me' && String(c.repId) !== 고른) return false;
+    if (확인만 && !c.review.length) return false;
+    return true;
+  });
+  var 진행 = rows.filter(function(c){ return c.lane === '진행'; }), 셈 = { A:0, B:0, C:0, D:0 }, 미확정 = 0;
+  진행.forEach(function(c){ 셈[c.shownGrade]++; if (!c.grade) 미확정++; });
+  document.getElementById('wrSummary').innerHTML = ['A','B','C','D'].map(function(g){ return '<span class="wr-badge wr-b' + g + '">' + g + ' ' + 셈[g] + '</span>'; }).join('')
+    + '<span class="wr-badge wr-bN">미확정 ' + 미확정 + '</span><span class="wr-badge wr-bN">확인 필요 ' + rows.filter(function(c){ return c.review.length; }).length + '</span>'
+    + '<span class="wr-badge wr-bN">대기 ' + (rows.length - 진행.length) + '</span>';
+  var h = '';
+  ['진행','예정','보류'].forEach(function(lane) {
+    var 줄 = rows.filter(function(c){ return c.lane === lane; });
+    h += '<div class="wr-sec">' + WR_줄[lane] + ' <span class="gnote" style="display:inline">' + 줄.length + '곳</span></div>';
+    h += 줄.length ? '<div class="wr-grid">' + 줄.map(wrCard).join('') + '</div>' : '<div class="gnote">해당 병원 없음</div>';
+  });
+  body.innerHTML = h;
+}
+/* 입력 칸 — 다시 그릴 때 **사람이 고친 칸만** 옮긴다(2판 채택7: 고치지 않은 칸까지 옛 값으로 덮어 남의 수정을 되돌렸다).
+   고친 칸 = 지난번 그린 서버 값(WR.open.base)과 다른 칸. 그 사이 서버 값도 바뀌었으면 칸 아래에 새 서버 값을 함께 보인다.
+   회차가 바뀌었거나 옮길 칸이 없으면(권한 사라짐·워룸 꺼짐) 「저장되지 않은 내 입력」 상자로 보인다(2판 채택7·13) */
+var WR_메모 = [['wrReason','demo_reason','데모 신청 이유'], ['wrStatus','status_note','진행 현황'], ['wrAttack','attack_points','공략 포인트']];
+function wr서버값_(d) { var m = (d && d.item.memo) || {}, o = { wrReqText:'' }; WR_메모.forEach(function(k){ o[k[0]] = String(m[k[1]] || ''); }); return o; }
+/** 사람이 고친 칸 { id: 값 } — 지난번 그린 서버 값과 다른 칸만 */
+function wr고친칸_() {
+  var o = {}, base = (WR.open && WR.open.base) || {};
+  WR_메모.map(function(k){ return k[0]; }).concat(['wrReqText']).forEach(function(id) {
+    var el = document.getElementById(id); if (el && el.value.trim() !== String(base[id] || '').trim()) o[id] = el.value;
+  });
+  return o;
+}
+function wrMemoChanged() { var o = wr고친칸_(); return Object.keys(o).some(function(id){ return id !== 'wrReqText'; }); }
+function wrDirty() { return Object.keys(wr고친칸_()).length > 0; }
+function wr보관상자_(o) {
+  var 이름 = { wrReqText:'병원 요청' }; WR_메모.forEach(function(k){ 이름[k[0]] = k[2]; });
+  var ids = Object.keys(o || {}).filter(function(id){ return String(o[id]).trim(); });
+  if (!ids.length) return '';
+  return '<div class="wr-line" id="wrKept" style="border:1px solid #f0b429;background:#fff8e6;border-radius:8px;padding:8px;margin-top:8px;"><b>저장되지 않은 내 입력</b> <span class="gnote" style="display:inline">— 복사해 두세요. 이 창을 닫으면 사라집니다.</span>'
+    + ids.map(function(id){ return '<div class="gnote" style="white-space:pre-wrap;margin-top:4px"><b>' + esc(이름[id] || id) + '</b>: ' + esc(o[id]) + '</div>'; }).join('') + '</div>';
+}
+/* 상세 열기. 남길=true(다시 읽기)면 지금 그린 상세(d)를 그대로 둔 채 읽는다 — 읽는 동안·실패한 뒤에도 닫기 확인·잠금·저장이 그대로 돈다(2판 채택8).
+   뒤(d)는 그린 다음 부른다 */
+function wrOpen(id, 남길, 뒤) {
+  var gen = ++WR.dgen, box = document.getElementById('wrDetail');
+  var 이어 = !!(남길 && WR.open && WR.open.id === id && WR.open.d);
+  if (!이어) WR.open = { id:id, d:null, base:null };
+  WR.open.loading = true;
+  if (!이어) box.innerHTML = '<div class="card empty" style="border:none;">불러오는 중…</div>';
+  document.getElementById('wrModal').style.display = 'flex';
+  wrCall({ action:'detail', leadId:id }).then(function(d) {
+    if (gen !== WR.dgen || !WR.open || WR.open.id !== id) return;
+    WR.open.loading = false;
+    // 그 사이 꺼졌다 — 저장하지 않은 입력이 있으면 창을 두고 읽기 전용으로 보인다(2판 채택13), 없으면 닫는다(채택17)
+    if (!d || !d.available) {
+      WR.data = null; wrNav(false); if (현재뷰_ === 'warroom') document.getElementById('wrBody').innerHTML = '<div class="card empty">워룸이 아직 활성화되지 않았습니다.</div>';
+      if (이어 && wrDirty()) { WR.open.d = Object.assign({}, WR.open.d, { canWrite:false, off:true }); wrDetailRender(true); toast('워룸이 꺼져 저장할 수 없습니다 — 입력은 창에 남겨 두었습니다', true); return; }
+      wrClose(true); toast('워룸이 꺼져 있습니다', true); return;
+    }
+    WR.open.d = d; wrDetailRender(이어);
+    if (뒤) 뒤(d);
+  }, function(e) {
+    if (gen !== WR.dgen || !WR.open || WR.open.id !== id) return;
+    WR.open.loading = false;
+    if (이어) { wr잠금_(); toast('화면을 다시 읽지 못했습니다 — [다시 불러오기]를 눌러 주세요. ' + ((e && e.message) || ''), true); return; }
+    box.innerHTML = '<div class="card empty" style="border:none;">' + esc(e.message) + '</div><div style="display:flex;gap:8px;"><button class="btn" onclick="wrOpen(' + id + ')">다시 불러오기</button><button class="btn ghost" onclick="wrClose(true)">닫기</button></div>';
+  });
+}
+function wrClose(force) {
+  if (!force && WR.open) {
+    var 저장중 = !!WR.saving[WR.open.id];
+    if (WR.open.d && wrDirty() && !confirm(저장중 ? '저장 중입니다. 결과는 알림으로 알려 드리고, 실패하면 다시 열 때 입력을 보여 드립니다. 저장하지 않은 다른 입력은 사라집니다. 닫을까요?' : '저장하지 않은 입력이 있습니다. 닫을까요?')) return false;
+  }
+  WR.open = null; WR.dgen++; document.getElementById('wrModal').style.display = 'none';
+  return true;
+}
+function wr칸(id, 제목, 값, 쓰기, 안내) {
+  return '<h4>' + 제목 + '</h4>' + (쓰기
+    ? '<textarea id="' + id + '" maxlength="2000" placeholder="' + mkiAttr_(안내) + '">' + esc(값 || '') + '</textarea>'
+    : '<div class="wr-line" style="white-space:pre-wrap">' + (값 ? esc(값) : '<span class="gnote">아직 없음</span>') + '</div>');
+}
+function wr요청줄(q, w, 표) {
+  return '<div class="wr-line"><label style="display:flex;gap:6px;align-items:flex-start;"><input type="checkbox" class="wr-w"' + (q.status === '완료' ? ' checked' : '') + (w ? '' : ' disabled')
+    + ' onchange="wrReq(' + q.id + ',this.checked)"><span style="' + (q.status === '완료' ? 'text-decoration:line-through;color:#8b95a1' : '') + '">' + (표 ? '<span class="tag tag-grey">' + esc(표) + '</span> ' : '') + esc(q.body) + '</span></label>'
+    + '<span class="gnote">' + esc(q.created_on || '') + ' ' + esc(q.created_by_name || '') + (q.done_on ? ' · 완료 ' + esc(q.done_on) : '') + '</span></div>';
+}
+/** 방문 브리핑 — 홈 데이터의 같은 리드(시트 번호)로 기존 브리핑 상태·열기를 그대로 쓴다(설계 4절 8, 2판 채택16) */
+function wr브리핑_(c) {
+  if (c.sheetNo == null || typeof 브리핑상태_ !== 'function' || typeof 브리핑열람_ !== 'function' || !브리핑열람_()) return '';
+  var l = ((typeof DATA !== 'undefined' && DATA && DATA.leads) || []).filter(function(x){ return x.no === c.sheetNo; })[0];
+  if (!l) return '';
+  var s = 브리핑상태_(l);
+  return '<h4>방문 브리핑</h4><div class="wr-line" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><span>' + esc(s.t) + '</span>' + (s.b || '') + '</div>';
+}
+function wrDetailRender(남길) {
+  var 앞base = WR.open.base || {}, 앞회차 = WR.open.episodeNo, 고친 = 남길 ? wr고친칸_() : {};
+  var d = WR.open.d, c = d.item, w = d.canWrite, n = c.note || {}, m = c.memo || {};
+  var 새base = wr서버값_(d), 회차바뀜 = 남길 && 앞회차 != null && 앞회차 !== c.episodeNo;
+  // 창을 닫은 뒤 실패한 저장의 입력(2판 채택11)
+  var 보관 = WR.보관[c.leadId] || null; delete WR.보관[c.leadId];
+  // 옮길 입력: 회차가 같고 칸이 있으면 칸에, 아니면 상자에
+  var 상자 = {}, 칸에 = {};
+  Object.keys(고친).forEach(function(id) { if (!회차바뀜 && w && !d.off) 칸에[id] = 고친[id]; else 상자[id] = 고친[id]; });
+  if (보관) Object.keys(보관).forEach(function(id) { 상자[id] = 보관[id]; });
+  // 내가 고친 칸의 서버 값도 그 사이 바뀌었으면 둘 다 보인다 — 덮어쓰기 전에 알게(2판 채택7)
+  var 충돌 = function(id) {
+    return id in 칸에 && String(새base[id]).trim() !== String(앞base[id] || '').trim()
+      ? '<div class="gnote" id="' + id + 'Conflict" style="color:#d0223a;white-space:pre-wrap">다른 사람이 그 사이 고친 값: ' + esc(새base[id] || '(비움)') + ' — 저장하면 내 입력으로 바뀝니다.</div>' : '';
+  };
+  var h = '<div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;"><div><b style="font-size:17px;">' + 병원이력링크_(c.hospital, c.accountCode) + '</b> ' + wrBadge(c)
+    + '<div class="gnote" style="margin-top:4px;">' + esc(c.repName || '담당 없음') + ' · ' + esc(c.stage) + (c.demoOn ? ' · 데모일 ' + esc(c.demoOn) : '') + ' · ' + c.episodeNo + '회차(' + esc(c.since) + '부터 셈)</div></div>'
+    + '<div style="display:flex;gap:6px;"><button class="btn ghost" onclick="wrOpen(' + c.leadId + ',true)">다시 불러오기</button><button class="btn ghost" onclick="wrClose()" aria-label="닫기">닫기</button></div></div>';
+  if (d.off) h += '<div class="gnote" style="color:#d0223a">워룸이 꺼져 저장할 수 없습니다. 아래 입력을 복사해 두세요.</div>';
+  if (회차바뀜) h += '<div class="gnote" style="color:#d0223a">이 병원의 데모 회차가 바뀌었습니다(' + 앞회차 + '회차 → ' + c.episodeNo + '회차). 지난 회차에 쓰던 입력은 새 회차 칸에 넣지 않고 아래에 남겼습니다.</div>';
+  if (c.ambiguous) h += '<div class="gnote" style="color:#d0223a">같은 이름의 거래처가 여럿이라 어느 병원 기록인지 정할 수 없어 기록을 세지 않았습니다. 리드에 거래처를 지정하면 이어집니다.</div>';
+  if (c.sameHospital) h += '<div class="gnote" style="color:#a35c11">같은 병원에 진행 중인 장비 리드가 ' + c.sameHospital + '건 더 있습니다. 방문기록은 병원 단위로 남아 서로의 기록이 함께 세어집니다.</div>';
+  if (c.sameOverlap) h += '<div class="gnote" style="color:#a35c11">같은 병원에서 이 리드와 함께 진행하다 끝난 장비 리드가 ' + c.sameOverlap + '건 있습니다. 그 기간의 기록은 같이 셉니다.</div>';
+  if (c.sameFailed) h += '<div class="gnote">같은 병원의 실패한 장비 리드 ' + c.sameFailed + '건 — 이 리드보다 먼저 끝난 리드의 기록은 세지 않습니다.</div>';
+  if (c.lane === '진행') {
+    h += '<h4>계약 가능성 등급</h4><div class="wr-line">시스템 제안 <span class="wr-badge wr-b' + c.suggested.grade + '">' + c.suggested.grade + '</span> — ' + esc(c.suggested.reason)
+      + (c.grade ? '<br>확정 <span class="wr-badge wr-b' + c.grade + '">' + c.grade + '</span> ' + esc(n.grade_confirmed_on || '') : '<br><span class="gnote">아직 확정하지 않았습니다.</span>')
+      + (c.review.length ? '<br><span style="color:#d0223a">확인 필요: ' + esc(c.review.join(' · ')) + '</span>' : '') + '</div>';
+    if (w) h += '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' + ['A','B','C','D'].map(function(g) {
+      return '<button class="btn wr-gbtn wr-w wr-b' + g + '" aria-pressed="' + (c.grade === g) + '" onclick="wrGrade(\'' + g + '\')">' + g + (g === c.suggested.grade ? ' (제안)' : '') + ' 확정</button>';
+    }).join('') + '</div><div class="gnote">A 계약 임박 · B 유력 · C 검토 중 · D 낮음 — 다르게 판단하면 다른 등급을 눌러 확정하세요.</div>';
+  }
+  h += wr칸('wrReason', '데모 신청 이유', m.demo_reason, w, '병원이 큐어젯 데모를 신청한 이유') + 충돌('wrReason');
+  h += wr칸('wrStatus', '진행 현황', m.status_note, w, '지금 어디까지 왔는지 한두 줄') + 충돌('wrStatus');
+  h += wr칸('wrAttack', '공략 포인트', m.attack_points, w, '계약까지 끌고 갈 방법') + 충돌('wrAttack');
+  if (w) h += '<div style="display:flex;gap:8px;align-items:center;margin-top:8px;"><button class="btn pri wr-w" id="wrSaveBtn" onclick="wrSave()">메모 저장</button><span class="gnote">환자 정보·개인 연락처는 적지 마세요.</span></div>';
+  if (c.leadNote) h += '<h4>리드 메모</h4><div class="wr-line" style="white-space:pre-wrap">' + esc(c.leadNote) + '</div>';
+  h += wr브리핑_(c);
+  // 이번 회차 요청 + 지난 회차에 열린 채 남은 요청(닫을 수 있다, 채택7)
+  h += '<h4>병원 요청 현황</h4>' + (d.requests.length ? d.requests.map(function(q) { return wr요청줄(q, w, q.episode_no !== c.episodeNo ? q.episode_no + '회차' : ''); }).join('') : '<div class="gnote">요청 없음</div>');
+  if (w) h += '<div style="display:flex;gap:6px;margin-top:6px;"><input id="wrReqText" maxlength="500" placeholder="병원 요청 추가 (예: 리스 36개월 조건)" style="flex:1;min-width:0"><button class="btn wr-w" onclick="wrReqAdd()">추가</button></div>';
+  h += '<h4>다음 계획</h4>' + (d.plans.length ? d.plans.map(function(p) {
+    return '<div class="wr-line">' + esc(p.date) + ' · ' + esc(p.activity_type || '') + (p.purpose ? ' · ' + esc(p.purpose) : '') + ' · ' + esc(p.rep_name || '')
+      + (p.overdue ? ' <span class="tag tag-orange">지난 계획 — 결과를 기록하세요</span>' : '') + '</div>';
+  }).join('') : '<div class="gnote" style="color:#a35c11">잡힌 계획이 없습니다.</div>');
+  h += '<h4>데모 히스토리 · 이번 회차 기록 ' + d.visits.length + '건</h4>' + (d.visits.length ? d.visits.map(function(v) {
+    var 데모 = /데모/.test(v.activity_type || ''), 제안 = /제안/.test(v.activity_type || '');
+    return '<div class="wr-line"><b>' + esc(v.date) + '</b> ' + (데모 ? '<span class="tag tag-green">' : 제안 ? '<span class="tag tag-blue">' : '<span class="tag tag-grey">') + esc(v.activity_type || '') + '</span> ' + esc(v.rep_name || '')
+      + (v.contact_name ? ' · ' + esc(v.contact_name) : '')
+      + (v.discussion ? '<div style="white-space:pre-wrap;margin-top:3px">' + esc(v.discussion) + '</div>' : '')
+      + (v.reaction ? '<div class="gnote">반응: ' + esc(v.reaction) + '</div>' : '') + (v.outcome ? '<div class="gnote">결과: ' + esc(v.outcome) + '</div>' : '')
+      + (v.follow_up ? '<div class="gnote">후속: ' + esc(v.follow_up) + '</div>' : '') + '</div>';
+  }).join('') : '<div class="gnote">이번 회차 기록이 없습니다.</div>')
+    + '<div class="gnote">병원 전체 이력(다른 리드·담당 포함)은 위 병원 이름을 누르세요.</div>';
+  if (d.episodes.length) h += '<h4>지난 회차</h4>' + d.episodes.map(function(e) {
+    return '<div class="wr-line"><b>' + e.episode_no + '회차</b>' + (e.started_on ? ' (' + esc(e.started_on) + '~)' : '') + (e.grade ? ' · ' + e.grade + '등급' : '') + ' · 요청 ' + e.requests + '건' + (e.open_requests ? '(열림 ' + e.open_requests + ')' : '')
+      + (e.demo_reason ? '<div class="gnote">신청 이유: ' + esc(e.demo_reason) + '</div>' : '') + (e.status_note ? '<div class="gnote">진행 현황: ' + esc(e.status_note) + '</div>' : '')
+      + (e.attack_points ? '<div class="gnote">공략: ' + esc(e.attack_points) + '</div>' : '') + '</div>';
+  }).join('');
+  // 병합된 리드에 남은 열린 요청은 본문을 보이고 이 리드의 담당·관리자가 닫는다(2판 채택15)
+  if (d.merged && d.merged.length) h += '<h4>병합 전 메모 <span class="gnote" style="display:inline">지운(병합된) 같은 병원 리드</span></h4>' + d.merged.map(function(e) {
+    return '<div class="wr-line"><b>리드 ' + esc(String(e.lead_id)) + ' · ' + e.episode_no + '회차</b>' + (e.grade ? ' · ' + e.grade + '등급' : '')
+      + (e.demo_reason ? '<div class="gnote">신청 이유: ' + esc(e.demo_reason) + '</div>' : '') + (e.status_note ? '<div class="gnote">진행 현황: ' + esc(e.status_note) + '</div>' : '')
+      + (e.attack_points ? '<div class="gnote">공략: ' + esc(e.attack_points) + '</div>' : '')
+      + (e.open_items || []).map(function(q) { return wr요청줄({ id:q.id, body:q.body, status:'열림', created_on:q.created_on }, w, '병합 전'); }).join('') + '</div>';
+  }).join('');
+  if (!w && !d.off) h += '<div class="gnote" style="margin-top:12px;">이 병원의 담당자와 관리자만 고칠 수 있습니다.</div>';
+  h += wr보관상자_(상자);
+  document.getElementById('wrDetail').innerHTML = h;
+  WR.open.base = 새base; WR.open.episodeNo = c.episodeNo;
+  Object.keys(칸에).forEach(function(id) { var el = document.getElementById(id); if (el) el.value = 칸에[id]; });
+  wr잠금_();
+}
+/* 저장 중에는 그 리드의 쓰기 버튼·체크를 막는다 — 누른 것이 조용히 버려지지 않게(채택15) */
+function wr잠금_() {
+  if (!WR.open || !WR.open.d) return;
+  var 막음 = !!WR.saving[WR.open.id], 쓰기 = !!WR.open.d.canWrite;
+  Array.prototype.forEach.call(document.querySelectorAll('#wrDetail .wr-w'), function(el) { el.disabled = 막음 || !쓰기; });
+}
+/* 쓰기 — 결과를 모르는(모름·끊김) 요청을 같은 내용으로 다시 누르면 **같은 요청 본문·ID**를 그대로 보낸다(서버가 한 번만 처리, 2판 채택10).
+   같은 내용 = 리드·회차·동작·그 동작의 입력(판 번호는 빼고). 모르는 요청은 리드별로 둔다.
+   성공·실패 모두 서버 값을 다시 읽고, 사람이 고친 칸은 옮긴다(채택14·15·18). 응답은 출발한 세션에서만 다룬다(2판 채택9).
+   실패 알림은 창이 닫혔어도 병원 이름을 붙여 띄우고, 닫힌 창의 저장 실패 입력은 다시 열 때 보인다(2판 채택11).
+   성공하면 진행 중인 목록 조회(쓰기 전에 읽었을 수 있다)를 버리고 다시 부른다(2판 채택12) */
+function wrWrite(body, 끝, 보관할) {
+  if (!WR.open || !WR.open.d) return;
+  var c = WR.open.d.item, id = c.leadId, 병원 = c.hospital, sg = WR.sgen;
+  if (WR.saving[id]) { toast('앞의 저장이 끝난 뒤 다시 눌러 주세요', true); return; }
+  body.leadId = id; body.episodeNo = c.episodeNo;
+  var 열쇠 = JSON.stringify(body), 앞 = WR.pending[id];
+  if (앞 && 앞.열쇠 === 열쇠) body = JSON.parse(JSON.stringify(앞.body));
+  else { body.expectedVersion = c.note ? c.note.version : 0; body.requestId = crypto.randomUUID(); WR.pending[id] = { 열쇠:열쇠, body:JSON.parse(JSON.stringify(body)) }; }
+  var 표 = {}; WR.saving[id] = 표; wr잠금_();
+  var 풀기 = function() { if (WR.saving[id] === 표) delete WR.saving[id]; };
+  var 내것 = function() { return WR.pending[id] && WR.pending[id].body.requestId === body.requestId; };
+  wrCall(body).then(function(r) {
+    if (sg !== WR.sgen) return;
+    if (내것()) delete WR.pending[id];
+    풀기();
+    if (WR.data) { WR.data.items = WR.data.items.map(function(x){ return x.leadId === id ? r.item : x; }); renderWarRoom(); if (WR.listing) loadWarRoom(); }
+    if (WR.open && WR.open.id === id) {
+      // 내가 저장한 칸은 이제 서버 값이다 — 다시 그릴 때 「고친 칸」·충돌로 보지 않게
+      if (body.action === 'save' && WR.open.base) WR_메모.forEach(function(k) { if (k[1] in body.changes) WR.open.base[k[0]] = String(body.changes[k[1]]).trim(); });
+      if (끝) 끝(); toast('저장했습니다'); wrOpen(id, true);
+    }
+  }, function(e) {
+    if (sg !== WR.sgen) return;
+    var 모름 = e && (e.결과 === '모름' || e.결과 === '끊김');
+    if (!모름 && 내것()) delete WR.pending[id];   // 판정된 거절은 같은 요청 ID를 다시 쓰지 않는다
+    풀기();
+    var 글 = 모름 ? '응답을 받지 못했습니다. 저장됐을 수 있으니 워룸 상세를 다시 불러와 확인하고, 없으면 같은 내용으로 다시 눌러 주세요(두 번 저장되지 않습니다).'
+      : ((e && e.message) || '저장하지 못했습니다.');
+    var 열림 = !!(WR.open && WR.open.id === id);
+    toast((열림 ? '' : 병원 + ' — ') + 글 + (열림 ? '' : ' 다시 열어 확인하세요.'), true);
+    if (!열림) { if (보관할) WR.보관[id] = 보관할; return; }
+    wrOpen(id, true, 모름 && body.action === 'addRequest' ? function(d) {
+      // 모르던 요청이 이미 들어가 있으면 알리고 요청칸을 비운다
+      if (d.requests.some(function(q){ return q.status === '열림' && q.body === body.text; })) {
+        var x = document.getElementById('wrReqText'); if (x && x.value.trim() === body.text) x.value = '';
+        delete WR.pending[id]; toast('그 요청은 이미 저장돼 있었습니다');
+      }
+    } : null);
+  });
+}
+function wrSave() {
+  var 고친 = wr고친칸_(), ch = {}, 보관 = {};
+  WR_메모.forEach(function(k) { if (k[0] in 고친) { ch[k[1]] = 고친[k[0]]; 보관[k[0]] = 고친[k[0]]; } });
+  if (!Object.keys(ch).length) { toast('바뀐 내용이 없습니다'); return; }
+  // 고친 칸만 보낸다 — 고치지 않은 칸의 남의 수정을 되돌리지 않게(2판 채택7)
+  wrWrite({ action:'save', changes:ch }, null, 보관);
+}
+function wrGrade(g) {
+  var c = WR.open && WR.open.d && WR.open.d.item; if (!c || !c.suggested) return;
+  // 화면이 본 제안·근거를 함께 보낸다 — 그 사이 바뀌었으면 서버가 거절한다(2판 채택14)
+  wrWrite({ action:'confirmGrade', grade:g, seen:{ grade:c.suggested.grade, stage:c.stage, demos:c.demos, proposals:c.proposals } });
+}
+function wrReqAdd() {
+  var el = document.getElementById('wrReqText'), t = el.value.trim();
+  if (!t) { toast('요청 내용을 입력하세요', true); return; }
+  // 성공하면 요청칸만 비운다
+  wrWrite({ action:'addRequest', text:t }, function() { var x = document.getElementById('wrReqText'); if (x && x.value.trim() === t) x.value = ''; }, { wrReqText:t });
+}
+function wrReq(itemId, done) { wrWrite({ action:'requestStatus', itemId:itemId, done:!!done }); }
 
 // 데모 실패관리: 서버가 권한·전이·집계를 판정한다. GAS 쓰기 폴백 없음.
 var DF = { rows:[], cursor:null, satisfaction:'', generation:0, detailGeneration:0, current:null, data:null, pending:null, dirty:false, saving:false };
