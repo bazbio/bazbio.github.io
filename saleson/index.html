@@ -770,16 +770,29 @@
 #view-performance .q4-rule:last-child{border:0}
 #q4Modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:65;align-items:center;justify-content:center;padding:18px}
 /* 워룸(12-09) — 등급 색: A 초록 · B 파랑 · C 주황 · D 빨강. 확정 전 제안은 점선 테두리 */
-#view-warroom .wr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:8px 0 18px}
-#view-warroom .wr-card{text-align:left;background:#fff;border:1px solid #e5e8eb;border-left:5px solid #b0b8c1;border-radius:0 12px 12px 0;padding:12px 14px;cursor:pointer;font:inherit;color:inherit;min-width:0}
-#view-warroom .wr-card:hover{border-color:#c9d3df}
-#view-warroom .wr-card.sug{border-left-style:dashed}
-#view-warroom .wr-card .wr-name{font-weight:700;font-size:15px;overflow-wrap:anywhere}
-#view-warroom .wr-card .wr-meta{font-size:12px;color:#5f6b7a;margin-top:6px}
-#view-warroom .wr-flags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+#view-warroom .wr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));grid-auto-rows:1fr;gap:12px;margin:10px 0 24px}
+#view-warroom .wr-card{min-height:184px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;text-align:left;background:#fff;border:2px solid #d1d6db;border-radius:16px;padding:14px;cursor:pointer;font:inherit;color:inherit;min-width:0;transition:transform .12s ease,box-shadow .12s ease}
+#view-warroom .wr-card:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(25,31,40,.08)}
+#view-warroom .wr-card:focus-visible{outline:3px solid #3182f6;outline-offset:2px}
+#view-warroom .wr-card.sug{border-style:dashed}
+#view-warroom .wr-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+#view-warroom .wr-mark{min-width:40px;height:40px;padding:0 8px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff;background:#8b95a1;flex:0 0 auto;letter-spacing:-.02em}
+#view-warroom .wr-mark.small{font-size:13px;font-weight:700}
+#view-warroom .wr-kind{font-size:11px;font-weight:700;color:#6b7684;text-align:right;line-height:1.4}
+#view-warroom .wr-card .wr-name{font-weight:700;font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;margin-top:2px}
+#view-warroom .wr-card .wr-meta{font-size:12px;color:#5f6b7a;line-height:1.5}
+#view-warroom .wr-flags{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+#view-warroom .wr-flags .tag{font-size:11px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 #view-warroom .wr-sec{font-weight:700;font-size:15px;margin:18px 0 4px}
 #view-warroom .wr-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.wr-gA{border-left-color:#05754a!important}.wr-gB{border-left-color:#1b64da!important}.wr-gC{border-left-color:#d08a1f!important}.wr-gD{border-left-color:#d0223a!important}
+#view-warroom .wr-card.wr-gA{border-color:#05754a;background:#f1faf5}#view-warroom .wr-gA .wr-mark{background:#05754a}
+#view-warroom .wr-card.wr-gB{border-color:#1b64da;background:#f0f6ff}#view-warroom .wr-gB .wr-mark{background:#1b64da}
+#view-warroom .wr-card.wr-gC{border-color:#d08a1f;background:#fff8ec}#view-warroom .wr-gC .wr-mark{background:#d08a1f}
+#view-warroom .wr-card.wr-gD{border-color:#d0223a;background:#fff2f4}#view-warroom .wr-gD .wr-mark{background:#d0223a}
+#view-warroom .wr-card.wr-done{border-color:#c9d3df;background:#f7f8fa}#view-warroom .wr-done .wr-mark{background:#4e5968}
+#view-warroom details.wr-donebox>summary{cursor:pointer;list-style:none}#view-warroom details.wr-donebox>summary::-webkit-details-marker{display:none}
+#view-warroom details.wr-donebox>summary .wr-sec::before{content:'▸ ';color:#8b95a1}#view-warroom details.wr-donebox[open]>summary .wr-sec::before{content:'▾ '}
+@media(max-width:520px){#view-warroom .wr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#view-warroom .wr-card{padding:11px;border-radius:14px;min-height:164px}#view-warroom .wr-mark{min-width:32px;height:32px;font-size:18px;border-radius:10px}#view-warroom .wr-card .wr-name{font-size:14px}}
 .wr-badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
 .wr-bA{color:#05754a;background:#e5f7ef}.wr-bB{color:#1b64da;background:#e8f3ff}.wr-bC{color:#a35c11;background:#fff4e0}.wr-bD{color:#d0223a;background:#ffeaed}.wr-bN{color:#4e5968;background:#f2f4f6}
 #wrModal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;align-items:center;justify-content:center;padding:18px}
@@ -817,7 +830,7 @@
 #view-more .menu-group{margin-bottom:22px}#view-more .menu-group h3{font-size:13px;color:#667588;margin:0 0 9px 6px;letter-spacing:.04em}
 #view-more .mrow{width:100%;text-align:left;border:0;background:transparent;font-family:inherit}#view-more .mrow:hover{background:#f3f6fa}
 @media(min-width:900px){.nav{padding:24px 12px;gap:2px}.nav button{font-size:14px;padding:10px 16px;min-height:42px}.nav #nav-home{margin-bottom:2px}.nav #nav-more{display:none}}
-@media(max-width:899px){.nav button{display:none}.nav #nav-home,.nav #nav-performance,.nav #nav-log,.nav #nav-more{display:block}.nav[data-viewer="true"] #nav-dash,.nav[data-viewer="true"] #nav-ncare,.nav[data-viewer="true"] #nav-mkt{display:block}.nav-group-label{display:none!important}}
+@media(max-width:899px){.nav button{display:none}.nav #nav-home,.nav #nav-warroom,.nav #nav-performance,.nav #nav-log,.nav #nav-more{display:block}.nav[data-viewer="true"] #nav-dash,.nav[data-viewer="true"] #nav-ncare,.nav[data-viewer="true"] #nav-mkt{display:block}.nav-group-label{display:none!important}}
 #homePerformance{margin:0 0 24px;--qh-blue:#1b64da;--qh-muted:#6b7684;font-variant-numeric:tabular-nums}
 .qh-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}.qh-eyebrow{font-size:12px;font-weight:600;color:#6b7684;margin-bottom:6px}.qh-heading h2{font-size:22px;font-weight:700;letter-spacing:-.03em;margin:0 0 6px;color:#191f28}.qh-sub{font-size:13px;color:var(--qh-muted);line-height:1.65}.qh-months{display:flex;gap:4px;padding:4px;border:1px solid #e5e8eb;border-radius:12px;background:#f2f4f6}.qh-months button{border:0;background:transparent;color:#4e5968;border-radius:8px;padding:9px 14px;min-height:40px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer}.qh-months button[aria-pressed="true"]{background:#fff;color:#1b64da;box-shadow:0 1px 3px #191f2810}
 .qh-heroes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.qh-hero{border:1px solid #e5e8eb;border-radius:16px;background:#fff;color:#191f28;text-align:left;padding:22px 24px;min-width:0;cursor:pointer;font-family:inherit;transition:border-color .2s cubic-bezier(0.16,1,0.3,1),box-shadow .2s cubic-bezier(0.16,1,0.3,1)}.qh-hero:hover{border-color:#b8d3f6;box-shadow:0 3px 12px #191f2808}.qh-hero:focus-visible,.qh-group:focus-visible,.qh-person:focus-visible,.qh-months button:focus-visible{outline:3px solid #3182f6;outline-offset:3px}.qh-hero[aria-expanded="true"]{border-color:#3182f6;box-shadow:0 0 0 1px #3182f6}.qh-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:600;color:#4e5968}.qh-arrow{font-size:18px;color:#8b95a1}.qh-target{display:flex;align-items:baseline;gap:7px;margin:16px 0 18px;font-size:56px;font-weight:700;line-height:1.1;letter-spacing:-.04em}.qh-target small{font-size:18px;color:#6b7684;letter-spacing:0;font-weight:500}.qh-target.empty{font-size:28px;letter-spacing:-.02em}.qh-rule{border-top:1px solid #f2f4f6;padding-top:16px}.qh-actual{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#1b64da}.qh-actual strong{font-size:24px;letter-spacing:-.03em}.qh-actual strong small{font-size:13px;color:#4e5968;letter-spacing:0;font-weight:500}.qh-rate{font-size:22px;font-weight:700;letter-spacing:-.02em}.qh-track{height:6px;background:#f2f4f6;border-radius:8px;overflow:hidden;margin:12px 0 10px}.qh-track span{display:block;height:100%;background:#3182f6;border-radius:8px}.qh-card-foot{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#6b7684;line-height:1.5}
@@ -1193,7 +1206,7 @@
 <!-- Q4-MARKUP-END -->
 <div class="view" id="view-warroom"><div class="wrap">
   <div class="kicker"><div class="bar"></div><div class="lbl">워룸 · 장비 데모 현황</div></div>
-  <div class="gnote">데모 중인 병원을 계약 가능성 등급 색으로 보여 줍니다. 등급은 시스템이 기록으로 제안하고, 담당자·관리자가 확정합니다. 점선 테두리는 아직 확정하지 않은 제안입니다.</div>
+  <div class="gnote">데모 중인 병원을 계약 가능성 등급 색으로 보여 줍니다. 등급은 시스템이 기록으로 제안하고, 담당자·관리자가 확정합니다. 점선 테두리는 아직 확정하지 않은 제안입니다. 계약·납품 기록이 있거나 이미 장비를 가진 병원은 맨 아래 「계약·납품 완료」로 따로 모읍니다.</div>
   <div id="wrSummary" class="wr-chips" role="status"></div>
   <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
     <input id="wrQuery" type="text" aria-label="병원명 찾기" placeholder="병원명 찾기" oninput="renderWarRoom()" style="flex:1;min-width:140px;">
@@ -1503,13 +1516,14 @@
 <div class="kicker"><div class="bar"></div><div class="lbl">전체 메뉴</div></div>
 <section class="menu-group" data-menu-group="0"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-0" onclick="salesNavToggle('0')">성과·분석</button><div class="mlist" id="menu-items-0" hidden><button type="button" class="mrow" id="more-inbound" style="display:none" onclick="show('inbound')"><div class="mi" style="background:#2468cf">입</div><div class="mb2"><div class="mn">유입·데모 배정</div><div class="ms2">문의 연락 · 담당자 접수 · 예약</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-qudoli" style="display:none" onclick="show('qudoli')"><div class="mi" style="background:#2468cf">주</div><div class="mb2"><div class="mn">내 주간 목표</div><div class="ms2">큐돌이 배정 · 주간 목표 보고서 · 한 주 정리</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-performance" style="display:none" onclick="q4OpenGoals()"><div class="mi" style="background:#1b64da">성</div><div class="mb2"><div class="mn">성과관리</div><div class="ms2">직원 목표 · 4분기 달성 현황</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-dash" onclick="show('dash')"><div class="mi" style="background:#1b64da">현</div><div class="mb2"><div class="mn">현황</div><div class="ms2">방문 활동 · 영업 실적</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-flow" onclick="show('flow')"><div class="mi" style="background:#1b64da">흐</div><div class="mb2"><div class="mn">흐름</div><div class="ms2">월별 영업 퍼널 · 리드 유입</div></div><div class="mc">›</div></button></div></section>
 <section class="menu-group" data-menu-group="1"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-1" onclick="salesNavToggle('1')">영업활동</button><div class="mlist" id="menu-items-1" hidden><button type="button" class="mrow" id="more-plan" onclick="show('plan')"><div class="mi" style="background:#188d83">계</div><div class="mb2"><div class="mn">계획</div><div class="ms2">방문 계획 등록</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-log" onclick="show('log')"><div class="mi" style="background:#188d83">기</div><div class="mb2"><div class="mn">기록</div><div class="ms2">방문 결과 · 제품 · 실적 입력</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-mine" onclick="show('mine')"><div class="mi" style="background:#188d83">내</div><div class="mb2"><div class="mn">내 입력</div><div class="ms2">내가 쓴 기록 보기 · 수정</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-brief" style="display:none" onclick="show('brief')"><div class="mi" style="background:#188d83">브</div><div class="mb2"><div class="mn">병원 브리핑</div><div class="ms2">제안서 만들기 · 원장·병원 브리핑 보기</div></div><div class="mc">›</div></button></div></section>
-<section class="menu-group" data-menu-group="2"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-2" onclick="salesNavToggle('2')">고객관리</button><div class="mlist" id="menu-items-2" hidden><button type="button" class="mrow" id="more-hosp" style="display:none" onclick="show('hosp')"><div class="mi" style="background:#92703d">병</div><div class="mb2"><div class="mn">병원</div><div class="ms2">병원별 방문 · 데모 · 리드 이력</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-warroom" style="display:none" onclick="show('warroom')"><div class="mi" style="background:#92703d">워</div><div class="mb2"><div class="mn">워룸</div><div class="ms2">장비 데모 현황 · 계약 가능성 · 공략</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-meta" onclick="show('meta')"><div class="mi" style="background:#92703d">M</div><div class="mb2"><div class="mn">Meta DB</div><div class="ms2">광고 문의 · 통화 · 리드 전환</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-ncare" onclick="show('ncare')"><div class="mi" style="background:#92703d">N</div><div class="mb2"><div class="mn">N-Care</div><div class="ms2">고객 케어 · 온보딩 · 노즐</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-demofail" style="display:none" onclick="show('demofail')"><div class="mi" style="background:#92703d">실</div><div class="mb2"><div class="mn">실패관리</div><div class="ms2">실패 이력 · 재접촉 · 재데모</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-mkt" onclick="show('mkt')"><div class="mi" style="background:#92703d">마</div><div class="mb2"><div class="mn">마케팅</div><div class="ms2">숙련도 · 마케팅 이력 · 인스타 순위</div></div><div class="mc">›</div></button></div></section>
+<section class="menu-group" data-menu-group="2"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-2" onclick="salesNavToggle('2')">고객관리</button><div class="mlist" id="menu-items-2" hidden><button type="button" class="mrow" id="more-hosp" style="display:none" onclick="show('hosp')"><div class="mi" style="background:#92703d">병</div><div class="mb2"><div class="mn">병원</div><div class="ms2">병원별 방문 · 데모 · 리드 이력</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-meta" onclick="show('meta')"><div class="mi" style="background:#92703d">M</div><div class="mb2"><div class="mn">Meta DB</div><div class="ms2">광고 문의 · 통화 · 리드 전환</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-ncare" onclick="show('ncare')"><div class="mi" style="background:#92703d">N</div><div class="mb2"><div class="mn">N-Care</div><div class="ms2">고객 케어 · 온보딩 · 노즐</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-demofail" style="display:none" onclick="show('demofail')"><div class="mi" style="background:#92703d">실</div><div class="mb2"><div class="mn">실패관리</div><div class="ms2">실패 이력 · 재접촉 · 재데모</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-mkt" onclick="show('mkt')"><div class="mi" style="background:#92703d">마</div><div class="mb2"><div class="mn">마케팅</div><div class="ms2">숙련도 · 마케팅 이력 · 인스타 순위</div></div><div class="mc">›</div></button></div></section>
 <section class="menu-group" data-menu-group="3"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-3" onclick="salesNavToggle('3')">영업지원</button><div class="mlist" id="menu-items-3" hidden><button type="button" class="mrow" id="more-mat" onclick="show('mat')"><div class="mi" style="background:#7b61a8">자</div><div class="mb2"><div class="mn">자료</div><div class="ms2">공식 영업 자료실</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-evt" onclick="show('evt')"><div class="mi" style="background:#7b61a8">학</div><div class="mb2"><div class="mn">학회/세미나</div><div class="ms2">행사별 참석자 · 성과</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-guide" onclick="show('guide')"><div class="mi" style="background:#7b61a8">사</div><div class="mb2"><div class="mn">사용 가이드</div><div class="ms2">SalesOn 사용 안내</div></div><div class="mc">›</div></button></div></section>
 </div></div>
 
 <div class="nav" aria-label="주 메뉴">
   <button id="nav-home" class="on" onclick="show('home')">홈</button>
 <button id="nav-brief" style="display:none" onclick="show('brief')">병원 브리핑</button>
+<button id="nav-warroom" style="display:none" onclick="show('warroom')">워룸</button>
 <button type="button" class="nav-group-label" data-nav-group="0" aria-expanded="false" aria-controls="nav-performance nav-dash nav-flow" onclick="salesNavToggle(this.dataset.navGroup)">성과·분석</button>
 <button id="nav-inbound" data-nav-category="0" style="display:none" onclick="show('inbound')">유입·데모 배정</button>
 <button id="nav-qudoli" data-nav-category="0" style="display:none" onclick="show('qudoli')">내 주간 목표</button>
@@ -1520,9 +1534,8 @@
 <button id="nav-plan" data-nav-category="1" onclick="show('plan')">계획</button>
 <button id="nav-log" data-nav-category="1" onclick="show('log')">기록</button>
 <button id="nav-mine" data-nav-category="1" onclick="show('mine')">내 입력</button>
-<button type="button" class="nav-group-label" data-nav-group="2" aria-expanded="false" aria-controls="nav-hosp nav-warroom nav-meta nav-ncare nav-demofail nav-mkt" onclick="salesNavToggle(this.dataset.navGroup)">고객관리</button>
+<button type="button" class="nav-group-label" data-nav-group="2" aria-expanded="false" aria-controls="nav-hosp nav-meta nav-ncare nav-demofail nav-mkt" onclick="salesNavToggle(this.dataset.navGroup)">고객관리</button>
 <button id="nav-hosp" data-nav-category="2" style="display:none" onclick="show('hosp')">병원</button>
-<button id="nav-warroom" data-nav-category="2" style="display:none" onclick="show('warroom')">워룸</button>
 <button id="nav-meta" data-nav-category="2" onclick="show('meta')">Meta DB</button>
 <button id="nav-ncare" data-nav-category="2" onclick="show('ncare')">N-Care</button>
 <button id="nav-demofail" data-nav-category="2" style="display:none" onclick="show('demofail')">실패관리</button>
@@ -1994,7 +2007,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612091044-0bf13c2';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612091258-6c7d51f';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -2692,7 +2705,7 @@ function doOtp() {
 }
 /* 모바일 하단 탭에 자리가 없어 '더보기' 안으로 들어간 화면들.
    이 화면에 있을 때 활성 탭이 하나도 없으면 지금 어디인지 알 수 없다 — 더보기를 켠 채로 둔다. */
-var UNDER_MORE = ['plan', 'log', 'mat', 'evt', 'guide', 'mine', 'meta', 'flow', 'performance', 'dash', 'ncare', 'demofail', 'warroom', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp'];
+var UNDER_MORE = ['plan', 'log', 'mat', 'evt', 'guide', 'mine', 'meta', 'flow', 'performance', 'dash', 'ncare', 'demofail', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp'];
 var 화면목록_ = ['home', 'plan', 'log', 'lead', 'mat', 'evt', 'flow', 'kpi', 'dash', 'guide', 'more', 'mine', 'meta', 'ncare', 'week', 'demofail', 'warroom', 'performance', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp'];
 var 현재뷰_ = 'home';
 function show(v) {
@@ -7943,22 +7956,18 @@ function Q4HomeSafeLabel(){return Q4H.period?q4HomePeriodLabel():'4분기';}
 /* 워룸(12-09, 유영환 이사) — 장비 데모 진행·대기 병원 현황판. 서버 saleson-war-room(_공유/워룸.mjs)이 대상·등급 제안·권한·회차를 판정한다.
    GAS 폴백 없음. 서버 플래그가 꺼져 있으면 메뉴가 안 보인다(부팅 뒤 한 번 묻는다). 설계: docs/워룸_설계_261209.md */
 var WR = { data:null, gen:0, pgen:0, sgen:0, probed:false, open:null, dgen:0, pending:{}, saving:{}, 보관:{}, listing:false, available:false };
-var WR_줄 = { 진행:'데모 진행 중', 예정:'대기 · 첫 데모 예정', 보류:'대기 · 보류' };
+var WR_줄 = { 진행:'데모 진행 중', 예정:'대기 · 첫 데모 예정', 보류:'대기 · 보류', 완료:'계약·납품 완료' };
 function wrAllowed() { return !!(WR.available && DATA && DATA.dbSrc && DATA.me && !DATA.me.viewer); }
 function wrCall(body) { body.토큰 = TOKEN; return 관문호출_('/saleson-war-room', JSON.stringify(body)); }
 function wrNav(on) {
   WR.available = !!on;
-  ['nav-warroom','more-warroom'].forEach(function(id){ var el = document.getElementById(id); if (el) el.style.display = on ? '' : 'none'; });
-  if (on) {
-    var label = document.querySelector('.nav-group-label[data-nav-group="2"]'); if (label) label.style.display = '';
-    var group = document.querySelector('#view-more .menu-group[data-menu-group="2"]'); if (group) group.style.display = '';
-  }
+  var el = document.getElementById('nav-warroom'); if (el) el.style.display = on ? '' : 'none';
 }
 /* 세션 경계 — 앞사람의 목록·상세·늦은 응답이 다음 사람 화면에 남지 않게(반증리뷰 채택12). 세션비우기_가 부른다.
    sgen은 세션마다 오른다 — 쓰기 응답은 출발한 세션이 아니면 아무것도 하지 않는다(2판 채택9) */
 function wrReset() {
   WR.gen++; WR.pgen++; WR.dgen++; WR.sgen++;
-  WR.data = null; WR.open = null; WR.pending = {}; WR.saving = {}; WR.보관 = {}; WR.listing = false; WR.probed = false; wrNav(false);
+  WR.data = null; WR.open = null; WR.pending = {}; WR.saving = {}; WR.보관 = {}; WR.listing = false; WR.probed = false; WR.doneOpen = false; wrNav(false);
   var m = document.getElementById('wrModal'); if (m) m.style.display = 'none';
   ['wrDetail','wrBody','wrSummary'].forEach(function(id){ var el = document.getElementById(id); if (el) el.innerHTML = ''; });
 }
@@ -7969,10 +7978,12 @@ function wrProbe(d) {
   if (!d || !d.dbSrc || !d.me || d.me.viewer) { WR.pgen++; wrNav(false); return; }
   if (WR.probed) return;
   WR.probed = true;
+  try { if (!WR.available && localStorage.getItem('saleson_wr_on') === '1') wrNav(true); } catch (e) {}
   var gen = ++WR.pgen;
   wrCall({ action:'probe' }).then(function(r) {
     if (gen !== WR.pgen) return;
     wrNav(!!(r && r.available));
+    try { localStorage.setItem('saleson_wr_on', r && r.available ? '1' : '0'); } catch (e) {}
     if (!(r && r.available)) { WR.data = null; if (현재뷰_ === 'warroom') document.getElementById('wrBody').innerHTML = '<div class="card empty">워룸이 아직 활성화되지 않았습니다.</div>'; }
   }, function(e) { if (gen === WR.pgen && !(e && e.결과 === '거절')) WR.probed = false; console.warn('[워룸]', e && e.message); });
 }
@@ -7988,29 +7999,49 @@ function loadWarRoom() {
   }, function(e) { if (gen === WR.gen) { WR.listing = false; 실패카드_('wrBody', e, function() { loadWarRoom(); }); } });
 }
 function wr일전(d) { var t = WR.data ? WR.data.today : (WR.open && WR.open.d && WR.open.d.today); if (!d || !t) return ''; var n = Math.round((Date.parse(t) - Date.parse(d)) / 86400000); return n <= 0 ? '오늘' : n + '일 전'; }
+/** 완료 까닭 글 — 납품 MM-DD · 계약 MM-DD · 계약(날짜 미상) */
+function wr완료글(c) { var d = c.done; if (!d) return ''; return d.kind + (d.on ? ' ' + d.on.slice(5) : '(날짜 미상)'); }
 function wrBadge(c) {
+  if (c.lane === '완료') return '<span class="wr-badge wr-bN" title="이번 데모 회차에 계약·납품 기록이 있는 리드 — 등급을 매기지 않습니다">' + esc(wr완료글(c)) + '</span>';
   if (c.lane !== '진행') return '<span class="wr-badge wr-bN">' + (c.lane === '예정' ? '데모 예정' : '보류') + '</span>';
   if (c.grade) return '<span class="wr-badge wr-b' + c.grade + '">' + c.grade + '등급</span>';
   return '<span class="wr-badge wr-b' + c.suggested.grade + '" title="시스템 제안 — 아직 확정 전">제안 ' + c.suggested.grade + '</span>';
 }
-function wrFlags(c) {
+/** 카드 표지 [색, 글, 풀이] — 급한 것부터. 카드는 앞의 셋만, 상세는 전부(채택11: 휴대폰은 마우스를 올릴 수 없다) */
+function wr표지들_(c) {
   var f = [];
-  if (c.ambiguous) f.push('<span class="tag tag-red" title="같은 이름의 거래처가 여럿이라 기록을 잇지 않았습니다. 리드에 거래처를 지정하세요.">병원 확인 필요</span>');
-  if (c.review.length) f.push('<span class="tag tag-red" title="' + mkiAttr_(c.review.join(' · ')) + '">확인 필요</span>');
-  if (c.suggested && c.suggested.noContact) f.push('<span class="tag tag-grey">접촉 기록 없음</span>');
-  if (c.overduePlan) f.push('<span class="tag tag-orange">지난 계획 미처리 ' + esc(c.overduePlan.slice(5)) + '</span>');
-  if (c.lane === '진행' && !c.nextPlan) f.push('<span class="tag tag-orange">다음 계획 없음</span>');
-  if (c.openRequests) f.push('<span class="tag tag-blue">요청 ' + c.openRequests + '</span>');
-  if (c.sameHospital) f.push('<span class="tag tag-grey">같은 병원 진행 리드 ' + (c.sameHospital + 1) + '건</span>');
-  if (c.sameOverlap) f.push('<span class="tag tag-grey" title="같은 병원 다른 리드와 함께 진행한 기간의 기록이 같이 세어집니다">다른 리드와 함께 진행됨</span>');
-  return f.length ? '<div class="wr-flags">' + f.join('') + '</div>' : '';
+  if (c.ambiguous) f.push(['red', '병원 확인 필요', '같은 이름의 거래처가 여럿이라 기록을 잇지 않았습니다. 리드에 거래처를 지정하세요.']);
+  if (c.review.length) f.push(['red', '확인 필요', c.review.join(' · ')]);
+  if (c.overduePlan) f.push(['orange', '지난 계획 미처리 ' + c.overduePlan.slice(5), '']);
+  if (c.lane === '진행' && !c.nextPlan) f.push(['orange', '다음 계획 없음', '']);
+  if (c.openRequests) f.push(['blue', '요청 ' + c.openRequests, '']);
+  if (c.suggested && c.suggested.noContact) f.push(['grey', '접촉 기록 없음', '']);
+  if (c.sameHospital) f.push(['grey', '같은 병원 진행 리드 ' + (c.sameHospital + 1) + '건', '']);
+  if (c.sameOverlap) f.push(['grey', '다른 리드와 함께 진행됨', '같은 병원 다른 리드와 함께 진행한 기간의 기록이 같이 세어집니다']);
+  // 장비 보유는 완료 까닭이 아니다 — 추가 구매 협의일 수 있어 진행에 두고 표지만(채택1)
+  if (c.owned && c.lane !== '완료') f.push(['grey', '장비 보유', '거래처 장비 보유 또는 일지의 장비 보유·납품·장비점검 기록이 있는 병원 — 추가 구매 협의일 수 있습니다']);
+  return f;
+}
+function wr표지글_(x) { return '<span class="tag tag-' + x[0] + '"' + (x[2] ? ' title="' + mkiAttr_(x[2]) + '"' : '') + '>' + esc(x[1]) + '</span>'; }
+function wrFlags(c) {
+  var f = wr표지들_(c);
+  if (!f.length) return '';
+  var 보임 = f.slice(0, 3), 남음 = f.slice(3);
+  return '<div class="wr-flags">' + 보임.map(wr표지글_).join('')
+    + (남음.length ? '<span class="tag tag-grey" title="' + mkiAttr_(남음.map(function(x){ return x[1]; }).join(' · ')) + '">+' + 남음.length + '</span>' : '') + '</div>';
 }
 function wrCard(c) {
-  var g = c.lane === '진행' ? ' wr-g' + c.shownGrade + (c.grade ? '' : ' sug') : '';
-  return '<button type="button" class="wr-card' + g + '" onclick="wrOpen(' + c.leadId + ')">'
-    + '<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;"><span class="wr-name">' + esc(c.hospital) + '</span>' + wrBadge(c) + '</div>'
-    + '<div class="wr-meta">' + esc(c.repName || '담당 없음') + ' · ' + esc(c.stage) + ' · 데모 ' + c.demos + '회'
-    + (c.lastTouch ? ' · 최근 ' + esc(c.lastTouch.slice(5)) + '(' + wr일전(c.lastTouch) + ')' : '')
+  var 진행 = c.lane === '진행', 완료 = c.lane === '완료';
+  var cls = 진행 ? ' wr-g' + c.shownGrade + (c.grade ? '' : ' sug') : 완료 ? ' wr-done' : '';
+  var 표 = 진행 ? '<span class="wr-mark" aria-hidden="true">' + c.shownGrade + '</span><span class="wr-kind">' + (c.grade ? '확정' : '제안') + '</span>'
+    : 완료 ? '<span class="wr-mark small" aria-hidden="true">✓</span><span class="wr-kind">' + esc(wr완료글(c)) + '</span>'
+    : '<span class="wr-mark small" aria-hidden="true">' + (c.lane === '예정' ? '예정' : '보류') + '</span><span class="wr-kind">' + (c.lane === '예정' ? '첫 데모 예정' : '보류 중') + '</span>';
+  var 이름표 = 진행 ? (c.grade ? c.grade + '등급 확정' : '제안 ' + c.shownGrade + '등급') : 완료 ? wr완료글(c) : WR_줄[c.lane];
+  return '<button type="button" class="wr-card' + cls + '" onclick="wrOpen(' + c.leadId + ')" aria-label="' + mkiAttr_(c.hospital + ' · ' + 이름표) + '">'
+    + '<div class="wr-top">' + 표 + '</div>'
+    + '<span class="wr-name">' + esc(c.hospital) + '</span>'
+    + '<div class="wr-meta">' + esc(c.repName || '담당 없음') + ' · ' + esc(c.stage)
+    + '<br>데모 ' + c.demos + '회' + (c.lastTouch ? ' · 최근 ' + esc(c.lastTouch.slice(5)) + '(' + wr일전(c.lastTouch) + ')' : '')
     + (c.nextPlan ? '<br>다음 계획 ' + esc(c.nextPlan.slice(5)) : '') + '</div>' + wrFlags(c) + '</button>';
 }
 function renderWarRoom() {
@@ -8028,16 +8059,22 @@ function renderWarRoom() {
     return true;
   });
   var 진행 = rows.filter(function(c){ return c.lane === '진행'; }), 셈 = { A:0, B:0, C:0, D:0 }, 미확정 = 0;
+  var 완료 = rows.filter(function(c){ return c.lane === '완료'; });
   진행.forEach(function(c){ 셈[c.shownGrade]++; if (!c.grade) 미확정++; });
   document.getElementById('wrSummary').innerHTML = ['A','B','C','D'].map(function(g){ return '<span class="wr-badge wr-b' + g + '">' + g + ' ' + 셈[g] + '</span>'; }).join('')
     + '<span class="wr-badge wr-bN">미확정 ' + 미확정 + '</span><span class="wr-badge wr-bN">확인 필요 ' + rows.filter(function(c){ return c.review.length; }).length + '</span>'
-    + '<span class="wr-badge wr-bN">대기 ' + (rows.length - 진행.length) + '</span>';
+    + '<span class="wr-badge wr-bN">대기 ' + rows.filter(function(c){ return c.lane === '예정' || c.lane === '보류'; }).length + '</span><span class="wr-badge wr-bN">계약·납품 완료 ' + 완료.length + '</span>';
   var h = '';
   ['진행','예정','보류'].forEach(function(lane) {
     var 줄 = rows.filter(function(c){ return c.lane === lane; });
-    h += '<div class="wr-sec">' + WR_줄[lane] + ' <span class="gnote" style="display:inline">' + 줄.length + '곳</span></div>';
+    h += '<div class="wr-sec">' + WR_줄[lane] + ' <span class="gnote" style="display:inline">' + 줄.length + '건</span></div>';
     h += 줄.length ? '<div class="wr-grid">' + 줄.map(wrCard).join('') + '</div>' : '<div class="gnote">해당 병원 없음</div>';
   });
+  // 병원명·담당으로 거른 결과가 접힌 완료 묶음에만 있으면 펼친다 — 위 세 줄이 모두 「없음」인데 찾던 병원이 숨지 않게(채택7)
+  var 펼침 = WR.doneOpen || (!!(q || 고른 || 확인만) && 완료.length > 0 && 완료.length === rows.length);
+  // 계약·납품 완료 — 접어 둔다. 리드 단계를 「계약」으로 바꾸지 않아 남은 것이라 담당이 리드를 정리하면 목록에서 빠진다
+  if (완료.length) h += '<details class="wr-donebox"' + (펼침 ? ' open' : '') + ' ontoggle="WR.doneOpen=this.open"><summary><div class="wr-sec">' + WR_줄.완료 + ' <span class="gnote" style="display:inline">' + 완료.length + '건 — 이번 데모 회차에 계약·납품 기록이 있는 리드. 등급 셈에서 뺐습니다.</span></div></summary>'
+    + '<div class="wr-grid">' + 완료.map(wrCard).join('') + '</div></details>';
   body.innerHTML = h;
 }
 /* 입력 칸 — 다시 그릴 때 **사람이 고친 칸만** 옮긴다(2판 채택7: 고치지 않은 칸까지 옛 값으로 덮어 남의 수정을 되돌렸다).
@@ -8081,6 +8118,12 @@ function wrOpen(id, 남길, 뒤) {
       wrClose(true); toast('워룸이 꺼져 있습니다', true); return;
     }
     WR.open.d = d; wrDetailRender(이어);
+    if (WR.data && d.item) {
+      var 목록용 = Object.assign({}, d.item); delete 목록용.leadNote; delete 목록용.memo;
+      var 바뀜 = false;
+      WR.data.items = WR.data.items.map(function(x){ if (x.leadId !== id) return x; 바뀜 = JSON.stringify(x) !== JSON.stringify(목록용); return 목록용; });
+      if (바뀜 && 현재뷰_ === 'warroom') renderWarRoom();
+    }
     if (뒤) 뒤(d);
   }, function(e) {
     if (gen !== WR.dgen || !WR.open || WR.open.id !== id) return;
@@ -8115,6 +8158,23 @@ function wr브리핑_(c) {
   var s = 브리핑상태_(l);
   return '<h4>방문 브리핑</h4><div class="wr-line" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><span>' + esc(s.t) + '</span>' + (s.b || '') + '</div>';
 }
+/**
+ * 완료 상세 안내 — 근거(src)마다 할 일이 다르다(반증 3판 채택5). 단계만 「계약」으로 바꾸면 계약일이 오늘로 적혀
+ * 계약월이 옮겨지거나(일지 근거), 같은 계약이 두 번 세어진다(다른 리드 근거). 근거 기록을 보여 정정할 곳을 알린다
+ */
+function wr완료안내_(c) {
+  var e = c.done, 날 = e.on || '날짜 미상', 글;
+  if (e.src === '이리드') 글 = '이 리드에 계약일 ' + 날 + '이 적혀 있습니다. 담당자가 리드 단계를 「계약」으로 바꿔 주세요 — 적힌 계약일은 그대로 남습니다.';
+  else if (e.src === '다른리드') 글 = '같은 병원의 다른 장비 리드' + (e.leadId ? '(#' + e.leadId + (e.who ? ' · ' + e.who : '') + ')' : '') + '가 ' + 날 + ' 계약됐습니다. '
+    + '같은 거래를 두 리드로 적은 것이면 이 리드를 정리(삭제)해 주세요 — 「계약」으로 바꾸면 계약이 두 번 세어집니다. '
+    + '따로 장비를 더 협의하는 것이면 새 리드로 등록해 주세요(계약 뒤에 만든 리드는 진행 중으로 셉니다).';
+  else 글 = '근거: ' + 날 + ' ' + (e.type || '') + (e.stage ? ' · 단계 「' + e.stage + '」' : '') + ' 일지' + (e.who ? '(' + e.who + ')' : '') + '. '
+    + '이 리드의 계약이면 리드에 실제 계약일을 먼저 적은 뒤 단계를 「계약」으로 바꿔 주세요 — 단계만 바꾸면 계약일이 오늘로 적혀 실적 달이 옮겨집니다. '
+    + '다른 장비 건이거나 잘못 적은 일지면 일지를 고쳐 주세요.';
+  return '<div class="wr-line" style="background:#f2f4f6;border-radius:8px;padding:8px 10px;margin-top:8px;"><b>계약·납품 완료로 분류</b> — ' + esc(글)
+    + ' 등급을 매기지 않습니다.' + (c.doneGrade ? ' (분류 전 확정 등급 ' + esc(c.doneGrade) + ')' : '')
+    + (c.openRequests ? '<br><span style="color:#a35c11">열린 요청 ' + c.openRequests + '건 — 리드를 정리하기 전에 닫아 주세요. 정리하면 이 화면에서 빠집니다.</span>' : '') + '</div>';
+}
 function wrDetailRender(남길) {
   var 앞base = WR.open.base || {}, 앞회차 = WR.open.episodeNo, 고친 = 남길 ? wr고친칸_() : {};
   var d = WR.open.d, c = d.item, w = d.canWrite, n = c.note || {}, m = c.memo || {};
@@ -8133,12 +8193,15 @@ function wrDetailRender(남길) {
   var h = '<div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;"><div><b style="font-size:17px;">' + 병원이력링크_(c.hospital, c.accountCode) + '</b> ' + wrBadge(c)
     + '<div class="gnote" style="margin-top:4px;">' + esc(c.repName || '담당 없음') + ' · ' + esc(c.stage) + (c.demoOn ? ' · 데모일 ' + esc(c.demoOn) : '') + ' · ' + c.episodeNo + '회차(' + esc(c.since) + '부터 셈)</div></div>'
     + '<div style="display:flex;gap:6px;"><button class="btn ghost" onclick="wrOpen(' + c.leadId + ',true)">다시 불러오기</button><button class="btn ghost" onclick="wrClose()" aria-label="닫기">닫기</button></div></div>';
+  var 표지 = wr표지들_(c);
+  if (표지.length) h += '<div class="wr-flags" style="margin-top:6px">' + 표지.map(wr표지글_).join('') + '</div>';
   if (d.off) h += '<div class="gnote" style="color:#d0223a">워룸이 꺼져 저장할 수 없습니다. 아래 입력을 복사해 두세요.</div>';
   if (회차바뀜) h += '<div class="gnote" style="color:#d0223a">이 병원의 데모 회차가 바뀌었습니다(' + 앞회차 + '회차 → ' + c.episodeNo + '회차). 지난 회차에 쓰던 입력은 새 회차 칸에 넣지 않고 아래에 남겼습니다.</div>';
   if (c.ambiguous) h += '<div class="gnote" style="color:#d0223a">같은 이름의 거래처가 여럿이라 어느 병원 기록인지 정할 수 없어 기록을 세지 않았습니다. 리드에 거래처를 지정하면 이어집니다.</div>';
   if (c.sameHospital) h += '<div class="gnote" style="color:#a35c11">같은 병원에 진행 중인 장비 리드가 ' + c.sameHospital + '건 더 있습니다. 방문기록은 병원 단위로 남아 서로의 기록이 함께 세어집니다.</div>';
   if (c.sameOverlap) h += '<div class="gnote" style="color:#a35c11">같은 병원에서 이 리드와 함께 진행하다 끝난 장비 리드가 ' + c.sameOverlap + '건 있습니다. 그 기간의 기록은 같이 셉니다.</div>';
   if (c.sameFailed) h += '<div class="gnote">같은 병원의 실패한 장비 리드 ' + c.sameFailed + '건 — 이 리드보다 먼저 끝난 리드의 기록은 세지 않습니다.</div>';
+  if (c.lane === '완료') h += wr완료안내_(c);
   if (c.lane === '진행') {
     h += '<h4>계약 가능성 등급</h4><div class="wr-line">시스템 제안 <span class="wr-badge wr-b' + c.suggested.grade + '">' + c.suggested.grade + '</span> — ' + esc(c.suggested.reason)
       + (c.grade ? '<br>확정 <span class="wr-badge wr-b' + c.grade + '">' + c.grade + '</span> ' + esc(n.grade_confirmed_on || '') : '<br><span class="gnote">아직 확정하지 않았습니다.</span>')
