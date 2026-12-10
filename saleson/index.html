@@ -1214,6 +1214,7 @@
     <label style="font-size:13px;display:flex;gap:4px;align-items:center;"><input id="wrReview" type="checkbox" onchange="renderWarRoom()">확인 필요만</label>
     <button class="btn ghost" onclick="loadWarRoom()">새로고침</button>
   </div>
+  <div id="wrRepTabs" class="wr-chips" role="tablist" aria-label="담당자별 보기" style="margin-top:10px;"></div>
   <div id="wrBody"><div class="card empty">불러오는 중…</div></div>
 </div></div>
 <div id="wrModal" style="display:none" role="dialog" aria-modal="true" aria-label="워룸 병원 현황판" onclick="if(event.target===this)wrClose()">
@@ -2007,7 +2008,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612091423-74e2f77';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612102259-69522da';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -3735,6 +3736,7 @@ function flowStage(s) { FLOWSTAGE = FLOWSTAGE === s ? '' : s; renderFlow(); }
    쓰기는 lead-act 단계변경·실패에 `기대`(화면이 본 단계)를 실어 보낸다 — 그사이 바뀌었으면 409.
    지난달 화면에서는 안 바꾼다 — 서버는 오늘로 찍어서 보던 달 숫자가 다른 달로 옮겨 간다. */
 var FLOWCANDS = [];
+var FAILSG = 0;   // 워룸에서 연 실패 창의 세션 — 늦은 응답이 새 세션을 건드리지 않게
 var FAILEXPECT = null;   // 흐름에서 연 실패 창이 서버에 실을 기대 단계 (FAILBACK과 같이 산다)
 function 속성_(s) { return esc(s).replace(/"/g, '&quot;'); }
 /* 오늘(KST) — DATA.today는 부팅 때 값이라 자정을 넘겨 열어 둔 앱에서는 어제다. 서버(lead-act 오늘())와 같은 기준 */
@@ -8054,20 +8056,41 @@ function wrCard(c) {
     + '<br>데모 ' + c.demos + '회' + (c.lastTouch ? ' · 최근 ' + esc(c.lastTouch.slice(5)) + '(' + wr일전(c.lastTouch) + ')' : '')
     + (c.nextPlan ? '<br>다음 계획 ' + esc(c.nextPlan.slice(5)) : '') + '</div>' + wrFlags(c) + '</button>';
 }
+function wrPickRep(v) { document.getElementById('wrRep').value = v; renderWarRoom(); }
 function renderWarRoom() {
   var r = WR.data, body = document.getElementById('wrBody');
   if (!r) return;
   var repSel = document.getElementById('wrRep'), 고른 = repSel.value;
-  repSel.innerHTML = '<option value="">전체 담당</option><option value="me">내 담당</option>' + (r.reps || []).map(function(p){ return '<option value="' + p.id + '">' + esc(p.name) + '</option>'; }).join('');
+  // 담당 명단 = 활성 명부 + 항목에 담당으로 적힌 사람(퇴사·비활성) + 지금 고른 사람 — 탭과 선택창이 같은 값을 받는다.
+  // 선택창에 없는 값을 value에 넣으면 브라우저가 ''로 되돌려 「전체」로 떨어지기 때문이다
+  var 이름 = {}; (r.reps || []).forEach(function(p){ 이름[p.id] = p.name; });
+  r.items.forEach(function(c){ if (c.repId != null && !(c.repId in 이름)) 이름[c.repId] = c.repName || ('담당 ' + c.repId); });
+  if (고른 && 고른 !== 'me' && 고른 !== 'none' && !(고른 in 이름)) 이름[고른] = '담당 ' + 고른;
+  repSel.innerHTML = '<option value="">전체 담당</option><option value="me">내 담당</option><option value="none">담당 없음</option>' + Object.keys(이름).map(function(id){ return '<option value="' + id + '">' + esc(이름[id]) + '</option>'; }).join('');
   repSel.value = 고른;
   var q = document.getElementById('wrQuery').value.trim().replace(/ /g, ''), 확인만 = document.getElementById('wrReview').checked;
-  var rows = r.items.filter(function(c) {
+  var 담당밖 = r.items.filter(function(c) {
     if (q && c.hospital.replace(/ /g, '').indexOf(q) < 0) return false;
-    if (고른 === 'me' && c.repId !== r.me.id) return false;
-    if (고른 && 고른 !== 'me' && String(c.repId) !== 고른) return false;
     if (확인만 && !c.review.length) return false;
     return true;
   });
+  var rows = 담당밖.filter(function(c) {
+    if (고른 === 'me') return c.repId === r.me.id;
+    if (고른 === 'none') return c.repId == null;
+    if (고른) return String(c.repId) === 고른;
+    return true;
+  });
+  // 담당자별 묶음 — 병원 수가 많은 순. 누르면 위 담당 선택과 같은 값으로 거른다
+  var 셈담당 = {}, 없음수 = 0;
+  담당밖.forEach(function(c){ if (c.repId == null) 없음수++; else 셈담당[c.repId] = (셈담당[c.repId] || 0) + 1; });
+  var 칩 = function(값, 글, 수) { return '<button type="button" class="btn ghost" role="tab" aria-selected="' + (내값 === 값) + '" data-wr-rep="' + 값 + '" onclick="wrPickRep(this.dataset.wrRep)" style="' + (내값 === 값 ? 'background:#1b64da;color:#fff;border-color:#1b64da;' : '') + '">' + esc(글) + ' <b>' + 수 + '</b></button>'; };
+  // 명단 = 활성 담당 명부 + 항목에 담당으로 적힌 사람(퇴사·비활성도 병원은 남는다) — 건수 합이 「전체」와 어긋나지 않게
+  var 내값 = 고른 === 'me' && r.me ? String(r.me.id) : 고른;   // 「내 담당」 선택도 본인 탭에 불이 들어오게
+  var 명단 = Object.keys(이름).map(function(id){ return { id: id, name: 이름[id] }; }).filter(function(p){ return 셈담당[p.id] || p.id === 내값; })
+    .sort(function(a, b){ return (셈담당[b.id] || 0) - (셈담당[a.id] || 0); });
+  document.getElementById('wrRepTabs').innerHTML = 칩('', '전체', 담당밖.length)
+    + 명단.map(function(p){ return 칩(String(p.id), p.name, 셈담당[p.id] || 0); }).join('')
+    + (없음수 || 고른 === 'none' ? 칩('none', '담당 없음', 없음수) : '');
   var 진행 = rows.filter(function(c){ return wr줄_(c) === '진행'; }), 셈 = { A:0, B:0, C:0, D:0 }, 미확정 = 0;
   var 완료 = rows.filter(function(c){ return wr줄_(c) === '완료'; });
   진행.forEach(function(c){ 셈[c.shownGrade]++; if (!c.grade) 미확정++; });
@@ -8216,6 +8239,9 @@ function wrDetailRender(남길) {
   if (c.sameOverlap) h += '<div class="gnote" style="color:#a35c11">같은 병원에서 이 리드와 함께 진행하다 끝난 장비 리드가 ' + c.sameOverlap + '건 있습니다. 그 기간의 기록은 같이 셉니다.</div>';
   if (c.sameFailed) h += '<div class="gnote">같은 병원의 실패한 장비 리드 ' + c.sameFailed + '건 — 이 리드보다 먼저 끝난 리드의 기록은 세지 않습니다.</div>';
   if (wr줄_(c) === '완료') h += wr완료안내_(c);
+  // 결과 분류 — 완료 줄(계약일·다른 리드 계약·일지 근거가 있는 카드)은 서버가 거절하거나 이중 계약이 되므로 안내만 둔다.
+  // 계약이 됐거나 실패로 판정하면 여기서 바로 처리한다(흐름 화면의 단계 변경·실패 처리와 같은 서버 길)
+  if (c.sheetNo != null && wr줄_(c) !== '완료') h += '<h4>결과 분류</h4><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn pri" id="wrDealBtn" onclick="wrDeal()">계약 완료로 분류</button><button class="btn ghost" id="wrFailBtn" onclick="wrFail()" style="color:#d0223a;">실패로 분류</button></div><div class="gnote">계약은 단계를 「계약」으로 바꾸고 계약일을 오늘로 적습니다. 실패는 사유를 적은 뒤 실패 탭에서 계속 추적합니다. 권한이 없으면 서버가 거절합니다.</div>';
   if (wr줄_(c) === '진행') {
     h += '<h4>계약 가능성 등급</h4><div class="wr-line">시스템 제안 <span class="wr-badge wr-b' + c.suggested.grade + '">' + c.suggested.grade + '</span> — ' + esc(c.suggested.reason)
       + (c.grade ? '<br>확정 <span class="wr-badge wr-b' + c.grade + '">' + c.grade + '</span> ' + esc(n.grade_confirmed_on || '') : '<br><span class="gnote">아직 확정하지 않았습니다.</span>')
@@ -8327,6 +8353,33 @@ function wrGrade(g) {
   var c = WR.open && WR.open.d && WR.open.d.item; if (!c || !c.suggested) return;
   // 화면이 본 제안·근거를 함께 보낸다 — 그 사이 바뀌었으면 서버가 거절한다(2판 채택14)
   wrWrite({ action:'confirmGrade', grade:g, seen:{ grade:c.suggested.grade, stage:c.stage, demos:c.demos, proposals:c.proposals } });
+}
+function wr기대_(c) { return { stage: c.stage, 계약없음: true }; }
+function wrDeal() {
+  var c = WR.open && WR.open.d && WR.open.d.item; if (!c || c.sheetNo == null) return;
+  if (wrDirty() && !confirm('저장하지 않은 입력이 있습니다. 계약 처리하면 이 창이 닫혀 사라집니다. 계속할까요?')) return;
+  if (!confirm(c.hospital + ' 을(를) 「계약」으로 처리합니다. 계약일은 오늘(' + 오늘KST_() + ')로 적힙니다. 계속할까요?')) return;
+  busy(true, '저장 중…');
+  var sg = WR.sgen;   // 요청 때의 세션 — 재로그인 뒤 늦게 온 응답이 새 세션 화면을 건드리지 않게
+  관문호출_('/saleson-lead-act', JSON.stringify({ 토큰: TOKEN, 동작: '단계변경', no: c.sheetNo, stage: '계약', 기대: wr기대_(c) }))
+    .then(화면갱신감싸기_(function(r) { busy(false); if (sg !== WR.sgen) return; 쓴적_ = true; wrClose(true); toast(r.msg || '계약으로 처리했습니다'); loadWarRoom(); 홈받기_(); }),
+    function(e) {
+      busy(false); if (sg !== WR.sgen) return;
+      if (e && e.결과 === '모름') { wr모름_(e); return; }
+      toast(e.message, true); if (/그사이|계약일이 있는 리드/.test(String(e.message || ''))) { wrClose(true); loadWarRoom(); }
+    });
+}
+/** 결과를 모르는 오류(5xx·시간초과·끊김) — 서버에 저장됐을 수 있다. 「안 됨」으로 남기지 않고 다시 읽어 보여 준다 */
+function wr모름_(e) {
+  wrClose(true); loadWarRoom(); 홈받기_();
+  toast('저장됐는지 확인하지 못했습니다 — 워룸을 다시 불러왔으니 계약·완료 줄에서 확인해 주세요. ' + ((e && e.message) || ''), true);
+}
+function wrFail() {
+  var c = WR.open && WR.open.d && WR.open.d.item; if (!c || c.sheetNo == null) return;
+  if (wrDirty() && !confirm('저장하지 않은 입력이 있습니다. 실패 처리하면 이 창이 닫혀 사라집니다. 계속할까요?')) return;
+  openFail(0);
+  FAILBACK = 'warroom'; FAILEXPECT = wr기대_(c); FAILNO = c.sheetNo; FAILSG = WR.sgen;
+  document.getElementById('failHosp').textContent = c.hospital;
 }
 function wrReqAdd() {
   var el = document.getElementById('wrReqText'), t = el.value.trim();
@@ -8512,6 +8565,7 @@ function submitFail() {
   var why = document.getElementById('failWhy').value.trim();
   if (!why) return 검증실패_('실패 요인을 입력해 주세요', 'failWhy');
   busy(true, '저장 중…');
+  var 출처 = FAILBACK, 실패세대 = FAILSG;   // 출발 때 고정 — 뒤로가기가 FAILBACK을 비워도 응답은 출발 때 기준
   /* 이 모달은 사유를 여러 줄 쓰느라 **오래 열려 있다.** 그 사이 목록이 갈리면 열쇠로는
      못 찾는다 — 그래서 열 때 붙잡아 둔 `FAILNO`를 먼저 쓴다 (8/14 이정국 사고).
      열쇠 규칙 자체는 `열쇠매기기_`로 통일해 고쳤으니 목록 조회도 이제는 맞는다. 둘 다 쓴다. */
@@ -8525,9 +8579,11 @@ function submitFail() {
   if (DATA.dbSrc && no) {
     관문호출_('/saleson-lead-act', JSON.stringify({ 토큰: TOKEN, 동작: '실패', no: no, f: {
       why: why, fix: document.getElementById('failFix').value.trim(), retry: document.getElementById('failRetry').value },
-      기대: FAILBACK === 'flow' ? FAILEXPECT : undefined }))
+      기대: (출처 === 'flow' || 출처 === 'warroom') ? FAILEXPECT : undefined }))
       .then(화면갱신감싸기_(function(r) {
-        var 흐름 = FAILBACK === 'flow'; closeFail(); busy(false);
+        var 흐름 = 출처 === 'flow', 워룸 = 출처 === 'warroom'; closeFail(); busy(false);
+        if (워룸 && 실패세대 !== WR.sgen) return;
+        if (워룸) { 쓴적_ = true; wrClose(true); toast('실패 처리했습니다 — 실패 탭에서 계속 추적됩니다'); loadWarRoom(); 홈받기_(); return; }
         // 흐름 칸에서 연 실패면 흐름 화면에 머문다 — 리드 탭으로 끌고 가지 않는다
         if (흐름) {
           if (대상) 대상.stage = '실패';
@@ -8537,9 +8593,13 @@ function submitFail() {
         LEADSEG = 'fail'; toast('실패 처리했습니다 — 실패 탭에서 계속 추적됩니다'); 홈받기_(); show('lead');
       }),
       function(e) {
-        busy(false); toast(e.message, true);
+        busy(false);
+        if (출처 === 'warroom' && 실패세대 !== WR.sgen) return;
+        if (출처 === 'warroom' && e && e.결과 === '모름') { closeFail(); wr모름_(e); return; }
+        toast(e.message, true);
         // 흐름에서 연 실패가 그사이 바뀐 리드에 막혔으면(409) 창을 닫고 흐름을 다시 받는다
-        if (FAILBACK === 'flow' && /그사이|계약일이 있는 리드/.test(String(e.message || ''))) { closeFail(); 흐름다시받기_(); }
+        if (출처 === 'flow' && /그사이|계약일이 있는 리드/.test(String(e.message || ''))) { closeFail(); 흐름다시받기_(); }
+        if (출처 === 'warroom' && /그사이|계약일이 있는 리드/.test(String(e.message || ''))) { closeFail(); wrClose(true); loadWarRoom(); }
       });
     return;
   }
