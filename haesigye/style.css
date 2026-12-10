@@ -12,7 +12,9 @@ body{min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
 .brand svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pilot{font-size:11px;font-weight:700;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:3px 8px}
 .bar .link{margin-left:auto;background:none;border:0;color:#fff;font-size:14px;font-weight:600;padding:8px;cursor:pointer}
-main{max-width:680px;margin:0 auto;padding:16px}
+main{max-width:1180px;margin:0 auto;padding:16px}
+.panel{max-width:480px;margin-left:auto;margin-right:auto}
+#admin{max-width:900px;margin:0 auto}
 h1{font-size:24px;letter-spacing:-.03em;margin:4px 0 8px}
 h2{font-size:15px;margin:24px 4px 8px;color:var(--ink-2)}
 .muted{color:var(--ink-3)}
@@ -42,13 +44,13 @@ button:disabled{opacity:.55;cursor:default}
 .hello{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:4px 4px 14px}
 .hello #me-name{font-size:20px;font-weight:800}
 .hello #me-date{margin-left:auto;font-size:14px}
-.clock-card{background:var(--card);border-radius:22px;padding:28px 20px 22px;text-align:center;border:2px solid transparent}
+.clock-card{background:var(--card);border-radius:18px;padding:16px 18px;text-align:center;border:2px solid transparent;margin-bottom:12px}
 .clock-card[data-state=done]{border-color:var(--ok);background:var(--ok-soft)}
 .clock-card[data-state=out],.clock-card[data-state=error]{border-color:var(--warn);background:var(--warn-soft)}
-.clock-state{font-size:26px;font-weight:800;letter-spacing:-.03em;margin:0}
+.clock-state{font-size:21px;font-weight:800;letter-spacing:-.03em;margin:0}
 .clock-card[data-state=done] .clock-state{color:var(--ok)}
 .clock-card[data-state=out] .clock-state,.clock-card[data-state=error] .clock-state{color:var(--warn)}
-.clock-detail{font-size:15px;color:var(--ink-2);margin:10px 0 18px;line-height:1.5;word-break:keep-all}
+.clock-detail{font-size:14px;color:var(--ink-2);margin:6px 0 12px;line-height:1.5;word-break:keep-all}
 .clock-card .primary{width:100%}
 .records,.items{list-style:none;margin:0;padding:0;background:var(--card);border-radius:var(--r);overflow:hidden}
 .records li{display:flex;justify-content:space-between;padding:14px 16px;border-top:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums}
@@ -119,7 +121,8 @@ select{font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line
 .m-fix{background:var(--warn-soft);color:var(--warn)}
 .m-fixed{color:var(--ink-3)}
 .cal-day.today{background:var(--blue-soft)}
-.cal-day.future{opacity:.55}
+.cal-day.future{background:#F8F9FA}
+.cal-day.future .n{opacity:.6}
 .cal-day.picked{border-color:var(--blue)}
 .cal-detail{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:15px}
@@ -128,5 +131,35 @@ select{font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line
 .cal-detail .items{border:1px solid var(--line)}
 .cal-detail>.actions .secondary{width:auto}
 .fix-form{background:var(--bg);padding:12px;border-radius:12px}
-@media (min-width:520px){.cal-day{min-height:76px;padding:6px 5px}.cal-day .t{font-size:12px}}
+.cal-day .top{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 4px;min-width:0}
+.cal-day .top .hol{flex-basis:100%;white-space:normal;word-break:keep-all;line-height:1.15}
+@media (min-width:760px){.cal-day .top .hol{flex-basis:auto;flex:1;white-space:nowrap}}
+.cal-day .hol{font-size:10px;font-weight:700;color:var(--err);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cal-day .t em{font-style:normal;color:var(--ink-3);display:none}
+.cal-day .trip-text{display:none;font-size:12px;color:#6D3FD6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hol-tag{margin-left:8px;font-size:13px;font-weight:700;color:var(--err);background:#FDECEC;padding:2px 8px;border-radius:999px;vertical-align:2px}
+@media (min-width:520px){.cal-day{min-height:84px;padding:6px 6px}.cal-day .t{font-size:12px}.cal{gap:5px}}
+/* PC: 달력을 크게, 날짜 자세히는 오른쪽 */
+@media (min-width:760px){
+ .clock-card{display:flex;align-items:center;gap:16px;text-align:left;padding:14px 20px}
+ .clock-card .clock-text{flex:1;min-width:0}
+ .clock-card .clock-detail{margin:4px 0 0}
+ .clock-card .clock-buttons{display:flex;gap:8px}
+ .clock-card .primary,.clock-card .secondary{width:auto;margin:0;padding:12px 22px}
+ #my-cal,#admin-cal{padding:18px 20px}
+ .cal-head b{font-size:22px}
+ .cal-sum{font-size:14px}
+ .cal-wd{font-size:13px;padding:6px 0}
+ .cal-day{min-height:118px;padding:8px 9px;gap:3px;border-radius:12px}
+ .cal-day .n{font-size:16px}
+ .cal-day .hol{font-size:12px}
+ .cal-day .t{font-size:13.5px}
+ .cal-day .t em{display:inline}
+ .cal-day .trip-text{display:block}
+ .cal-day .marks i{font-size:11px;line-height:17px;min-width:17px}
+}
+@media (min-width:1040px){
+ .cal-wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}
+ .cal-detail{margin-top:0;padding:0 0 0 22px;border-top:0;border-left:1px solid var(--line);min-height:100%}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}

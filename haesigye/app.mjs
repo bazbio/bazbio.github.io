@@ -126,7 +126,7 @@ async function refresh(){
  $('me-name').textContent=me.name;$('me-dept').textContent=me.dept;$('me-date').textContent=fmtDay(me.today);
  $('go-admin').hidden=!me.admin;
  show('home');mtab(currentM);
- await loadWeek();
+ await loadPane(currentM);
  if(autoClockIn())clock('출근'); // 접속하면 바로 위치를 확인해 출근을 등록한다
  else renderClock();
 }
@@ -153,7 +153,20 @@ async function act(btn,fn){btn.disabled=true;notice('');try{await fn();}catch(e)
 const button=(label,fn,cls='secondary')=>{const b=el('button',{type:'button',className:cls,textContent:label});b.onclick=()=>act(b,fn);return b;};
 
 // ── 직원 메뉴 ──
-let currentM='today';
+let currentM='cal'; // 첫 화면은 달력
+async function loadPane(t){if(t==='today')await loadWeek();if(t==='cal')await loadMyCal();if(t==='trip'){if(!$('trip-day').value)$('trip-day').value=me.today;await loadTrips();}}
+// 공휴일: 한국천문연구원 천문우주지식정보 월력 자료(2026: V1.0a 2024-07-25 생성, 2027: V1.0a 2026-06-30 생성)의 「국경일과 공휴일」 표.
+// 2026-05-01 근로자의 날은 관공서 공휴일은 아니지만 근로자 유급휴일(근로자의날 제정에 관한 법률)이라 함께 표시한다.
+// 2028년부터는 그 해 월력요항이 나오면 더한다. 임시공휴일이 지정되면 여기에 넣는다.
+const HOLIDAYS={
+ '2026-01-01':'신정','2026-02-16':'설날 연휴','2026-02-17':'설날','2026-02-18':'설날 연휴','2026-03-01':'3·1절','2026-03-02':'대체공휴일',
+ '2026-05-01':'근로자의 날','2026-05-05':'어린이날','2026-05-24':'부처님오신날','2026-05-25':'대체공휴일','2026-06-03':'지방선거일','2026-06-06':'현충일',
+ '2026-07-17':'제헌절','2026-08-15':'광복절','2026-08-17':'대체공휴일','2026-09-24':'추석 연휴','2026-09-25':'추석','2026-09-26':'추석 연휴',
+ '2026-10-03':'개천절','2026-10-05':'대체공휴일','2026-10-09':'한글날','2026-12-25':'성탄절',
+ '2027-01-01':'신정','2027-02-06':'설날 연휴','2027-02-07':'설날','2027-02-08':'설날 연휴','2027-02-09':'대체공휴일','2027-03-01':'3·1절',
+ '2027-05-01':'노동절','2027-05-03':'대체공휴일','2027-05-05':'어린이날','2027-05-13':'부처님오신날','2027-06-06':'현충일',
+ '2027-07-17':'제헌절','2027-07-19':'대체공휴일','2027-08-15':'광복절','2027-08-16':'대체공휴일','2027-09-14':'추석 연휴','2027-09-15':'추석','2027-09-16':'추석 연휴',
+ '2027-10-03':'개천절','2027-10-04':'대체공휴일','2027-10-09':'한글날','2027-10-11':'대체공휴일','2027-12-25':'성탄절','2027-12-27':'대체공휴일'};
 function mtab(name){currentM=name;for(const b of document.querySelectorAll('[data-mtab]'))b.setAttribute('aria-selected',String(b.dataset.mtab===name));for(const p of document.querySelectorAll('[data-mpane]'))p.hidden=p.dataset.mpane!==name;}
 async function loadWeek(){
  const today=me.today,dow=(new Date(today+'T00:00:00Z').getUTCDay()+6)%7; // 월=0
@@ -162,7 +175,7 @@ async function loadWeek(){
  const rows=[];
  for(let i=0;i<=dow;i++){
   const d=addDays(today,i-dow),r=by.get(d),w=r?worked(d,r.in,r.out):null;if(w)total+=w;
-  rows.push(el('li',{className:r?'':'muted'},el('span',{textContent:fmtDay(d)}),el('span',{textContent:r?`${hm(r.in)||'—'} → ${outLabel(d,r.out)}`+(w!=null?` · ${fmtHM(w)}`:'')+(r.fixed?' · 고침':''):'기록 없음'})));
+  rows.push(el('li',{className:r?'':'muted'},el('span',{textContent:fmtDay(d)+(HOLIDAYS[d]?` · ${HOLIDAYS[d]}`:'')}),el('span',{textContent:r?`${hm(r.in)||'—'} → ${outLabel(d,r.out)}`+(w!=null?` · ${fmtHM(w)}`:'')+(r.fixed?' · 고침':''):'기록 없음'})));
  }
  $('my-records').replaceChildren(...rows.reverse());
  $('week-total').textContent=fmtHM(total);
@@ -195,25 +208,26 @@ function calendar(box,data,{mode,reload,member}){
  for(let n=1;n<=last;n++){
   const d=`${data.month.slice(0,7)}-${String(n).padStart(2,'0')}`,r=days.get(d),wd=(first+n-1)%7;
   const trips=tripsOn(d).filter(live),pend=fixesOn(d).some(f=>f.state==='대기');
-  const missing=r?.in&&!r.out&&d<data.today;
-  const cell=el('button',{type:'button',className:'cal-day'+(wd===0?' sun':wd===6?' sat':'')+(d===data.today?' today':'')+(d>data.today?' future':'')},
-   el('span',{className:'n',textContent:n}),
-   r?.in?el('span',{className:'t',textContent:hm(r.in)}):null,
-   r?.out?el('span',{className:'t',textContent:outLabel(d,r.out).replace('다음날 ','+')}):missing?el('span',{className:'t warn',textContent:'퇴근?'}):null,
+  const missing=r?.in&&!r.out&&d<data.today,hol=HOLIDAYS[d];
+  const cell=el('button',{type:'button',className:'cal-day'+(wd===0||hol?' sun':wd===6?' sat':'')+(d===data.today?' today':'')+(d>data.today?' future':'')},
+   el('span',{className:'top'},el('span',{className:'n',textContent:n}),hol?el('span',{className:'hol',textContent:hol}):null),
+   r?.in?el('span',{className:'t'},el('em',{textContent:'출근 '}),hm(r.in)):null,
+   r?.out?el('span',{className:'t'},el('em',{textContent:'퇴근 '}),outLabel(d,r.out).replace('다음날 ','+')):missing?el('span',{className:'t warn',textContent:'퇴근?'}):null,
+   trips.length?el('span',{className:'trip-text',textContent:trips.map(t=>t.place).join(', ')}):null,
    el('span',{className:'marks'},trips.length?el('i',{className:'m-trip',title:'외근',textContent:'외'}):null,pend?el('i',{className:'m-fix',title:'고치기 대기',textContent:'정'}):null,r?.fixed?el('i',{className:'m-fixed',title:'고친 기록',textContent:'✎'}):null));
-  cell.setAttribute('aria-label',fmtDay(d)+(r?.in?` 출근 ${hm(r.in)}`:'')+(r?.out?` 퇴근 ${outLabel(d,r.out)}`:'')+(trips.length?` 외근 ${trips.length}건`:''));
+  cell.setAttribute('aria-label',fmtDay(d)+(hol?` ${hol}`:'')+(r?.in?` 출근 ${hm(r.in)}`:'')+(r?.out?` 퇴근 ${outLabel(d,r.out)}`:'')+(trips.length?` 외근 ${trips.length}건`:''));
   cell.onclick=()=>pick(d,cell);
   grid.append(cell);
   if(d===data.today||(!initial&&n===1))initial=[d,cell];
  }
- box.replaceChildren(head,sum,grid,detail);
+ box.replaceChildren(head,sum,el('div',{className:'cal-wrap'},grid,detail));
  if(box.dataset.keep&&box.dataset.keep.slice(0,7)===data.month.slice(0,7)){const i=[...grid.querySelectorAll('.cal-day')][Number(box.dataset.keep.slice(8))-1];if(i)return pick(box.dataset.keep,i);}
  if(initial&&data.today.slice(0,7)===data.month.slice(0,7))pick(...initial);
 }
 
 function dayDetail(box,data,d,{mode,reload,member}){
  const r=data.days.find(x=>x.day===d),fixes=data.fixes.filter(f=>f.day===d),trips=data.trips.filter(t=>t.day===d);
- const kids=[el('h3',{textContent:fmtDay(d)})];
+ const kids=[el('h3',{textContent:fmtDay(d)},HOLIDAYS[d]?el('span',{className:'hol-tag',textContent:HOLIDAYS[d]}):null)];
  const w=r?worked(d,r.in,r.out):null;
  const changed=(a,b)=>r?.fixed&&a&&hm(a)!==hm(b);
  kids.push(el('dl',{className:'kv'},
@@ -280,7 +294,7 @@ let myMonth=null;
 async function loadMyCal(month=myMonth||me.today,keep){
  myMonth=month;const data=await rpc('hs_my_month',{p_month:month});
  $('my-cal').dataset.keep=keep||'';
- calendar($('my-cal'),data,{mode:'me',reload:async(m,k)=>{await loadMyCal(m,k);if(k)await loadWeek();}});
+ calendar($('my-cal'),data,{mode:'me',reload:(m,k)=>loadMyCal(m,k)});
 }
 async function loadTrips(){
  const [a,b]=await Promise.all([rpc('hs_my_month',{p_month:me.today}),rpc('hs_my_month',{p_month:addMonth(me.today,1)})]);
@@ -409,7 +423,7 @@ $('clock-in').onclick=()=>clock('출근');
 $('go-admin').onclick=openAdmin;
 $('back-home').onclick=guard(refresh);
 for(const b of document.querySelectorAll('[data-tab]'))b.onclick=guard(async()=>{tab(b.dataset.tab);const t=b.dataset.tab;if(t==='inbox')await loadInbox();if(t==='people')await loadPeople();if(t==='members')await loadMembers();if(t==='sites')await loadSites();if(t==='records')await loadRecords();});
-for(const b of document.querySelectorAll('[data-mtab]'))b.onclick=guard(async()=>{mtab(b.dataset.mtab);const t=b.dataset.mtab;if(t==='today')await loadWeek();if(t==='cal')await loadMyCal();if(t==='trip'){if(!$('trip-day').value)$('trip-day').value=me.today;await loadTrips();}});
+for(const b of document.querySelectorAll('[data-mtab]'))b.onclick=guard(async()=>{mtab(b.dataset.mtab);await loadPane(b.dataset.mtab);});
 $('people-pick').onchange=guard(()=>loadPersonCal());
 $('trip-form').onsubmit=guard(async()=>{
  await rpc('hs_trip_add',{p_day:$('trip-day').value,p_start:$('trip-start').value,p_end:$('trip-end').value,p_place:$('trip-place').value.trim(),p_purpose:$('trip-purpose').value.trim(),p_direct_in:$('trip-din').checked,p_direct_out:$('trip-dout').checked});
