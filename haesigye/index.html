@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.supabase.co; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="theme-color" content="#3486E8">
 <title>해시계 · BAZ 근태</title>
-<link rel="stylesheet" href="style.css?v=20261129">
+<link rel="stylesheet" href="style.css?v=20261211">
 </head>
 <body>
 <header class="bar">
@@ -23,7 +23,7 @@
 
  <section id="login" class="panel" hidden>
   <h1>출근하기</h1>
-  <p class="muted">회사에서 휴대폰으로 열면 위치를 확인해 출근이 등록됩니다.</p>
+  <p class="muted">회사에서 휴대폰으로 열면 위치를, 회사 PC로 열면 회사 인터넷 접속을 확인해 출근이 등록됩니다.</p>
   <form id="login-form" class="form">
    <label>이메일<input id="login-email" type="email" autocomplete="username" required maxlength="254"></label>
    <label>비밀번호<input id="login-password" type="password" autocomplete="current-password" required minlength="6"></label>
@@ -45,6 +45,7 @@
      <li><b>목적</b>: 출근·퇴근 버튼을 누른 순간 회사(본사·공장) 안에 있는지 확인</li>
      <li><b>수집 시점</b>: 해시계를 열어 출근·퇴근할 때 한 번. 계속 따라다니며 수집하지 않습니다</li>
      <li><b>저장 항목</b>: 가장 가까운 근무지 이름, 그곳까지의 거리, GPS 정확도. 정확한 좌표는 저장하지 않습니다</li>
+     <li><b>회사 PC</b>: 회사 인터넷에 연결된 PC에서는 위치 대신 회사 인터넷에서 접속했는지만 확인합니다. 접속 주소는 출퇴근 기록에 저장하지 않습니다</li>
      <li><b>보관 기간</b>: 근로기준법에 따라 3년</li>
      <li><b>보는 사람</b>: 본인과 해시계 관리자</li>
      <li>동의하지 않으면 해시계 대신 지금처럼 아마란스로 출근하시면 됩니다</li>
@@ -102,6 +103,7 @@
 
   <div data-pane="sites" hidden>
    <p class="muted">근무지에 서서 「지금 위치로 등록」을 누르세요. 반경 안에서만 출근이 됩니다(실내 GPS 오차를 생각해 100m 이상 권장).</p>
+   <p class="muted">PC 출근: 그 근무지 안에서 회사 인터넷에 연결한 기기로 「이 인터넷 등록」을 누르면, 같은 인터넷을 쓰는 PC에서 출근할 수 있습니다. 회사 밖(집·카페·휴대폰 데이터)에서는 누르지 마세요.</p>
    <form id="site-form" class="form row">
     <label>이름<input id="site-name" required maxlength="40" placeholder="본사"></label>
     <label>반경(m)<input id="site-radius" type="number" min="30" max="1000" value="100" required></label>
@@ -117,12 +119,12 @@
     <button class="primary" type="submit">보기</button>
    </form>
    <button id="rec-csv" class="secondary" type="button">엑셀(CSV) 내려받기</button>
-   <div class="table-wrap"><table id="rec-table"><thead><tr><th>날짜</th><th>이름</th><th>부서</th><th>출근</th><th>퇴근</th><th>근무지</th></tr></thead><tbody></tbody></table></div>
+   <div class="table-wrap"><table id="rec-table"><thead><tr><th>날짜</th><th>이름</th><th>부서</th><th>출근</th><th>퇴근</th><th>근무지</th><th>확인</th></tr></thead><tbody></tbody></table></div>
   </div>
 
   <button id="back-home" class="secondary" type="button">내 출근 화면</button>
  </section>
 </main>
-<script type="module" src="app.mjs?v=20261129"></script>
+<script type="module" src="app.mjs?v=20261211"></script>
 </body>
 </html>

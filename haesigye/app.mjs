@@ -11,6 +11,8 @@ const MESSAGES={
  REASON_REQUIRED:'사유를 적어 주세요.',SELF_DECISION:'본인 상태는 바꿀 수 없습니다.',HAS_ACCOUNT:'이 이메일은 이미 사내 로그인 계정이 있어 링크를 만들지 않습니다. 기존 비밀번호로 로그인하거나, 다른 앱 초대를 먼저 수락하게 해 주세요.',
  NOT_INVITABLE:'승인된 사람에게만 링크를 만들 수 있습니다.',LINK_FAILED:'링크를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.',
  GEO_DENIED:'위치 사용이 허용되지 않았습니다. 휴대폰 설정 > 브라우저 > 위치에서 「허용」으로 바꾼 뒤 다시 시도해 주세요.',
+ NET_UNKNOWN:'접속한 인터넷 주소를 읽지 못했습니다. 잠시 후 다시 시도해 주세요.',NET_TAKEN:'이 인터넷은 이미 다른 근무지에 등록돼 있습니다. 그 근무지에서 먼저 해제해 주세요.',
+ OFFNET:'회사 인터넷에 연결된 PC가 아니에요. 회사 인터넷에 연결한 뒤 다시 시도하거나, 휴대폰으로 열어 주세요.',
  NO_GEO:'이 브라우저는 위치를 지원하지 않습니다.',GEO_FAILED:'위치를 찾지 못했습니다. 잠시 후 다시 시도해 주세요.'
 };
 class ApiError extends Error{constructor(code,status){super(code);this.code=code;this.status=status;}}
@@ -55,20 +57,39 @@ function position(){
 const geoMessage=say;
 
 // ── 출퇴근 ──
+const mobile=navigator.userAgentData?.mobile??/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+// 이 방법으로는 확인하지 못했다는 뜻의 오류. 다른 방법으로 넘어간다.
+const SOFT=new Set(['NO_GEO','GEO_DENIED','GEO_FAILED','LOW_ACCURACY','INVALID_LOCATION','NO_SITE']);
+async function send(name,args){
+ for(let attempt=0;;attempt++){ // 같은 멱등키로 한 번 더 보내도 기록은 하나다
+  try{return await rpc(name,args);}
+  catch(e){if(attempt||e.status)throw e;}
+ }
+}
+async function byGeo(kind,key){
+ const c=await position();
+ if(!(c.accuracy<=200))throw new ApiError('LOW_ACCURACY');
+ return send('hs_clock',{p_kind:kind,p_lat:c.latitude,p_lng:c.longitude,p_accuracy:Math.round(c.accuracy),p_key:key});
+}
+const byNet=(kind,key)=>send('hs_clock_net',{p_kind:kind,p_key:key});
 let clocking=false;
 async function clock(kind){
  if(clocking)return;clocking=true;
  const key=crypto.randomUUID();
  $('clock-retry').hidden=true;$('clock-out').hidden=true;
- $('clock-state').textContent='위치를 확인하고 있어요…';$('clock-detail').textContent='';
+ $('clock-state').textContent=mobile?'위치를 확인하고 있어요…':'회사 인터넷인지 확인하고 있어요…';$('clock-detail').textContent='';
  $('clock-card').dataset.state='busy';
  try{
-  const c=await position();
-  let r;
-  for(let attempt=0;;attempt++){ // 같은 멱등키로 한 번 더 보내도 기록은 하나다
-   try{r=await rpc('hs_clock',{p_kind:kind,p_lat:c.latitude,p_lng:c.longitude,p_accuracy:Math.round(c.accuracy),p_key:key});break;}
-   catch(e){if(attempt||e.status)throw e;}
+  // 휴대폰은 위치 → 사내 인터넷, PC는 사내 인터넷 → 위치 순서로 확인한다. 어느 쪽이든 하나가 되면 등록된다.
+  let r,soft;
+  for(const m of mobile?[byGeo,byNet]:[byNet,byGeo]){
+   let got;
+   try{got=await m(kind,key);}
+   catch(e){if(!SOFT.has(e.code))throw e;if(m===byGeo)soft=e;continue;}
+   if(got.result==='saved'||got.result==='already'){r=got;break;}
+   if(got.result==='out')r=got;
   }
+  if(!r)throw (mobile&&soft)||new ApiError('OFFNET');
   if(r.result==='out'){
    $('clock-card').dataset.state='out';
    $('clock-state').textContent=`회사 위치가 아니에요`;
@@ -142,22 +163,28 @@ async function loadSites(){
  $('sites').replaceChildren(...list.map(s=>{
   const toggle=el('button',{type:'button',className:'secondary',textContent:s.active?'끄기':'켜기'});
   toggle.onclick=async()=>{try{await rpc('hs_admin_site_set',{p_site:s.id,p_active:!s.active,p_radius:null});await loadSites();}catch(e){notice(say(e),true);}};
-  return el('li',{className:s.active?'':'off'},el('div',{className:'who'},el('b',{textContent:s.name}),el('span',{className:'muted',textContent:` 반경 ${s.radius}m · ${s.lat.toFixed(5)}, ${s.lng.toFixed(5)}`+(s.active?'':' · 꺼짐')})),el('div',{className:'actions'},toggle));
+  const setNet=async on=>{try{await rpc('hs_admin_site_net',{p_site:s.id,p_on:on});await loadSites();notice(on?`「${s.name}」 사내 인터넷을 등록했습니다. 같은 인터넷을 쓰는 PC에서 출근할 수 있습니다.`:`「${s.name}」 사내 인터넷 등록을 지웠습니다.`);}catch(e){notice(say(e),true);}};
+  const actions=el('div',{className:'actions'},toggle);
+  if(!s.here){const add=el('button',{type:'button',className:'secondary',textContent:'이 인터넷 등록'});add.onclick=()=>{if(confirm(`지금 이 기기가 연결된 인터넷을 「${s.name}」 사내 인터넷으로 등록할까요?\n「${s.name}」 안에서 회사 인터넷에 연결한 상태일 때만 눌러 주세요.`))setNet(true);};actions.append(add);}
+  if(s.nets){const del=el('button',{type:'button',className:'secondary',textContent:'사내 인터넷 해제'});del.onclick=()=>{if(confirm(`「${s.name}」에 등록된 사내 인터넷 ${s.nets}개를 모두 지울까요? PC 출근이 막힙니다.`))setNet(false);};actions.append(del);}
+  const net=s.nets?` · 사내 인터넷 ${s.nets}개`+(s.here?'(지금 접속 중)':''):' · 사내 인터넷 없음';
+  return el('li',{className:s.active?'':'off'},el('div',{className:'who'},el('b',{textContent:s.name}),el('span',{className:'muted',textContent:` 반경 ${s.radius}m · ${s.lat.toFixed(5)}, ${s.lng.toFixed(5)}`+net+(s.active?'':' · 꺼짐')})),actions);
  }));
  if(!list.length)$('sites').append(el('li',{className:'muted',textContent:'근무지가 없습니다. 본사·공장에서 등록해 주세요.'}));
 }
 let lastRecords=[];
+const METHOD={'위치':'휴대폰 위치','사내망':'사내 인터넷'};
 async function loadRecords(){
  lastRecords=await rpc('hs_admin_records',{p_from:$('rec-from').value,p_to:$('rec-to').value});
- $('rec-table').tBodies[0].replaceChildren(...lastRecords.map(r=>el('tr',{},...[r.day,r.name,r.dept,fmtTime(r.in),fmtTime(r.out),r.site||''].map(v=>el('td',{textContent:v})))));
- if(!lastRecords.length)$('rec-table').tBodies[0].append(el('tr',{},el('td',{colSpan:6,className:'muted',textContent:'기록이 없습니다.'})));
+ $('rec-table').tBodies[0].replaceChildren(...lastRecords.map(r=>el('tr',{},...[r.day,r.name,r.dept,fmtTime(r.in),fmtTime(r.out),r.site||'',METHOD[r.method]||''].map(v=>el('td',{textContent:v})))));
+ if(!lastRecords.length)$('rec-table').tBodies[0].append(el('tr',{},el('td',{colSpan:7,className:'muted',textContent:'기록이 없습니다.'})));
 }
 function csv(){
  // 아마란스 「출퇴근엑셀업로드」 열(사원·근태일자·출근시간·퇴근시간)에 맞추되, 사번이 아직 없어 이메일·이름을 함께 둔다.
  // 엑셀이 수식으로 읽을 수 있는 첫 글자는 작은따옴표로 막는다. 퇴근이 자정을 넘기면 날짜가 달라지므로 시각은 날짜와 함께 쓴다.
  const q=v=>{let t=String(v??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replaceAll('"','""')+'"';};
  const at=t=>t?new Date(new Date(t).getTime()+9*3600e3).toISOString().slice(0,16).replace('T',' '):'';
- const rows=[['근태일자','성명','부서','이메일','출근일시','퇴근일시','근무지','출근 GPS 정확도(m)'],...lastRecords.map(r=>[r.day,r.name,r.dept,r.email,at(r.in),at(r.out),r.site||'',r.accuracy??''])];
+ const rows=[['근태일자','성명','부서','이메일','출근일시','퇴근일시','근무지','출근 확인 방법','출근 GPS 정확도(m)'],...lastRecords.map(r=>[r.day,r.name,r.dept,r.email,at(r.in),at(r.out),r.site||'',METHOD[r.method]||'',r.accuracy??''])];
  const blob=new Blob(['﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
  const a=el('a',{href:URL.createObjectURL(blob),download:`해시계_출퇴근_${$('rec-from').value}_${$('rec-to').value}.csv`});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
