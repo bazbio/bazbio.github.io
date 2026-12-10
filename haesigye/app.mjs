@@ -125,16 +125,208 @@ async function refresh(){
  }
  $('me-name').textContent=me.name;$('me-dept').textContent=me.dept;$('me-date').textContent=fmtDay(me.today);
  $('go-admin').hidden=!me.admin;
- show('home');
- const records=await rpc('hs_my_records',{p_days:14});
- $('my-records').replaceChildren(...(records.length?records.map(r=>{const li=document.createElement('li');li.innerHTML='<span></span><span></span>';li.children[0].textContent=fmtDay(r.day);li.children[1].textContent=`${fmtTime(r.in)} → ${fmtTime(r.out)}`;return li;}):[Object.assign(document.createElement('li'),{className:'muted',textContent:'아직 기록이 없어요'})]));
+ show('home');mtab(currentM);
+ await loadWeek();
  if(autoClockIn())clock('출근'); // 접속하면 바로 위치를 확인해 출근을 등록한다
  else renderClock();
 }
 
+// ── 공통 계산·표시 ──
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(k=>k!=null&&k!==false));return e;};
+const hm=t=>t?new Date(new Date(t).getTime()+9*3600e3).toISOString().slice(11,16):''; // 한국 시각 HH:MM (input 값)
+const kstDay=t=>new Date(new Date(t).getTime()+9*3600e3).toISOString().slice(0,10);
+const outLabel=(day,t)=>t?(kstDay(t)!==day?'다음날 ':'')+hm(t):'—';
+const addDays=(d,k)=>{const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+k);return t.toISOString().slice(0,10);};
+const addMonth=(m,k)=>{const [y,mm]=m.split('-').map(Number);return new Date(Date.UTC(y,mm-1+k,1)).toISOString().slice(0,10);};
+// 근무 시간(분) 추정: 출근~퇴근에서 점심 11:30~12:30과 겹친 시간을 뺀다.
+function worked(day,a,b){
+ if(!a||!b)return null;a=Date.parse(a);b=Date.parse(b);
+ const l1=Date.parse(day+'T11:30:00+09:00'),l2=Date.parse(day+'T12:30:00+09:00');
+ return Math.max(0,Math.round((b-a-Math.max(0,Math.min(b,l2)-Math.max(a,l1)))/60000));
+}
+const fmtHM=min=>min==null?'—':`${Math.floor(min/60)}시간${min%60?` ${min%60}분`:''}`;
+const STATE={'대기':'승인 대기','승인':'승인','반려':'반려','취소':'취소'};
+const badge=(state,text)=>el('span',{className:'badge s-'+state,textContent:text||STATE[state]||state});
+const tripLine=t=>`${t.start}~${t.end} · ${t.place}`+(t.purpose?` · ${t.purpose}`:'')+(t.directIn?' · 직출':'')+(t.directOut?' · 직퇴':'');
+const fixLine=f=>[f.in?`출근 ${hm(f.in)}`:null,f.out?`퇴근 ${outLabel(f.day,f.out)}`:null].filter(Boolean).join(' · ');
+async function act(btn,fn){btn.disabled=true;notice('');try{await fn();}catch(e){notice(say(e),true);}finally{btn.disabled=false;}}
+const button=(label,fn,cls='secondary')=>{const b=el('button',{type:'button',className:cls,textContent:label});b.onclick=()=>act(b,fn);return b;};
+
+// ── 직원 메뉴 ──
+let currentM='today';
+function mtab(name){currentM=name;for(const b of document.querySelectorAll('[data-mtab]'))b.setAttribute('aria-selected',String(b.dataset.mtab===name));for(const p of document.querySelectorAll('[data-mpane]'))p.hidden=p.dataset.mpane!==name;}
+async function loadWeek(){
+ const today=me.today,dow=(new Date(today+'T00:00:00Z').getUTCDay()+6)%7; // 월=0
+ const [records,month]=await Promise.all([rpc('hs_my_records',{p_days:dow+1}),rpc('hs_my_month',{p_month:today})]);
+ const by=new Map(records.map(r=>[r.day,r]));let total=0;
+ const rows=[];
+ for(let i=0;i<=dow;i++){
+  const d=addDays(today,i-dow),r=by.get(d),w=r?worked(d,r.in,r.out):null;if(w)total+=w;
+  rows.push(el('li',{className:r?'':'muted'},el('span',{textContent:fmtDay(d)}),el('span',{textContent:r?`${hm(r.in)||'—'} → ${outLabel(d,r.out)}`+(w!=null?` · ${fmtHM(w)}`:'')+(r.fixed?' · 고침':''):'기록 없음'})));
+ }
+ $('my-records').replaceChildren(...rows.reverse());
+ $('week-total').textContent=fmtHM(total);
+ $('week-left').textContent=total>=52*60?' · 주 52시간을 넘었어요':` · 52시간까지 ${fmtHM(52*60-total)}`;
+ const trips=month.trips.filter(t=>t.day===today&&(t.state==='대기'||t.state==='승인'));
+ $('today-trips').replaceChildren(...(trips.length?[el('h2',{textContent:'오늘 외근'}),el('ul',{className:'items'},...trips.map(t=>el('li',{},el('div',{className:'who'},el('b',{textContent:tripLine(t)}),badge(t.state)))))]:[]));
+}
+
+// 달력. mode: 'me'(본인) | 'admin'(관리자가 직원 한 명을 본다)
+function calendar(box,data,{mode,reload,member}){
+ const [y,m]=data.month.split('-').map(Number);
+ const first=new Date(Date.UTC(y,m-1,1)).getUTCDay(),last=new Date(Date.UTC(y,m,0)).getUTCDate();
+ const days=new Map(data.days.map(d=>[d.day,d]));
+ const live=t=>t.state==='대기'||t.state==='승인';
+ const tripsOn=d=>data.trips.filter(t=>t.day===d);
+ const fixesOn=d=>data.fixes.filter(f=>f.day===d);
+ let total=0,worked_=0;for(const d of data.days){if(d.in)worked_++;const w=worked(d.day,d.in,d.out);if(w)total+=w;}
+ const head=el('div',{className:'cal-head'},
+  button('‹',()=>reload(addMonth(data.month,-1)),'nav'),
+  el('b',{textContent:`${y}년 ${m}월`+(data.name?` · ${data.name}`:'')}),
+  button('›',()=>reload(addMonth(data.month,1)),'nav'));
+ const sum=el('p',{className:'cal-sum',textContent:`출근 ${worked_}일 · 근무 ${fmtHM(total)} · 외근 ${data.trips.filter(t=>t.state==='승인').length}건`+(data.fixes.some(f=>f.state==='대기')?` · 고치기 대기 ${data.fixes.filter(f=>f.state==='대기').length}건`:'')});
+ const grid=el('div',{className:'cal',role:'grid'});
+ for(const w of '일월화수목금토')grid.append(el('div',{className:'cal-wd',textContent:w}));
+ for(let i=0;i<first;i++)grid.append(el('div',{className:'cal-blank'}));
+ const detail=el('div',{className:'cal-detail'},el('p',{className:'muted small',textContent:'날짜를 누르면 그날 출퇴근·외근을 보고 고칠 수 있어요.'}));
+ let picked=null;
+ const pick=(d,cell)=>{picked?.classList.remove('picked');picked=cell;cell.classList.add('picked');dayDetail(detail,data,d,{mode,reload,member});};
+ let initial=null;
+ for(let n=1;n<=last;n++){
+  const d=`${data.month.slice(0,7)}-${String(n).padStart(2,'0')}`,r=days.get(d),wd=(first+n-1)%7;
+  const trips=tripsOn(d).filter(live),pend=fixesOn(d).some(f=>f.state==='대기');
+  const missing=r?.in&&!r.out&&d<data.today;
+  const cell=el('button',{type:'button',className:'cal-day'+(wd===0?' sun':wd===6?' sat':'')+(d===data.today?' today':'')+(d>data.today?' future':'')},
+   el('span',{className:'n',textContent:n}),
+   r?.in?el('span',{className:'t',textContent:hm(r.in)}):null,
+   r?.out?el('span',{className:'t',textContent:outLabel(d,r.out).replace('다음날 ','+')}):missing?el('span',{className:'t warn',textContent:'퇴근?'}):null,
+   el('span',{className:'marks'},trips.length?el('i',{className:'m-trip',title:'외근',textContent:'외'}):null,pend?el('i',{className:'m-fix',title:'고치기 대기',textContent:'정'}):null,r?.fixed?el('i',{className:'m-fixed',title:'고친 기록',textContent:'✎'}):null));
+  cell.setAttribute('aria-label',fmtDay(d)+(r?.in?` 출근 ${hm(r.in)}`:'')+(r?.out?` 퇴근 ${outLabel(d,r.out)}`:'')+(trips.length?` 외근 ${trips.length}건`:''));
+  cell.onclick=()=>pick(d,cell);
+  grid.append(cell);
+  if(d===data.today||(!initial&&n===1))initial=[d,cell];
+ }
+ box.replaceChildren(head,sum,grid,detail);
+ if(box.dataset.keep&&box.dataset.keep.slice(0,7)===data.month.slice(0,7)){const i=[...grid.querySelectorAll('.cal-day')][Number(box.dataset.keep.slice(8))-1];if(i)return pick(box.dataset.keep,i);}
+ if(initial&&data.today.slice(0,7)===data.month.slice(0,7))pick(...initial);
+}
+
+function dayDetail(box,data,d,{mode,reload,member}){
+ const r=data.days.find(x=>x.day===d),fixes=data.fixes.filter(f=>f.day===d),trips=data.trips.filter(t=>t.day===d);
+ const kids=[el('h3',{textContent:fmtDay(d)})];
+ const w=r?worked(d,r.in,r.out):null;
+ const changed=(a,b)=>r?.fixed&&a&&hm(a)!==hm(b);
+ kids.push(el('dl',{className:'kv'},
+  el('dt',{textContent:'출근'}),el('dd',{textContent:r?.in?hm(r.in)+(changed(r.in,r.rawIn)?` (고침 · 원래 ${hm(r.rawIn)||'없음'})`:''):'기록 없음'}),
+  el('dt',{textContent:'퇴근'}),el('dd',{textContent:r?.out?outLabel(d,r.out)+(changed(r.out,r.rawOut)?` (고침 · 원래 ${r.rawOut?outLabel(d,r.rawOut):'없음'})`:''):'기록 없음'}),
+  el('dt',{textContent:'근무'}),el('dd',{textContent:w!=null?fmtHM(w):'—'}),
+  r?.site?el('dt',{textContent:'확인'}):null,r?.site?el('dd',{textContent:`${r.site} · ${METHOD[r.method]||''}`}):null));
+ if(fixes.length){
+  kids.push(el('h4',{textContent:'고치기 기록'}),el('ul',{className:'items'},...fixes.map(f=>{
+   const li=el('li',{},el('div',{className:'who'},el('b',{textContent:fixLine(f)}),badge(f.state)),
+    el('p',{className:'muted small',textContent:(f.byAdmin?'관리자 입력 · ':'')+`사유: ${f.reason}`+(f.decisionReason?` · 처리: ${f.decisionReason}`:'')}));
+   const actions=el('div',{className:'actions'});
+   if(mode==='me'&&f.state==='대기'&&!f.byAdmin)actions.append(button('요청 취소',async()=>{await rpc('hs_fix_cancel',{p_id:f.id});notice('고치기 요청을 취소했습니다.');await reload(data.month,d);}));
+   if(mode==='admin'&&f.state==='대기'){
+    actions.append(button('승인',async()=>{await rpc('hs_admin_fix_decide',{p_id:f.id,p_decision:'승인'});notice('승인했습니다.');await reload(data.month,d);},'primary'));
+    actions.append(button('반려',async()=>{const why=prompt('반려 사유');if(!why)return;await rpc('hs_admin_fix_decide',{p_id:f.id,p_decision:'반려',p_reason:why});await reload(data.month,d);}));
+   }
+   if(actions.childElementCount)li.append(actions);
+   return li;
+  })));
+ }
+ if(trips.length){
+  kids.push(el('h4',{textContent:'외근'}),el('ul',{className:'items'},...trips.map(t=>{
+   const li=el('li',{className:live(t)?'':'off'},el('div',{className:'who'},el('b',{textContent:tripLine(t)}),badge(t.state)),
+    el('p',{className:'muted small',textContent:(t.advance?'사전 신청':'사후 신청')+(t.decisionReason?` · 처리: ${t.decisionReason}`:'')}));
+   if(mode==='me'&&live(t))li.append(el('div',{className:'actions'},button('외근 취소',async()=>{if(!confirm('이 외근을 취소할까요?'))return;await rpc('hs_trip_cancel',{p_id:t.id});notice('외근을 취소했습니다.');await reload(data.month,d);})));
+   if(mode==='admin'&&t.state==='대기')li.append(el('div',{className:'actions'},
+    button('승인',async()=>{await rpc('hs_admin_trip_decide',{p_id:t.id,p_decision:'승인'});await reload(data.month,d);},'primary'),
+    button('반려',async()=>{const why=prompt('반려 사유');if(!why)return;await rpc('hs_admin_trip_decide',{p_id:t.id,p_decision:'반려',p_reason:why});await reload(data.month,d);})));
+   return li;
+  })));
+ }
+ const editable=d<=data.today&&(mode==='admin'||d>=addDays(data.today,-62));
+ const actions=el('div',{className:'actions'});
+ if(editable){
+  const pending=mode==='me'&&fixes.some(f=>f.state==='대기');
+  if(!pending)actions.append(button(mode==='me'?'출퇴근 고치기':'출퇴근 직접 입력',async()=>{
+   const form=el('form',{className:'form grid2 fix-form'},
+    el('label',{},'출근',el('input',{type:'time',name:'in',value:hm(r?.in)})),
+    el('label',{},'퇴근',el('input',{type:'time',name:'out',value:hm(r?.out)})),
+    el('label',{className:'span2'},'사유',el('input',{name:'reason',required:true,maxLength:200,placeholder:mode==='me'?'예: 퇴근 버튼을 못 눌렀어요':'예: 본인 확인 후 보충'})),
+    el('p',{className:'muted small span2',textContent:'바꿀 칸만 고치면 됩니다. 퇴근이 출근보다 이른 시각이면 다음 날 새벽으로 봅니다.'+(mode==='me'?' 관리자가 승인하면 반영됩니다.':' 바로 반영되고 기록이 남습니다.')}),
+    el('button',{className:'primary span2',type:'submit',textContent:mode==='me'?'고치기 요청':'저장'}));
+   form.onsubmit=guard(async()=>{
+    const v=form.elements,pin=v.in.value||null,pout=v.out.value||null;
+    // 그대로인 칸은 보내지 않는다(다른 칸만 고친다)
+    const sendIn=pin&&pin!==hm(r?.in)?pin:null,sendOut=pout&&pout!==hm(r?.out)?pout:null;
+    if(!sendIn&&!sendOut)throw new ApiError('NOTHING_CHANGED');
+    if(mode==='me')await rpc('hs_fix_request',{p_day:d,p_in:sendIn,p_out:sendOut,p_reason:v.reason.value.trim()});
+    else await rpc('hs_admin_fix_set',{p_member:member,p_day:d,p_in:sendIn,p_out:sendOut,p_reason:v.reason.value.trim()});
+    notice(mode==='me'?'고치기 요청을 보냈습니다. 관리자가 승인하면 반영됩니다.':'저장했습니다.');
+    await reload(data.month,d);
+   });
+   actions.replaceWith(form);form.querySelector('input').focus();
+  }));
+ }
+ if(mode==='me'&&d>=addDays(data.today,-62)&&d<=addDays(data.today,60))actions.append(button('이날 외근 등록',async()=>{$('trip-day').value=d;mtab('trip');await loadTrips();$('trip-place').focus();}));
+ if(actions.childElementCount)kids.push(actions);
+ box.replaceChildren(...kids);
+ function live(t){return t.state==='대기'||t.state==='승인';}
+}
+
+let myMonth=null;
+async function loadMyCal(month=myMonth||me.today,keep){
+ myMonth=month;const data=await rpc('hs_my_month',{p_month:month});
+ $('my-cal').dataset.keep=keep||'';
+ calendar($('my-cal'),data,{mode:'me',reload:async(m,k)=>{await loadMyCal(m,k);if(k)await loadWeek();}});
+}
+async function loadTrips(){
+ const [a,b]=await Promise.all([rpc('hs_my_month',{p_month:me.today}),rpc('hs_my_month',{p_month:addMonth(me.today,1)})]);
+ const trips=[...a.trips,...b.trips].sort((x,y)=>(x.day+x.start).localeCompare(y.day+y.start));
+ $('my-trips').replaceChildren(...(trips.length?trips.map(t=>{
+  const live=t.state==='대기'||t.state==='승인';
+  const li=el('li',{className:live&&t.day>=me.today?'':'off'},el('div',{className:'who'},el('b',{textContent:fmtDay(t.day)}),el('span',{className:'muted',textContent:' '+tripLine(t)}),badge(t.state)),
+   t.decisionReason?el('p',{className:'muted small',textContent:'처리: '+t.decisionReason}):null);
+  if(live)li.append(el('div',{className:'actions'},button('취소',async()=>{if(!confirm('이 외근을 취소할까요?'))return;await rpc('hs_trip_cancel',{p_id:t.id});notice('외근을 취소했습니다.');await loadTrips();})));
+  return li;
+ }):[el('li',{className:'muted',textContent:'등록한 외근이 없어요.'})]));
+}
+
 // ── 관리자 ──
 function tab(name){for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-selected',String(b.dataset.tab===name));for(const p of document.querySelectorAll('[data-pane]'))p.hidden=p.dataset.pane!==name;}
-const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e;};
+async function loadInbox(){
+ const box=await rpc('hs_admin_inbox'),n=box.fixes.length+box.trips.length;
+ $('inbox-count').hidden=!n;$('inbox-count').textContent=n;
+ const who=x=>el('div',{className:'who'},el('b',{textContent:x.name}),el('span',{className:'muted',textContent:` ${x.dept} · ${fmtDay(x.day)}`}));
+ const decide=(fn,id,kind)=>[
+  button('승인',async()=>{await rpc(fn,{p_id:id,p_decision:'승인'});notice(`${kind}을 승인했습니다.`);await loadInbox();},'primary'),
+  button('반려',async()=>{const why=prompt('반려 사유');if(!why)return;await rpc(fn,{p_id:id,p_decision:'반려',p_reason:why});notice(`${kind}을 반려했습니다.`);await loadInbox();})];
+ $('inbox-fixes').replaceChildren(...(box.fixes.length?box.fixes.map(f=>el('li',{},who(f),
+  el('p',{className:'small',textContent:`지금: 출근 ${hm(f.curIn)||'없음'} · 퇴근 ${f.curOut?outLabel(f.day,f.curOut):'없음'}`}),
+  el('p',{className:'small',textContent:`요청: ${fixLine(f)}`}),
+  el('p',{className:'muted small',textContent:`사유: ${f.reason} · 요청 ${new Date(f.requestedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})}`}),
+  el('div',{className:'actions'},...decide('hs_admin_fix_decide',f.id,'고치기 요청')))):[el('li',{className:'muted',textContent:'기다리는 요청이 없습니다.'})]));
+ $('inbox-trips').replaceChildren(...(box.trips.length?box.trips.map(t=>el('li',{},who(t),
+  el('p',{className:'small',textContent:tripLine(t)}),
+  el('p',{className:'muted small',textContent:(t.advance?'사전 신청':'사후 신청')+` · ${new Date(t.requestedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})}`}),
+  el('div',{className:'actions'},...decide('hs_admin_trip_decide',t.id,'외근')))):[el('li',{className:'muted',textContent:'기다리는 외근 신청이 없습니다.'})]));
+}
+let peopleMonth=null;
+async function loadPeople(){
+ const list=(await rpc('hs_admin_members')).filter(m=>m.state==='승인');
+ const pick=$('people-pick'),cur=pick.value;
+ pick.replaceChildren(...list.map(m=>el('option',{value:m.id,textContent:`${m.name} · ${m.dept}`})));
+ if(cur&&list.some(m=>m.id===cur))pick.value=cur;
+ await loadPersonCal();
+}
+async function loadPersonCal(month=peopleMonth||todayKST(),keep){
+ const member=$('people-pick').value;if(!member)return $('admin-cal').replaceChildren(el('p',{className:'muted',textContent:'승인된 직원이 없습니다.'}));
+ peopleMonth=month;const data=await rpc('hs_admin_month',{p_member:member,p_month:month});
+ $('admin-cal').dataset.keep=keep||'';
+ calendar($('admin-cal'),data,{mode:'admin',member,reload:async(m,k)=>{await loadPersonCal(m,k);await loadInbox();}});
+}
 async function loadMembers(){
  const list=await rpc('hs_admin_members');
  $('members').replaceChildren(...list.map(m=>{
@@ -176,19 +368,20 @@ let lastRecords=[];
 const METHOD={'위치':'휴대폰 위치','사내망':'사내 인터넷'};
 async function loadRecords(){
  lastRecords=await rpc('hs_admin_records',{p_from:$('rec-from').value,p_to:$('rec-to').value});
- $('rec-table').tBodies[0].replaceChildren(...lastRecords.map(r=>el('tr',{},...[r.day,r.name,r.dept,fmtTime(r.in),fmtTime(r.out),r.site||'',METHOD[r.method]||''].map(v=>el('td',{textContent:v})))));
- if(!lastRecords.length)$('rec-table').tBodies[0].append(el('tr',{},el('td',{colSpan:7,className:'muted',textContent:'기록이 없습니다.'})));
+ const note=r=>[r.fixed?'고침':'',r.trips?`외근 ${r.trips}`:''].filter(Boolean).join(' · ');
+ $('rec-table').tBodies[0].replaceChildren(...lastRecords.map(r=>el('tr',{},...[r.day,r.name,r.dept,hm(r.in)||'—',outLabel(r.day,r.out),r.site||'',METHOD[r.method]||(r.fixed?'관리자 확인':''),note(r)].map(v=>el('td',{textContent:v})))));
+ if(!lastRecords.length)$('rec-table').tBodies[0].append(el('tr',{},el('td',{colSpan:8,className:'muted',textContent:'기록이 없습니다.'})));
 }
 function csv(){
  // 아마란스 「출퇴근엑셀업로드」 열(사원·근태일자·출근시간·퇴근시간)에 맞추되, 사번이 아직 없어 이메일·이름을 함께 둔다.
  // 엑셀이 수식으로 읽을 수 있는 첫 글자는 작은따옴표로 막는다. 퇴근이 자정을 넘기면 날짜가 달라지므로 시각은 날짜와 함께 쓴다.
  const q=v=>{let t=String(v??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replaceAll('"','""')+'"';};
  const at=t=>t?new Date(new Date(t).getTime()+9*3600e3).toISOString().slice(0,16).replace('T',' '):'';
- const rows=[['근태일자','성명','부서','이메일','출근일시','퇴근일시','근무지','출근 확인 방법','출근 GPS 정확도(m)'],...lastRecords.map(r=>[r.day,r.name,r.dept,r.email,at(r.in),at(r.out),r.site||'',METHOD[r.method]||'',r.accuracy??''])];
+ const rows=[['근태일자','성명','부서','이메일','출근일시','퇴근일시','근무지','출근 확인 방법','출근 GPS 정확도(m)','고친 기록','승인 외근(건)'],...lastRecords.map(r=>[r.day,r.name,r.dept,r.email,at(r.in),at(r.out),r.site||'',METHOD[r.method]||'',r.accuracy??'',r.fixed?'예':'',r.trips||''])];
  const blob=new Blob(['﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
  const a=el('a',{href:URL.createObjectURL(blob),download:`해시계_출퇴근_${$('rec-from').value}_${$('rec-to').value}.csv`});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
-async function openAdmin(){show('admin');tab('members');try{await loadMembers();}catch(e){notice(say(e),true);}}
+async function openAdmin(){show('admin');tab('inbox');try{await loadInbox();}catch(e){notice(say(e),true);}}
 
 // ── 이벤트 ──
 const guard=fn=>async ev=>{ev?.preventDefault?.();const b=ev?.submitter||ev?.currentTarget;if(b?.disabled)return;if(b)b.disabled=true;notice('');try{await fn(ev);}catch(e){notice(say(e),true);}finally{if(b)b.disabled=false;}};
@@ -204,6 +397,9 @@ $('setpw-form').onsubmit=guard(async()=>{
  if($('setpw-1').value!==$('setpw-2').value)throw new ApiError('PW_MISMATCH');
  await auth('/auth/v1/user',{password:$('setpw-1').value},'PUT',await fresh());$('setpw-form').reset();notice('비밀번호를 저장했습니다.');await refresh();
 });
+Object.assign(MESSAGES,{FIX_PENDING:'이날은 이미 기다리는 고치기 요청이 있어요. 취소한 뒤 다시 요청해 주세요.',NEED_CLOCK_IN:'출근 시각이 없어 퇴근만 넣을 수 없어요. 출근 시각도 함께 적어 주세요.',
+ INVALID_TIME:'시각을 확인해 주세요. 출근은 그날, 퇴근은 출근 뒤 24시간 안이어야 합니다.',FUTURE_TIME:'아직 오지 않은 시각은 넣을 수 없어요.',TRIP_OVERLAP:'같은 날 다른 외근과 시간이 겹쳐요.',
+ NOTHING_CHANGED:'바뀐 시각이 없어요.',NOT_FOUND:'대상을 찾지 못했습니다. 새로 고침해 주세요.'});
 MESSAGES.PW_MISMATCH='두 비밀번호가 다릅니다.';MESSAGES.ADMIN_TARGET='관리자의 상태는 여기서 바꿀 수 없습니다.';MESSAGES.INVALID_TRANSITION='지금 상태에서는 할 수 없는 처리입니다.';
 $('logout').onclick=async()=>{const old=session;save(null);me=null;show('login');notice('로그아웃했습니다.');if(old)fetch(config.supabaseUrl+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:config.publishableKey,Authorization:'Bearer '+old.access_token}}).catch(()=>{});};
 $('waiting-refresh').onclick=guard(refresh);
@@ -212,7 +408,15 @@ $('clock-out').onclick=()=>clock('퇴근');
 $('clock-in').onclick=()=>clock('출근');
 $('go-admin').onclick=openAdmin;
 $('back-home').onclick=guard(refresh);
-for(const b of document.querySelectorAll('[data-tab]'))b.onclick=guard(async()=>{tab(b.dataset.tab);if(b.dataset.tab==='members')await loadMembers();if(b.dataset.tab==='sites')await loadSites();if(b.dataset.tab==='records')await loadRecords();});
+for(const b of document.querySelectorAll('[data-tab]'))b.onclick=guard(async()=>{tab(b.dataset.tab);const t=b.dataset.tab;if(t==='inbox')await loadInbox();if(t==='people')await loadPeople();if(t==='members')await loadMembers();if(t==='sites')await loadSites();if(t==='records')await loadRecords();});
+for(const b of document.querySelectorAll('[data-mtab]'))b.onclick=guard(async()=>{mtab(b.dataset.mtab);const t=b.dataset.mtab;if(t==='today')await loadWeek();if(t==='cal')await loadMyCal();if(t==='trip'){if(!$('trip-day').value)$('trip-day').value=me.today;await loadTrips();}});
+$('people-pick').onchange=guard(()=>loadPersonCal());
+$('trip-form').onsubmit=guard(async()=>{
+ await rpc('hs_trip_add',{p_day:$('trip-day').value,p_start:$('trip-start').value,p_end:$('trip-end').value,p_place:$('trip-place').value.trim(),p_purpose:$('trip-purpose').value.trim(),p_direct_in:$('trip-din').checked,p_direct_out:$('trip-dout').checked});
+ notice(`${fmtDay($('trip-day').value)} 외근을 신청했습니다. 관리자가 승인하면 표시가 바뀝니다.`);
+ for(const id of ['trip-place','trip-purpose'])$(id).value='';$('trip-din').checked=$('trip-dout').checked=false;
+ await loadTrips();
+});
 $('site-form').onsubmit=guard(async()=>{
  const c=await position();
  if(c.accuracy>100)throw new ApiError('LOW_ACCURACY');

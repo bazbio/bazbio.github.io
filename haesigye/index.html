@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.supabase.co; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="theme-color" content="#3486E8">
 <title>해시계 · BAZ 근태</title>
-<link rel="stylesheet" href="style.css?v=20261211">
+<link rel="stylesheet" href="style.css?v=2026121102">
 </head>
 <body>
 <header class="bar">
@@ -77,27 +77,75 @@
  <section id="home" hidden>
   <div class="hello"><span id="me-name"></span><span id="me-dept" class="muted"></span><span id="me-date" class="muted"></span></div>
 
-  <div id="clock-card" class="clock-card">
-   <p id="clock-state" class="clock-state">위치를 확인하고 있어요…</p>
-   <p id="clock-detail" class="clock-detail"></p>
-   <button id="clock-retry" class="primary" type="button" hidden>다시 확인하기</button>
-   <button id="clock-out" class="primary" type="button" hidden>퇴근하기</button>
-   <button id="clock-in" class="secondary" type="button" hidden>오늘 출근하기</button>
+  <nav class="tabs" role="tablist" aria-label="메뉴">
+   <button role="tab" data-mtab="today" aria-selected="true">오늘</button>
+   <button role="tab" data-mtab="cal" aria-selected="false">달력</button>
+   <button role="tab" data-mtab="trip" aria-selected="false">외근</button>
+  </nav>
+
+  <div data-mpane="today">
+   <div id="clock-card" class="clock-card">
+    <p id="clock-state" class="clock-state">위치를 확인하고 있어요…</p>
+    <p id="clock-detail" class="clock-detail"></p>
+    <button id="clock-retry" class="primary" type="button" hidden>다시 확인하기</button>
+    <button id="clock-out" class="primary" type="button" hidden>퇴근하기</button>
+    <button id="clock-in" class="secondary" type="button" hidden>오늘 출근하기</button>
+   </div>
+   <div id="today-trips"></div>
+   <h2>이번 주</h2>
+   <div class="week-sum"><b id="week-total">—</b><span id="week-left" class="muted"></span></div>
+   <ul id="my-records" class="records"></ul>
+   <p class="muted small">근무 시간은 출근~퇴근에서 점심(11:30~12:30) 겹친 시간을 뺀 추정치입니다. 빠뜨린 출퇴근은 「달력」에서 날짜를 눌러 고쳐 주세요.</p>
   </div>
 
-  <h2>최근 2주</h2>
-  <ul id="my-records" class="records"></ul>
+  <div data-mpane="cal" hidden>
+   <div id="my-cal"></div>
+  </div>
+
+  <div data-mpane="trip" hidden>
+   <div class="card">
+    <h3>외근 등록</h3>
+    <p class="muted small">병원 방문·데모·학회처럼 회사 밖에서 일할 때 미리 적어 주세요. 관리자가 승인합니다.</p>
+    <form id="trip-form" class="form grid2">
+     <label>날짜<input id="trip-day" type="date" required></label>
+     <label class="span2">장소<input id="trip-place" required maxlength="80" placeholder="예: 강남 ○○피부과"></label>
+     <label>시작<input id="trip-start" type="time" required value="09:00"></label>
+     <label>끝<input id="trip-end" type="time" required value="11:00"></label>
+     <label class="span2">목적<input id="trip-purpose" maxlength="200" placeholder="예: 장비 데모, 소모품 상담"></label>
+     <label class="check"><input id="trip-din" type="checkbox"> 회사 들르지 않고 바로 출근(직출)</label>
+     <label class="check"><input id="trip-dout" type="checkbox"> 끝나고 바로 퇴근(직퇴)</label>
+     <button class="primary span2" type="submit">외근 신청</button>
+    </form>
+   </div>
+   <h2>이번 달·다음 달 외근</h2>
+   <ul id="my-trips" class="items"></ul>
+  </div>
+
   <button id="go-admin" class="secondary" type="button" hidden>관리자 화면</button>
  </section>
 
  <section id="admin" hidden>
   <div class="tabs" role="tablist">
-   <button role="tab" data-tab="members" aria-selected="true">가입 신청</button>
+   <button role="tab" data-tab="inbox" aria-selected="true">승인함<span id="inbox-count" class="count" hidden></span></button>
+   <button role="tab" data-tab="people" aria-selected="false">직원 달력</button>
+   <button role="tab" data-tab="records" aria-selected="false">기록</button>
+   <button role="tab" data-tab="members" aria-selected="false">가입</button>
    <button role="tab" data-tab="sites" aria-selected="false">근무지</button>
-   <button role="tab" data-tab="records" aria-selected="false">출퇴근 기록</button>
   </div>
 
-  <div data-pane="members">
+  <div data-pane="inbox">
+   <h3>출퇴근 고치기 요청</h3>
+   <ul id="inbox-fixes" class="items"></ul>
+   <h3>외근 신청</h3>
+   <ul id="inbox-trips" class="items"></ul>
+  </div>
+
+  <div data-pane="people" hidden>
+   <label>직원<select id="people-pick"></select></label>
+   <div id="admin-cal"></div>
+  </div>
+
+  <div data-pane="members" hidden>
    <ul id="members" class="items"></ul>
   </div>
 
@@ -119,12 +167,12 @@
     <button class="primary" type="submit">보기</button>
    </form>
    <button id="rec-csv" class="secondary" type="button">엑셀(CSV) 내려받기</button>
-   <div class="table-wrap"><table id="rec-table"><thead><tr><th>날짜</th><th>이름</th><th>부서</th><th>출근</th><th>퇴근</th><th>근무지</th><th>확인</th></tr></thead><tbody></tbody></table></div>
+   <div class="table-wrap"><table id="rec-table"><thead><tr><th>날짜</th><th>이름</th><th>부서</th><th>출근</th><th>퇴근</th><th>근무지</th><th>확인</th><th>비고</th></tr></thead><tbody></tbody></table></div>
   </div>
 
   <button id="back-home" class="secondary" type="button">내 출근 화면</button>
  </section>
 </main>
-<script type="module" src="app.mjs?v=20261211"></script>
+<script type="module" src="app.mjs?v=2026121102"></script>
 </body>
 </html>
