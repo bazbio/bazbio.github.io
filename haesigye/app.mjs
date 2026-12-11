@@ -284,7 +284,26 @@ function dayDetail(box,data,d,{mode,reload,member}){
    actions.replaceWith(form);form.querySelector('input').focus();
   }));
  }
- if(mode==='me'&&d>=addDays(data.today,-62)&&d<=addDays(data.today,60))actions.append(button('이날 외근 등록',async()=>{$('trip-day').value=d;mtab('trip');await loadTrips();$('trip-place').focus();}));
+ // 외근은 달력에서 날짜를 누른 그 자리에서 바로 등록한다(외근 탭으로 옮기지 않는다).
+ if(mode==='me'&&d>=addDays(data.today,-62)&&d<=addDays(data.today,60))actions.append(button('외근 등록',async()=>{
+  const form=el('form',{className:'form grid2 trip-inline'},
+   el('p',{className:'span2 form-title',textContent:`${fmtDay(d)} 외근`}),
+   el('label',{className:'span2'},'장소',el('input',{name:'place',required:true,maxLength:80,placeholder:'예: 강남 ○○피부과'})),
+   el('label',{},'시작',el('input',{type:'time',name:'start',required:true,value:'09:00'})),
+   el('label',{},'끝',el('input',{type:'time',name:'end',required:true,value:'11:00'})),
+   el('label',{className:'span2'},'목적',el('input',{name:'purpose',maxLength:200,placeholder:'예: 장비 데모, 소모품 상담'})),
+   el('label',{className:'check'},el('input',{type:'checkbox',name:'din'}),' 회사 들르지 않고 바로 출근(직출)'),
+   el('label',{className:'check'},el('input',{type:'checkbox',name:'dout'}),' 끝나고 바로 퇴근(직퇴)'),
+   el('button',{className:'primary span2',type:'submit',textContent:'외근 신청'}),
+   el('button',{className:'secondary span2',type:'button',textContent:'닫기',onclick:()=>dayDetail(box,data,d,{mode,reload,member})}));
+  form.onsubmit=guard(async()=>{
+   const v=form.elements;
+   await rpc('hs_trip_add',{p_day:d,p_start:v.start.value,p_end:v.end.value,p_place:v.place.value.trim(),p_purpose:v.purpose.value.trim(),p_direct_in:v.din.checked,p_direct_out:v.dout.checked});
+   notice(`${fmtDay(d)} 외근을 신청했습니다. 관리자가 승인하면 표시가 바뀝니다.`);
+   await reload(data.month,d);
+  });
+  actions.replaceWith(form);form.elements.place.focus();
+ }));
  if(actions.childElementCount)kids.push(actions);
  box.replaceChildren(...kids);
  function live(t){return t.state==='대기'||t.state==='승인';}

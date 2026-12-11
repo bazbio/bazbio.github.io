@@ -163,3 +163,7 @@ select{font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line
  .cal-detail{margin-top:0;padding:0 0 0 22px;border-top:0;border-left:1px solid var(--line);min-height:100%}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.trip-inline{background:#F4F0FD;padding:12px;border-radius:12px}
+.trip-inline .form-title{margin:0;font-weight:800;color:#6D3FD6}
+.trip-inline .secondary{margin-top:0}
+@media (min-width:1040px){.cal-detail .form.grid2{grid-template-columns:1fr}}
