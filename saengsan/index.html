@@ -190,7 +190,7 @@
       <h1>들어가기</h1>
       <div class="도움">생산관리 전용 계정입니다. 처음에는 받은 임시 비밀번호로 들어옵니다.</div>
       <form id="loginForm">
-        <label class="칸묶음"><span>이름</span><input id="nm" type="text" autocomplete="username" required></label>
+        <label class="칸묶음"><span>이름</span><input id="nm" type="text" autocomplete="username" placeholder="한글 이름(예: 홍길동)" required></label>
         <label class="칸묶음"><span>비밀번호</span><input id="pw" type="password" autocomplete="current-password" required></label>
         <button class="주" id="loginBtn">들어가기</button>
         <div class="msg" id="loginMsg"></div>
@@ -329,14 +329,21 @@ $('대화취소').addEventListener('click', function () { if (대화끝) 대화�
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && 대화끝) 대화끝(null); });
 
 /* ── 상태·판정 표시 ─────────────────────────────────────────────────── */
+// 글자는 DB(0061~0063)가 내는 그대로다. 「판정 보류: 사유」처럼 뒤에 사유가 붙는 것은 앞머리로 가른다
 var 상태색 = {
-  빨: ['반려', '결품 위험', '차이', '실패', '음수 보류'],
+  빨: ['반려', '결품 위험', '차이', '실패', '판정 보류(음수 재고)'],
   파: ['승인대기', '제출', '진행', '과잉', '초과', '데드스톡 확인', '발생', '확인'],
   남: ['승인', '확정', '마감', '종결', '정상', '일치', '성공'],
-  옅: ['작성', '지시', '미확인', '판정 보류', '이력 없음', '미기재']
+  옅: ['작성', '지시', '미확인', '이력 없음', '미기재']
 };
+function 색찾기(v) {
+  v = String(v);
+  for (var k in 상태색) if (상태색[k].indexOf(v) >= 0) return k;
+  if (v.indexOf('판정 보류') === 0) return '옅';
+  return '';
+}
 function 상태(v, 색) {
-  if (!색) for (var k in 상태색) if (상태색[k].indexOf(String(v)) >= 0) { 색 = k; break; }
+  색 = 색 || 색찾기(v);
   return '<span class="상' + (색 ? ' ' + 색 : '') + '">' + 글(v) + '</span>';
 }
 function 범례() {
@@ -544,7 +551,7 @@ var 탭들 = {
     var m = 고른월['기준월'] || 이번달();
     return Promise.all([부르기('재고판정', { 월: m }), 부르기('출고요청목록', {}), 부르기('실사목록', {}), 부르기('BOM대사', { 월: m })]).then(function (r) {
       var h = '<div class="줄">' + 월칸('기준월', 이번달()) + '</div>';
-      h += 카드('재고 판정', 표(r[0].행, { 경고: function (x) { return x.판정 === '결품 위험' || x.판정 === '음수 보류'; } }) + 범례());
+      h += 카드('재고 판정', 표(r[0].행, { 경고: function (x) { return 색찾기(x.판정) === '빨'; } }) + 범례());
       h += 카드('출고·조정 요청', 표(r[1].행, { 단추: function (q) {
         var b = '';
         if (할수있다('출고요청승인요청') && (q.상태 === '작성' || q.상태 === '반려') && q.요청자 === 나.이름) b += 단추('승인 요청', '출고요청승인요청', { 승인번호: q.승인번호 });
@@ -791,6 +798,8 @@ document.addEventListener('change', function (e) {
 $('loginForm').addEventListener('submit', function (e) {
   e.preventDefault();
   var btn = $('loginBtn'), msg = $('loginMsg');
+  // 메일 주소는 보내지 않는다(틀린 횟수가 쌓여 잠금에 가까워진다)
+  if ($('nm').value.indexOf('@') >= 0) { msg.className = 'msg err'; msg.textContent = '메일 주소가 아니라 한글 이름을 넣습니다(예: 홍길동).'; return; }
   btn.disabled = true; msg.className = 'msg'; msg.textContent = '확인 중…';
   보내기(주소, { 동작: '로그인', 이름: $('nm').value.trim(), 비밀번호: $('pw').value })
     .then(function (d) { 토큰쓰기(d['토큰']); $('pw').value = ''; msg.textContent = ''; return 시작(); })
