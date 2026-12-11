@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>생산관리</title>
+<style>
+  /* 색은 남색·파랑·빨강 + 무채색. 상태는 점 하나와 글자색으로만 가른다(색띠·알약 태그를 쓰지 않는다).
+     빨강 = 바로 볼 것, 파랑 = 처리 중·주의, 남색 = 끝남, 빈 점 = 아직·판단 전 */
+  :root {
+    --남: #1b2a4a; --남2: #2b3d63; --파: #2459c4; --파옅: #edf2fc; --빨: #c0392b; --빨옅: #fcf2f0;
+    --글: #1f2228; --글2: #57534d; --흐림: #85807a; --선: #e2ded7; --선옅: #eeebe5; --바탕: #f4f2ee; --칸: #fff; --면: #faf9f6;
+    --둥: 10px;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body { font: 14px/1.5 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; letter-spacing: -0.01em;
+    color: var(--글); background: var(--바탕); -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid var(--파); outline-offset: 2px; }
+
+  /* ── 껍데기 ── */
+  header { background: var(--남); color: #fff; padding: 0 20px; min-height: 54px; display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }
+  header h1 { font-size: 16px; margin: 0; font-weight: 600; letter-spacing: -0.02em; }
+  header h1 b { font-weight: 800; margin-right: 8px; letter-spacing: 0.02em; }
+  header .누구 { margin-left: auto; font-size: 13px; color: rgba(255,255,255,.78); }
+  header button { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.35); min-height: 32px; font-size: 13px; }
+  header button:hover { background: rgba(255,255,255,.1); }
+  nav { background: var(--칸); border-bottom: 1px solid var(--선); padding: 0 12px; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; position: sticky; top: 0; z-index: 5; }
+  nav::-webkit-scrollbar { display: none; }
+  nav button { border: 0; background: none; padding: 0 16px; min-height: 48px; font: inherit; font-size: 15px; color: var(--글2); border-bottom: 3px solid transparent; border-radius: 0; cursor: pointer; white-space: nowrap; }
+  nav button:hover { color: var(--남); background: none; }
+  nav button.on { color: var(--남); border-bottom-color: var(--파); font-weight: 700; }
+  main { padding: 20px 20px 80px; max-width: 1440px; margin: 0 auto; }
+
+  section.카드 { background: var(--칸); border: 1px solid var(--선); border-radius: var(--둥); padding: 18px 20px; margin-bottom: 16px; min-width: 0; }
+  section.카드 > h2 { font-size: 15px; margin: 0 0 12px; color: var(--남); font-weight: 700; display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; letter-spacing: -0.02em; }
+  section.카드 > h2 small { font-weight: 400; font-size: 12.5px; color: var(--흐림); }
+  .둘 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .둘 > section.카드 { margin-bottom: 0; }
+  .둘 + * { margin-top: 16px; }
+
+  .줄 { display: flex; gap: 8px 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+  .줄 label { color: var(--글2); font-size: 13px; }
+  .단추줄 { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+  input, select, textarea { font: inherit; padding: 6px 10px; min-height: 36px; border: 1px solid var(--선); border-radius: 8px; background: #fff; color: inherit; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--파); outline-offset: -1px; border-color: var(--파); }
+  textarea { width: 100%; min-height: 96px; font-family: Consolas, "D2Coding", monospace; font-size: 13px; resize: vertical; }
+  button { font: inherit; font-weight: 500; padding: 6px 14px; min-height: 36px; border: 1px solid var(--선); border-radius: 8px; background: #fff; color: var(--글); cursor: pointer; }
+  button:hover { background: var(--면); border-color: #cfc9c0; }
+  button.주 { background: var(--파); border-color: var(--파); color: #fff; font-weight: 600; }
+  button.주:hover { background: #1d4cab; }
+  button.경 { color: var(--빨); border-color: #e3b5ae; }
+  button.경:hover { background: var(--빨옅); }
+  button.위험 { background: var(--빨); border-color: var(--빨); color: #fff; font-weight: 600; }
+  button:disabled { opacity: .5; cursor: default; }
+
+  /* 입력판: 라벨이 칸 위에 붙는 격자. 좁아지면 줄이 접힌다 */
+  .입력판 { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px 14px; align-items: end; }
+  .칸묶음 { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .칸묶음 > span { font-size: 13px; color: var(--글2); font-weight: 500; }
+  .칸묶음 > span em { font-style: normal; color: var(--빨); font-size: 12px; margin-left: 4px; }
+  .칸묶음 input, .칸묶음 select { width: 100%; }
+  .입력판 .넓게 { grid-column: span 2; }
+  /* 현장 입력: 장갑 낀 손·태블릿에서 치기 쉽게 크게 */
+  .입력판.큰 { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px 16px; }
+  .입력판.큰 .칸묶음 > span { font-size: 14px; color: var(--글); font-weight: 600; }
+  .입력판.큰 input, .입력판.큰 select { min-height: 54px; font-size: 20px; padding: 8px 12px; font-variant-numeric: tabular-nums; border-radius: 10px; }
+  .입력판.큰 input[type=date] { font-size: 17px; }
+  .입력판.큰 + .단추줄 button, .큰단추 { min-height: 54px; font-size: 17px; padding: 0 28px; border-radius: 10px; }
+  .소제목 { font-size: 14px; font-weight: 700; color: var(--남); margin: 22px 0 10px; padding-top: 18px; border-top: 1px solid var(--선옅); }
+  .소제목:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+
+  /* ── 표 ── */
+  .표틀 { overflow: auto; max-height: 62vh; border: 1px solid var(--선); border-radius: 8px; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { padding: 7px 10px; border-bottom: 1px solid var(--선옅); text-align: left; white-space: nowrap; vertical-align: middle; }
+  th { position: sticky; top: 0; background: var(--면); color: var(--글2); font-weight: 600; font-size: 12.5px; z-index: 1; border-bottom-color: var(--선); }
+  tbody tr:hover td { background: #fbfaf8; }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.수 { text-align: right; font-variant-numeric: tabular-nums; }
+  td.긴 { white-space: normal; min-width: 220px; }
+  td button { min-height: 32px; padding: 3px 11px; font-size: 13px; }
+  td.단추칸 { white-space: nowrap; }
+  td.단추칸 button + button { margin-left: 4px; }
+  tr.경고 td { background: var(--빨옅); }
+  tr.경고:hover td { background: #f9e9e6; }
+
+  /* 상태·판정 표시: 점 + 글자 */
+  .상 { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; color: var(--글2); }
+  .상::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #b9b3aa; flex: none; }
+  .상.빨 { color: var(--빨); font-weight: 600; } .상.빨::before { background: var(--빨); }
+  .상.파 { color: var(--파); font-weight: 600; } .상.파::before { background: var(--파); }
+  .상.남 { color: var(--남); } .상.남::before { background: var(--남); }
+  .상.옅 { color: var(--흐림); } .상.옅::before { background: transparent; box-shadow: inset 0 0 0 1.5px #b9b3aa; }
+  .상 + .상 { margin-left: 10px; }
+  .범례 { display: flex; gap: 6px 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--흐림); margin-top: 10px; }
+  .범례 .상 { font-weight: 400; }
+  .범례 .상 + .상 { margin-left: 0; }
+
+  /* ── 현황: 수치 카드 · 할 일 ── */
+  .지표판 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .지표 { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 16px 18px 14px; min-height: 0;
+    background: var(--칸); border: 1px solid var(--선); border-radius: var(--둥); cursor: pointer; font-weight: 400; }
+  .지표:hover { border-color: var(--파); background: var(--칸); }
+  .지표 .이름 { font-size: 13px; color: var(--글2); font-weight: 500; }
+  .지표 .값 { font-size: 30px; line-height: 1.25; font-weight: 700; color: var(--남); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .지표 .값 small { font-size: 14px; font-weight: 500; color: var(--흐림); margin-left: 3px; }
+  .지표.빨 .값 { color: var(--빨); }
+  .지표.파 .값 { color: var(--파); }
+  .지표.없음 .값 { color: #b9b3aa; }
+  .지표 .곁 { font-size: 12px; color: var(--흐림); }
+  .지표 .곁::after { content: ' →'; }
+  .할일 { list-style: none; margin: 0; padding: 0; }
+  .할일 li + li { border-top: 1px solid var(--선옅); }
+  .할일 button { display: flex; width: 100%; align-items: center; gap: 12px; border: 0; border-radius: 6px; padding: 12px 6px; min-height: 52px; text-align: left; background: none; font-size: 14.5px; }
+  .할일 button:hover { background: var(--면); }
+  .할일 .무엇 { flex: 1; min-width: 0; }
+  .할일 .무엇 b { font-variant-numeric: tabular-nums; }
+  .할일 .어디 { color: var(--흐림); font-size: 13px; white-space: nowrap; }
+  .할일 .어디::after { content: ' →'; }
+  .할일없음 { color: var(--흐림); padding: 12px 6px; }
+
+  .빈 { color: var(--흐림); padding: 16px 4px; }
+  .도움 { color: var(--흐림); font-size: 12.5px; margin: 6px 0 8px; line-height: 1.55; word-break: keep-all; }
+  #알림 { position: fixed; right: 20px; bottom: 20px; max-width: 440px; padding: 12px 16px; border-radius: 10px; background: var(--남); color: #fff; display: none; z-index: 30; white-space: pre-wrap; box-shadow: 0 6px 24px rgba(20,24,36,.18); }
+  #알림.오류 { background: var(--빨); }
+
+  /* ── 화면 안 대화상자 ── */
+  #대화 { position: fixed; inset: 0; background: rgba(22,28,42,.42); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 20; }
+  #대화폼 { background: var(--칸); border-radius: 12px; width: 100%; max-width: 440px; padding: 22px 22px 18px; box-shadow: 0 16px 48px rgba(20,24,36,.25); max-height: calc(100vh - 32px); overflow: auto; }
+  #대화제목 { font-size: 17px; margin: 0 0 6px; color: var(--남); letter-spacing: -0.02em; }
+  #대화말 { color: var(--글2); margin: 0 0 12px; white-space: pre-wrap; word-break: keep-all; }
+  #대화칸 .칸묶음 + .칸묶음 { margin-top: 12px; }
+  #대화칸 input { min-height: 44px; font-size: 16px; }
+  #대화칸 textarea { font-family: inherit; font-size: 15px; min-height: 104px; }
+  .대화단추 { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+  .대화단추 button { min-height: 44px; padding: 0 20px; }
+
+  /* ── 로그인 · 비밀번호 변경 ── */
+  .입구 { min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 12vh 16px 40px; }
+  .입구틀 { width: 100%; max-width: 380px; background: var(--칸); border: 1px solid var(--선); border-radius: 12px; overflow: hidden; }
+  .입구머리 { background: var(--남); color: #fff; padding: 16px 24px; font-size: 15px; font-weight: 600; }
+  .입구머리 b { font-weight: 800; margin-right: 8px; letter-spacing: 0.02em; }
+  .입구몸 { padding: 22px 24px 24px; }
+  .입구몸 h1 { font-size: 19px; margin: 0 0 4px; color: var(--남); letter-spacing: -0.02em; }
+  .입구몸 .칸묶음 { margin-top: 14px; }
+  .입구몸 input { width: 100%; min-height: 46px; font-size: 16px; }
+  .입구몸 button { width: 100%; min-height: 46px; margin-top: 18px; font-size: 15px; }
+  .입구몸 button + button { margin-top: 8px; }
+  .msg { min-height: 20px; font-size: 13px; color: var(--흐림); margin-top: 10px; }
+  .msg.err { color: var(--빨); }
+
+  /* ── 좁은 폭 ── */
+  @media (max-width: 900px) {
+    .둘 { grid-template-columns: minmax(0, 1fr); }
+    .둘 > section.카드 + section.카드 { margin-top: 0; }
+    main { padding: 16px 14px 80px; }
+  }
+  @media (max-width: 640px) {
+    header { padding: 8px 14px; }
+    header h1 { font-size: 15px; }
+    header .누구 { order: 3; width: 100%; margin-left: 0; font-size: 12.5px; }
+    header #비번 { margin-left: auto; }
+    nav { padding: 0 4px; }
+    nav button { padding: 0 13px; font-size: 14.5px; }
+    main { padding: 12px 10px 80px; }
+    section.카드 { padding: 14px 14px; border-radius: 8px; }
+    .지표판 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .지표 { padding: 12px 12px 10px; }
+    .지표 .값 { font-size: 24px; }
+    .입력판 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .입력판 .넓게 { grid-column: 1 / -1; }
+    .입력판.큰 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .입력판.큰 + .단추줄 button { width: 100%; }
+    .표틀 { max-height: 70vh; }
+    #알림 { left: 10px; right: 10px; bottom: 10px; max-width: none; }
+    .입구 { padding-top: 6vh; }
+  }
+</style>
+</head>
+<body>
+
+<div id="login" class="입구" hidden>
+  <div class="입구틀">
+    <div class="입구머리"><b>BAZ</b>생산관리</div>
+    <div class="입구몸">
+      <h1>들어가기</h1>
+      <div class="도움">생산관리 전용 계정입니다. 처음에는 받은 임시 비밀번호로 들어옵니다.</div>
+      <form id="loginForm">
+        <label class="칸묶음"><span>이름</span><input id="nm" type="text" autocomplete="username" required></label>
+        <label class="칸묶음"><span>비밀번호</span><input id="pw" type="password" autocomplete="current-password" required></label>
+        <button class="주" id="loginBtn">들어가기</button>
+        <div class="msg" id="loginMsg"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="pwchange" class="입구" hidden>
+  <div class="입구틀">
+    <div class="입구머리"><b>BAZ</b>생산관리</div>
+    <div class="입구몸">
+      <h1>비밀번호 변경</h1>
+      <div class="도움" id="pwHelp"></div>
+      <form id="pwForm">
+        <label class="칸묶음"><span>지금 비밀번호</span><input id="pwNow" type="password" autocomplete="current-password" required></label>
+        <label class="칸묶음"><span>새 비밀번호 <em>10자 이상</em></span><input id="pwNew" type="password" autocomplete="new-password" required minlength="10"></label>
+        <label class="칸묶음"><span>새 비밀번호 한 번 더</span><input id="pwNew2" type="password" autocomplete="new-password" required minlength="10"></label>
+        <div class="도움">이름이 들어가지 않고, 서로 다른 글자 5개 이상이어야 합니다.</div>
+        <button class="주" id="pwBtn">바꾸기</button>
+        <button type="button" id="pwCancel">돌아가기</button>
+        <div class="msg" id="pwMsg"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <h1><b>BAZ</b>생산·매입·재고</h1>
+    <span class="누구" id="누구"></span>
+    <button id="비번">비밀번호 변경</button>
+    <button id="나가기">나가기</button>
+  </header>
+  <nav id="탭"></nav>
+  <main id="본문"></main>
+</div>
+
+<div id="대화" hidden>
+  <form id="대화폼" role="dialog" aria-modal="true" aria-labelledby="대화제목">
+    <h2 id="대화제목"></h2>
+    <p id="대화말"></p>
+    <div id="대화칸"></div>
+    <div class="msg err" id="대화오류"></div>
+    <div class="대화단추"><button type="button" id="대화취소">취소</button><button id="대화확인" class="주">확인</button></div>
+  </form>
+</div>
+<div id="알림"></div>
+
+<script>
+/* 생산관리 화면 — 단일 파일. 자료는 전부 엣지 함수 saengsan을 거친다.
+   권한은 서버가 가른다. 여기서 버튼을 숨기는 것은 편의일 뿐이다.
+   화면에 넣는 값은 전부 글()로 이스케이프한다. */
+var 주소 = 'https://orttfugxziltenujdlme.supabase.co/functions/v1/saengsan';
+var 토큰키 = 'saengsan_token';     // 등대 토큰과 다른 것이다(0065)
+var 나 = null;          // { 이름, 역할, 동작, 오늘, 변경필요 }
+var 지금탭 = '현황';
+
+var $ = function (id) { return document.getElementById(id); };
+function 글(v) {
+  return String(v === null || v === undefined ? '' : v)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function 토큰읽기() { try { return localStorage.getItem(토큰키); } catch (e) { return null; } }
+function 토큰쓰기(t) { try { t ? localStorage.setItem(토큰키, t) : localStorage.removeItem(토큰키); } catch (e) {} }
+
+function 보내기(어디, 몸통) {
+  return fetch(어디, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify(몸통) })
+    .then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) throw Object.assign(new Error(j['오류'] || ('HTTP ' + r.status)), { 코드: r.status });
+        return j;
+      });
+    });
+}
+function 부르기(동작, 몸통) {
+  var b = Object.assign({}, 몸통 || {}, { 토큰: 토큰읽기(), 동작: 동작 });
+  return 보내기(주소, b).catch(function (e) {
+    if (e.코드 === 401) { 토큰쓰기(null); 면('login'); }
+    throw e;
+  });
+}
+function 할수있다(동작) { return !!(나 && 나.동작.indexOf(동작) >= 0); }
+
+var 알림시계 = null;
+function 알림(말, 오류) {
+  var a = $('알림'); a.textContent = 말; a.className = 오류 ? '오류' : ''; a.style.display = 'block';
+  clearTimeout(알림시계); 알림시계 = setTimeout(function () { a.style.display = 'none'; }, 오류 ? 9000 : 3500);
+}
+function 실패(e) { 알림(e.message, true); }
+function 면(id) { ['login', 'pwchange', 'app'].forEach(function (x) { $(x).hidden = (x !== id); }); }
+
+/* ── 화면 안 대화상자 ───────────────────────────────────────────────────
+   묻기({ 제목, 말, 칸: [{ 키, 라벨, 값, 필수, 여러줄, 숫자 }], 확인, 위험 }) → 확인하면 { 키: 값 }, 취소하면 null */
+var 대화끝 = null, 대화칸들 = [];
+function 묻기(o) {
+  return new Promise(function (풀기) {
+    if (대화끝) 대화끝(null);
+    var 앞초점 = document.activeElement;
+    대화칸들 = o.칸 || [];
+    $('대화제목').textContent = o.제목 || '';
+    $('대화말').textContent = o.말 || '';
+    $('대화말').hidden = !o.말;
+    $('대화칸').innerHTML = 대화칸들.map(function (c, i) {
+      return '<label class="칸묶음"><span>' + 글(c.라벨) + (c.필수 ? '<em>필수</em>' : '') + '</span>' +
+        (c.여러줄
+          ? '<textarea data-칸="' + i + '">' + 글(c.값) + '</textarea>'
+          : '<input data-칸="' + i + '" value="' + 글(c.값) + '"' + (c.숫자 ? ' inputmode="decimal"' : '') + ' autocomplete="off">') + '</label>';
+    }).join('');
+    $('대화오류').textContent = '';
+    $('대화확인').textContent = o.확인 || '확인';
+    $('대화확인').className = o.위험 ? '위험' : '주';
+    $('대화').hidden = false;
+    대화끝 = function (v) {
+      대화끝 = null; $('대화').hidden = true;
+      if (앞초점 && 앞초점.focus) { try { 앞초점.focus(); } catch (e) {} }
+      풀기(v);
+    };
+    var 첫칸 = $('대화칸').querySelector('input,textarea');
+    (첫칸 || $('대화확인')).focus();
+  });
+}
+$('대화폼').addEventListener('submit', function (e) {
+  e.preventDefault();
+  if (!대화끝) return;
+  var v = {}, 빠짐 = null;
+  대화칸들.forEach(function (c, i) {
+    var 값 = $('대화칸').querySelector('[data-칸="' + i + '"]').value.trim();
+    if (c.필수 && !값 && !빠짐) 빠짐 = c.라벨;
+    v[c.키] = 값;
+  });
+  if (빠짐) { $('대화오류').textContent = 빠짐 + ' 칸을 채워야 합니다.'; return; }
+  대화끝(v);
+});
+$('대화취소').addEventListener('click', function () { if (대화끝) 대화끝(null); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && 대화끝) 대화끝(null); });
+
+/* ── 상태·판정 표시 ─────────────────────────────────────────────────── */
+var 상태색 = {
+  빨: ['반려', '결품 위험', '차이', '실패', '음수 보류'],
+  파: ['승인대기', '제출', '진행', '과잉', '초과', '데드스톡 확인', '발생', '확인'],
+  남: ['승인', '확정', '마감', '종결', '정상', '일치', '성공'],
+  옅: ['작성', '지시', '미확인', '판정 보류', '이력 없음', '미기재']
+};
+function 상태(v, 색) {
+  if (!색) for (var k in 상태색) if (상태색[k].indexOf(String(v)) >= 0) { 색 = k; break; }
+  return '<span class="상' + (색 ? ' ' + 색 : '') + '">' + 글(v) + '</span>';
+}
+function 범례() {
+  return '<div class="범례">' + 상태('바로 볼 것', '빨') + 상태('처리 중·주의', '파') + 상태('끝남·정상', '남') + 상태('아직·판단 전', '옅') + '</div>';
+}
+
+/* ── 표 ─────────────────────────────────────────────────────────────── */
+// 숫자처럼 생겼어도 이름표인 열(품번·번호·코드…)은 그대로 둔다
+var 이름표열 = /(품번|번호|코드|순번|규칙|대상키|^id$|^판$|^키$|^값$|레벨)$/;
+var 상태열 = /^(상태|판정|결과)$/;
+function 셈(v) {
+  var n = Number(v);
+  if (!isFinite(n)) return 글(v);
+  return n.toLocaleString('ko-KR', { maximumFractionDigits: 3 });
+}
+function 칸(키, v) {
+  if (v === null || v === undefined || v === '') return '<td></td>';
+  if (Array.isArray(v)) return '<td>' + v.map(function (x) { return 상태(x, '빨'); }).join('') + '</td>';
+  if (typeof v === 'boolean') return '<td>' + (v ? '예' : '') + '</td>';
+  if (상태열.test(키) && typeof v === 'string') return '<td>' + 상태(v) + '</td>';
+  if (!이름표열.test(키) && (typeof v === 'number' || /^-?[0-9]+([.][0-9]+)?$/.test(String(v)))) return '<td class="수">' + 셈(v) + '</td>';
+  var s = String(v);
+  if (/^[0-9]{4}-[0-9]{2}-[0-9]{2}T/.test(s)) s = s.slice(0, 16).replace('T', ' ');
+  return '<td' + (s.length > 40 ? ' class="긴"' : '') + '>' + 글(s) + '</td>';
+}
+// 옵션: 열(보일 키 목록), 단추(행 → HTML), 경고(행 → 참이면 붉은 줄)
+function 표(행, 옵션) {
+  옵션 = 옵션 || {};
+  if (!행 || !행.length) return '<div class="빈">자료가 없습니다.</div>';
+  var 열 = 옵션.열 || Object.keys(행[0]);
+  var h = '<div class="표틀"><table><thead><tr>' + 열.map(function (k) { return '<th>' + 글(k) + '</th>'; }).join('') +
+    (옵션.단추 ? '<th></th>' : '') + '</tr></thead><tbody>';
+  행.forEach(function (r) {
+    h += '<tr' + (옵션.경고 && 옵션.경고(r) ? ' class="경고"' : '') + '>' + 열.map(function (k) { return 칸(k, r[k]); }).join('') +
+      (옵션.단추 ? '<td class="단추칸">' + 옵션.단추(r) + '</td>' : '') + '</tr>';
+  });
+  return h + '</tbody></table></div><div class="도움">' + 행.length.toLocaleString('ko-KR') + '줄</div>';
+}
+function 카드(제목, 속, 곁) { return '<section class="카드"><h2>' + 글(제목) + (곁 ? ' <small>' + 곁 + '</small>' : '') + '</h2>' + 속 + '</section>'; }
+function 단추(말, 일, 자료, 종류) {
+  return '<button class="' + (종류 || '') + '" data-일="' + 글(일) + '" data-자료="' + 글(JSON.stringify(자료 || {})) + '">' + 글(말) + '</button>';
+}
+// 라벨이 위에 붙는 입력 칸. 속성은 글()을 거친 HTML 조각으로 받는다
+function 입력(라벨, 속, 넓게) { return '<label class="칸묶음' + (넓게 ? ' 넓게' : '') + '"><span>' + 글(라벨) + '</span>' + 속 + '</label>'; }
+// 엑셀에서 붙여넣은 줄(탭·쉼표 구분)을 객체로. 숫자 칸의 천 단위 쉼표는 탭 구분일 때만 허용한다
+function 줄읽기(글자, 열) {
+  return 글자.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) {
+    var 탭 = l.indexOf('\t') >= 0;
+    var c = (탭 ? l.split('\t') : l.split(',')).map(function (x) { return x.trim(); });
+    var o = {};
+    열.forEach(function (k, i) {
+      var v = c[i] === undefined ? '' : c[i];
+      if (/수량|단가/.test(k) && 탭) v = v.replace(/,/g, '');
+      o[k] = v === '' ? null : v;
+    });
+    return o;
+  });
+}
+function 이번달() { return 나.오늘.slice(0, 7); }
+function 다음달() {
+  var y = +나.오늘.slice(0, 4), m = +나.오늘.slice(5, 7) + 1;
+  if (m > 12) { y++; m = 1; }
+  return y + '-' + (m < 10 ? '0' : '') + m;
+}
+var 고른월 = {};
+function 월칸(이름, 기본) {
+  if (!고른월[이름]) 고른월[이름] = 기본;
+  return '<label>' + 글(이름) + '</label> <input type="month" data-월="' + 글(이름) + '" value="' + 글(고른월[이름]) + '">';
+}
+
+/* ── 현황: 수치 카드와 내가 할 일 ─────────────────────────────────────── */
+// 색: 빨 = 0보다 크면 문제, 파 = 0보다 크면 처리할 것
+function 지표(이름, 수, 탭, 곁, 색) {
+  수 = Number(수) || 0;
+  return '<button class="지표 ' + (수 ? 색 : '없음') + '" data-탭="' + 글(탭) + '">' +
+    '<span class="이름">' + 글(이름) + '</span><span class="값">' + 수.toLocaleString('ko-KR') + '</span>' +
+    '<span class="곁">' + 글(곁) + '</span></button>';
+}
+function 할일(말, 수, 탭) {
+  return '<li><button data-탭="' + 글(탭) + '"><span class="무엇">' + 말.replace('{수}', '<b>' + 글(Number(수).toLocaleString('ko-KR')) + '</b>') +
+    '</span><span class="어디">' + 글(탭) + ' 탭</span></button></li>';
+}
+
+/* ── 탭 ─────────────────────────────────────────────────────────────── */
+var 탭들 = {
+  현황: function () {
+    return 부르기('현황', { 월: 고른월['기준월'] || 이번달() }).then(function (d) {
+      var 미처리 = d.검증.reduce(function (a, r) { return a + Number(r.미처리); }, 0);
+      var 미확인 = d.검증.reduce(function (a, r) { return a + Number(r.미확인); }, 0);
+      var 판 = {}; d.재고판정.forEach(function (r) { 판[r.판정] = Number(r.건수); });
+      var 실패수집 = d.수집.filter(function (r) { return r.결과 !== '성공' || r.기준일 !== 나.오늘; }).length;
+      var 발주대기 = Number(d.승인대기.발주) || 0, 출고대기 = Number(d.승인대기.출고) || 0;
+      var 결품 = 판['결품 위험'] || 0, 과잉 = 판['과잉'] || 0, 초과 = 판['초과'] || 0;
+
+      var 일 = [];
+      if (할수있다('발주요청승인') && 발주대기) 일.push(할일('발주 요청 {수}건 승인·반려', 발주대기, '매입'));
+      if (할수있다('출고요청승인') && 출고대기) 일.push(할일('비매출 출고·조정 요청 {수}건 승인·반려', 출고대기, '재고'));
+      if (할수있다('검증사유등록') && 미처리) 일.push(할일('검증 차이 {수}건 확인하고 사유 달기', 미처리, '검증'));
+      if (할수있다('발주요청작성') && 결품) 일.push(할일('결품 위험 {수}품목 발주 검토', 결품, '매입'));
+      if (할수있다('검증실행') && 실패수집) 일.push(할일('오늘 ERP 수집이 안 된 화면 {수}개 확인', 실패수집, '기준'));
+      if (할수있다('생산실적입력')) 일.push('<li><button data-탭="생산"><span class="무엇">오늘 생산 실적·자재 투입 입력</span><span class="어디">생산 탭</span></button></li>');
+
+      var 달성 = d.계획달성.map(function (r) {
+        var 률 = Number(r.수량) > 0 ? Math.round(Number(r.실적) / Number(r.수량) * 1000) / 10 : null;
+        return { 품번: r.품번, 계획: r.수량, 'ERP 양품 실적': r.실적, '달성률(%)': 률 };
+      });
+
+      return '<div class="줄">' + 월칸('기준월', 이번달()) + '</div>' +
+        '<div class="지표판">' +
+          지표('승인 대기 · 발주 요청', 발주대기, '매입', '매입 탭에서 처리', '파') +
+          지표('승인 대기 · 출고 요청', 출고대기, '재고', '재고 탭에서 처리', '파') +
+          지표('검증 차이 미처리', 미처리, '검증', '검증 탭', '빨') +
+          지표('검증 미확인', 미확인, '검증', '검증 탭', '파') +
+          지표('결품 위험 품목', 결품, '재고', '재고 판정 ' + d.월.slice(0, 7), '빨') +
+          지표('과잉 품목', 과잉, '재고', 초과 ? '초과 ' + 초과 + '품목 별도' : '재고 판정', '파') +
+          지표('ERP 수집 안 된 화면', 실패수집, '기준', '오늘 기준 · 기준 탭', '빨') +
+        '</div>' +
+        '<div class="둘">' +
+          카드('내가 할 일', 일.length ? '<ul class="할일">' + 일.join('') + '</ul>' : '<div class="할일없음">지금 처리할 일이 없습니다.</div>', 글(나.이름)) +
+          카드('생산계획 달성', 표(달성), '확정 계획 대비 ERP 생산실적(양품)') +
+        '</div>' +
+        카드('검증 규칙별', 표(d.검증, { 경고: function (r) { return Number(r.미처리) > 0; } })) +
+        카드('재고 판정', 표(d.재고판정) + 범례(), 글(d.월.slice(0, 7))) +
+        카드('ERP 수집', 표(d.수집, { 경고: function (r) { return r.결과 !== '성공'; } }), '화면별 마지막 회차');
+    });
+  },
+
+  계획: function () {
+    var m = 고른월['계획월'] || 다음달();
+    return Promise.all([부르기('판매계획', { 월: m }), 부르기('생산계획산출', { 월: m }), 부르기('생산계획', { 월: m })]).then(function (r) {
+      var 계획 = r[2].행;
+      var 작성중 = 계획.some(function (x) { return x.상태 === '작성'; }), 제출됨 = 계획.some(function (x) { return x.상태 === '제출'; });
+      var h = '<div class="줄">' + 월칸('계획월', 다음달()) + '</div>';
+      h += 카드('판매계획', 표(r[0].행) + (할수있다('판매계획저장')
+        ? '<div class="도움">엑셀에서 「품번 · 판매수량 · 무상수량」 세 칸을 복사해 붙여넣습니다. 같은 품번은 덮어씁니다.</div>' +
+          '<textarea id="판매입력" placeholder="품번&#9;판매수량&#9;무상수량"></textarea><div class="단추줄">' + 단추('판매계획 저장', '판매계획저장', { 월: m }, '주') + '</div>' : ''),
+        '영업 작성');
+      h += 카드('생산계획 산출', 표(r[1].행, { 경고: function (x) { return x.보류사유; } }), '판매 + 무상 + 목표 기말재고 − 예상 기초재고');
+      h += 카드('생산계획', 표(계획, { 열: ['품번', '수량', '상태', '판', '작성자', '확정자', '확정시각'] }) +
+        (할수있다('생산계획저장')
+          ? '<div class="도움">「품번 · 수량」 두 칸을 붙여넣습니다. 저장하면 그 달의 확정 전 줄이 전부 이 내용으로 바뀝니다(확정본은 남습니다).</div>' +
+            '<textarea id="계획입력" placeholder="품번&#9;수량"></textarea><div class="단추줄">' +
+            단추('산출량 채우기', '산출채우기', {}) + 단추('생산계획 저장', '생산계획저장', { 월: m }, '주') +
+            (작성중 && 할수있다('생산계획제출') ? 단추('재경에 제출', '생산계획제출', { 월: m }) : '') + '</div>' : '') +
+        (할수있다('생산계획확정') && 제출됨 ? '<div class="단추줄">' + 단추('제출본 확정', '생산계획확정', { 월: m }, '주') + '</div>' : ''),
+        '생산 작성 · 재경 확정');
+      산출행 = r[1].행;
+      return h;
+    });
+  },
+
+  매입: function () {
+    var m = 고른월['기준월(계획)'] || 다음달();
+    return Promise.all([부르기('자재소요', { 월: m }), 부르기('발주요청목록', {})]).then(function (r) {
+      var 행별 = {};
+      r[1].행.forEach(function (l) { (행별[l.승인번호] = 행별[l.승인번호] || []).push(l); });
+      var h = '<div class="줄">' + 월칸('기준월(계획)', 다음달()) + '</div>';
+      h += 카드('발주 요청', 표(r[1].건.map(function (q) {
+        var 줄 = 행별[q.승인번호] || [];
+        return { 승인번호: q.승인번호, 상태: q.상태, 요청자: q.요청자, 요청일: q.요청일, 거래처코드: q.거래처코드, 기준월: (q.기준월 || '').slice(0, 7),
+          품목: 줄.map(function (l) { return l.품번 + ' × ' + 셈(l.수량); }).join(', '),
+          금액: 줄.reduce(function (a, l) { return a + Number(l.수량) * Number(l.단가); }, 0),
+          판정: [].concat.apply([], 줄.map(function (l) { return l.판정 || []; })),
+          사유: 줄.map(function (l) { return l.사유; }).filter(Boolean).join(' / '), 승인자: q.승인자, 승인일: q.승인일 };
+      }), { 단추: function (q) {
+        var b = '';
+        if (할수있다('발주요청승인요청') && (q.상태 === '작성' || q.상태 === '반려') && q.요청자 === 나.이름) b += 단추('승인 요청', '발주요청승인요청', { 승인번호: q.승인번호 });
+        if (할수있다('발주요청승인') && q.상태 === '승인대기' && q.요청자 !== 나.이름) b += 단추('승인', '발주요청승인', { 승인번호: q.승인번호, 승인: true }, '주') + 단추('반려', '발주요청승인', { 승인번호: q.승인번호, 승인: false }, '경');
+        return b;
+      } }), '금액은 공급가액(수량 × 단가)');
+      if (할수있다('발주요청작성')) {
+        h += 카드('발주 요청 작성',
+          '<div class="입력판">' + 입력('거래처코드', '<input id="요청거래처">') + 입력('비고', '<input id="요청비고">', true) + '</div>' +
+          '<div class="도움">「품번 · 수량 · 단가 · 납기(YYYY-MM-DD) · 사유」를 붙여넣습니다. 소요 초과·재고 과잉·단가 편차 판정이 붙는 줄은 사유가 있어야 저장됩니다. 승인번호는 ERP 발주 등록 때 관리번호 칸에 적습니다.</div>' +
+          '<textarea id="요청입력" placeholder="품번&#9;수량&#9;단가&#9;납기&#9;사유"></textarea>' +
+          '<div class="단추줄">' + 단추('발주 요청 저장', '발주요청작성', { 기준월: m }, '주') + '</div>');
+      }
+      h += 카드('자재 소요', 표(r[0].행, { 경고: function (x) { return x.보류사유; } }), '확정 생산계획 기준. 제안량은 구매품만 나옵니다');
+      return h;
+    });
+  },
+
+  생산: function () {
+    return 부르기('작업지시목록', {}).then(function (d) {
+      var h = '';
+      h += 카드('작업지시', 표(d.행, { 단추: function (w) {
+        var b = 단추('실적 입력·보기', '실적보기', { 지시번호: w.지시번호 }, w.상태 === '마감' ? '' : '주');
+        if (할수있다('작업지시상태') && w.상태 === '지시') b += 단추('진행', '작업지시상태', { 지시번호: w.지시번호, 상태: '진행' });
+        if (할수있다('작업지시상태') && w.상태 !== '마감') b += 단추('마감', '작업지시상태', { 지시번호: w.지시번호, 상태: '마감' });
+        return b;
+      } }), '지시를 골라 실적과 자재 투입을 넣습니다');
+      h += '<div id="실적칸"></div>';
+      if (할수있다('작업지시발급')) {
+        h += 카드('작업지시 발급',
+          '<div class="입력판">' + 입력('품번', '<input id="지시품번" autocomplete="off">') + 입력('수량', '<input id="지시수량" inputmode="numeric">') +
+          입력('시작', '<input id="지시시작" type="date" value="' + 글(나.오늘) + '">') + 입력('종료', '<input id="지시종료" type="date" value="' + 글(나.오늘) + '">') + '</div>' +
+          '<div class="단추줄">' + 단추('발급', '작업지시발급', {}, '주') + '</div>' +
+          '<div class="도움">지시번호(WO-…)는 ERP 생산실적 등록 때 비고 칸에 적습니다.</div>');
+      }
+      return h;
+    });
+  },
+
+  재고: function () {
+    var m = 고른월['기준월'] || 이번달();
+    return Promise.all([부르기('재고판정', { 월: m }), 부르기('출고요청목록', {}), 부르기('실사목록', {}), 부르기('BOM대사', { 월: m })]).then(function (r) {
+      var h = '<div class="줄">' + 월칸('기준월', 이번달()) + '</div>';
+      h += 카드('재고 판정', 표(r[0].행, { 경고: function (x) { return x.판정 === '결품 위험' || x.판정 === '음수 보류'; } }) + 범례());
+      h += 카드('출고·조정 요청', 표(r[1].행, { 단추: function (q) {
+        var b = '';
+        if (할수있다('출고요청승인요청') && (q.상태 === '작성' || q.상태 === '반려') && q.요청자 === 나.이름) b += 단추('승인 요청', '출고요청승인요청', { 승인번호: q.승인번호 });
+        if (할수있다('출고요청승인') && q.상태 === '승인대기' && q.요청자 !== 나.이름) b += 단추('승인', '출고요청승인', { 승인번호: q.승인번호, 승인: true }, '주') + 단추('반려', '출고요청승인', { 승인번호: q.승인번호, 승인: false }, '경');
+        return b;
+      } }));
+      if (할수있다('출고요청작성')) {
+        h += 카드('비매출 출고·조정 요청',
+          '<div class="입력판">' +
+          입력('유형', '<select id="출고유형">' + ['견본', '데모', 'CS무상', '임상', '연구', '폐기', '실사차이'].map(function (x) { return '<option>' + x + '</option>'; }).join('') + '</select>') +
+          입력('품번', '<input id="출고품번" autocomplete="off">') + 입력('수량', '<input id="출고수량" inputmode="numeric">') +
+          입력('사유', '<input id="출고사유">', true) + '</div>' +
+          '<div class="단추줄">' + 단추('요청 저장', '출고요청작성', {}, '주') + '</div>' +
+          '<div class="도움">승인번호(SO-…)는 ERP 재고조정 등록 때 비고 칸에 적습니다.</div>');
+      }
+      h += 카드('실사', (할수있다('실사입력')
+        ? '<div class="입력판">' + 입력('실사일', '<input id="실사일" type="date" value="' + 글(나.오늘) + '">') + 입력('품번', '<input id="실사품번" autocomplete="off">') +
+          입력('실사수량', '<input id="실사수량" inputmode="numeric">') + 입력('사유', '<input id="실사사유">', true) + '</div>' +
+          '<div class="단추줄">' + 단추('실사 저장', '실사입력', {}, '주') + '</div>' +
+          '<div class="도움">장부수량은 저장 시점의 ERP 재고가 자동으로 붙습니다.</div>' : '') +
+        표(r[2].행.map(function (x) { return Object.assign({}, x, { 차이: Number(x.실사수량) - Number(x.장부수량) }); }), { 경고: function (x) { return x.차이 !== 0; } }));
+      h += 카드('BOM 대사', 표(r[3].행), '생산실적 × BOM 이론 소요와 ERP 생산 출고 비교');
+      return h;
+    });
+  },
+
+  검증: function () {
+    var 규칙 = 고른규칙 || '';
+    return 부르기('검증목록', 규칙 ? { 규칙: 규칙 } : {}).then(function (d) {
+      var 규칙들 = ['', 'V01', 'V02', 'V04', 'V05', 'V06', 'V07', 'V08', 'V09', 'V11', 'V12', 'V13'];
+      var h = '<div class="줄"><label>규칙</label><select id="규칙고르기">' + 규칙들.map(function (x) {
+        return '<option value="' + x + '"' + (x === 규칙 ? ' selected' : '') + '>' + (x || '전체') + '</option>'; }).join('') + '</select>' +
+        (할수있다('검증실행') ? 단추('지금 검증 실행', '검증실행', {}) : '') + '</div>';
+      h += 카드('차이·미확인 건', 표(d.행, {
+        열: ['규칙', '대상키', '판정', '차이내용', '최초발생일', '갱신일', '담당', '사유', '상태'],
+        경고: function (x) { return x.판정 === '차이' && x.상태 === '발생'; },
+        단추: function (x) {
+          var b = '';
+          if (할수있다('검증사유등록')) b += 단추('사유', '검증사유등록', { id: x.id });
+          if (할수있다('검증종결') && x.판정 === '차이' && x.상태 === '확인' && x.담당 !== 나.이름) b += 단추('종결', '검증종결', { id: x.id });
+          return b;
+        } }) + 범례(), '최초 발생일은 다시 수집해도 바뀌지 않습니다. 종결은 사유가 등록된 건만, 사유를 단 사람이 아닌 재경이 합니다');
+      return h;
+    });
+  },
+
+  기준: function () {
+    return Promise.all([부르기('기준정보', {}), 부르기('수집상태', {})]).then(function (r) {
+      var d = r[0], 고칠수 = 할수있다('설정저장');
+      var h = 카드('설정', 표(d.설정, { 단추: 고칠수 ? function (s) { return 단추('값 고치기', '설정저장', { 키: s.키, 값: s.값 }); } : null }) +
+        (고칠수 && !d.설정.some(function (s) { return s.키 === '사전승인시행일'; })
+          ? '<div class="입력판" style="margin-top:12px">' + 입력('사전승인시행일', '<input id="시행일" type="date">') + '</div>' +
+            '<div class="단추줄">' + 단추('시행일 등록', '시행일등록', {}) +
+            '</div><div class="도움">등록 전에는 승인번호 없는 전표 검증(V01·V04~V06·V11 등)이 돌지 않습니다.</div>' : ''));
+      h += 카드('품목 기준', 표(d.품목, { 단추: 할수있다('품목기준저장') ? function (p) { return 단추('고치기', '품목고치기', p); } : null }) + '<div id="품목칸"></div>');
+      h += 카드('BOM', 표(d.bom));
+      h += 카드('ERP 수집 기록', 표(r[1].회차, { 경고: function (x) { return x.결과 !== '성공'; } }), '최근 200회차');
+      return h;
+    });
+  }
+};
+var 산출행 = [];
+var 고른규칙 = '';
+
+function 그리기() {
+  $('탭').innerHTML = Object.keys(탭들).map(function (t) { return '<button data-탭="' + t + '" class="' + (t === 지금탭 ? 'on' : '') + '"' + (t === 지금탭 ? ' aria-current="page"' : '') + '>' + t + '</button>'; }).join('');
+  var 켠탭 = $('탭').querySelector('.on'); if (켠탭 && 켠탭.scrollIntoView) 켠탭.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  $('본문').innerHTML = '<div class="빈">불러오는 중…</div>';
+  var 이탭 = 지금탭;
+  탭들[지금탭]().then(function (h) { if (이탭 === 지금탭) $('본문').innerHTML = h; })
+    .catch(function (e) { if (이탭 === 지금탭) $('본문').innerHTML = '<div class="빈">' + 글(e.message) + '</div>'; });
+}
+function 값(id) { var e = $(id); return e ? e.value.trim() : ''; }
+function 끝(말) { return function () { 알림(말); 그리기(); }; }
+
+/* ── 동작 ───────────────────────────────────────────────────────────── */
+var 일들 = {
+  판매계획저장: function (d) {
+    var 행 = 줄읽기(값('판매입력'), ['품번', '판매수량', '무상수량']);
+    if (!행.length) return 알림('붙여넣은 줄이 없습니다.', true);
+    return 부르기('판매계획저장', { 월: d.월, 행: 행 }).then(function (r) { 알림(r.저장 + '줄 저장했습니다.'); 그리기(); });
+  },
+  산출채우기: function () {
+    var 줄 = 산출행.filter(function (x) { return x.산출량 !== null && x.산출량 !== undefined; }).map(function (x) { return x.품번 + '\t' + Number(x.산출량); });
+    $('계획입력').value = 줄.join('\n');
+    var 보류 = 산출행.length - 줄.length;
+    알림(줄.length + '줄 채웠습니다.' + (보류 ? ' 보류 ' + 보류 + '건은 빠졌습니다.' : ''));
+  },
+  생산계획저장: function (d) {
+    var 행 = 줄읽기(값('계획입력'), ['품번', '수량']);
+    if (!행.length) return 알림('붙여넣은 줄이 없습니다.', true);
+    return 묻기({ 제목: '생산계획 저장', 말: d.월 + ' 확정 전 계획을 이 ' + 행.length + '줄로 바꿉니다.', 확인: '저장' }).then(function (v) {
+      if (!v) return;
+      return 부르기('생산계획저장', { 월: d.월, 행: 행 }).then(끝('저장했습니다.'));
+    });
+  },
+  생산계획제출: function (d) { return 부르기('생산계획제출', d).then(끝('재경에 제출했습니다.')); },
+  생산계획확정: function (d) {
+    return 묻기({ 제목: '제출본 확정', 말: d.월 + ' 제출본을 확정합니다. 확정본은 고칠 수 없고 새 판으로만 바꿉니다.', 확인: '확정' }).then(function (v) {
+      if (!v) return;
+      return 부르기('생산계획확정', d).then(끝('확정했습니다.'));
+    });
+  },
+  발주요청작성: function (d) {
+    var 행 = 줄읽기(값('요청입력'), ['품번', '수량', '단가', '납기', '사유']);
+    if (!행.length) return 알림('붙여넣은 줄이 없습니다.', true);
+    return 부르기('발주요청작성', { 기준월: d.기준월, 거래처코드: 값('요청거래처'), 비고: 값('요청비고'), 행: 행 })
+      .then(function (r) { 알림('승인번호 ' + r.승인번호 + ' 발급. 승인 요청을 눌러야 승인자에게 넘어갑니다.'); 그리기(); });
+  },
+  발주요청승인요청: function (d) { return 부르기('발주요청승인요청', d).then(끝('승인을 요청했습니다.')); },
+  발주요청승인: function (d) { return 승인묻기('발주요청승인', d); },
+  출고요청작성: function () {
+    return 부르기('출고요청작성', { 유형: 값('출고유형'), 품번: 값('출고품번'), 수량: 값('출고수량'), 사유: 값('출고사유') })
+      .then(function (r) { 알림('승인번호 ' + r.승인번호 + ' 발급. 승인 요청을 눌러야 승인자에게 넘어갑니다.'); 그리기(); });
+  },
+  출고요청승인요청: function (d) { return 부르기('출고요청승인요청', d).then(끝('승인을 요청했습니다.')); },
+  출고요청승인: function (d) { return 승인묻기('출고요청승인', d); },
+  작업지시발급: function () {
+    return 부르기('작업지시발급', { 품번: 값('지시품번'), 수량: 값('지시수량'), 시작일: 값('지시시작'), 종료일: 값('지시종료') })
+      .then(function (r) { 알림('지시번호 ' + r.지시번호 + ' 발급'); 그리기(); });
+  },
+  작업지시상태: function (d) {
+    var 바꾸기 = function () { return 부르기('작업지시상태', d).then(끝('바꿨습니다.')); };
+    if (d.상태 !== '마감') return 바꾸기();
+    return 묻기({ 제목: d.지시번호 + ' 마감', 말: '마감한 지시는 다시 열 수 없습니다.', 확인: '마감', 위험: true }).then(function (v) { if (v) return 바꾸기(); });
+  },
+  실적보기: function (d) {
+    return 부르기('생산실적목록', d).then(function (r) {
+      var h = '';
+      if (할수있다('생산실적입력')) {
+        h += '<div class="소제목">생산 실적 입력</div><div class="입력판 큰">' +
+          입력('일자', '<input id="실적일" type="date" value="' + 글(나.오늘) + '">') +
+          입력('양품', '<input id="실적양품" inputmode="numeric" autocomplete="off">') +
+          입력('불량', '<input id="실적불량" inputmode="numeric" autocomplete="off">') +
+          입력('불량유형', '<input id="실적유형" autocomplete="off">') +
+          입력('설비', '<input id="실적설비" autocomplete="off">') +
+          입력('가동시간', '<input id="실적시간" inputmode="decimal" autocomplete="off">') +
+          입력('인원', '<input id="실적인원" inputmode="numeric" autocomplete="off">') +
+          '</div><div class="단추줄">' + 단추('실적 저장', '생산실적입력', d, '주') + '</div>' +
+          '<div class="도움">불량이 없으면 0을 적습니다. 비워 두면 「미기재」로 남아 검증에서 걸립니다.</div>';
+      }
+      h += '<div class="소제목">입력된 실적</div>' +
+        표(r.실적, { 단추: 할수있다('불량판정') ? function (x) { return 단추('불량 판정', '불량판정', { id: x.id, 지시번호: d.지시번호 }); } : null });
+      if (할수있다('자재투입입력')) {
+        h += '<div class="소제목">자재 투입 입력</div><div class="입력판 큰">' +
+          입력('투입일', '<input id="투입일" type="date" value="' + 글(나.오늘) + '">') +
+          입력('자품번', '<input id="투입품번" autocomplete="off">') +
+          입력('수량', '<input id="투입수량" inputmode="decimal" autocomplete="off">') +
+          '</div><div class="단추줄">' + 단추('투입 저장', '자재투입입력', d, '주') + '</div>';
+      }
+      h += '<div class="소제목">입력된 자재 투입</div>' + 표(r.투입);
+      $('실적칸').innerHTML = 카드(d.지시번호 + ' 실적·자재 투입', h);
+      $('실적칸').scrollIntoView({ behavior: 'smooth' });
+    });
+  },
+  생산실적입력: function (d) {
+    return 부르기('생산실적입력', { 지시번호: d.지시번호, 일자: 값('실적일'), 양품: 값('실적양품'), 불량: 값('실적불량'), 불량유형: 값('실적유형'),
+      설비: 값('실적설비'), 가동시간: 값('실적시간'), 인원: 값('실적인원') }).then(function () { 알림('저장했습니다.'); return 일들.실적보기(d); });
+  },
+  자재투입입력: function (d) {
+    return 부르기('자재투입입력', { 지시번호: d.지시번호, 일자: 값('투입일'), 자품번: 값('투입품번'), 수량: 값('투입수량') })
+      .then(function () { 알림('저장했습니다.'); return 일들.실적보기(d); });
+  },
+  불량판정: function (d) {
+    return 묻기({ 제목: '불량 판정', 칸: [{ 키: '불량', 라벨: '불량 수량', 필수: true, 숫자: true }, { 키: '유형', 라벨: '불량 유형' }], 확인: '저장' }).then(function (v) {
+      if (!v) return;
+      return 부르기('불량판정', { id: d.id, 불량: v.불량, 불량유형: v.유형 }).then(function () { 알림('저장했습니다.'); return 일들.실적보기({ 지시번호: d.지시번호 }); });
+    });
+  },
+  실사입력: function () {
+    return 부르기('실사입력', { 실사일: 값('실사일'), 품번: 값('실사품번'), 실사수량: 값('실사수량'), 사유: 값('실사사유') })
+      .then(function (r) { 알림('저장했습니다. 장부수량 ' + 셈(r.장부수량)); 그리기(); });
+  },
+  검증사유등록: function (d) {
+    return 묻기({ 제목: '검증 사유 등록', 칸: [{ 키: '사유', 라벨: '사유(확인한 내용)', 필수: true, 여러줄: true }], 확인: '등록' }).then(function (v) {
+      if (!v) return;
+      return 부르기('검증사유등록', { id: d.id, 사유: v.사유 }).then(끝('사유를 등록했습니다.'));
+    });
+  },
+  검증종결: function (d) {
+    return 묻기({ 제목: '검증 종결', 말: '이 건을 종결합니다.', 확인: '종결' }).then(function (v) {
+      if (!v) return;
+      return 부르기('검증종결', d).then(끝('종결했습니다.'));
+    });
+  },
+  검증실행: function () {
+    return 부르기('검증실행', {}).then(function (r) {
+      알림('검증 실행 완료\n' + r.요약.map(function (x) { return x.규칙 + '  일치 ' + x.일치 + ' · 차이 ' + x.차이 + ' · 미확인 ' + x.미확인; }).join('\n'));
+      그리기();
+    });
+  },
+  설정저장: function (d) {
+    return 묻기({ 제목: '설정 고치기', 칸: [{ 키: '값', 라벨: d.키, 값: d.값 }], 확인: '저장' }).then(function (v) {
+      if (!v) return;
+      return 부르기('설정저장', { 키: d.키, 값: v.값 }).then(끝('저장했습니다.'));
+    });
+  },
+  시행일등록: function () {
+    var v = 값('시행일'); if (!v) return 알림('날짜를 고르십시오.', true);
+    return 묻기({ 제목: '사전승인시행일 등록', 말: v + ' 등록. 이날 이후 전표부터 승인번호 검증이 시작됩니다.', 확인: '등록' }).then(function (ok) {
+      if (!ok) return;
+      return 부르기('설정저장', { 키: '사전승인시행일', 값: v }).then(끝('등록했습니다.'));
+    });
+  },
+  품목고치기: function (p) {
+    var 칸들 = ['리드타임일', '최소발주량', '발주배수', '안전재고', '적정재고월수', '주거래처코드', '임시수율'];
+    $('품목칸').innerHTML = '<div class="소제목" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--선옅)">' + 글(p.품번) + ' ' + 글(p.품명) + '</div><div class="입력판">' +
+      칸들.map(function (k) { return 입력(k, '<input id="품_' + k + '" value="' + 글(p[k]) + '">'); }).join('') +
+      '</div><div class="단추줄">' + 단추('저장', '품목기준저장', { 품번: p.품번 }, '주') + '</div><div class="도움">비운 칸은 「미등록」으로 저장됩니다(0과 다릅니다). 임시수율은 0보다 크고 1 이하.</div>';
+    $('품목칸').scrollIntoView({ behavior: 'smooth' });
+  },
+  품목기준저장: function (d) {
+    var b = { 품번: d.품번 };
+    ['리드타임일', '최소발주량', '발주배수', '안전재고', '적정재고월수', '주거래처코드', '임시수율'].forEach(function (k) { b[k] = 값('품_' + k); });
+    return 부르기('품목기준저장', b).then(끝('저장했습니다.'));
+  }
+};
+// 반려는 의견이 있어야 한다(서버도 막는다)
+function 승인묻기(동작, d) {
+  var 물음 = d.승인
+    ? { 제목: d.승인번호 + ' 승인', 말: '이 요청을 승인합니다.', 확인: '승인' }
+    : { 제목: d.승인번호 + ' 반려', 말: '반려 의견은 요청자에게 남습니다.', 칸: [{ 키: '의견', 라벨: '반려 의견', 필수: true, 여러줄: true }], 확인: '반려', 위험: true };
+  return 묻기(물음).then(function (v) {
+    if (!v) return;
+    var 의견 = d.승인 ? null : v.의견;
+    return 부르기(동작, { 승인번호: d.승인번호, 승인: d.승인, 의견: 의견 }).then(끝(d.승인 ? '승인했습니다.' : '반려했습니다.'));
+  });
+}
+
+/* ── 이벤트 ─────────────────────────────────────────────────────────── */
+document.addEventListener('click', function (e) {
+  var t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.탭) { 지금탭 = t.dataset.탭; 그리기(); window.scrollTo(0, 0); return; }
+  if (!t.dataset.일) return;
+  var 일 = 일들[t.dataset.일]; if (!일) return;
+  var 결과;
+  try { 결과 = 일(JSON.parse(t.dataset.자료 || '{}')); } catch (err) { return 실패(err); }
+  if (결과 && 결과.then) { t.disabled = true; 결과.catch(실패).then(function () { t.disabled = false; }); }
+});
+document.addEventListener('change', function (e) {
+  if (e.target.dataset && e.target.dataset.월 && e.target.value) { 고른월[e.target.dataset.월] = e.target.value; 그리기(); }
+  if (e.target.id === '규칙고르기') { 고른규칙 = e.target.value; 그리기(); }
+});
+$('loginForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var btn = $('loginBtn'), msg = $('loginMsg');
+  btn.disabled = true; msg.className = 'msg'; msg.textContent = '확인 중…';
+  보내기(주소, { 동작: '로그인', 이름: $('nm').value.trim(), 비밀번호: $('pw').value })
+    .then(function (d) { 토큰쓰기(d['토큰']); $('pw').value = ''; msg.textContent = ''; return 시작(); })
+    .catch(function (err) { msg.className = 'msg err'; msg.textContent = err.message; })
+    .then(function () { btn.disabled = false; });
+});
+$('나가기').addEventListener('click', function () { 토큰쓰기(null); 나 = null; 면('login'); });
+
+/* 비밀번호 변경 — 임시 비밀번호로 들어오면 이것부터 한다(서버도 다른 동작을 막는다) */
+function 비번면() {
+  var 강제 = !!(나 && 나.변경필요);
+  $('pwHelp').textContent = 강제 ? '임시 비밀번호로 들어왔습니다. 새 비밀번호를 정해야 화면이 열립니다.' : '바꾸면 다른 기기에서는 다시 들어와야 합니다.';
+  $('pwCancel').hidden = 강제;
+  ['pwNow', 'pwNew', 'pwNew2'].forEach(function (k) { $(k).value = ''; });
+  $('pwMsg').textContent = '';
+  면('pwchange');
+}
+$('비번').addEventListener('click', 비번면);
+$('pwCancel').addEventListener('click', function () { 면('app'); });
+$('pwForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var btn = $('pwBtn'), msg = $('pwMsg');
+  msg.className = 'msg err';
+  if ($('pwNew').value !== $('pwNew2').value) { msg.textContent = '새 비밀번호 두 칸이 서로 다릅니다.'; return; }
+  btn.disabled = true; msg.className = 'msg'; msg.textContent = '바꾸는 중…';
+  /* 부르기를 쓰지 않는다: 지금 비밀번호가 틀려 401이 와도 로그인 면으로 쫓아내지 않는다 */
+  보내기(주소, { 동작: '비밀번호변경', 토큰: 토큰읽기(), 현재비밀번호: $('pwNow').value, 새비밀번호: $('pwNew').value })
+    .then(function (d) { 토큰쓰기(d['토큰']); 알림('비밀번호를 바꿨습니다.'); return 시작(); })
+    .catch(function (err) { msg.className = 'msg err'; msg.textContent = err.message; })
+    .then(function () { btn.disabled = false; });
+});
+
+function 시작() {
+  if (!토큰읽기()) { 면('login'); return Promise.resolve(); }
+  return 부르기('나', {}).then(function (d) {
+    나 = d;
+    $('누구').textContent = d.이름 + ' · ' + d.역할.join('·');
+    if (d.변경필요) { 비번면(); return; }
+    면('app'); 그리기();
+  }).catch(function (e) {
+    면('login');
+    $('loginMsg').className = 'msg err';
+    $('loginMsg').textContent = e.코드 === 401 ? '' : e.message;   // 403: 역할이 없는 계정
+  });
+}
+시작();
+</script>
+</body>
+</html>
