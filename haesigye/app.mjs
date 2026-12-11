@@ -125,8 +125,8 @@ async function refresh(){
  }
  $('me-name').textContent=me.name;$('me-dept').textContent=me.dept;$('me-date').textContent=fmtDay(me.today);
  $('go-admin').hidden=!me.admin;
- show('home');mtab(currentM);
- await loadPane(currentM);
+ show('home');if(currentM==='org'&&innerWidth>=1040)currentM='cal';mtab(currentM);
+ await Promise.all([loadPane(currentM),currentM==='org'?null:loadOrg().catch(e=>notice(say(e),true))]);
  if(autoClockIn())clock('출근'); // 접속하면 바로 위치를 확인해 출근을 등록한다
  else renderClock();
 }
@@ -148,13 +148,15 @@ const fmtHM=min=>min==null?'—':`${Math.floor(min/60)}시간${min%60?` ${min%60
 const STATE={'대기':'승인 대기','승인':'승인','반려':'반려','취소':'취소'};
 const badge=(state,text)=>el('span',{className:'badge s-'+state,textContent:text||STATE[state]||state});
 const tripLine=t=>`${t.start}~${t.end} · ${t.place}`+(t.purpose?` · ${t.purpose}`:'')+(t.directIn?' · 직출':'')+(t.directOut?' · 직퇴':'');
+const LEAVE_KINDS=['연차','오전반차','오후반차','병가','경조사','공가','기타'];
+const leaveLine=v=>v.kind+(v.from!==v.to?` · ${fmtDay(v.from)}~${fmtDay(v.to)}`:'');
 const fixLine=f=>[f.in?`출근 ${hm(f.in)}`:null,f.out?`퇴근 ${outLabel(f.day,f.out)}`:null].filter(Boolean).join(' · ');
 async function act(btn,fn){btn.disabled=true;notice('');try{await fn();}catch(e){notice(say(e),true);}finally{btn.disabled=false;}}
 const button=(label,fn,cls='secondary')=>{const b=el('button',{type:'button',className:cls,textContent:label});b.onclick=()=>act(b,fn);return b;};
 
 // ── 직원 메뉴 ──
 let currentM='cal'; // 첫 화면은 달력
-async function loadPane(t){if(t==='today')await loadWeek();if(t==='cal')await loadMyCal();if(t==='trip'){if(!$('trip-day').value)$('trip-day').value=me.today;await loadTrips();}}
+async function loadPane(t){if(t==='org')await loadOrg();if(t==='today')await loadWeek();if(t==='cal')await loadMyCal();if(t==='trip'){if(!$('trip-day').value)$('trip-day').value=me.today;await loadTrips();}}
 // 공휴일: 한국천문연구원 천문우주지식정보 월력 자료(2026: V1.0a 2024-07-25 생성, 2027: V1.0a 2026-06-30 생성)의 「국경일과 공휴일」 표.
 // 2026-05-01 근로자의 날은 관공서 공휴일은 아니지만 근로자 유급휴일(근로자의날 제정에 관한 법률)이라 함께 표시한다.
 // 2028년부터는 그 해 월력요항이 나오면 더한다. 임시공휴일이 지정되면 여기에 넣는다.
@@ -167,7 +169,7 @@ const HOLIDAYS={
  '2027-05-01':'노동절','2027-05-03':'대체공휴일','2027-05-05':'어린이날','2027-05-13':'부처님오신날','2027-06-06':'현충일',
  '2027-07-17':'제헌절','2027-07-19':'대체공휴일','2027-08-15':'광복절','2027-08-16':'대체공휴일','2027-09-14':'추석 연휴','2027-09-15':'추석','2027-09-16':'추석 연휴',
  '2027-10-03':'개천절','2027-10-04':'대체공휴일','2027-10-09':'한글날','2027-10-11':'대체공휴일','2027-12-25':'성탄절','2027-12-27':'대체공휴일'};
-function mtab(name){currentM=name;for(const b of document.querySelectorAll('[data-mtab]'))b.setAttribute('aria-selected',String(b.dataset.mtab===name));for(const p of document.querySelectorAll('[data-mpane]'))p.hidden=p.dataset.mpane!==name;}
+function mtab(name){currentM=name;$('home').dataset.m=name;for(const b of document.querySelectorAll('[data-mtab]'))b.setAttribute('aria-selected',String(b.dataset.mtab===name));for(const p of document.querySelectorAll('[data-mpane]'))p.hidden=p.dataset.mpane!==name;}
 async function loadWeek(){
  const today=me.today,dow=(new Date(today+'T00:00:00Z').getUTCDay()+6)%7; // 월=0
  const [records,month]=await Promise.all([rpc('hs_my_records',{p_days:dow+1}),rpc('hs_my_month',{p_month:today})]);
@@ -189,33 +191,35 @@ function calendar(box,data,{mode,reload,member}){
  const [y,m]=data.month.split('-').map(Number);
  const first=new Date(Date.UTC(y,m-1,1)).getUTCDay(),last=new Date(Date.UTC(y,m,0)).getUTCDate();
  const days=new Map(data.days.map(d=>[d.day,d]));
- const live=t=>t.state==='대기'||t.state==='승인';
  const tripsOn=d=>data.trips.filter(t=>t.day===d);
  const fixesOn=d=>data.fixes.filter(f=>f.day===d);
+ const leavesOn=d=>(data.leaves||[]).filter(v=>v.from<=d&&d<=v.to&&live(v));
  let total=0,worked_=0;for(const d of data.days){if(d.in)worked_++;const w=worked(d.day,d.in,d.out);if(w)total+=w;}
  const head=el('div',{className:'cal-head'},
   button('‹',()=>reload(addMonth(data.month,-1)),'nav'),
   el('b',{textContent:`${y}년 ${m}월`+(data.name?` · ${data.name}`:'')}),
   button('›',()=>reload(addMonth(data.month,1)),'nav'));
- const sum=el('p',{className:'cal-sum',textContent:`출근 ${worked_}일 · 근무 ${fmtHM(total)} · 외근 ${data.trips.filter(t=>t.state==='승인').length}건`+(data.fixes.some(f=>f.state==='대기')?` · 고치기 대기 ${data.fixes.filter(f=>f.state==='대기').length}건`:'')});
+ const sum=el('p',{className:'cal-sum',textContent:`출근 ${worked_}일 · 근무 ${fmtHM(total)} · 외근 ${data.trips.filter(t=>t.state==='승인').length}건`+((data.leaves||[]).some(v=>v.state==='승인')?` · 휴가 ${(data.leaves||[]).filter(v=>v.state==='승인').length}건`:'')+(data.fixes.some(f=>f.state==='대기')?` · 고치기 대기 ${data.fixes.filter(f=>f.state==='대기').length}건`:'')});
  const grid=el('div',{className:'cal',role:'grid'});
  for(const w of '일월화수목금토')grid.append(el('div',{className:'cal-wd',textContent:w}));
  for(let i=0;i<first;i++)grid.append(el('div',{className:'cal-blank'}));
- const detail=el('div',{className:'cal-detail'},el('p',{className:'muted small',textContent:'날짜를 누르면 그날 출퇴근·외근을 보고 고칠 수 있어요.'}));
+ const detail=el('div',{className:'cal-detail'},el('p',{className:'muted small',textContent:mode==='peer'?'날짜를 누르면 그날 출퇴근·외근·휴가를 볼 수 있어요.':'날짜를 누르면 그날 출퇴근·외근·휴가를 보고 고칠 수 있어요.'}));
  let picked=null;
  const pick=(d,cell)=>{picked?.classList.remove('picked');picked=cell;cell.classList.add('picked');dayDetail(detail,data,d,{mode,reload,member});};
  let initial=null;
+ function live(t){return t.state==='대기'||t.state==='승인';}
  for(let n=1;n<=last;n++){
   const d=`${data.month.slice(0,7)}-${String(n).padStart(2,'0')}`,r=days.get(d),wd=(first+n-1)%7;
-  const trips=tripsOn(d).filter(live),pend=fixesOn(d).some(f=>f.state==='대기');
+  const trips=tripsOn(d).filter(live),pend=fixesOn(d).some(f=>f.state==='대기'),leaves=leavesOn(d);
   const missing=r?.in&&!r.out&&d<data.today,hol=HOLIDAYS[d];
   const cell=el('button',{type:'button',className:'cal-day'+(wd===0||hol?' sun':wd===6?' sat':'')+(d===data.today?' today':'')+(d>data.today?' future':'')},
    el('span',{className:'top'},el('span',{className:'n',textContent:n}),hol?el('span',{className:'hol',textContent:hol}):null),
    r?.in?el('span',{className:'t'},el('em',{textContent:'출근 '}),hm(r.in)):null,
    r?.out?el('span',{className:'t'},el('em',{textContent:'퇴근 '}),outLabel(d,r.out).replace('다음날 ','+')):missing?el('span',{className:'t warn',textContent:'퇴근?'}):null,
-   trips.length?el('span',{className:'trip-text',textContent:trips.map(t=>t.place).join(', ')}):null,
-   el('span',{className:'marks'},trips.length?el('i',{className:'m-trip',title:'외근',textContent:'외'}):null,pend?el('i',{className:'m-fix',title:'고치기 대기',textContent:'정'}):null,r?.fixed?el('i',{className:'m-fixed',title:'고친 기록',textContent:'✎'}):null));
-  cell.setAttribute('aria-label',fmtDay(d)+(hol?` ${hol}`:'')+(r?.in?` 출근 ${hm(r.in)}`:'')+(r?.out?` 퇴근 ${outLabel(d,r.out)}`:'')+(trips.length?` 외근 ${trips.length}건`:''));
+   ...leaves.slice(0,1).map(v=>el('span',{className:'leave-text'+(v.state==='대기'?' pending':''),textContent:v.kind+(v.state==='대기'?' (대기)':'')})),
+   ...trips.slice(0,2).map(t=>el('span',{className:'trip-text'},el('b',{textContent:`${t.start.slice(0,5)}~${t.end.slice(0,5)}`}),' '+t.place)),
+   el('span',{className:'marks'},leaves.length?el('i',{className:'m-leave',title:'휴가',textContent:'휴'}):null,trips.length?el('i',{className:'m-trip',title:'외근',textContent:'외'}):null,pend?el('i',{className:'m-fix',title:'고치기 대기',textContent:'정'}):null,r?.fixed?el('i',{className:'m-fixed',title:'고친 기록',textContent:'✎'}):null));
+  cell.setAttribute('aria-label',fmtDay(d)+(hol?` ${hol}`:'')+(r?.in?` 출근 ${hm(r.in)}`:'')+(r?.out?` 퇴근 ${outLabel(d,r.out)}`:'')+(trips.length?` 외근 ${trips.length}건`:'')+(leaves.length?` 휴가 ${leaves.map(v=>v.kind).join(',')}`:''));
   cell.onclick=()=>pick(d,cell);
   grid.append(cell);
   if(d===data.today||(!initial&&n===1))initial=[d,cell];
@@ -227,6 +231,7 @@ function calendar(box,data,{mode,reload,member}){
 
 function dayDetail(box,data,d,{mode,reload,member}){
  const r=data.days.find(x=>x.day===d),fixes=data.fixes.filter(f=>f.day===d),trips=data.trips.filter(t=>t.day===d);
+ const leaves=(data.leaves||[]).filter(v=>v.from<=d&&d<=v.to);
  const kids=[el('h3',{textContent:fmtDay(d)},HOLIDAYS[d]?el('span',{className:'hol-tag',textContent:HOLIDAYS[d]}):null)];
  const w=r?worked(d,r.in,r.out):null;
  const changed=(a,b)=>r?.fixed&&a&&hm(a)!==hm(b);
@@ -234,6 +239,7 @@ function dayDetail(box,data,d,{mode,reload,member}){
   el('dt',{textContent:'출근'}),el('dd',{textContent:r?.in?hm(r.in)+(changed(r.in,r.rawIn)?` (고침 · 원래 ${hm(r.rawIn)||'없음'})`:''):'기록 없음'}),
   el('dt',{textContent:'퇴근'}),el('dd',{textContent:r?.out?outLabel(d,r.out)+(changed(r.out,r.rawOut)?` (고침 · 원래 ${r.rawOut?outLabel(d,r.rawOut):'없음'})`:''):'기록 없음'}),
   el('dt',{textContent:'근무'}),el('dd',{textContent:w!=null?fmtHM(w):'—'}),
+  ...leaves.filter(v=>mode==='peer'&&live(v)).flatMap(v=>[el('dt',{textContent:'휴가'}),el('dd',{textContent:leaveLine(v)+(v.state==='대기'?' (승인 대기)':'')})]),
   r?.site?el('dt',{textContent:'확인'}):null,r?.site?el('dd',{textContent:`${r.site} · ${METHOD[r.method]||''}`}):null));
  if(fixes.length){
   kids.push(el('h4',{textContent:'고치기 기록'}),el('ul',{className:'items'},...fixes.map(f=>{
@@ -249,10 +255,21 @@ function dayDetail(box,data,d,{mode,reload,member}){
    return li;
   })));
  }
+ if(leaves.length&&mode!=='peer'){
+  kids.push(el('h4',{textContent:'휴가'}),el('ul',{className:'items'},...leaves.map(v=>{
+   const li=el('li',{className:live(v)?'':'off'},el('div',{className:'who'},el('b',{textContent:leaveLine(v)}),badge(v.state)),
+    v.reason||v.decisionReason?el('p',{className:'muted small',textContent:[v.reason?`사유: ${v.reason}`:'',v.decisionReason?`처리: ${v.decisionReason}`:''].filter(Boolean).join(' · ')}):null);
+   if(mode==='me'&&live(v))li.append(el('div',{className:'actions'},button('휴가 취소',async()=>{if(!confirm('이 휴가를 취소할까요?'))return;await rpc('hs_leave_cancel',{p_id:v.id});notice('휴가를 취소했습니다.');await reload(data.month,d);})));
+   if(mode==='admin'&&v.state==='대기')li.append(el('div',{className:'actions'},
+    button('승인',async()=>{await rpc('hs_admin_leave_decide',{p_id:v.id,p_decision:'승인'});await reload(data.month,d);},'primary'),
+    button('반려',async()=>{const why=prompt('반려 사유');if(!why)return;await rpc('hs_admin_leave_decide',{p_id:v.id,p_decision:'반려',p_reason:why});await reload(data.month,d);})));
+   return li;
+  })));
+ }
  if(trips.length){
   kids.push(el('h4',{textContent:'외근'}),el('ul',{className:'items'},...trips.map(t=>{
    const li=el('li',{className:live(t)?'':'off'},el('div',{className:'who'},el('b',{textContent:tripLine(t)}),badge(t.state)),
-    el('p',{className:'muted small',textContent:(t.advance?'사전 신청':'사후 신청')+(t.decisionReason?` · 처리: ${t.decisionReason}`:'')}));
+    mode==='peer'?null:el('p',{className:'muted small',textContent:(t.advance?'사전 신청':'사후 신청')+(t.decisionReason?` · 처리: ${t.decisionReason}`:'')}));
    if(mode==='me'&&live(t))li.append(el('div',{className:'actions'},button('외근 취소',async()=>{if(!confirm('이 외근을 취소할까요?'))return;await rpc('hs_trip_cancel',{p_id:t.id});notice('외근을 취소했습니다.');await reload(data.month,d);})));
    if(mode==='admin'&&t.state==='대기')li.append(el('div',{className:'actions'},
     button('승인',async()=>{await rpc('hs_admin_trip_decide',{p_id:t.id,p_decision:'승인'});await reload(data.month,d);},'primary'),
@@ -260,7 +277,7 @@ function dayDetail(box,data,d,{mode,reload,member}){
    return li;
   })));
  }
- const editable=d<=data.today&&(mode==='admin'||d>=addDays(data.today,-62));
+ const editable=mode!=='peer'&&d<=data.today&&(mode==='admin'||d>=addDays(data.today,-62));
  const actions=el('div',{className:'actions'});
  if(editable){
   const pending=mode==='me'&&fixes.some(f=>f.state==='대기');
@@ -304,16 +321,82 @@ function dayDetail(box,data,d,{mode,reload,member}){
   });
   actions.replaceWith(form);form.elements.place.focus();
  }));
+ if(mode==='me'&&d>=addDays(data.today,-62)&&d<=addDays(data.today,366))actions.append(button('휴가 신청',async()=>{
+  const kind=el('select',{name:'kind'},...LEAVE_KINDS.map(k=>el('option',{value:k,textContent:k})));
+  const to=el('input',{type:'date',name:'to',value:d,min:d});
+  kind.onchange=()=>{const half=kind.value.endsWith('반차');to.disabled=half;if(half)to.value=d;};
+  const form=el('form',{className:'form grid2 leave-inline'},
+   el('p',{className:'span2 form-title',textContent:`${fmtDay(d)}부터 휴가`}),
+   el('label',{className:'span2'},'종류',kind),
+   el('label',{},'시작',el('input',{type:'date',name:'from',value:d,disabled:true})),
+   el('label',{},'끝',to),
+   el('label',{className:'span2'},'사유(선택)',el('input',{name:'reason',maxLength:200,placeholder:'관리자만 봅니다'})),
+   el('button',{className:'primary span2',type:'submit',textContent:'휴가 신청'}),
+   el('button',{className:'secondary span2',type:'button',textContent:'닫기',onclick:()=>dayDetail(box,data,d,{mode,reload,member})}));
+  form.onsubmit=guard(async()=>{
+   await rpc('hs_leave_add',{p_from:d,p_to:to.value||d,p_kind:kind.value,p_reason:form.elements.reason.value.trim()});
+   notice(`${fmtDay(d)} ${kind.value} 신청을 보냈습니다. 관리자가 승인하면 표시가 바뀝니다.`);
+   await reload(data.month,d);
+  });
+  actions.replaceWith(form);kind.focus();
+ }));
  if(actions.childElementCount)kids.push(actions);
  box.replaceChildren(...kids);
  function live(t){return t.state==='대기'||t.state==='승인';}
 }
 
-let myMonth=null;
+let myMonth=null,peer=null; // peer: 조직도에서 고른 동료 {id,name}
 async function loadMyCal(month=myMonth||me.today,keep){
- myMonth=month;const data=await rpc('hs_my_month',{p_month:month});
+ myMonth=month;
+ const data=peer?await rpc('hs_peer_month',{p_member:peer.id,p_month:month}):await rpc('hs_my_month',{p_month:month});
+ $('peer-bar').hidden=!peer;
+ if(peer)$('peer-name').textContent=`${peer.name} 님`+(data.division&&data.division!=='미배정'?` · ${data.division}${data.team?' '+data.team:''}`:'');
  $('my-cal').dataset.keep=keep||'';
- calendar($('my-cal'),data,{mode:'me',reload:(m,k)=>loadMyCal(m,k)});
+ calendar($('my-cal'),data,{mode:peer?'peer':'me',reload:(m,k)=>loadMyCal(m,k)});
+ for(const b of document.querySelectorAll('#org-tree .person'))b.classList.toggle('on',b.dataset.id===(peer?peer.id:me.id));
+}
+async function viewPerson(p){
+ peer=p&&p.id!==me.id?p:null;
+ mtab('cal');await loadMyCal();
+ if(innerWidth<1040)$(peer?'peer-bar':'my-cal').scrollIntoView({block:'start'});
+}
+
+// ── 조직도 ──
+// 그날 그 사람의 상태 한 줄. 휴가 > 외근(지금·다음) > 근무 중 > 퇴근 > 미출근.
+function orgStatus(p,org){
+ if(!p.joined)return ['off','미가입'];
+ if(p.leave)return ['leave',p.leave.kind+(p.leave.state==='대기'?' 대기':'')];
+ const now=new Date(Date.now()+9*3600e3).toISOString().slice(11,16);
+ const trip=org.day===org.today?p.trips.find(t=>t.start<=now&&now<t.end)||p.trips.find(t=>now<t.start):p.trips[0];
+ if(trip)return ['trip',`외근 ${trip.start}~${trip.end}`];
+ if(p.in&&!p.out)return ['in',`근무 중 · ${hm(p.in)}`];
+ if(p.out)return ['out',`퇴근 · ${hm(p.out)}`];
+ return ['none',org.day===org.today?'미출근':'기록 없음'];
+}
+async function loadOrg(){
+ const org=await rpc('hs_org',{});me.id=org.me;
+ const joined=org.people.filter(p=>p.joined);
+ $('org-sum').textContent=`출근 ${joined.filter(p=>p.in).length} · 외근 ${joined.filter(p=>p.trips.some(t=>t.state==='승인')).length} · 휴가 ${joined.filter(p=>p.leave?.state==='승인').length} · 가입 ${joined.length}/${org.people.length}명`;
+ const groups=new Map();
+ for(const p of org.people){if(!groups.has(p.division))groups.set(p.division,new Map());const t=groups.get(p.division);if(!t.has(p.team))t.set(p.team,[]);t.get(p.team).push(p);}
+ const closed=new Set([...document.querySelectorAll('#org-tree details:not([open])')].map(x=>x.dataset.name));
+ $('org-tree').replaceChildren(...[...groups].map(([div,teams])=>{
+  const n=[...teams.values()].flat().length;
+  const d=el('details',{open:!closed.has(div)},el('summary',{},el('b',{textContent:div}),el('span',{className:'muted',textContent:` ${n}명`})));
+  d.dataset.name=div;
+  for(const [team,people] of teams){
+   if(team)d.append(el('p',{className:'org-team',textContent:team}));
+   d.append(el('ul',{className:'org-people'},...people.map(p=>{
+    const [k,label]=orgStatus(p,org);
+    const b=el('button',{type:'button',className:'person s-'+k,disabled:!p.joined},
+     el('span',{className:'nm'},p.name,p.title?el('small',{textContent:' '+p.title}):null),el('span',{className:'st',textContent:label}));
+    if(p.id){b.dataset.id=p.id;b.onclick=guard(()=>viewPerson({id:p.id,name:p.name}));}
+    if(p.id&&p.id===(peer?.id||me.id))b.classList.add('on');
+    return el('li',{},b);
+   })));
+  }
+  return d;
+ }));
 }
 async function loadTrips(){
  const [a,b]=await Promise.all([rpc('hs_my_month',{p_month:me.today}),rpc('hs_my_month',{p_month:addMonth(me.today,1)})]);
@@ -330,7 +413,7 @@ async function loadTrips(){
 // ── 관리자 ──
 function tab(name){for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-selected',String(b.dataset.tab===name));for(const p of document.querySelectorAll('[data-pane]'))p.hidden=p.dataset.pane!==name;}
 async function loadInbox(){
- const box=await rpc('hs_admin_inbox'),n=box.fixes.length+box.trips.length;
+ const box=await rpc('hs_admin_inbox'),n=box.fixes.length+box.trips.length+box.leaves.length;
  $('inbox-count').hidden=!n;$('inbox-count').textContent=n;
  const who=x=>el('div',{className:'who'},el('b',{textContent:x.name}),el('span',{className:'muted',textContent:` ${x.dept} · ${fmtDay(x.day)}`}));
  const decide=(fn,id,kind)=>[
@@ -345,6 +428,19 @@ async function loadInbox(){
   el('p',{className:'small',textContent:tripLine(t)}),
   el('p',{className:'muted small',textContent:(t.advance?'사전 신청':'사후 신청')+` · ${new Date(t.requestedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})}`}),
   el('div',{className:'actions'},...decide('hs_admin_trip_decide',t.id,'외근')))):[el('li',{className:'muted',textContent:'기다리는 외근 신청이 없습니다.'})]));
+ $('inbox-leaves').replaceChildren(...(box.leaves.length?box.leaves.map(v=>el('li',{},who(v),
+  el('p',{className:'small',textContent:leaveLine(v)}),
+  el('p',{className:'muted small',textContent:(v.reason?`사유: ${v.reason} · `:'')+`신청 ${new Date(v.requestedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})}`}),
+  el('div',{className:'actions'},...decide('hs_admin_leave_decide',v.id,'휴가')))):[el('li',{className:'muted',textContent:'기다리는 휴가 신청이 없습니다.'})]));
+}
+async function loadRoster(){
+ const r=await rpc('hs_admin_roster');
+ $('roster-divs').replaceChildren(...r.divisions.map(d=>el('option',{value:d.name})));
+ const fill=p=>{const f=$('roster-form').elements;f.email.value=p.email;f.name.value=p.name;f.division.value=p.division;f.team.value=p.team;f.title.value=p.title;f.order.value=p.order;f.active.checked=p.active;f.email.readOnly=true;$('roster-form').scrollIntoView({block:'start'});f.name.focus();};
+ $('roster').replaceChildren(...(r.people.length?r.people.map(p=>el('li',{className:p.active?'':'off'},
+  el('div',{className:'who'},el('b',{textContent:p.name}),el('span',{className:'muted',textContent:` ${p.division}${p.team?' · '+p.team:''}${p.title?' · '+p.title:''} · ${p.email}`}),
+   el('span',{className:'badge s-'+(p.active?p.state||'none':'취소'),textContent:p.active?(p.state==='승인'?'가입':p.state||'미가입'):'빠짐'})),
+  el('div',{className:'actions'},button('고치기',async()=>fill(p))))):[el('li',{className:'muted',textContent:'명부가 비어 있습니다.'})]));
 }
 let peopleMonth=null;
 async function loadPeople(){
@@ -432,7 +528,7 @@ $('setpw-form').onsubmit=guard(async()=>{
 });
 Object.assign(MESSAGES,{FIX_PENDING:'이날은 이미 기다리는 고치기 요청이 있어요. 취소한 뒤 다시 요청해 주세요.',NEED_CLOCK_IN:'출근 시각이 없어 퇴근만 넣을 수 없어요. 출근 시각도 함께 적어 주세요.',
  INVALID_TIME:'시각을 확인해 주세요. 출근은 그날, 퇴근은 출근 뒤 24시간 안이어야 합니다.',FUTURE_TIME:'아직 오지 않은 시각은 넣을 수 없어요.',TRIP_OVERLAP:'같은 날 다른 외근과 시간이 겹쳐요.',
- NOTHING_CHANGED:'바뀐 시각이 없어요.',NOT_FOUND:'대상을 찾지 못했습니다. 새로 고침해 주세요.'});
+ NOTHING_CHANGED:'바뀐 시각이 없어요.',LEAVE_OVERLAP:'그 기간에 이미 신청한 휴가가 있어요.',NOT_FOUND:'대상을 찾지 못했습니다. 새로 고침해 주세요.'});
 MESSAGES.PW_MISMATCH='두 비밀번호가 다릅니다.';MESSAGES.ADMIN_TARGET='관리자의 상태는 여기서 바꿀 수 없습니다.';MESSAGES.INVALID_TRANSITION='지금 상태에서는 할 수 없는 처리입니다.';
 $('logout').onclick=async()=>{const old=session;save(null);me=null;show('login');notice('로그아웃했습니다.');if(old)fetch(config.supabaseUrl+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:config.publishableKey,Authorization:'Bearer '+old.access_token}}).catch(()=>{});};
 $('waiting-refresh').onclick=guard(refresh);
@@ -441,8 +537,10 @@ $('clock-out').onclick=()=>clock('퇴근');
 $('clock-in').onclick=()=>clock('출근');
 $('go-admin').onclick=openAdmin;
 $('back-home').onclick=guard(refresh);
-for(const b of document.querySelectorAll('[data-tab]'))b.onclick=guard(async()=>{tab(b.dataset.tab);const t=b.dataset.tab;if(t==='inbox')await loadInbox();if(t==='people')await loadPeople();if(t==='members')await loadMembers();if(t==='sites')await loadSites();if(t==='records')await loadRecords();});
+for(const b of document.querySelectorAll('[data-tab]'))b.onclick=guard(async()=>{tab(b.dataset.tab);const t=b.dataset.tab;if(t==='inbox')await loadInbox();if(t==='people')await loadPeople();if(t==='roster')await loadRoster();if(t==='members')await loadMembers();if(t==='sites')await loadSites();if(t==='records')await loadRecords();});
 for(const b of document.querySelectorAll('[data-mtab]'))b.onclick=guard(async()=>{mtab(b.dataset.mtab);await loadPane(b.dataset.mtab);});
+$('peer-back').onclick=guard(()=>viewPerson(null));
+$('org-reload').onclick=guard(loadOrg);
 $('people-pick').onchange=guard(()=>loadPersonCal());
 $('trip-form').onsubmit=guard(async()=>{
  await rpc('hs_trip_add',{p_day:$('trip-day').value,p_start:$('trip-start').value,p_end:$('trip-end').value,p_place:$('trip-place').value.trim(),p_purpose:$('trip-purpose').value.trim(),p_direct_in:$('trip-din').checked,p_direct_out:$('trip-dout').checked});
@@ -458,6 +556,13 @@ $('site-form').onsubmit=guard(async()=>{
  await rpc('hs_admin_site_add',{p_name:name,p_lat:c.latitude,p_lng:c.longitude,p_radius:radius});$('site-form').reset();$('site-radius').value=100;await loadSites();notice('근무지를 등록했습니다.');
 });
 $('records-form').onsubmit=guard(loadRecords);
+const rosterReset=()=>{const f=$('roster-form').elements;$('roster-form').reset();f.email.readOnly=false;f.order.value=100;f.active.checked=true;};
+$('roster-form').onsubmit=guard(async()=>{
+ const f=$('roster-form').elements,name=f.name.value.trim();
+ await rpc('hs_admin_roster_set',{p_email:f.email.value.trim(),p_name:name,p_division:f.division.value.trim(),p_team:f.team.value.trim(),p_title:f.title.value.trim(),p_order:Number(f.order.value)||100,p_active:f.active.checked});
+ notice(`${name} 님을 저장했습니다.`);rosterReset();await loadRoster();
+});
+$('roster-new').onclick=()=>{rosterReset();$('roster-form').elements.email.focus();};
 $('rec-csv').onclick=()=>{if(!lastRecords.length)return notice('먼저 기록을 불러와 주세요.',true);csv();};
 
 // ── 시작 ──

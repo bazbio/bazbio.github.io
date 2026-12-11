@@ -167,3 +167,47 @@ select{font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line
 .trip-inline .form-title{margin:0;font-weight:800;color:#6D3FD6}
 .trip-inline .secondary{margin-top:0}
 @media (min-width:1040px){.cal-detail .form.grid2{grid-template-columns:1fr}}
+.cal-day .trip-text b{display:block;font-weight:700;font-size:11px;letter-spacing:-.03em}
+/* 조직도(왼쪽)·동료 달력·휴가 */
+.m-leave{background:#E6F6EC;color:#1B8A4B}
+.cal-day .leave-text{font-size:11px;font-weight:700;color:var(--ok);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-day .leave-text.pending{color:var(--ink-3)}
+.leave-inline{background:#EEF8F1;padding:12px;border-radius:12px}
+.leave-inline .form-title{margin:0;font-weight:800;color:var(--ok)}
+.leave-inline select{width:100%}
+.peer-bar{display:flex;align-items:center;gap:10px;background:#FFF7E0;border:1px solid #F5D77A;border-radius:14px;padding:10px 14px;margin-bottom:10px;font-size:14px}
+.peer-bar button{margin:0 0 0 auto;width:auto;padding:8px 14px}
+.org-side{background:var(--card);border-radius:var(--r);padding:14px 12px;margin-bottom:12px}
+.org-head{display:flex;align-items:center;justify-content:space-between;font-size:16px}
+.org-head .link{background:none;border:0;color:var(--blue);font-size:13px;font-weight:600;padding:4px;width:auto;margin:0;cursor:pointer}
+#org-sum{margin:4px 0 8px}
+#org-tree details{border-top:1px solid var(--line);padding:6px 0}
+#org-tree summary{cursor:pointer;padding:6px 4px;font-size:14px;list-style-position:inside}
+.org-team{margin:6px 0 2px 10px;font-size:12px;font-weight:700;color:var(--ink-3)}
+.org-people{list-style:none;margin:0;padding:0 0 0 6px}
+.org-people .person{display:flex;align-items:center;gap:6px;width:100%;margin:1px 0;padding:6px 8px;background:none;border:0;border-radius:10px;text-align:left;font-size:13px;color:var(--ink);cursor:pointer}
+.org-people .person:hover:not(:disabled){background:var(--bg)}
+.org-people .person.on{background:var(--blue-soft)}
+.org-people .person:disabled{cursor:default;color:var(--ink-3)}
+.org-people .nm{font-weight:600;white-space:nowrap}
+.org-people .nm small{font-weight:400;color:var(--ink-3)}
+.org-people .st{margin-left:auto;font-size:11px;white-space:nowrap;color:var(--ink-3)}
+.org-people .s-in .st{color:var(--ok);font-weight:700}
+.org-people .s-trip .st{color:#6D3FD6;font-weight:700}
+.org-people .s-leave .st{color:var(--warn);font-weight:700}
+.badge.s-none{background:var(--bg);color:var(--ink-3)}
+.tabs .org-tab{display:block}
+.peer-bar[hidden]{display:none}
+@media (min-width:1040px){
+ main:has(#home:not([hidden])){max-width:1440px}
+ .home-grid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;align-items:start}
+ #home .org-side{display:block;position:sticky;top:70px;max-height:calc(100vh - 86px);overflow:auto;margin:0}
+ .tabs .org-tab{display:none}
+}
+@media (max-width:1039px){
+ /* 좁은 화면: 조직도는 메뉴 아래(「조직도」 탭)에 */
+ .home-grid{display:flex;flex-direction:column}
+ .home-main{display:contents}
+ .org-side,.home-main>[data-mpane],#go-admin{order:1}
+ #home:not([data-m=org]) .org-side{display:none}
+}

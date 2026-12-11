@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.supabase.co; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="theme-color" content="#3486E8">
 <title>해시계 · BAZ 근태</title>
-<link rel="stylesheet" href="style.css?v=2026121104">
+<link rel="stylesheet" href="style.css?v=2026121106">
 </head>
 <body>
 <header class="bar">
@@ -74,7 +74,15 @@
   <button id="waiting-refresh" class="secondary" type="button">다시 확인</button>
  </section>
 
- <section id="home" hidden>
+ <section id="home" hidden data-m="cal">
+ <div class="home-grid">
+ <aside class="org-side" aria-label="조직도">
+  <div class="org-head"><b>조직도</b><button id="org-reload" class="link" type="button">새로 고침</button></div>
+  <p id="org-sum" class="muted small"></p>
+  <div id="org-tree"></div>
+  <p class="muted small">이름을 누르면 그 사람의 달력(출퇴근·외근·휴가)을 봅니다. 근무지·사유는 관리자만 봅니다.</p>
+ </aside>
+ <div class="home-main">
   <div class="hello"><span id="me-name"></span><span id="me-dept" class="muted"></span><span id="me-date" class="muted"></span></div>
 
   <div id="clock-card" class="clock-card">
@@ -93,9 +101,11 @@
    <button role="tab" data-mtab="cal" aria-selected="true">달력</button>
    <button role="tab" data-mtab="today" aria-selected="false">이번 주</button>
    <button role="tab" data-mtab="trip" aria-selected="false">외근</button>
+   <button role="tab" data-mtab="org" aria-selected="false" class="org-tab">조직도</button>
   </nav>
 
   <div data-mpane="cal">
+   <div id="peer-bar" class="peer-bar" hidden><span>보는 중: <b id="peer-name"></b></span><button id="peer-back" class="secondary" type="button">내 달력으로</button></div>
    <div id="my-cal"></div>
   </div>
 
@@ -126,6 +136,8 @@
   </div>
 
   <button id="go-admin" class="secondary" type="button" hidden>관리자 화면</button>
+ </div>
+ </div>
  </section>
 
  <section id="admin" hidden>
@@ -135,6 +147,7 @@
    <button role="tab" data-tab="records" aria-selected="false">기록</button>
    <button role="tab" data-tab="members" aria-selected="false">가입</button>
    <button role="tab" data-tab="sites" aria-selected="false">근무지</button>
+   <button role="tab" data-tab="roster" aria-selected="false">조직</button>
   </div>
 
   <div data-pane="inbox">
@@ -142,6 +155,28 @@
    <ul id="inbox-fixes" class="items"></ul>
    <h3>외근 신청</h3>
    <ul id="inbox-trips" class="items"></ul>
+   <h3>휴가 신청</h3>
+   <ul id="inbox-leaves" class="items"></ul>
+  </div>
+
+  <div data-pane="roster" hidden>
+   <div class="card">
+    <h3>조직도 명부</h3>
+    <p class="muted small">조직도에 보일 사람과 부문·팀입니다. 가입 여부와 따로 관리합니다(이메일로 연결). 퇴사자는 「조직도에 보이기」를 끄세요. 새 부문 이름을 적으면 맨 뒤에 생깁니다.</p>
+    <form id="roster-form" class="form grid2">
+     <label class="span2">회사 이메일<input name="email" type="email" required maxlength="254" placeholder="예: hong@bazbiomedic.com"></label>
+     <label>성명<input name="name" required maxlength="40"></label>
+     <label>직책(선택)<input name="title" maxlength="20" placeholder="예: 팀장"></label>
+     <label>부문<input name="division" required maxlength="40" list="roster-divs"></label>
+     <label>팀(없으면 비움)<input name="team" maxlength="40"></label>
+     <label>순서(작을수록 위)<input name="order" type="number" value="100" min="0" max="100000"></label>
+     <label class="check"><input name="active" type="checkbox" checked> 조직도에 보이기</label>
+     <button class="primary" type="submit">저장</button>
+     <button id="roster-new" class="secondary" type="button">새로 입력</button>
+    </form>
+    <datalist id="roster-divs"></datalist>
+   </div>
+   <ul id="roster" class="items"></ul>
   </div>
 
   <div data-pane="people" hidden>
@@ -177,6 +212,6 @@
   <button id="back-home" class="secondary" type="button">내 출근 화면</button>
  </section>
 </main>
-<script type="module" src="app.mjs?v=2026121104"></script>
+<script type="module" src="app.mjs?v=2026121106"></script>
 </body>
 </html>
