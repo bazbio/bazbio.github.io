@@ -831,6 +831,11 @@
 .cal-nolink{display:block;color:#b0b8c1;font-weight:400}
 .cal-chip.wait{background:#fff;border:1px dashed currentColor}
 .cal-more,.cal-visit{font-size:10.5px;color:#6b7684;padding:0 4px}
+/* 영업 구분 표지(12-13 이사) — 방문 계획 앞에 장비·N-Care를 색 딱지로 */
+.cal-line{display:inline-block;font-size:10px;font-weight:700;line-height:1.5;padding:0 5px;border-radius:4px;margin-right:4px;color:#fff;vertical-align:1px}
+.cal-line.l-eq{background:#f76707}
+.cal-line.l-nc{background:#0ca678}
+.cal-visit .cal-line{margin-right:2px}
 .cal-legend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}
 .cal-legend .cal-chip{display:inline-block}
 .cal-note{font-size:12px;color:#6b7684;margin-left:4px}
@@ -2105,7 +2110,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612131109-1e0f7f3';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612131141-6b37d95';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -8196,15 +8201,19 @@ function calSrc_(x) {
   if (x.src === 'plan') return (x.kind === '방문' ? '방문 계획' : '기타 계획') + (x.state === '완료' ? ' · 완료 처리됨' : calOverdue_(x) ? ' · 미기록' : '');
   return 'SalesON 등록' + (x.dupOf ? ' · 해시계와 같은 일정' : '');
 }
+/** 영업 구분 딱지 — 방문 계획의 장비·N-Care(12-13 이사). 색만으로 가르지 않게 글도 넣는다 */
+function calLine_(line) { return line === '장비' ? '<b class="cal-line l-eq">장비</b>' : line === 'N-Care' ? '<b class="cal-line l-nc">N-Care</b>' : ''; }
 /** 칩 본문 — 방문 목적이 앞, 방문처가 뒤(12-12 이사 결정 ⓔ). 휴가는 place가 종류(연차·오전반차 등)이고 목적이 없다 */
 function calBody_(x) { return (x.category ? '[' + x.category + '] ' : '') + (x.place || x.kind); }
 function calChip_(x, short) {
   var 대기 = x.state === '대기', 본문 = calBody_(x);
+  var 딱지 = calLine_(x.line);
+  // 영업 구분이 있는 방문 계획은 딱지가 종류를 대신한다(칩 색이 이미 방문 계획) — 「장비 [데모] 소엘의원」
   var 글 = short ? esc(x.repName) + '<span class="cal-cp"> ' + esc(본문) + '</span>'   // 휴대폰은 이름만(.cal-cp 숨김)
-    : esc(x.kind + ' · ' + 본문);
+    : 딱지 + esc(딱지 ? 본문 : x.kind + ' · ' + 본문);
   var 때 = calWhen_(x);
   return '<span class="cal-chip k-' + (CAL_KINDS[x.kind] || 'visit') + (x.src === 'saleson' ? ' src-sl' : '') + (대기 ? ' wait' : '') + '" title="'
-    + esc(x.repName + ' · ' + x.kind + ' · ' + 본문 + (때 ? ' · ' + 때 : '') + ' · ' + calSrc_(x)) + '">'
+    + esc(x.repName + ' · ' + x.kind + (x.line ? ' · ' + x.line : '') + ' · ' + 본문 + (때 ? ' · ' + 때 : '') + ' · ' + calSrc_(x)) + '">'
     + 글 + (대기 ? ' <i>대기</i>' : '') + '</span>';
 }
 function calTitle_() {
@@ -8273,7 +8282,7 @@ function renderCal() {
     h += calSummary_(d);
     h += CAL.mode === 'month' ? calMonthHtml_(d) : CAL.mode === 'week' ? calWeekHtml_(d) : calDayHtml_(d);
     h += '<div class="cal-legend"><span class="cal-chip k-out">외근(해시계 승인)</span><span class="cal-chip k-out src-sl">외근(SalesON 등록)</span><span class="cal-chip k-trip src-sl">출장</span>'
-      + '<span class="cal-chip k-leave">휴가</span><span class="cal-chip k-visit">방문 계획</span><span class="cal-chip k-plan">기타 계획(결제·세미나 등)</span><span class="cal-chip k-out wait">승인 대기</span>'
+      + '<span class="cal-chip k-leave">휴가</span><span class="cal-chip k-visit">방문 계획</span><span class="cal-chip k-visit"><b class="cal-line l-eq">장비</b>장비 판매</span><span class="cal-chip k-visit"><b class="cal-line l-nc">N-Care</b>N-Care</span><span class="cal-chip k-plan">기타 계획(결제·세미나 등)</span><span class="cal-chip k-out wait">승인 대기</span>'
       + calHsNote_(d) + '</div>';
   }
   box.innerHTML = h;
@@ -8283,14 +8292,15 @@ function renderCal() {
 /** 지금 보는 기간·범위의 셈(건수). 두 원천에 같은 활동이면 서버가 하나에 dupOf를 달아 둔다 — 화면은 짝을 짓지 않고 세기만 한다.
  *  승인 대기는 따로 센다(짝지어진 SalesON 외근은 빠지고 해시계 쪽 상태가 남는다) */
 function calCount_(d, from, to) {
-  var n = { '외근': 0, '출장': 0, '휴가': 0, '방문': 0, '계획': 0 }, 대기 = 0, 미기록 = 0;
+  var n = { '외근': 0, '출장': 0, '휴가': 0, '방문': 0, '계획': 0 }, 구분 = { '장비': 0, 'N-Care': 0 }, 대기 = 0, 미기록 = 0;
   d.items.forEach(function(x) {
     if (x.dupOf || !(x.to >= from && x.from <= to) || !calPass_(x.repId, calTeamOf_(d, x.repId)) || n[x.kind] == null) return;
     if (x.state === '대기') { 대기++; return; }
     if (calOverdue_(x)) 미기록++;
     n[x.kind]++;
+    if (x.kind === '방문' && 구분[x.line] != null) 구분[x.line]++;
   });
-  return { n: n, 대기: 대기, 미기록: 미기록 };
+  return { n: n, 구분: 구분, 대기: 대기, 미기록: 미기록 };
 }
 function calSummary_(d) {
   var r = calRange_(CAL.mode, CAL.anchor), from = r.from, to = r.to;
@@ -8298,6 +8308,7 @@ function calSummary_(d) {
   var c = calCount_(d, from, to), n = c.n, 해시계없음 = !!(d.hs && d.hs.error);
   // 계획은 예정·완료 처리를 함께 센다(이름에 드러낸다). 주는 일요일부터 — 약속실행(월요일부터)과 다르다
   return '<p class="cal-sum">외근 ' + n['외근'] + '건 · 출장 ' + n['출장'] + '건 · 휴가 ' + (해시계없음 ? '?' : n['휴가'] + '건') + ' · 방문 계획(예정·완료) ' + n['방문'] + '건'
+    + (c.구분['장비'] || c.구분['N-Care'] ? '(장비 ' + c.구분['장비'] + ' · N-Care ' + c.구분['N-Care'] + ')' : '')
     + (n['계획'] ? ' · 기타 계획 ' + n['계획'] + '건' : '') + (c.미기록 ? ' · 그중 미기록 ' + c.미기록 + '건' : '') + (c.대기 ? ' · 승인 대기 ' + c.대기 + '건' : '')
     + (해시계없음 ? ' · <b class="cal-nolink">해시계 제외</b>' : '') + (CAL.mode === 'week' ? '<small class="cal-foot">주는 일요일~토요일</small>' : '') + '</p>';
 }
@@ -8305,7 +8316,9 @@ function calMonthHtml_(d) {
   var r = calRange_('month', CAL.anchor), m = CAL.anchor.slice(0, 7), h = '<div class="cal-grid cal-month">';
   CAL_DOW.forEach(function(w, i) { h += '<div class="cal-dow' + (i === 0 ? ' sun' : i === 6 ? ' sat' : '') + '">' + w + '</div>'; });
   for (var day = r.from; day <= r.to; day = calAdd_(day, 1)) {
-    var xs = calItems_(d, day).filter(function(x) { return !x.dupOf; }), 방문 = xs.filter(function(x) { return x.kind === '방문'; }).length, 계획 = xs.filter(function(x) { return x.kind === '계획'; }).length;
+    var xs = calItems_(d, day).filter(function(x) { return !x.dupOf; }), 계획 = xs.filter(function(x) { return x.kind === '계획'; }).length;
+    var 방문셈 = { '장비': 0, 'N-Care': 0, '': 0 };
+    xs.forEach(function(x) { if (x.kind === '방문') 방문셈[x.line === '장비' || x.line === 'N-Care' ? x.line : '']++; });
     var 나머지 = xs.filter(function(x) { return x.kind !== '방문' && x.kind !== '계획'; });
     var 이름 = 나머지.map(function(x) { return x.repName + ' ' + x.kind; }).join(', ');
     h += '<button type="button" class="cal-cell ' + calDayCls_(day, d) + (day.slice(0, 7) !== m ? ' other' : '') + '" onclick="calGoDay(\'' + day + '\')" aria-label="'
@@ -8313,7 +8326,8 @@ function calMonthHtml_(d) {
       + '<span class="cal-dn">' + Number(day.slice(8)) + (CAL_HOLIDAYS[day] ? ' <em>' + esc(CAL_HOLIDAYS[day]) + '</em>' : '') + '</span>'
       + 나머지.slice(0, 3).map(function(x) { return calChip_(x, true); }).join('')
       + (나머지.length > 3 ? '<span class="cal-more">+' + (나머지.length - 3) + '</span>' : '')
-      + (방문 ? '<span class="cal-visit">방문 ' + 방문 + '</span>' : '') + (계획 ? '<span class="cal-visit">계획 ' + 계획 + '</span>' : '') + '</button>';
+      + ['장비', 'N-Care', ''].map(function(l) { return 방문셈[l] ? '<span class="cal-visit">' + (l ? calLine_(l) : '방문 ') + 방문셈[l] + '</span>' : ''; }).join('')
+      + (계획 ? '<span class="cal-visit">계획 ' + 계획 + '</span>' : '') + '</button>';
   }
   return h + '</div>';
 }
