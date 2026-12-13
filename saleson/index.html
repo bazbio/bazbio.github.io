@@ -795,6 +795,98 @@
 @media(max-width:520px){#view-warroom .wr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#view-warroom .wr-card{padding:11px;border-radius:14px;min-height:164px}#view-warroom .wr-mark{min-width:32px;height:32px;font-size:18px;border-radius:10px}#view-warroom .wr-card .wr-name{font-size:14px}}
 .wr-badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
 .wr-bA{color:#05754a;background:#e5f7ef}.wr-bB{color:#1b64da;background:#e8f3ff}.wr-bC{color:#a35c11;background:#fff4e0}.wr-bD{color:#d0223a;background:#ffeaed}.wr-bN{color:#4e5968;background:#f2f4f6}
+/* 영업 달력(12-11) — 홈 맨 위. 외근 파랑·출장 보라·휴가 초록·방문 회색, 승인 대기는 점선 */
+#homeCal{padding:18px 18px 14px;margin-bottom:16px}
+.cal-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cal-title{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:0 4px;min-width:0}
+.cal-nav{width:36px;height:36px;border:none;border-radius:10px;background:#f2f4f6;color:#4e5968;font-size:20px;cursor:pointer;font-family:inherit}
+.cal-today{padding:7px 12px;font-size:12.5px}
+.cal-modes{display:flex;gap:6px;margin-left:auto}
+.cal-modes .chip{padding:7px 14px;font-size:13px}
+.cal-tools{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.cal-tools select{padding:8px 10px;border:1px solid #e5e8eb;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:#333d4b;max-width:180px}
+.cal-add{margin-left:auto;padding:8px 14px}
+.cal-sum{font-size:13px;color:#6b7684;margin:10px 2px 8px}
+.cal-msg{padding:28px 10px;text-align:center;color:#6b7684;font-size:14px}
+.cal-msg.err{color:#d0223a}.cal-msg .btn{margin-left:8px}
+.cal-grid.cal-month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-dow{text-align:center;font-size:12px;font-weight:600;color:#6b7684;padding:4px 0}
+.cal-dow.sun{color:#e5484d}.cal-dow.sat{color:#1b64da}
+.cal-cell{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-height:92px;padding:6px 5px;border:1px solid transparent;border-radius:10px;background:#f7f8fa;text-align:left;cursor:pointer;font-family:inherit;min-width:0;overflow:hidden}
+.cal-cell:hover{border-color:#c9d6ea}
+.cal-cell.other{opacity:.45}
+.cal-cell.today{border-color:#1b64da;background:#eef5ff}
+.cal-dn{font-size:13px;font-weight:700;color:#333d4b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-dn em{font-style:normal;font-size:10.5px;font-weight:600}
+.sun>.cal-dn,.sun .cal-dn,th.sun button{color:#e5484d}.sat>.cal-dn,th.sat button{color:#1b64da}
+.cal-chip{display:block;font-size:11px;line-height:1.35;padding:2px 6px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid transparent;font-weight:600}
+.cal-chip i{font-style:normal;font-weight:500;opacity:.8}
+.cal-chip.k-out{background:#e8f3ff;color:#1957c2}
+.cal-chip.k-trip{background:#f1ebff;color:#6a35c9}
+.cal-chip.k-leave{background:#e6f6ee;color:#05714a}
+.cal-chip.k-visit{background:#eef0f3;color:#4e5968}
+.cal-chip.k-plan{background:#f9fafb;color:#6b7684}
+.cal-chip.src-sl{box-shadow:inset 3px 0 0 currentColor}   /* SalesON 등록(승인 절차 없음) — 해시계 승인과 구분 */
+.cal-note.err{color:#d22030}.cal-stale{display:block;margin:0 0 6px}.cal-foot{display:block;font-size:11px;color:#8b95a1}
+.cal-nolink{display:block;color:#b0b8c1;font-weight:400}
+.cal-chip.wait{background:#fff;border:1px dashed currentColor}
+.cal-more,.cal-visit{font-size:10.5px;color:#6b7684;padding:0 4px}
+.cal-legend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}
+.cal-legend .cal-chip{display:inline-block}
+.cal-note{font-size:12px;color:#6b7684;margin-left:4px}
+.cal-weekwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cal-week{width:100%;min-width:760px;border-collapse:separate;border-spacing:3px;table-layout:fixed}
+.cal-week th,.cal-week td{vertical-align:top;font-size:12px;text-align:left}
+.cal-week thead th{font-weight:600;color:#4e5968}
+.cal-week thead th:first-child{width:92px}
+.cal-week thead button{border:none;background:none;font:inherit;font-weight:700;color:#333d4b;cursor:pointer;padding:4px 2px}
+.cal-week thead em{display:block;font-style:normal;font-size:10.5px}
+.cal-week tbody th{font-weight:700;color:#191f28;padding:6px 4px}
+.cal-week tbody th,.cal-week thead th:first-child{position:sticky;left:0;background:#fff;z-index:1}
+.cal-week tbody th small{display:block;font-weight:500;color:#8b95a1;font-size:11px}
+.cal-week td{background:#f7f8fa;border-radius:8px;padding:5px;min-height:44px}
+.cal-week td.today{background:#eef5ff}
+.cal-week td .cal-chip{margin-top:2px}
+.cal-t{display:block;font-size:10.5px;color:#6b7684;padding-left:2px}
+.cal-day{display:flex;flex-direction:column;gap:8px}
+.cal-person{border:1px solid #eef0f3;border-radius:12px;padding:10px 12px}
+.cal-pn{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.cal-pn small{color:#8b95a1;font-size:12px}
+.cal-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 0;border-top:1px solid #f2f4f6}
+.cal-row .cal-chip{display:inline-block;font-size:12.5px;max-width:100%}
+.cal-rt{font-size:12.5px;color:#333d4b;font-weight:600}
+.cal-rp{font-size:12.5px;color:#6b7684;overflow-wrap:anywhere}
+.cal-src{font-style:normal;font-size:11px;color:#8b95a1;background:#f2f4f6;border-radius:6px;padding:1px 6px}
+.cal-edit{margin-left:auto;padding:5px 10px;font-size:12px}
+.cal-none{font-size:12.5px;color:#8b95a1;margin:4px 2px}
+.cal-empty{padding:18px;text-align:center;color:#8b95a1;font-size:13px}
+.cal-dayadd{align-self:flex-start}
+#calModal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:56;align-items:center;justify-content:center;padding:18px}
+#calModal .cal-dialog{width:100%;max-width:460px;max-height:90vh;overflow:auto;margin:0}
+.cal-fhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cal-fhead h3{font-size:17px}
+.cal-fhead .btn{padding:6px 12px}
+.cal-kinds{display:flex;gap:16px;margin:4px 0 8px;font-size:14px;font-weight:600}
+.cal-f{display:block;font-size:12.5px;font-weight:600;color:#4e5968;margin-top:10px}
+.cal-f input,.cal-f select,.cal-f textarea{display:block;width:100%;margin-top:5px;padding:9px 10px;border:1px solid #d9dde3;border-radius:10px;font:inherit;font-size:16px;color:#191f28;background:#fff;box-sizing:border-box}
+.cal-f textarea{min-height:64px;resize:vertical}
+.cal-f .req{color:#d0223a;font-size:11px}
+.cal-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cal-hint{font-size:11.5px;color:#8b95a1;margin-top:4px}
+.cal-factions{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+.cal-del{color:#d0223a}
+@media(max-width:599px){
+  #homeCal{padding:14px 10px 12px}
+  .cal-title{font-size:17px}
+  .cal-modes{margin-left:0;width:100%}.cal-modes .chip{flex:1}
+  .cal-cell{min-height:64px;padding:4px 3px}
+  .cal-chip{font-size:10px;padding:1px 4px}
+  .cal-dn em{display:none}
+  .cal-cp,.cal-month .cal-chip i{display:none}
+  .cal-month .cal-chip{text-overflow:clip;text-align:center}
+  .cal-add{margin-left:0;flex:1}
+  .cal-tools select{flex:1;max-width:none}
+}
 #wrModal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;align-items:center;justify-content:center;padding:18px}
 #wrModal .wr-dialog{width:100%;max-width:680px;max-height:90vh;overflow:auto;margin:0}
 #wrModal h4{font-size:14px;margin:18px 0 6px;color:#333d4b}
@@ -902,6 +994,8 @@
      '그려졌다 사라지는' 레이아웃 시프트가 기록된다(실측 CLS 0.79). 부팅 전 첫 화면은
      #loading이고, 홈은 boot()가 show('home')으로 켠다. -->
 <div class="view" id="view-home"><div class="wrap">
+  <!-- 영업 달력(12-11) — 첫 화면 맨 위. 출장·외근 등록, 월·주·일 보기, 해시계 외근·휴가·출퇴근 자동 반영. renderCal이 그린다 -->
+  <section id="homeCal" class="card" aria-label="영업 달력" style="display:none"></section>
   <section id="homeWork" aria-label="주간 목표와 실행 업무" style="display:none"></section>
   <!-- 데모처 제안서(2026-10-26) — 병원명으로 내 리드를 찾아 시작한다. 리드 탭이 빠졌고(10/14) 방문 계획 구역은
        성과관리 대상에게 접혀 있어 그 밖에 둔다. 제안시작버튼_이 파일럿에게만 보인다 -->
@@ -1217,6 +1311,9 @@
   <div id="wrRepTabs" class="wr-chips" role="tablist" aria-label="담당자별 보기" style="margin-top:10px;"></div>
   <div id="wrBody"><div class="card empty">불러오는 중…</div></div>
 </div></div>
+<div id="calModal" style="display:none" role="dialog" aria-modal="true" aria-label="출장·외근 등록" onclick="if(event.target===this)calBackdrop_()">
+  <div class="card cal-dialog" id="calForm"></div>
+</div>
 <div id="wrModal" style="display:none" role="dialog" aria-modal="true" aria-label="워룸 병원 현황판" onclick="if(event.target===this)wrClose()">
   <div class="card wr-dialog" id="wrDetail"></div>
 </div>
@@ -2008,7 +2105,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612102259-69522da';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612131109-1e0f7f3';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -2042,12 +2139,26 @@ try {
    부트가 스냅샷으로 0.3초대라 전체 새로고침이 가장 정직하다 — 탭별 부분 갱신은
    빠뜨린 캐시가 하나만 있어도 「새로고침했는데 그대로다」가 된다. */
 var 당김시작_ = 0, 당김중_ = false;
+/* 모달 표 하나 — 열림 판정(모달열림_)·닫기(모달닫기_)·뒤로가기 입력 확인(모달떠나도되나_)이 모두 이 표를 쓴다.
+   목록을 두 곳에 따로 두었더니 한쪽에만 넣은 창(propModal·pvModal)이 뒤로가기로 안 닫혔다(반증리뷰 2판).
+   닫기: 이름이 있으면 그 함수, 없으면 감추기만. 확인: 입력이 있으면 묻고 false면 닫지 않는 함수 이름.
+   워룸 상세(wrModal)는 popstate가 따로 다룬다(이력 창 아래에 있을 수 있다).
+   함수 이름은 전역(globalThis)에서 찾는다 — 화면 코드를 떼어 돌리는 시험(vm)에서도 같은 길로 부른다 */
+function 모달표_() {
+  return [
+    { id: 'hospModal' }, { id: 'failModal' }, { id: 'intelModal' }, { id: 'maModal', 닫기: 'closeMA' }, { id: 'q4Modal', 닫기: 'q4Close' },
+    { id: 'evtPersonModal' }, { id: 'flowStageModal' }, { id: 'calModal', 닫기: 'calClose', 확인: 'calLeaveOk_' },
+    { id: 'propModal', 닫기: 'closeProp' }, { id: 'pvModal', 닫기: 'closePropView' }
+  ];
+}
+function 모달보임_(id) { var m = document.getElementById(id); return !!(m && m.style.display && m.style.display !== 'none'); }
 function 모달열림_(워룸빼고) {
   // 워룸 상세(wrModal, 12-09)도 모달이다 — 당겨서 새로고침·뒤로가기가 입력을 날리지 않게(반증리뷰 채택12)
-  return ['hospModal', 'failModal', 'intelModal', 'maModal', 'q4Modal', 'evtPersonModal', 'flowStageModal'].concat(워룸빼고 ? [] : ['wrModal']).some(function(id) {
-    var m = document.getElementById(id);
-    return m && m.style.display && m.style.display !== 'none';
-  });
+  return 모달표_().map(function(m) { return m.id; }).concat(워룸빼고 ? [] : ['wrModal']).some(모달보임_);
+}
+/** 뒤로가기로 닫아도 되나 — 열린 창 중 입력 확인이 있는 것은 묻는다 */
+function 모달떠나도되나_() {
+  return 모달표_().every(function(m) { var f = m.확인 && globalThis[m.확인]; return !f || !모달보임_(m.id) || typeof f !== 'function' || f(); });
 }
 document.addEventListener('touchstart', function(e) {
   당김중_ = window.scrollY <= 0 && !모달열림_();
@@ -2407,6 +2518,7 @@ function onData(d) {
 /* 세션에 매인 전역을 비운다. 로그아웃만 비우면, 재설정·재로그인으로 사람이 바뀔 때 앞 세션의 쓴적_ 때문에
    로그인이 성공해도 게이트가 안 걷히고 앞사람 목록이 먼저 그려진다(반증리뷰 11-05). */
 function 세션비우기_() {
+  if (typeof PV !== 'undefined') PV = null;   // 저장 안 한 미리보기 수정 — 다음 사람 화면이라 묻지 않고 버린다(모달닫기_가 묻지 않게 먼저)
   closeMA();
   if (typeof wkReset === 'function') wkReset();
   qhomeReset();
@@ -2421,6 +2533,7 @@ function 세션비우기_() {
   if (typeof 모달닫기_ === 'function') 모달닫기_();
   if (typeof HOSP !== 'undefined') { HOSP = null; HOSPQ = ''; HOSPSEG = '전체'; HOSPLIM = 50; var 찾기칸 = document.getElementById('hospQ'); if (찾기칸) 찾기칸.value = ''; }
   if (typeof wrReset === 'function') wrReset();   // 워룸 목록·상세·늦은 응답(반증리뷰 채택12)
+  if (typeof calReset === 'function') calReset();   // 영업 달력 — 앞사람의 일정·늦은 응답이 다음 사람 화면에 남지 않게
   // 앞 세션의 「갱신 중…」 셈을 끊는다 — 그 세션 응답이 늦게 와 내려도 0 아래로는 안 간다(Math.max)
   if (typeof 갱신중_ !== 'undefined') { 갱신중_ = 0; var 알약 = document.getElementById('refreshBar'); if (알약) 알약.style.display = 'none'; }
   // 행사 탭 쓰기 셈도 끊는다 — 앞 세션 쓰기가 걸린 채면 새 세션 목록 응답이 「쓰기 중」으로 버려져 뼈대에 멈춘다 (반증리뷰 2판)
@@ -2745,6 +2858,7 @@ function show(v) {
      기록 저장 → 내 입력 → 홈 → 다른 계획 [기록 쓰기]에서 매번 났다.
      그리기는 메모리에 있는 것을 다시 칠할 뿐이라 서버 왕복이 없다. */
   if (v === 'home' && DATA && DATA.plans) { renderHome();q4HomeLoad();qhomeLoad(); }
+  if (v === 'home') calLoad(true);   // 영업 달력 — 그려 둔 것을 먼저 보이고 뒤에서 다시 받는다(동료·해시계·계획 변화, 날짜 넘김)
   /* 그려 둔 것을 먼저 보이고 뒤에서 다시 받는다 (8/15, 설계 D2) — 여태 행사 탭만 이랬다.
      나머지는 캐시가 있으면 **아예 다시 안 받아** 남이 넣은 것이 탭을 떠났다 올 때까지 안 보였고,
      캐시가 없으면 앱 전체가 오버레이로 덮였다. 이제 지난 화면 + [갱신 중] 알약이다.
@@ -2802,11 +2916,12 @@ function 화면이력_(v) {
 }
 function 모달닫기_() {
   입력시트콜백_ = null;   // 입력 시트를 뒤로가기로 닫았으면 콜백도 같이 버린다
-  closeMA();
-  q4Close();
-  ['hospModal', 'failModal', 'intelModal', 'evtPersonModal', 'flowStageModal'].forEach(function(id) {
-    var m = document.getElementById(id);
-    if (m) m.style.display = 'none';
+  모달표_().forEach(function(t) {
+    if (t.id === 'pvModal' && !모달보임_('pvModal')) return;   // 닫힌 미리보기는 건드리지 않는다(수정 확인을 묻지 않게)
+    var f = t.닫기 && globalThis[t.닫기];
+    if (typeof f === 'function') f();
+    var m = document.getElementById(t.id);
+    if (m && !t.닫기) m.style.display = 'none';
   });
   // 흐름 단계 창은 앞사람의 리드·칩을 남기지 않는다 (로그아웃·재로그인) — 11-24
   var 흐름창 = document.getElementById('flowStageBody');
@@ -2840,6 +2955,8 @@ window.addEventListener('popstate', function(e) {
   if (PIN재설정진입_()) return;
   // 모달이 먼저다 — 항목을 안 만들었으니 그 자리를 되밀어 깊이를 되돌린다
   if (모달열림_()) {
+    // 입력이 있는 창(영업 달력)은 묻는다 — 남기기로 하면 창을 두고 되밀기만 한다(반증리뷰 2판)
+    if (!모달떠나도되나_()) { try { history.pushState({ v: 현재뷰_ }, '', '#' + 현재뷰_); } catch (e3) {} return; }
     /* 병원 이력은 상세로 돌아간다 — 단 이력 창이 **지금 보일 때만**. 바깥 누르기로 닫은 이력의 HH·hhRoot가 남아 있어
        다른 창(참석자 정보)에서 뒤로가기를 누르면 닫혔던 이력이 되살아났다 (반증리뷰 2판) */
     var 이력창 = document.getElementById('hospModal');
@@ -2988,7 +3105,8 @@ function 실패카드_(칸id, e, 다시) {
     + '<br><br><button class="btn pri">다시 시도</button></div>';
   el.querySelector('button').onclick = 다시;
 }
-function esc(s) { var d = document.createElement('div'); d.textContent = String(s == null ? '' : s); return d.innerHTML; }
+// 따옴표까지 바꾼다 — 결과가 title="…"·value="…" 속성 안에도 들어간다(반증리뷰 12-11: 장소 글자의 " 로 속성을 끼워 넣는 길이 열려 있었다)
+function esc(s) { var d = document.createElement('div'); d.textContent = String(s == null ? '' : s); return d.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
 
 /* 병원 자동완성 (2026-08-15, 설계 D4) ───────────────────────────────
  *
@@ -5839,7 +5957,8 @@ function 관문호출_(경로, 몸통) {
   var 제어 = (typeof AbortController !== 'undefined') ? new AbortController() : null;
   var 타이머 = 제어 ? setTimeout(function() { 제어.abort(); }, API_TIMEOUT) : 0;
   var 읽기 = 경로 === '/saleson-inquiries' || 경로 === '/saleson-hospital'
-    || 경로 === '/saleson-war-room' && /"action":"(list|detail|probe)"/.test(String(몸통 || ''));   // 워룸 조회는 읽기(반증리뷰 채택18)
+    || 경로 === '/saleson-war-room' && /"action":"(list|detail|probe)"/.test(String(몸통 || ''))   // 워룸 조회는 읽기(반증리뷰 채택18)
+    || 경로 === '/saleson-calendar' && /"action":"range"/.test(String(몸통 || ''));   // 영업 달력 조회는 읽기
   return fetch(GATE_URL + 경로, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -5848,6 +5967,10 @@ function 관문호출_(경로, 몸통) {
   }).then(function(res) {
     clearTimeout(타이머);
     return res.json().catch(function() { return null; }).then(function(j) {
+      if (res.status === 401 && 경로 === '/saleson-calendar') {
+        // 달력은 홈이 저절로 부른다 — 이 함수 설정 실수(verify_jwt 등)가 전원 로그아웃 고리가 되지 않게 달력 카드 오류로만 둔다(반증리뷰 2판)
+        throw Object.assign(new Error('달력 서버가 로그인을 확인하지 못했습니다. 잠시 뒤 다시 불러와 주세요.'), { 상태: 401, 결과: '거절' });
+      }
       if (res.status === 401) {
         // 토큰이 죽었다 — 재시도해 봐야 같다. 설명과 함께 로그인으로 보낸다(저장소에 연장분이 있으면 새로 띄워 잇는다)
         if (!저장토큰으로다시_()) showLogin('로그인이 만료되었습니다. 다시 로그인해 주세요.');
@@ -5865,7 +5988,7 @@ function 관문호출_(경로, 몸통) {
            4xx는 서버가 판정하고 되돌린 것(거절)이다. 단 같은 기록 막기(visit-act ①)의 409는
            **이미 저장돼 있다**는 뜻이라 따로 센다. 5xx는 어디까지 갔는지 이 자리에서 모른다 —
            visit-act는 커밋 뒤에도 엔케어편입_이 돌아 500이 날 수 있다. 쓰기의 5xx는 모름이다 */
-        throw Object.assign(new Error(문구), { 결과: res.status === 409 && /^같은 내용이 이미 저장돼/.test(문구) ? '이미저장'
+        throw Object.assign(new Error(문구), { 상태: res.status, 결과: res.status === 409 && /^같은 내용이 이미 저장돼/.test(문구) ? '이미저장'
           : res.status >= 400 && res.status < 500 ? '거절' : 읽기 ? '오류' : '모름' });
       }
       return j;
@@ -7954,6 +8077,482 @@ function q4HomeRender(){
 }
 function Q4HomeSafeLabel(){return Q4H.period?q4HomePeriodLabel():'4분기';}
 /* Q4-HOME-END */
+
+/* 영업 달력(12-11, 유영환 이사 「Saleson 첫화면에 달력… 출장/외근 등록… 월별/주별/일별… 누가 어떤 활동」).
+   서버 saleson-calendar(_공유/영업달력.mjs)가 권한·입력 경계·해시계 잇기를 판정한다. 화면은 보여 주고 고르기만 한다.
+   칸에 모이는 것: SalesON 출장·외근(고칠 수 있음) · 방문 계획(계획 화면이 원천) · 해시계 외근·휴가(국내영업, 읽기만).
+   12-12 이사 결정: 출퇴근 시각은 해시계에서만 보고 여기는 일정만(ⓑ), 모든 활동은 방문 목적이 앞에 오고 방문처가 뒤에 온다(ⓔ).
+   ⚠ 시험(test/fieldcalendar-ui.test.mjs)이 아래 CAL 선언부터 「영업 달력 끝」 표지까지를 떼어 돌린다. 표지를 지우지 않는다. */
+var CAL = { mode: 'month', anchor: '', anchorAuto: true, filter: 'all', filterLabel: '', data: null, key: '', seq: 0, sess: 0, gen: 0, err: '', stale: '', saving: false, edit: null, snap: '' };
+// seq: 조회 차례, sess: 로그인 세션, gen: 등록 창 세대(늦은 쓰기 응답이 새로 연 창을 닫지 않게)
+// anchorAuto: 기준일이 '오늘'로 자동으로 잡힌 것인가 — 사용자가 옮기지 않았으면 날짜가 넘어갈 때 오늘로 따라간다(반증리뷰 2판)
+// stale: 같은 기간을 다시 받다 실패 — 받아 둔 달력은 그대로 보이고 작은 줄만 붙는다
+var CAL_HOLIDAYS = {
+  '2026-01-01':'신정','2026-02-16':'설날 연휴','2026-02-17':'설날','2026-02-18':'설날 연휴','2026-03-01':'3·1절','2026-03-02':'대체공휴일',
+  '2026-05-01':'근로자의 날','2026-05-05':'어린이날','2026-05-24':'부처님오신날','2026-05-25':'대체공휴일','2026-06-03':'지방선거일','2026-06-06':'현충일',
+  '2026-07-17':'제헌절','2026-08-15':'광복절','2026-08-17':'대체공휴일','2026-09-24':'추석 연휴','2026-09-25':'추석','2026-09-26':'추석 연휴',
+  '2026-10-03':'개천절','2026-10-05':'대체공휴일','2026-10-09':'한글날','2026-12-25':'성탄절',
+  '2027-01-01':'신정','2027-02-06':'설날 연휴','2027-02-07':'설날','2027-02-08':'설날 연휴','2027-02-09':'대체공휴일','2027-03-01':'3·1절',
+  '2027-05-01':'노동절','2027-05-03':'대체공휴일','2027-05-05':'어린이날','2027-05-13':'부처님오신날','2027-06-06':'현충일',
+  '2027-07-17':'제헌절','2027-07-19':'대체공휴일','2027-08-15':'광복절','2027-08-16':'대체공휴일','2027-09-14':'추석 연휴','2027-09-15':'추석','2027-09-16':'추석 연휴',
+  '2027-10-03':'개천절','2027-10-04':'대체공휴일','2027-10-09':'한글날','2027-10-11':'대체공휴일','2027-12-25':'성탄절','2027-12-27':'대체공휴일' };  // 해시계 public/app.mjs와 같은 표(출처: 한국천문연구원 월력)
+var CAL_KINDS = { '외근': 'out', '출장': 'trip', '휴가': 'leave', '방문': 'visit', '계획': 'plan' };   // 계획 = 결제·세미나·전화 등(방문 목적이 안 읽히는 것)
+var CAL_PURPOSES = ['미팅', '데모', '철수', '납품', '교육', '기타'];   // 방문 목적 — 서버 목적들과 같다
+var CAL_DOW = ['일', '월', '화', '수', '목', '금', '토'];
+
+// 조회 전용 계정은 홈이 없고 서버도 403이다(반증리뷰 12-11) — 화면도 같은 판정을 쓴다
+function calAllowed() { return !!(DATA && DATA.dbSrc && DATA.me && !DATA.me.viewer); }
+function calCall(body) { body.토큰 = TOKEN; return 관문호출_('/saleson-calendar', JSON.stringify(body)); }
+function calD_(s) { return new Date(s + 'T00:00:00Z'); }
+function calAdd_(s, n) { var d = calD_(s); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function calToday_() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
+function calMonth_(s, n) { var d = calD_(s.slice(0, 7) + '-01'); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 10); }
+function calMd_(s) { return Number(s.slice(5, 7)) + '/' + Number(s.slice(8)); }
+/** 지금 보는 기간 — 월은 일요일부터 6주 칸 전체, 주는 일~토, 일은 그날 */
+function calRange_(mode, a) {
+  if (mode === 'day') return { from: a, to: a };
+  if (mode === 'week') { var s = calAdd_(a, -calD_(a).getUTCDay()); return { from: s, to: calAdd_(s, 6) }; }
+  var first = a.slice(0, 7) + '-01', start = calAdd_(first, -calD_(first).getUTCDay());
+  var last = calAdd_(calMonth_(a, 1), -1), end = calAdd_(last, 6 - calD_(last).getUTCDay());
+  return { from: start, to: end };
+}
+function calReset() { CAL.seq++; CAL.sess++; CAL.data = null; CAL.key = ''; CAL.err = ''; CAL.saving = false; CAL.filter = 'all'; CAL.filterLabel = ''; CAL.anchor = ''; CAL.anchorAuto = true; CAL.stale = ''; CAL.mode = 'month'; calClose(); var b = document.getElementById('homeCal'); if (b) { b.innerHTML = ''; b.style.display = 'none'; } }
+
+/** 받기. force가 아니면 같은 기간의 그려 둔 것을 쓴다. force면 그려 둔 것을 먼저 보이고 뒤에서 다시 받는다(홈 들어올 때·오늘·저장 뒤).
+ *  돌려주는 약속은 이 조회가 화면에 반영된 뒤(또는 더 새 조회에 밀린 뒤) 풀린다 */
+function calLoad(force) {
+  var box = document.getElementById('homeCal');
+  if (!box) return Promise.resolve(false);
+  if (!calAllowed()) { box.style.display = 'none'; return Promise.resolve(false); }
+  if (!CAL.anchor || (CAL.anchorAuto && CAL.anchor !== calToday_())) CAL.anchor = calToday_();   // 밤새 켜 둔 앱이 어제를 다시 받지 않게
+  var r = calRange_(CAL.mode, CAL.anchor), key = r.from + '~' + r.to;
+  if (!force && CAL.data && CAL.key === key) { renderCal(); return Promise.resolve(true); }
+  var seq = ++CAL.seq;
+  CAL.err = '';
+  if (CAL.key !== key) { CAL.data = null; CAL.stale = ''; }   // 다른 기간의 자료를 새 기간 이름으로 보이지 않는다
+  CAL.key = key;
+  renderCal();
+  return calCall({ action: 'range', from: r.from, to: r.to }).then(function(d) {
+    if (seq !== CAL.seq) return false;
+    // 달력 응답이 아니면(옛 서버·다른 함수) 꺼진 것으로 본다 — 홈 맨 위에 오류 상자를 띄우지 않는다
+    if (!d || (!d.off && !Array.isArray(d.items))) d = { off: true };
+    CAL.data = d; CAL.stale = ''; renderCal(); return true;
+  }).catch(function(e) {
+    if (seq !== CAL.seq) return false;
+    // 함수가 아직 없거나 되돌린 배포 단계(404) — 실패가 아니라 기능이 없는 것이다(반증리뷰 2판)
+    if (e && e.상태 === 404) { CAL.data = { off: true }; CAL.stale = ''; renderCal(); return false; }
+    var 문구 = (e && e.message) || '달력을 불러오지 못했습니다.';
+    // 같은 기간을 이미 받아 두었으면 그것을 가리지 않는다 — 방금 저장한 일정이 사라진 것처럼 보이지 않게
+    if (CAL.data && !CAL.data.off) CAL.stale = 문구; else CAL.err = 문구;
+    renderCal(); return false;
+  });
+}
+function calMove(n) {
+  var a = CAL.anchor || calToday_();
+  CAL.anchor = CAL.mode === 'month' ? calMonth_(a, n) : calAdd_(a, CAL.mode === 'week' ? 7 * n : n);
+  CAL.anchorAuto = false;
+  calLoad();
+}
+function calMode(m) { CAL.mode = m; calLoad(); }
+function calGoDay(d) { CAL.anchor = d; CAL.anchorAuto = false; CAL.mode = 'day'; calLoad(); }
+function calGoToday() { CAL.anchor = calToday_(); CAL.anchorAuto = true; calLoad(true); }   // 날짜가 넘어갔거나 남이 바꿨을 수 있다 — 늘 다시 받는다
+function calSetFilter(v, label) { CAL.filter = v; CAL.filterLabel = label || ''; renderCal(); }
+/** 그 날이 지금 보는 기간 밖이면 그 날로 옮긴다(저장·늦은 응답 뒤 방금 쓴 일정이 보이는 기간을 받게) */
+function calShow_(day) {
+  if (!day) return;
+  var r = calRange_(CAL.mode, CAL.anchor || calToday_());
+  if (day < r.from || day > r.to) { CAL.anchor = day; CAL.anchorAuto = day === calToday_(); }
+}
+// 앱을 다시 앞으로 꺼냈을 때 날짜가 넘어갔으면 오늘로 — 홈에 있을 때만, 사용자가 옮긴 기준일은 건드리지 않는다
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('visibilitychange', function() {
+  if (!document.hidden && typeof 현재뷰_ !== 'undefined' && 현재뷰_ === 'home' && calAllowed() && CAL.anchorAuto && CAL.anchor && CAL.anchor !== calToday_()) calLoad(true);
+});
+
+/** 고른 범위(전체·팀·사람·나)에 드는가 */
+function calPass_(repId, repTeam) {
+  var f = CAL.filter;
+  if (f === 'all') return true;
+  if (f === 'me') return !!(CAL.data && CAL.data.me) && Number(repId) === Number(CAL.data.me.id);   // 내 번호는 서버 응답이 준다(DATA.me에는 id가 없을 수 있다)
+  if (f.indexOf('rep:') === 0) return Number(f.slice(4)) === Number(repId);
+  if (f.indexOf('team:') === 0) return repTeam === f.slice(5);
+  return true;
+}
+function calTeamOf_(d, repId) { for (var i = 0; i < d.reps.length; i++) if (d.reps[i].id === repId) return d.reps[i].team; return ''; }
+function calItems_(d, day) {
+  return d.items.filter(function(x) { return x.from <= day && day <= x.to && calPass_(x.repId, calTeamOf_(d, x.repId)); });
+}
+/** 지난 날인데 아직 '예정'인 계획 — 관리자 표의 '미기록'과 같은 뜻 */
+function calOverdue_(x) { return x.src === 'plan' && x.state !== '완료' && !!(CAL.data && CAL.data.today) && x.to < CAL.data.today; }
+/** 언제 — 모든 보기가 이 함수 하나로 쓴다. 여러 날 출장은 날짜 기간과 시각을 함께, 시각 없는 휴가는 빈 글(종류가 본문에 있다) */
+function calWhen_(x) {
+  if (x.from !== x.to) return calMd_(x.from) + (x.start ? ' ' + x.start : '') + ' ~ ' + calMd_(x.to) + (x.end ? ' ' + x.end : '');
+  if (x.start) return x.start + '~' + x.end;
+  return x.kind === '휴가' ? '' : '종일';
+}
+/** 출처 — SalesON 등록은 승인 절차가 없고 근태 인정도 아니다. 해시계 승인·대기와 구분한다 */
+function calSrc_(x) {
+  if (x.src === 'haesigye') return x.state === '대기' ? '해시계 승인 대기' : '해시계 승인';
+  // 계획의 '완료'는 방문 기록만이 아니라 전화 기록으로도 닫힌다 — '방문 완료'라고 하지 않는다(반증리뷰 2판)
+  if (x.src === 'plan') return (x.kind === '방문' ? '방문 계획' : '기타 계획') + (x.state === '완료' ? ' · 완료 처리됨' : calOverdue_(x) ? ' · 미기록' : '');
+  return 'SalesON 등록' + (x.dupOf ? ' · 해시계와 같은 일정' : '');
+}
+/** 칩 본문 — 방문 목적이 앞, 방문처가 뒤(12-12 이사 결정 ⓔ). 휴가는 place가 종류(연차·오전반차 등)이고 목적이 없다 */
+function calBody_(x) { return (x.category ? '[' + x.category + '] ' : '') + (x.place || x.kind); }
+function calChip_(x, short) {
+  var 대기 = x.state === '대기', 본문 = calBody_(x);
+  var 글 = short ? esc(x.repName) + '<span class="cal-cp"> ' + esc(본문) + '</span>'   // 휴대폰은 이름만(.cal-cp 숨김)
+    : esc(x.kind + ' · ' + 본문);
+  var 때 = calWhen_(x);
+  return '<span class="cal-chip k-' + (CAL_KINDS[x.kind] || 'visit') + (x.src === 'saleson' ? ' src-sl' : '') + (대기 ? ' wait' : '') + '" title="'
+    + esc(x.repName + ' · ' + x.kind + ' · ' + 본문 + (때 ? ' · ' + 때 : '') + ' · ' + calSrc_(x)) + '">'
+    + 글 + (대기 ? ' <i>대기</i>' : '') + '</span>';
+}
+function calTitle_() {
+  var a = CAL.anchor, r = calRange_(CAL.mode, a);
+  if (CAL.mode === 'month') return a.slice(0, 4) + '년 ' + Number(a.slice(5, 7)) + '월';
+  if (CAL.mode === 'week') return Number(r.from.slice(5, 7)) + '월 ' + Number(r.from.slice(8)) + '일 ~ ' + Number(r.to.slice(5, 7)) + '월 ' + Number(r.to.slice(8)) + '일';
+  return Number(a.slice(5, 7)) + '월 ' + Number(a.slice(8)) + '일 (' + CAL_DOW[calD_(a).getUTCDay()] + ')' + (CAL_HOLIDAYS[a] ? ' · ' + CAL_HOLIDAYS[a] : '');
+}
+function calDayCls_(day, d) {
+  var w = calD_(day).getUTCDay(), c = [];
+  if (w === 0 || CAL_HOLIDAYS[day]) c.push('sun'); else if (w === 6) c.push('sat');
+  if (d && day === d.today) c.push('today');
+  return c.join(' ');
+}
+/** 해시계 연동 상태 — 사람별로 드러낸다(미연동이 「활동 없음」으로 보이지 않게) */
+function calLinked_(d, repId) { return !!(d && d.hs && d.hs.available && d.hs.linked.indexOf(repId) >= 0); }
+/** 이 사람의 해시계 상태: 'on' 연동 · 'err' 읽기 실패(판정 못 함) · 'none' 해시계가 없는 서버 · 그 밖은 미연동 사유 */
+function calHsState_(d, repId) {
+  var hs = d && d.hs;
+  if (!hs) return 'none';
+  if (hs.error) return 'err';
+  if (!hs.available) return 'none';
+  if (hs.linked.indexOf(repId) >= 0) return 'on';
+  return (hs.reasons && hs.reasons[repId]) || '해시계 미연동';
+}
+/** 미연동 표지 — 부문 밖 사람에게 「승인되면 자동」은 틀린 해법이라 따로 부른다 */
+function calNoLinkLabel_(사유) { return 사유 === '국내영업 부문 아님' ? '해시계 연동 대상 아님' : '해시계 미연동'; }
+function calHsNote_(d) {
+  var hs = d && d.hs;
+  if (!hs) return '';
+  if (hs.error) return '<span class="cal-note err">해시계 자료를 불러오지 못했습니다 — 휴가·해시계 외근이 빠져 있습니다 <button type="button" class="btn" onclick="calLoad(true)">다시 불러오기</button></span>';
+  if (!hs.available) return '';
+  var h = hs.warning ? '<span class="cal-note err">' + esc(hs.warning) + '</span>' : '';
+  if (!hs.linked.length) return h + '<span class="cal-note">해시계와 이어진 국내영업 직원이 아직 없습니다 — 사람마다 이유가 주별·일별 보기에 나옵니다</span>';
+  return h + '<span class="cal-note">해시계 연동 ' + hs.linked.length + '명 — 해시계에서 신청한 외근·휴가가 자동으로 보입니다</span>';
+}
+
+function renderCal() {
+  var box = document.getElementById('homeCal');
+  if (!box) return;
+  var d = CAL.data;
+  if (d && d.off) { box.innerHTML = ''; box.style.display = 'none'; return; }   // 달력 표가 아직 없는 서버 — 카드만 숨긴다
+  box.style.display = '';
+  var h = '<div class="cal-head"><button type="button" class="cal-nav" onclick="calMove(-1)" aria-label="이전">‹</button>'
+    + '<h2 class="cal-title">' + esc(calTitle_()) + '</h2><button type="button" class="cal-nav" onclick="calMove(1)" aria-label="다음">›</button>'
+    + '<button type="button" class="btn cal-today" onclick="calGoToday()">오늘</button>'
+    + '<div class="cal-modes" role="tablist">' + [['month', '월별'], ['week', '주별'], ['day', '일별']].map(function(m) {
+      return '<button type="button" role="tab" class="chip' + (CAL.mode === m[0] ? ' on' : '') + '" aria-selected="' + (CAL.mode === m[0]) + '" onclick="calMode(\'' + m[0] + '\')">' + m[1] + '</button>';
+    }).join('') + '</div></div>';
+  var 팀들 = [], 사람 = d ? d.reps : [], 값들 = ['all', 'me'];
+  사람.forEach(function(r) { if (r.team && 팀들.indexOf(r.team) < 0) 팀들.push(r.team); 값들.push('rep:' + r.id); });
+  팀들.sort().forEach(function(t) { 값들.push('team:' + t); });
+  // 받은 목록에 정말 없을 때만 '전체'로 되돌린다 — 본문을 그리기 **전에**(선택란과 본문이 어긋나지 않게, 반증리뷰 2판)
+  if (d && !CAL.err && 값들.indexOf(CAL.filter) < 0) { CAL.filter = 'all'; CAL.filterLabel = ''; }
+  var 옵션 = '<option value="all">전체 보기</option><option value="me">내 일정</option>'
+    + 팀들.map(function(t) { return '<option value="team:' + esc(t) + '">' + esc(t) + '</option>'; }).join('')
+    + 사람.map(function(r) { return '<option value="rep:' + r.id + '">' + esc(r.name) + '</option>'; }).join('');
+  // 자료를 기다리는 중·실패 렌더에서는 사람 목록을 모른다 — 고른 범위를 지우지 않고 임시 선택지로 남긴다
+  if (값들.indexOf(CAL.filter) < 0) 옵션 += '<option value="' + esc(CAL.filter) + '">' + esc(CAL.filterLabel || '고른 범위') + '</option>';
+  h += '<div class="cal-tools"><select id="calFilter" aria-label="볼 사람" onchange="calSetFilter(this.value, this.options[this.selectedIndex] ? this.options[this.selectedIndex].text : \'\')">' + 옵션 + '</select>'
+    + '<button type="button" class="btn pri cal-add" onclick="calOpen(null)">+ 출장·외근 등록</button></div>';
+  if (CAL.err) h += '<div class="cal-msg err">' + esc(CAL.err) + ' <button type="button" class="btn" onclick="calLoad(true)">다시 불러오기</button></div>';
+  else if (!d) h += '<div class="cal-msg">달력을 불러오는 중…</div>';
+  else {
+    if (CAL.stale) h += '<div class="cal-note err cal-stale">새로 받지 못했습니다 — 앞서 받은 내용입니다. <button type="button" class="btn" onclick="calLoad(true)">다시 불러오기</button></div>';
+    h += calSummary_(d);
+    h += CAL.mode === 'month' ? calMonthHtml_(d) : CAL.mode === 'week' ? calWeekHtml_(d) : calDayHtml_(d);
+    h += '<div class="cal-legend"><span class="cal-chip k-out">외근(해시계 승인)</span><span class="cal-chip k-out src-sl">외근(SalesON 등록)</span><span class="cal-chip k-trip src-sl">출장</span>'
+      + '<span class="cal-chip k-leave">휴가</span><span class="cal-chip k-visit">방문 계획</span><span class="cal-chip k-plan">기타 계획(결제·세미나 등)</span><span class="cal-chip k-out wait">승인 대기</span>'
+      + calHsNote_(d) + '</div>';
+  }
+  box.innerHTML = h;
+  var f = document.getElementById('calFilter');
+  if (f) f.value = CAL.filter;
+}
+/** 지금 보는 기간·범위의 셈(건수). 두 원천에 같은 활동이면 서버가 하나에 dupOf를 달아 둔다 — 화면은 짝을 짓지 않고 세기만 한다.
+ *  승인 대기는 따로 센다(짝지어진 SalesON 외근은 빠지고 해시계 쪽 상태가 남는다) */
+function calCount_(d, from, to) {
+  var n = { '외근': 0, '출장': 0, '휴가': 0, '방문': 0, '계획': 0 }, 대기 = 0, 미기록 = 0;
+  d.items.forEach(function(x) {
+    if (x.dupOf || !(x.to >= from && x.from <= to) || !calPass_(x.repId, calTeamOf_(d, x.repId)) || n[x.kind] == null) return;
+    if (x.state === '대기') { 대기++; return; }
+    if (calOverdue_(x)) 미기록++;
+    n[x.kind]++;
+  });
+  return { n: n, 대기: 대기, 미기록: 미기록 };
+}
+function calSummary_(d) {
+  var r = calRange_(CAL.mode, CAL.anchor), from = r.from, to = r.to;
+  if (CAL.mode === 'month') { from = CAL.anchor.slice(0, 7) + '-01'; to = calAdd_(calMonth_(CAL.anchor, 1), -1); }   // 월은 6주 칸이 앞뒤 달을 걸친다 — 셈은 그 달만
+  var c = calCount_(d, from, to), n = c.n, 해시계없음 = !!(d.hs && d.hs.error);
+  // 계획은 예정·완료 처리를 함께 센다(이름에 드러낸다). 주는 일요일부터 — 약속실행(월요일부터)과 다르다
+  return '<p class="cal-sum">외근 ' + n['외근'] + '건 · 출장 ' + n['출장'] + '건 · 휴가 ' + (해시계없음 ? '?' : n['휴가'] + '건') + ' · 방문 계획(예정·완료) ' + n['방문'] + '건'
+    + (n['계획'] ? ' · 기타 계획 ' + n['계획'] + '건' : '') + (c.미기록 ? ' · 그중 미기록 ' + c.미기록 + '건' : '') + (c.대기 ? ' · 승인 대기 ' + c.대기 + '건' : '')
+    + (해시계없음 ? ' · <b class="cal-nolink">해시계 제외</b>' : '') + (CAL.mode === 'week' ? '<small class="cal-foot">주는 일요일~토요일</small>' : '') + '</p>';
+}
+function calMonthHtml_(d) {
+  var r = calRange_('month', CAL.anchor), m = CAL.anchor.slice(0, 7), h = '<div class="cal-grid cal-month">';
+  CAL_DOW.forEach(function(w, i) { h += '<div class="cal-dow' + (i === 0 ? ' sun' : i === 6 ? ' sat' : '') + '">' + w + '</div>'; });
+  for (var day = r.from; day <= r.to; day = calAdd_(day, 1)) {
+    var xs = calItems_(d, day).filter(function(x) { return !x.dupOf; }), 방문 = xs.filter(function(x) { return x.kind === '방문'; }).length, 계획 = xs.filter(function(x) { return x.kind === '계획'; }).length;
+    var 나머지 = xs.filter(function(x) { return x.kind !== '방문' && x.kind !== '계획'; });
+    var 이름 = 나머지.map(function(x) { return x.repName + ' ' + x.kind; }).join(', ');
+    h += '<button type="button" class="cal-cell ' + calDayCls_(day, d) + (day.slice(0, 7) !== m ? ' other' : '') + '" onclick="calGoDay(\'' + day + '\')" aria-label="'
+      + esc(day + ' 일정 ' + xs.length + '건' + (이름 ? ': ' + 이름 : '')) + '">'
+      + '<span class="cal-dn">' + Number(day.slice(8)) + (CAL_HOLIDAYS[day] ? ' <em>' + esc(CAL_HOLIDAYS[day]) + '</em>' : '') + '</span>'
+      + 나머지.slice(0, 3).map(function(x) { return calChip_(x, true); }).join('')
+      + (나머지.length > 3 ? '<span class="cal-more">+' + (나머지.length - 3) + '</span>' : '')
+      + (방문 ? '<span class="cal-visit">방문 ' + 방문 + '</span>' : '') + (계획 ? '<span class="cal-visit">계획 ' + 계획 + '</span>' : '') + '</button>';
+  }
+  return h + '</div>';
+}
+/** 주별·일별의 사람 — 활성 담당자, 그리고 퇴사·조회 계정의 지난 일정 주인 */
+function calPeople_(d) {
+  var 본 = {}, 목록 = [];
+  d.reps.forEach(function(r) { if (calPass_(r.id, r.team)) { 본[r.id] = 1; 목록.push(r); } });
+  d.items.forEach(function(x) { if (!본[x.repId] && calPass_(x.repId, '')) { 본[x.repId] = 1; 목록.push({ id: x.repId, name: x.repName, team: '', gone: true }); } });
+  return 목록;
+}
+function calWeekHtml_(d) {
+  var r = calRange_('week', CAL.anchor), 날 = [];
+  for (var day = r.from; day <= r.to; day = calAdd_(day, 1)) 날.push(day);
+  var 사람 = calPeople_(d);
+  var h = '<div class="cal-weekwrap"><table class="cal-week"><thead><tr><th>담당자</th>' + 날.map(function(x) {
+    return '<th class="' + calDayCls_(x, d) + '"><button type="button" onclick="calGoDay(\'' + x + '\')">' + CAL_DOW[calD_(x).getUTCDay()] + ' ' + Number(x.slice(8)) + (CAL_HOLIDAYS[x] ? '<em>' + esc(CAL_HOLIDAYS[x]) + '</em>' : '') + '</button></th>';
+  }).join('') + '</tr></thead><tbody>';
+  if (!사람.length) h += '<tr><td colspan="8" class="cal-empty">볼 사람이 없습니다.</td></tr>';
+  사람.forEach(function(p) {
+    var 상태 = p.gone ? 'none' : calHsState_(d, p.id);
+    var 표지 = 상태 === 'err' ? '<small class="cal-nolink">해시계 확인 못 함</small>'
+      : 상태 !== 'on' && 상태 !== 'none' ? '<small class="cal-nolink" title="' + esc(상태) + '">' + esc(calNoLinkLabel_(상태)) + '</small>' : '';
+    h += '<tr><th scope="row">' + esc(p.name) + (p.team ? '<small>' + esc(p.team) + '</small>' : '') + 표지 + '</th>' + 날.map(function(x) {
+      var xs = d.items.filter(function(i) { return i.repId === p.id && i.from <= x && x <= i.to; });
+      return '<td class="' + calDayCls_(x, d) + '">'
+        + xs.map(function(i) { var 때 = calWhen_(i); return calChip_(i, false) + (때 && 때 !== '종일' ? '<span class="cal-t">' + esc(때) + '</span>' : ''); }).join('') + '</td>';
+    }).join('') + '</tr>';
+  });
+  return h + '</tbody></table></div>';
+}
+function calDayHtml_(d) {
+  var day = CAL.anchor, 사람 = calPeople_(d), 있음 = [], 없음 = [], 미연동 = {}, 사유순 = [], 확인못함 = [];
+  사람.forEach(function(p) {
+    var xs = d.items.filter(function(i) { return i.repId === p.id && i.from <= day && day <= i.to; });
+    if (xs.length) { 있음.push({ p: p, xs: xs }); return; }
+    if (p.gone) return;
+    var 상태 = calHsState_(d, p.id);
+    if (상태 === 'err') 확인못함.push(p);   // 읽기 실패 — '활동 없음'으로 판정할 수 없다
+    else if (상태 === 'on' || 상태 === 'none') 없음.push(p);
+    else { if (!미연동[상태]) { 미연동[상태] = []; 사유순.push(상태); } 미연동[상태].push(p); }   // 해시계 자료가 없는 것이지 활동이 없는 것이 아니다
+  });
+  var h = '<div class="cal-day">';
+  if (!있음.length) h += '<div class="cal-empty">이날 등록된 활동이 없습니다.</div>';
+  있음.forEach(function(o) {
+    h += '<div class="cal-person"><div class="cal-pn"><b>' + esc(o.p.name) + '</b>' + (o.p.team ? '<small>' + esc(o.p.team) + '</small>' : '')
+      + '</div>';
+    o.xs.forEach(function(x) {
+      var 때 = calWhen_(x);
+      h += '<div class="cal-row">' + calChip_(x, false) + (때 ? '<span class="cal-rt">' + esc(때) + '</span>' : '')
+        + (x.purpose ? '<span class="cal-rp">' + esc(x.purpose) + '</span>' : '')
+        + '<i class="cal-src">' + esc(calSrc_(x)) + '</i>'
+        + (x.canEdit ? '<button type="button" class="btn cal-edit" onclick="calOpen(\'' + esc(x.key) + '\')">고치기</button>' : '') + '</div>';
+    });
+    h += '</div>';
+  });
+  if (없음.length) h += '<p class="cal-none">활동 없음: ' + 없음.map(function(p) { return esc(p.name); }).join(', ') + '</p>';
+  if (확인못함.length) h += '<p class="cal-none">SalesON 등록 없음 · 해시계 확인 못 함: ' + 확인못함.map(function(p) { return esc(p.name); }).join(', ') + '</p>';
+  사유순.forEach(function(사유) {
+    h += '<p class="cal-none">SalesON 등록 없음 · ' + esc(calNoLinkLabel_(사유)) + (사유 !== calNoLinkLabel_(사유) ? '(' + esc(사유) + ')' : '') + ': ' + 미연동[사유].map(function(p) { return esc(p.name); }).join(', ') + '</p>';
+  });
+  h += '<button type="button" class="btn cal-dayadd" onclick="calOpen(null, \'' + day + '\')">+ 이날 출장·외근 등록</button>';
+  return h + '</div>';
+}
+
+/* 등록·고치기 창. key가 있으면 그 일정을 고친다 */
+function calOpen(key, day) {
+  if (!calAllowed()) { toast('조회 전용 계정은 일정을 등록할 수 없습니다.', true); return; }
+  if (CAL.saving) { toast('앞 저장을 마치는 중입니다. 잠시 뒤 다시 눌러 주세요.'); return; }
+  var x = null;
+  if (key) { (CAL.data ? CAL.data.items : []).forEach(function(i) { if (i.key === key) x = i; }); if (!x || !x.canEdit) { toast('고칠 수 없는 일정입니다. 새로고침해 주세요.', true); return; } }
+  CAL.gen++;
+  // 일별 보기에서 사용자가 고른 날이면 그 날, 아니면 오늘(자동 기준일은 어제일 수 있다)
+  calFormDraw_(x, x ? x.from : (day || (CAL.mode === 'day' && !CAL.anchorAuto ? CAL.anchor : calToday_())), '');
+  var 첫칸 = document.getElementById('calCategory');
+  if (첫칸 && 첫칸.focus) try { 첫칸.focus(); } catch (e) {}
+}
+/** 창을 그린다 — 처음 열 때와 거절 뒤 최신 판으로 다시 그릴 때 같은 함수를 쓴다 */
+function calFormDraw_(x, 날, 알림) {
+  CAL.edit = x ? { id: x.id, version: x.version, base: calFields_(x) } : null;
+  var me = CAL.data && CAL.data.me, 관리 = !!(me && me.admin);
+  var 담당 = Number(x ? x.repId : me && me.id), 담당있음 = false;
+  var 담당옵션 = 관리 ? CAL.data.reps.map(function(r) { if (r.id === 담당) 담당있음 = true; return '<option value="' + r.id + '"' + (r.id === 담당 ? ' selected' : '') + '>' + esc(r.name) + '</option>'; }).join('') : '';
+  // 퇴사·조회 계정의 지난 일정 — 목록에 없는 원래 담당자를 첫 사람으로 바꿔 저장하지 않게 그대로 남긴다(반증리뷰 12-11)
+  if (관리 && x && !담당있음) 담당옵션 = '<option value="' + 담당 + '" selected>' + esc(x.repName) + ' (퇴사·비활성)</option>' + 담당옵션;
+  var 연동안내 = CAL.data && CAL.data.hs && CAL.data.hs.available
+    ? '<p class="cal-hint">해시계에 신청한 외근은 달력에 자동으로 보입니다. 여기 등록은 영업 일정 공유용이며, 근태 인정은 해시계 신청이 필요합니다.</p>' : '';
+  var h = '<div class="cal-fhead"><h3 id="calFormTitle">' + (x ? '일정 고치기' : '출장·외근 등록') + '</h3><button type="button" class="btn" onclick="calBackdrop_()" aria-label="닫기">닫기</button></div>'
+    + (알림 ? '<p class="cal-note err" role="alert">' + esc(알림) + '</p>' : '')
+    + '<div class="cal-kinds" role="radiogroup" aria-label="종류">' + ['외근', '출장'].map(function(k) {
+      return '<label><input type="radio" name="calKind" value="' + k + '"' + ((x ? x.kind : '외근') === k ? ' checked' : '') + ' onchange="calKindChange()"> ' + k + '</label>';
+    }).join('') + '</div>'
+    + (관리 ? '<label class="cal-f">담당자<select id="calRep" data-orig="' + 담당 + '">' + 담당옵션 + '</select></label>' : '')
+    + '<div class="cal-two"><label class="cal-f">시작일<input type="date" id="calFrom" value="' + esc(날) + '"></label>'
+    + '<label class="cal-f" id="calToWrap">끝일<input type="date" id="calTo" value="' + esc(x ? x.to : 날) + '"></label></div>'
+    + '<div class="cal-two"><label class="cal-f">시작 시각<input type="time" id="calStart" value="' + esc(x && x.start || '') + '"></label>'
+    + '<label class="cal-f">끝 시각<input type="time" id="calEnd" value="' + esc(x && x.end || '') + '"></label></div>'
+    + '<p class="cal-hint">시각을 비우면 종일 일정으로 등록됩니다.</p>' + 연동안내
+    + '<label class="cal-f">방문 목적 <b class="req">필수</b><select id="calCategory"><option value="">고르세요</option>' + CAL_PURPOSES.map(function(c) {
+      return '<option value="' + c + '"' + (x && x.category === c ? ' selected' : '') + '>' + c + '</option>';
+    }).join('') + '</select></label>'
+    + '<label class="cal-f">방문처 <b class="req">필수</b><input type="text" id="calPlace" maxlength="80" placeholder="예: 강남 ○○피부과, 부산 학회" value="' + esc(x ? x.place : '') + '"></label>'
+    + '<label class="cal-f">상세 내용<textarea id="calPurpose" maxlength="300" placeholder="예: 2차 데모, 학회 부스 운영">' + esc(x ? x.purpose : '') + '</textarea></label>'
+    + '<div class="cal-factions">' + (x ? '<button type="button" class="btn cal-del" onclick="calCancel()">일정 취소</button>' : '<span></span>')
+    + '<button type="button" class="btn pri" id="calSave" onclick="calSave()">' + (x ? '저장' : '등록') + '</button></div>';
+  document.getElementById('calForm').innerHTML = h;
+  var m = document.getElementById('calModal');
+  m.style.display = 'flex';
+  if (m.setAttribute) m.setAttribute('aria-labelledby', 'calFormTitle');
+  calKindChange();
+  CAL.snap = JSON.stringify(calForm_());
+}
+function calClose() { var m = document.getElementById('calModal'); if (m) m.style.display = 'none'; CAL.edit = null; CAL.gen++; CAL.snap = ''; }
+function calIsOpen_() { var m = document.getElementById('calModal'); return !!(m && m.style.display && m.style.display !== 'none'); }
+/** 닫아도 되나 — 입력을 바꿨으면 묻는다. 바깥 누르기·닫기 버튼·뒤로가기·Esc가 모두 이것을 쓴다(반증리뷰 2판) */
+function calLeaveOk_() {
+  if (!calIsOpen_()) return true;
+  return !(CAL.snap && JSON.stringify(calForm_()) !== CAL.snap) || confirm('입력한 내용을 버리고 닫을까요?');
+}
+/** 어두운 바깥을 누름 — 입력을 바꿨으면 묻는다(워룸 wrClose와 같다) */
+function calBackdrop_() {
+  if (!calIsOpen_()) return;
+  if (!calLeaveOk_()) return;
+  calClose();
+}
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && calIsOpen_() && !(typeof AC칸_ !== 'undefined' && AC칸_)) calBackdrop_();
+});
+function calKindChange() {
+  var k = document.querySelector('input[name="calKind"]:checked'), w = document.getElementById('calToWrap');
+  if (w) w.style.display = k && k.value === '출장' ? '' : 'none';
+}
+function calForm_() {
+  var k = document.querySelector('input[name="calKind"]:checked'), v = function(id) { var e = document.getElementById(id); return e ? e.value : ''; };
+  var b = { kind: k ? k.value : '외근', from: v('calFrom'), to: v('calTo'), start: v('calStart'), end: v('calEnd'), category: v('calCategory'), place: v('calPlace').trim(), purpose: v('calPurpose').trim() };
+  if (b.kind === '외근') b.to = b.from;
+  var rep = document.getElementById('calRep');
+  // 담당자는 바꿨을 때만 보낸다 — 원래 담당자(퇴사 포함)를 그대로 두면 서버도 검사하지 않는다
+  if (rep && (!CAL.edit || String(rep.value) !== String(rep.getAttribute ? rep.getAttribute('data-orig') : ''))) b.repId = Number(rep.value);
+  return b;
+}
+/** 일정 → 창 칸 값(calForm_와 같은 모양) */
+function calFields_(x) { return { kind: x.kind, from: x.from, to: x.to, start: x.start || '', end: x.end || '', category: x.category || '', place: x.place || '', purpose: x.purpose || '', repId: x.repId }; }
+var CAL_FIELD_NAMES = { kind: '종류', from: '시작일', to: '끝일', start: '시작 시각', end: '끝 시각', category: '방문 목적', place: '방문처', purpose: '상세 내용', repId: '담당자' };
+/** 거절 뒤 — 창을 최신 판 내용으로 다시 그리고, 사용자가 바꾼 칸만 다시 얹는다. 남이 바꾼 칸은 창 안에 알린다.
+ *  판 번호만 올리고 옛 내용을 두면 다시 누를 때 남의 수정을 덮어쓴다(반증리뷰 2판 상) */
+function calRebase_(item) {
+  var 열때 = CAL.snap ? JSON.parse(CAL.snap) : {}, 지금 = calForm_(), 옛 = CAL.edit ? CAL.edit.base : {};
+  if (지금.repId == null && 옛) 지금.repId = 옛.repId;
+  if (열때.repId == null && 옛) 열때.repId = 옛.repId;
+  var 새 = calFields_(item), 내것 = {}, 남것 = [];
+  Object.keys(CAL_FIELD_NAMES).forEach(function(k) {
+    if (String(지금[k] == null ? '' : 지금[k]) !== String(열때[k] == null ? '' : 열때[k])) 내것[k] = 지금[k];
+    if (옛 && String(새[k]) !== String(옛[k] == null ? '' : 옛[k])) 남것.push(CAL_FIELD_NAMES[k]);
+  });
+  calFormDraw_(item, item.from, '다른 곳에서 먼저 고쳤습니다' + (남것.length ? '(바뀐 칸: ' + 남것.join(', ') + ')' : '') + '. 최신 내용 위에 고치신 칸을 다시 얹었습니다 — 확인하고 저장하세요.');
+  var 칸 = { from: 'calFrom', to: 'calTo', start: 'calStart', end: 'calEnd', category: 'calCategory', place: 'calPlace', purpose: 'calPurpose', repId: 'calRep' };
+  Object.keys(내것).forEach(function(k) {
+    if (k === 'kind') { var r = document.querySelector('input[name="calKind"][value="' + 내것[k] + '"]'); if (r) r.checked = true; return; }
+    var e = document.getElementById(칸[k]); if (e) e.value = 내것[k] == null ? '' : String(내것[k]);
+  });
+  calKindChange();
+}
+/** 화면에서 먼저 막는 것 — 서버도 같은 것을 다시 본다(입력_) */
+function calCheck_(b) {
+  if (!b.from) return '시작일을 넣어 주세요.';
+  if (b.kind === '출장' && b.to && b.to < b.from) return '끝일이 시작일보다 앞입니다.';
+  if (!!b.start !== !!b.end) return '시작·끝 시각을 함께 넣거나 함께 비워 주세요.';
+  if (b.start && b.from === (b.to || b.from) && b.end <= b.start) return '끝 시각이 시작 시각보다 늦어야 합니다.';
+  if (CAL_PURPOSES.indexOf(b.category) < 0) return '방문 목적을 골라 주세요.';
+  if (!b.place) return '방문처를 넣어 주세요.';
+  return '';
+}
+function calSave() {
+  if (CAL.saving) { toast('저장 중입니다. 잠시만 기다려 주세요.'); return; }
+  var b = calForm_(), 문제 = calCheck_(b);
+  if (문제) { toast(문제, true); return; }
+  if (CAL.edit) { b.action = 'update'; b.id = CAL.edit.id; b.expectedVersion = CAL.edit.version; } else b.action = 'add';
+  calWrite_(b, CAL.edit ? '고쳤습니다.' : '등록했습니다.');
+}
+function calCancel() {
+  if (!CAL.edit || CAL.saving) return;
+  if (!confirm('이 일정을 취소할까요? 달력에서 빠집니다.')) return;
+  calWrite_({ action: 'cancel', id: CAL.edit.id, expectedVersion: CAL.edit.version }, '일정을 취소했습니다.');
+}
+function calFind_(id) { var r = null; (CAL.data ? CAL.data.items : []).forEach(function(i) { if (i.src === 'saleson' && i.id === id) r = i; }); return r; }
+/** 받아 둔 달력의 일정 하나를 서버가 준 행으로 맞춘다 — 판이 더 클 때만(늦게 온 옛 응답이 판을 낮추지 않게). item이 null이면 뺀다 */
+function calPatch_(id, item) {
+  if (!CAL.data || !CAL.data.items) return;
+  var 옛 = calFind_(id);
+  if (!item) { if (옛) CAL.data.items = CAL.data.items.filter(function(i) { return i !== 옛; }); return; }
+  if (!옛) { CAL.data.items.push(item); return; }
+  if (Number(item.version) > Number(옛.version)) Object.keys(item).forEach(function(k) { 옛[k] = item[k]; });
+}
+/** 쓰기 하나 — 결과가 무엇이든 서버 값을 다시 읽는다.
+ *  응답은 보낸 창(gen)에만 적용한다: 그 사이 창을 닫았거나 다른 창을 열었으면 결과를 알리기만 하고 지금 창은 건드리지 않는다.
+ *  · 성공: 서버가 준 행 전체로 받아 둔 일정을 맞춘다(취소면 뺀다)
+ *  · 결과 모름: 창과 입력을 그대로 둔다 — 등록은 다시 눌러도 한 건만 생기고, 고치기는 다시 누르면 최신 판으로 맞춰진다
+ *  · 거절(409·404·403): 그 일정 하나를 id로 다시 받아 창을 최신 내용으로 다시 그린다(보는 기간 밖으로 옮겨졌어도 찾는다) */
+function calWrite_(b, 문구) {
+  var sess = CAL.sess, gen = CAL.gen, btn = document.getElementById('calSave');
+  CAL.saving = true; if (btn) btn.disabled = true;
+  return calCall(b).then(function(r) {
+    if (sess !== CAL.sess) return;
+    CAL.saving = false;
+    if (b.action === 'cancel') calPatch_(b.id, null);
+    else if (r && r.item) calPatch_(r.item.id, r.item);
+    else if (b.action === 'update' && r && r.version) { var 옛 = calFind_(b.id); if (옛 && r.version > 옛.version) 옛.version = r.version; }
+    var 보낸창 = gen === CAL.gen;
+    if (보낸창) calClose();
+    toast(r && r.duplicate ? '같은 일정이 이미 있어 새로 만들지 않았습니다.' : 문구);
+    if (보낸창 && b.action !== 'cancel') calShow_(r && r.item ? r.item.from : b.from);
+    calLoad(true);
+  }).catch(function(e) {
+    if (sess !== CAL.sess) return;
+    CAL.saving = false;
+    var 지금창 = gen === CAL.gen;
+    if (지금창 && btn) btn.disabled = false;
+    if (e && e.결과 === '모름') {
+      toast('응답이 늦습니다. 저장됐을 수 있습니다 — 입력은 창에 그대로 두었으니 달력을 확인하고 없으면 다시 눌러 주세요.', true);
+      if (b.action !== 'cancel') calShow_(b.from);
+      calLoad(true);
+      return;
+    }
+    toast((e && e.message) || '저장하지 못했습니다.', true);
+    if (!b.id) { calLoad(true); return; }   // 등록 거절 — 입력을 고쳐 다시 누르면 된다
+    return calCall({ action: 'one', id: b.id }).then(function(o) {
+      if (sess !== CAL.sess) return;
+      var item = o && !o.off ? o.item : null;
+      calPatch_(b.id, item);
+      if (gen === CAL.gen && CAL.edit && CAL.edit.id === b.id) {
+        if (!item) { calClose(); toast('이미 취소되었거나 없는 일정입니다.', true); }
+        else if (!item.canEdit) { calClose(); toast('이 일정은 이제 고칠 수 없습니다(담당자가 바뀌었을 수 있습니다).', true); }
+        else if (Number(item.version) !== Number(CAL.edit.version)) calRebase_(item);
+      }
+      calLoad(true);
+    }, function() { if (sess === CAL.sess) calLoad(true); });
+  });
+}
+// ── 영업 달력 끝 ──
 
 /* 워룸(12-09, 유영환 이사) — 장비 데모 진행·대기 병원 현황판. 서버 saleson-war-room(_공유/워룸.mjs)이 대상·등급 제안·권한·회차를 판정한다.
    GAS 폴백 없음. 서버 플래그가 꺼져 있으면 메뉴가 안 보인다(부팅 뒤 한 번 묻는다). 설계: docs/워룸_설계_261209.md */
