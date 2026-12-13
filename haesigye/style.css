@@ -211,3 +211,15 @@ select{font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line
  .org-side,.home-main>[data-mpane],#go-admin{order:1}
  #home:not([data-m=org]) .org-side{display:none}
 }
+
+/* 퇴근 확인 카드(퇴근 후보) */
+.out-card{background:var(--warn-soft);border:2px solid var(--warn);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.out-card h3{margin:0 0 6px;font-size:16px;color:var(--warn)}
+.out-card .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid rgba(194,65,12,.18)}
+.out-card .row:first-of-type{border-top:0}
+.out-card .row .actions{margin-top:0}
+.cal-day .t.cand{color:var(--warn);font-size:11px;font-weight:400}
+.cand-box{margin-top:12px;padding:12px;border-radius:12px;background:var(--warn-soft)}
+.cand-box p{margin:0 0 8px}
+.pc-after{margin-top:12px;padding:12px;border-radius:12px;background:var(--ok-soft)}
+.pc-after p{margin:0 0 6px}

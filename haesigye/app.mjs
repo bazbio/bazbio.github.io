@@ -13,6 +13,7 @@ const MESSAGES={
  GEO_DENIED:'위치 사용이 허용되지 않았습니다. 휴대폰 설정 > 브라우저 > 위치에서 「허용」으로 바꾼 뒤 다시 시도해 주세요.',
  NET_UNKNOWN:'접속한 인터넷 주소를 읽지 못했습니다. 잠시 후 다시 시도해 주세요.',NET_TAKEN:'이 인터넷은 이미 다른 근무지에 등록돼 있습니다. 그 근무지에서 먼저 해제해 주세요.',
  OFFNET:'회사 인터넷에 연결된 PC가 아니에요. 회사 인터넷에 연결한 뒤 다시 시도하거나, 휴대폰으로 열어 주세요.',
+ NO_CANDIDATE:'퇴근 후보가 없거나 이미 퇴근이 기록된 날입니다.',PC_LIMIT:'PC는 5대까지 연결할 수 있습니다. 쓰지 않는 PC의 연결을 해제해 주세요.',
  NO_GEO:'이 브라우저는 위치를 지원하지 않습니다.',GEO_FAILED:'위치를 찾지 못했습니다. 잠시 후 다시 시도해 주세요.'
 };
 class ApiError extends Error{constructor(code,status){super(code);this.code=code;this.status=status;}}
@@ -128,6 +129,7 @@ async function refresh(){
  $('me-name').textContent=me.name;$('me-dept').textContent=me.dept;$('me-date').textContent=fmtDay(me.today);
  $('go-admin').hidden=!me.admin;
  show('home');if(currentM==='org'&&innerWidth>=1040)currentM='cal';mtab(currentM);
+ renderOutCard();startPing();
  await Promise.all([loadPane(currentM),currentM==='org'?null:loadOrg().catch(e=>notice(say(e),true))]);
  if(autoClockIn())clock('출근'); // 접속하면 바로 위치를 확인해 출근을 등록한다
  else renderClock();
@@ -158,7 +160,7 @@ const button=(label,fn,cls='secondary')=>{const b=el('button',{type:'button',cla
 
 // ── 직원 메뉴 ──
 let currentM='cal'; // 첫 화면은 달력
-async function loadPane(t){if(t==='org')await loadOrg();if(t==='today')await loadWeek();if(t==='cal')await loadMyCal();if(t==='trip'){if(!$('trip-day').value)$('trip-day').value=me.today;await loadTrips();}}
+async function loadPane(t){if(t==='org')await loadOrg();if(t==='today')await loadWeek();if(t==='cal')await loadMyCal();if(t==='trip'){if(!$('trip-day').value)$('trip-day').value=me.today;await loadTrips();}if(t==='pc')await loadPcs();}
 // 공휴일: 한국천문연구원 천문우주지식정보 월력 자료(2026: V1.0a 2024-07-25 생성, 2027: V1.0a 2026-06-30 생성)의 「국경일과 공휴일」 표.
 // 2026-05-01 근로자의 날은 관공서 공휴일은 아니지만 근로자 유급휴일(근로자의날 제정에 관한 법률)이라 함께 표시한다.
 // 2028년부터는 그 해 월력요항이 나오면 더한다. 임시공휴일이 지정되면 여기에 넣는다.
@@ -188,6 +190,58 @@ async function loadWeek(){
  $('today-trips').replaceChildren(...(trips.length?[el('h2',{textContent:'오늘 외근'}),el('ul',{className:'items'},...trips.map(t=>el('li',{},el('div',{className:'who'},el('b',{textContent:tripLine(t)}),badge(t.state)))))]:[]));
 }
 
+// ── 퇴근 후보 ──
+// 퇴근을 안 찍은 날, 회사 PC 종료·절전 기록이나 해시계 마지막 사용 시각을 후보로 보여 주고 본인이 확인하면 바로 확정한다(서버가 후보를 다시 계산한다).
+const candSource=c=>c.source==='PC'?`회사 PC ${c.kind} 기록`:'해시계 마지막 사용 시각';
+function renderOutCard(){
+ const list=(me.outCandidates||[]).filter(c=>c.day<me.today).sort((a,b)=>a.day<b.day?-1:1).slice(0,3),card=$('out-card');
+ card.hidden=!list.length;if(!list.length)return card.replaceChildren();
+ card.replaceChildren(el('h3',{textContent:'퇴근을 안 찍은 날이 있어요'}),...list.map(c=>el('div',{className:'row'},
+  el('div',{},el('b',{textContent:`${fmtDay(c.day)} 퇴근 ${outLabel(c.day,c.at)}`}),
+   el('p',{className:'muted small',textContent:candSource(c)+(c.kind==='절전'?' · 자동 절전이면 실제보다 늦게 찍혔을 수 있어요':'')})),
+  el('div',{className:'actions'},button('맞아요',()=>confirmOut(c.day),'primary'),button('시각 고치기',()=>openDay(c.day))))));
+}
+async function confirmOut(day){
+ const r=await rpc('hs_out_confirm',{p_day:day});
+ notice(`${fmtDay(day)} 퇴근을 확정했습니다 (${outLabel(day,r.out)}).`);
+ me=await rpc('hs_me');renderOutCard();
+ if(currentM==='cal')await loadMyCal(day,day);
+}
+async function openDay(day){peer=null;mtab('cal');await loadMyCal(day,day);$('my-cal').scrollIntoView({block:'start'});}
+// 해시계 사용 기록: 화면이 보이는 동안 10분마다, 창을 가릴 때 한 번(마지막 사용 시각 = 퇴근 후보).
+let pingTimer=null;
+function startPing(){
+ if(pingTimer)return;
+ const go=()=>{if(session&&me?.state==='승인'&&document.visibilityState==='visible')rpc('hs_ping').catch(()=>{});};
+ go();pingTimer=setInterval(go,10*60e3);
+ document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible')return go();
+  if(!session||me?.state!=='승인'||!(session.expires_at>Date.now()/1000+30))return;
+  fetch(config.supabaseUrl+'/rest/v1/rpc/hs_ping',{method:'POST',keepalive:true,headers:{apikey:config.publishableKey,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:'{}'}).catch(()=>{});
+ });
+}
+
+// ── PC 연결 ──
+const fmtWhen=t=>t?`${fmtDay(kstDay(t))} ${hm(t)}`:'—';
+async function loadPcs(){
+ const list=await rpc('hs_pc_list');
+ $('my-pcs').replaceChildren(...(list.length?list.map(p=>el('li',{},
+  el('div',{className:'who'},el('b',{textContent:p.name}),el('span',{className:'muted small',textContent:p.lastReport?'마지막 보고 '+fmtWhen(p.lastReport):'아직 보고 없음'})),
+  el('p',{className:'muted small',textContent:'연결 '+fmtWhen(p.createdAt)+(p.lastSignal?' · 마지막 종료·절전 '+fmtWhen(p.lastSignal):'')}),
+  el('div',{className:'actions'},button('연결 해제',async()=>{if(!confirm(`「${p.name}」 연결을 해제할까요? 그 PC의 프로그램은 더 보내지 못합니다.`))return;await rpc('hs_pc_revoke',{p_id:p.id});notice('연결을 해제했습니다.');await loadPcs();})))):
+  [el('li',{className:'muted',textContent:'연결된 PC가 없습니다.'})]));
+}
+// 설치 파일(.cmd): 연결 키를 config.json에 쓰고, 에이전트를 내려받아 시작프로그램에 등록한다. 관리자 권한이 필요 없다. ASCII만 쓴다.
+function setupCmd(token){
+ const agentUrl=new URL('agent.ps1?v=2026121401',location.href).href;
+ const cfg=JSON.stringify({url:config.supabaseUrl,key:config.publishableKey,token});
+ if(!/^[\x20-\x7e]+$/.test(cfg+agentUrl)||/[%&|<>^!"']/.test(agentUrl)||/[%&|<>^!']/.test(cfg))throw new ApiError('INVALID_INPUT');
+ return ['@echo off','setlocal','set "HS_DIR=%LOCALAPPDATA%\\Haesigye"','if not exist "%HS_DIR%" mkdir "%HS_DIR%"',
+  '> "%HS_DIR%\\config.json" echo '+cfg,
+  `powershell -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol='Tls12'; Invoke-WebRequest -UseBasicParsing -Uri '${agentUrl}' -OutFile ($env:LOCALAPPDATA+'\\Haesigye\\agent.ps1')"`,
+  'if errorlevel 1 goto fail','powershell -NoProfile -ExecutionPolicy Bypass -File "%HS_DIR%\\agent.ps1" -Install','echo.','pause','exit /b 0',
+  ':fail','echo Could not download the Haesigye PC agent. Check the internet connection and run this file again.','pause','exit /b 1',''].join('\r\n');
+}
 // 달력. mode: 'me'(본인) | 'admin'(관리자가 직원 한 명을 본다)
 function calendar(box,data,{mode,reload,member}){
  const [y,m]=data.month.split('-').map(Number);
@@ -196,6 +250,7 @@ function calendar(box,data,{mode,reload,member}){
  const tripsOn=d=>data.trips.filter(t=>t.day===d);
  const fixesOn=d=>data.fixes.filter(f=>f.day===d);
  const leavesOn=d=>(data.leaves||[]).filter(v=>v.from<=d&&d<=v.to&&live(v));
+ const cands=new Map((data.outCandidates||[]).filter(c=>c.day<data.today).map(c=>[c.day,c]));
  let total=0,worked_=0;for(const d of data.days){if(d.in)worked_++;const w=worked(d.day,d.in,d.out);if(w)total+=w;}
  const head=el('div',{className:'cal-head'},
   button('‹',()=>reload(addMonth(data.month,-1)),'nav'),
@@ -218,6 +273,7 @@ function calendar(box,data,{mode,reload,member}){
    el('span',{className:'top'},el('span',{className:'n',textContent:n}),hol?el('span',{className:'hol',textContent:hol}):null),
    r?.in?el('span',{className:'t'},el('em',{textContent:'출근 '}),hm(r.in)):null,
    r?.out?el('span',{className:'t'},el('em',{textContent:'퇴근 '}),outLabel(d,r.out).replace('다음날 ','+')):missing?el('span',{className:'t warn',textContent:'퇴근?'}):null,
+   missing&&!r?.out&&cands.get(d)?el('span',{className:'t cand',title:'퇴근 후보'},el('em',{textContent:'후보 '}),outLabel(d,cands.get(d).at).replace('다음날 ','+')):null,
    ...leaves.slice(0,1).map(v=>el('span',{className:'leave-text'+(v.state==='대기'?' pending':''),textContent:v.kind+(v.state==='대기'?' (대기)':'')})),
    ...trips.slice(0,2).map(t=>el('span',{className:'trip-text'},el('b',{textContent:`${t.start.slice(0,5)}~${t.end.slice(0,5)}`}),' '+t.place)),
    el('span',{className:'marks'},leaves.length?el('i',{className:'m-leave',title:'휴가',textContent:'휴'}):null,trips.length?el('i',{className:'m-trip',title:'외근',textContent:'외'}):null,pend?el('i',{className:'m-fix',title:'고치기 대기',textContent:'정'}):null,r?.fixed?el('i',{className:'m-fixed',title:'고친 기록',textContent:'✎'}):null));
@@ -279,6 +335,11 @@ function dayDetail(box,data,d,{mode,reload,member}){
    return li;
   })));
  }
+ const cand=mode==='me'&&!r?.out&&d<data.today?(data.outCandidates||[]).find(c=>c.day===d):null;
+ if(cand)kids.push(el('div',{className:'cand-box'},
+  el('p',{},el('b',{textContent:'퇴근 후보 '+outLabel(d,cand.at)}),' · '+candSource(cand)),
+  cand.kind==='절전'?el('p',{className:'muted small',textContent:'자동 절전이면 실제 퇴근보다 늦게 찍혔을 수 있어요. 다르면 「출퇴근 고치기」로 요청해 주세요.'}):null,
+  el('div',{className:'actions'},button('맞아요, 이 시각으로 퇴근',()=>confirmOut(d),'primary'))));
  const editable=mode!=='peer'&&d<=data.today&&(mode==='admin'||d>=addDays(data.today,-62));
  const actions=el('div',{className:'actions'});
  if(editable){
@@ -540,6 +601,11 @@ $('clock-in').onclick=()=>clock('출근');
 $('go-admin').onclick=openAdmin;
 $('back-home').onclick=guard(refresh);
 for(const b of document.querySelectorAll('[data-tab]'))b.onclick=guard(async()=>{tab(b.dataset.tab);const t=b.dataset.tab;if(t==='inbox')await loadInbox();if(t==='people')await loadPeople();if(t==='roster')await loadRoster();if(t==='members')await loadMembers();if(t==='sites')await loadSites();if(t==='records')await loadRecords();});
+$('pc-form').onsubmit=guard(async()=>{
+ const r=await rpc('hs_pc_register',{p_name:$('pc-name').value.trim()});
+ const a=el('a',{href:URL.createObjectURL(new Blob([setupCmd(r.token)],{type:'application/octet-stream'})),download:'haesigye-pc-setup.cmd'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ $('pc-form').reset();$('pc-after').hidden=false;notice('설치 파일을 내려받았습니다. 파일을 실행해 연결을 마쳐 주세요.');await loadPcs();
+});
 for(const b of document.querySelectorAll('[data-mtab]'))b.onclick=guard(async()=>{mtab(b.dataset.mtab);await loadPane(b.dataset.mtab);});
 $('peer-back').onclick=guard(()=>viewPerson(null));
 $('org-reload').onclick=guard(loadOrg);
