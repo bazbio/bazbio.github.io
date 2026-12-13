@@ -574,12 +574,13 @@ $('rec-csv').onclick=()=>{if(!lastRecords.length)return notice('먼저 기록을
   if(!/^https?:\/\//.test(config.supabaseUrl||'')||!config.publishableKey)throw Error();
  }catch{$('loading').textContent='설정을 불러오지 못했습니다.';return;}
  $('rec-from').value=$('rec-to').value=todayKST();
- // 초대 링크(#token_hash=…&type=invite|magiclink)로 들어오면 확인 후 비밀번호를 정한다.
+ // 초대 링크(#token_hash=…&type=invite)·비밀번호 재설정 링크(type=recovery)로 들어오면 확인 후 비밀번호를 정한다.
  const hash=new URLSearchParams(location.hash.slice(1));
- if(hash.get('token_hash')&&hash.get('type')==='invite'&&(!load()||confirm('이미 로그인돼 있습니다. 링크의 계정으로 바꿀까요? 본인에게 온 링크가 아니면 「취소」를 누르세요.'))){
+ const linkType=hash.get('type');
+ if(hash.get('token_hash')&&(linkType==='invite'||linkType==='recovery')&&(!load()||confirm('이미 로그인돼 있습니다. 링크의 계정으로 바꿀까요? 본인에게 온 링크가 아니면 「취소」를 누르세요.'))){
   history.replaceState(null,'',location.pathname+location.search);
   try{
-   save(await auth('/auth/v1/verify',{type:'invite',token_hash:hash.get('token_hash')}));
+   save(await auth('/auth/v1/verify',{type:linkType,token_hash:hash.get('token_hash')}));
    const u=await auth('/auth/v1/user',null,'GET',session.access_token).catch(()=>({}));
    $('setpw-email').textContent=u.email?`${u.email} 계정의 비밀번호를 정합니다. 본인 이메일이 아니면 이 화면을 닫고 관리자에게 알려 주세요.`:'';
    return show('setpw');
