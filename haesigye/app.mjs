@@ -16,7 +16,7 @@ const MESSAGES={
  NO_GEO:'이 브라우저는 위치를 지원하지 않습니다.',GEO_FAILED:'위치를 찾지 못했습니다. 잠시 후 다시 시도해 주세요.'
 };
 class ApiError extends Error{constructor(code,status){super(code);this.code=code;this.status=status;}}
-const say=e=>MESSAGES[e?.code]||MESSAGES[e?.message]||(e?.status===400&&/invalid_grant|Invalid login/i.test(e?.message||'')?'이메일 또는 비밀번호가 맞지 않습니다.':'연결하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+const say=e=>MESSAGES[e?.code]||MESSAGES[e?.message]||(e?.status===400&&/invalid_grant|invalid_credentials|Invalid login/i.test(e?.message||'')?'이메일 또는 비밀번호가 맞지 않습니다.':'연결하지 못했습니다. 잠시 후 다시 시도해 주세요.');
 function notice(text,error=false){$('notice').textContent=text||'';$('notice').classList.toggle('error',!!error);}
 function show(name){for(const s of sections)$(s).hidden=s!==name;$('logout').hidden=!session||name==='login'||name==='apply';window.scrollTo(0,0);}
 const fmtTime=t=>t?new Date(t).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Seoul'}):'—';
@@ -24,9 +24,10 @@ const fmtDay=d=>{const [y,m,dd]=String(d).split('-');const w='일월화수목금
 const todayKST=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
 
 // ── 세션 ──
-// 로그인은 탭(sessionStorage)에만 둔다. bazbio.github.io의 다른 앱 페이지와 같은 출처라 localStorage에 두면 공유 로그인 토큰이 그쪽에서도 읽힌다.
-function save(v){if(v&&!v.expires_at)v.expires_at=Math.floor(Date.now()/1000)+Number(v.expires_in||3600);session=v;try{v?sessionStorage.setItem(KEY,JSON.stringify(v)):sessionStorage.removeItem(KEY);}catch{}}
-function load(){try{return JSON.parse(sessionStorage.getItem(KEY)||'null');}catch{return null;}}
+// 자동 로그인: 로그인은 이 기기(localStorage)에 남기고, 다시 열면 저장된 갱신 토큰으로 이어간다. 로그아웃하면 지운다.
+// (bazbio.github.io의 다른 앱 페이지와 같은 출처라 그 페이지 스크립트도 읽을 수 있다 — 12-13 이사 요청으로 편의를 택함. 공용 PC는 로그아웃 안내.)
+function save(v){if(v&&!v.expires_at)v.expires_at=Math.floor(Date.now()/1000)+Number(v.expires_in||3600);session=v;try{sessionStorage.removeItem(KEY);v?localStorage.setItem(KEY,JSON.stringify(v)):localStorage.removeItem(KEY);}catch{}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||sessionStorage.getItem(KEY)||'null');}catch{return null;}}
 async function auth(path,body,method='POST',token){
  const r=await fetch(config.supabaseUrl+path,{method,headers:{apikey:config.publishableKey,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store'});
  const data=await r.json().catch(()=>({}));
@@ -35,6 +36,7 @@ async function auth(path,body,method='POST',token){
 }
 async function fresh(){
  if(!session)return null;
+ const stored=load();if(stored?.user?.id&&stored.user.id===session.user?.id&&stored.expires_at>session.expires_at)session=stored; // 다른 탭이 먼저 갱신한 토큰
  if(session.expires_at-60>Date.now()/1000)return session.access_token;
  try{save(await auth('/auth/v1/token?grant_type=refresh_token',{refresh_token:session.refresh_token}));return session.access_token;}
  catch(e){if(e.status&&e.status<500)save(null);throw e;}

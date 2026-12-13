@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.supabase.co; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="theme-color" content="#3486E8">
 <title>해시계 · BAZ 근태</title>
-<link rel="stylesheet" href="style.css?v=2026121106">
+<link rel="stylesheet" href="style.css?v=2026121301">
 </head>
 <body>
 <header class="bar">
@@ -28,6 +28,7 @@
    <label>이메일<input id="login-email" type="email" autocomplete="username" required maxlength="254"></label>
    <label>비밀번호<input id="login-password" type="password" autocomplete="current-password" required minlength="6"></label>
    <button class="primary" type="submit">로그인</button>
+   <p class="muted">한 번 로그인하면 이 기기에서는 다음부터 자동으로 로그인됩니다. 여러 사람이 쓰는 PC에서는 사용 후 로그아웃해 주세요.</p>
   </form>
   <button id="go-apply" class="secondary" type="button">처음이신가요? 가입 신청</button>
  </section>
@@ -212,6 +213,6 @@
   <button id="back-home" class="secondary" type="button">내 출근 화면</button>
  </section>
 </main>
-<script type="module" src="app.mjs?v=2026121106"></script>
+<script type="module" src="app.mjs?v=2026121301"></script>
 </body>
 </html>
