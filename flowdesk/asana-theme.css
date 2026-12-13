@@ -63,6 +63,9 @@ svg { stroke-width: 1.5; }
 .project-nav-icon { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; flex: 0 0 20px; border-radius: 4px; background: #d6d6d6; }
 .sidebar .project-nav-icon svg { width: 17px; height: 17px; stroke-width: 2; color: #252525; }
 .sidebar .project-nav .project-favorite { width: 12px; height: 12px; margin-left: auto; flex-shrink: 0; color: #e5bf58; fill: #e5bf58; }
+.sidebar .project-nav .project-private { display: inline-flex; margin-left: auto; flex-shrink: 0; color: #9aa0a6; }
+.sidebar .project-nav .project-private .icon { width: 12px; height: 12px; }
+.sidebar .project-nav .project-private + .project-favorite { margin-left: 4px; }
 .favorite-trigger.selected svg { fill: #e5bf58; color: #b18d24; }
 .sidebar-nav-divider { height: 1px; margin: 9px 4px 10px; background: #4a4a4a; }
 .nav-section-title { height: 50px; padding: 19px 8px 7px; font-size: 12px; font-weight: 500; color: #a2a0a2; letter-spacing: normal; }

@@ -106,7 +106,9 @@ export function validateImport(data) {
   if (source.version !== 1) fail('버전', '지원하지 않는 데이터 버전입니다.');
   const projects = unique(list(source.projects, '프로젝트', 100).map((value, index) => {
     const path = `프로젝트 ${index + 1}`; const item = record(value, path);
-    return { id: id(item.id, path), name: text(item.name, path, 160, true), color: color(item.color, path), description: text(item.description, path, 20000) };
+    if (item.private !== undefined && typeof item.private !== 'boolean') fail(path, '나만 보기 값이 올바르지 않습니다.');
+    return { id: id(item.id, path), name: text(item.name, path, 160, true), color: color(item.color, path), description: text(item.description, path, 20000),
+      ...(item.private === true ? { private: true, ownerId: id(item.ownerId, `${path} 소유자`) } : {}) };
   }), '프로젝트');
   if (!projects.length) fail('프로젝트', '하나 이상의 프로젝트가 필요합니다.');
   const projectIds = new Set(projects.map(project => project.id));
@@ -117,6 +119,7 @@ export function validateImport(data) {
     return { id: id(item.id, path), name: text(item.name, path, 120, true), initials: text(item.initials, path, 8, true), color: color(item.color, path) };
   }), '멤버');
   const memberIds = new Set(members.map(member => member.id));
+  for (const project of projects) if (project.private && !memberIds.has(project.ownerId)) fail(`프로젝트 ${project.name}`, '나만 보기 프로젝트의 소유자가 멤버가 아닙니다.');
   const profileItem = record(source.profile, '프로필');
   const profile = { name: text(profileItem.name, '프로필 이름', 120, true), initials: text(profileItem.initials, '프로필 이니셜', 8, true) };
   const sections = unique(list(source.sections, '섹션', 1000).map((value, index) => {
