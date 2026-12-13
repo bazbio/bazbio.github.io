@@ -190,6 +190,8 @@ async function loadWeek(){
  $('today-trips').replaceChildren(...(trips.length?[el('h2',{textContent:'오늘 외근'}),el('ul',{className:'items'},...trips.map(t=>el('li',{},el('div',{className:'who'},el('b',{textContent:tripLine(t)}),badge(t.state)))))]:[]));
 }
 
+// 외근 시각: 끝이 시작보다 늦어야 한다. 브라우저 시각 칸의 「오전 12:00」은 자정(00:00)이라 정오로 잘못 넣는 일이 잦다(12-14 실제 사례).
+function tripTimeCheck(start,end){if(start&&end&&end<=start)throw new ApiError(end==='00:00'?'TRIP_MIDNIGHT':'TRIP_TIME');}
 // ── 퇴근 후보 ──
 // 퇴근을 안 찍은 날, 회사 PC 종료·절전 기록이나 해시계 마지막 사용 시각을 후보로 보여 주고 본인이 확인하면 바로 확정한다(서버가 후보를 다시 계산한다).
 const candSource=c=>c.source==='PC'?`회사 PC ${c.kind} 기록`:'해시계 마지막 사용 시각';
@@ -378,6 +380,7 @@ function dayDetail(box,data,d,{mode,reload,member}){
    el('button',{className:'secondary span2',type:'button',textContent:'닫기',onclick:()=>dayDetail(box,data,d,{mode,reload,member})}));
   form.onsubmit=guard(async()=>{
    const v=form.elements;
+   tripTimeCheck(v.start.value,v.end.value);
    await rpc('hs_trip_add',{p_day:d,p_start:v.start.value,p_end:v.end.value,p_place:v.place.value.trim(),p_purpose:v.purpose.value.trim(),p_direct_in:v.din.checked,p_direct_out:v.dout.checked});
    notice(`${fmtDay(d)} 외근을 신청했습니다. 관리자가 승인하면 표시가 바뀝니다.`);
    await reload(data.month,d);
@@ -590,7 +593,7 @@ $('setpw-form').onsubmit=guard(async()=>{
  await auth('/auth/v1/user',{password:$('setpw-1').value},'PUT',await fresh());$('setpw-form').reset();notice('비밀번호를 저장했습니다.');await refresh();
 });
 Object.assign(MESSAGES,{FIX_PENDING:'이날은 이미 기다리는 고치기 요청이 있어요. 취소한 뒤 다시 요청해 주세요.',NEED_CLOCK_IN:'출근 시각이 없어 퇴근만 넣을 수 없어요. 출근 시각도 함께 적어 주세요.',
- INVALID_TIME:'시각을 확인해 주세요. 출근은 그날, 퇴근은 출근 뒤 24시간 안이어야 합니다.',FUTURE_TIME:'아직 오지 않은 시각은 넣을 수 없어요.',TRIP_OVERLAP:'같은 날 다른 외근과 시간이 겹쳐요.',
+ INVALID_TIME:'시각을 확인해 주세요. 출근은 그날, 퇴근은 출근 뒤 24시간 안이어야 합니다.',FUTURE_TIME:'아직 오지 않은 시각은 넣을 수 없어요.',TRIP_OVERLAP:'같은 날 다른 외근과 시간이 겹쳐요.',TRIP_TIME:'끝 시각이 시작 시각보다 늦어야 해요.',TRIP_MIDNIGHT:'끝 시각 「오전 12:00」은 자정이에요. 낮 12시는 「오후 12:00」으로 넣어 주세요.',
  NOTHING_CHANGED:'바뀐 시각이 없어요.',LEAVE_OVERLAP:'그 기간에 이미 신청한 휴가가 있어요.',NOT_FOUND:'대상을 찾지 못했습니다. 새로 고침해 주세요.'});
 MESSAGES.PW_MISMATCH='두 비밀번호가 다릅니다.';MESSAGES.ADMIN_TARGET='관리자의 상태는 여기서 바꿀 수 없습니다.';MESSAGES.INVALID_TRANSITION='지금 상태에서는 할 수 없는 처리입니다.';
 $('logout').onclick=async()=>{const old=session;save(null);me=null;show('login');notice('로그아웃했습니다.');if(old)fetch(config.supabaseUrl+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:config.publishableKey,Authorization:'Bearer '+old.access_token}}).catch(()=>{});};
@@ -611,6 +614,7 @@ $('peer-back').onclick=guard(()=>viewPerson(null));
 $('org-reload').onclick=guard(loadOrg);
 $('people-pick').onchange=guard(()=>loadPersonCal());
 $('trip-form').onsubmit=guard(async()=>{
+ tripTimeCheck($('trip-start').value,$('trip-end').value);
  await rpc('hs_trip_add',{p_day:$('trip-day').value,p_start:$('trip-start').value,p_end:$('trip-end').value,p_place:$('trip-place').value.trim(),p_purpose:$('trip-purpose').value.trim(),p_direct_in:$('trip-din').checked,p_direct_out:$('trip-dout').checked});
  notice(`${fmtDay($('trip-day').value)} 외근을 신청했습니다. 관리자가 승인하면 표시가 바뀝니다.`);
  for(const id of ['trip-place','trip-purpose'])$(id).value='';$('trip-din').checked=$('trip-dout').checked=false;

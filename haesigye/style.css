@@ -22,6 +22,8 @@ h2{font-size:15px;margin:24px 4px 8px;color:var(--ink-2)}
 .panel{background:var(--card);border-radius:var(--r);padding:22px 18px}
 .notice{margin:0 0 12px;font-size:14px;font-weight:600;color:var(--ok);min-height:0}
 .notice:empty{display:none}
+/* 알림은 화면을 내려도 위에 붙어 보인다(아래쪽 양식에서 낸 오류가 화면 밖에 떠서 「안 눌린다」로 보이던 문제, 12-14) */
+.notice:not(:empty){position:sticky;top:8px;z-index:30;background:var(--card);padding:10px 14px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.12)}
 .notice.error{color:var(--err)}
 .form{display:flex;flex-direction:column;gap:14px;margin:18px 0 12px}
 .form.row{flex-direction:row;flex-wrap:wrap;align-items:flex-end}
