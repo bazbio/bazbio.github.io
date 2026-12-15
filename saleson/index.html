@@ -769,6 +769,79 @@
 #view-performance .q4-rule>span:first-child{color:#5f6b7a}
 #view-performance .q4-rule:last-child{border:0}
 #q4Modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:65;align-items:center;justify-content:center;padding:18px}
+/* 핸즈온 세미나(12-15) */
+#view-handson .ho-top{display:flex;align-items:center;gap:8px;margin:10px 0 8px;flex-wrap:wrap}
+#view-handson .ho-top b{font-size:15px;text-align:center}
+#view-handson .ho-top .btn{flex:0 0 auto;margin:0;padding:6px 12px}
+#view-handson .ho-months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-bottom:12px}
+#view-handson .ho-m{border:1px solid #d1d6db;background:#fff;border-radius:10px;padding:7px 3px;cursor:pointer;font:inherit;text-align:center;line-height:1.3;min-height:62px}
+#view-handson .ho-m b{display:block;font-size:14px}
+#view-handson .ho-m b i{font-style:normal;font-weight:600;font-size:10.5px;color:#8b95a1}
+#view-handson .ho-m span{display:block;font-size:11px;color:#6b7684;overflow-wrap:anywhere;word-break:keep-all}
+#view-handson .ho-m.on{border-color:#1b64da;background:#f0f6ff;box-shadow:inset 0 0 0 1px #1b64da}
+#view-handson .ho-m.has{border-color:#9db8e6}
+#view-handson .ho-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+#view-handson .ho-step{border-radius:12px;padding:10px 12px;background:#f2f4f6;color:#6b7684;font-size:12.5px;line-height:1.45}
+#view-handson .ho-step b{display:block;font-size:13.5px;color:#4e5968}
+#view-handson .ho-step.done{background:#eef8f2;color:#05754a}#view-handson .ho-step.done b{color:#05754a}
+#view-handson .ho-step.now{background:#1b64da;color:#e3edff}#view-handson .ho-step.now b{color:#fff}
+#view-handson .ho-two{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,14fr);gap:14px;align-items:start}
+#view-handson .ho-two>.card{margin:0}
+#view-handson .ho-h{font-weight:700;font-size:15px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#view-handson .ho-h small{font-weight:400;color:#6b7684;font-size:12px}
+#view-handson .ho-filter{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#view-handson .ho-chip{border:1px solid #d1d6db;background:#fff;border-radius:999px;padding:4px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+#view-handson .ho-chip.on{background:#191f28;border-color:#191f28;color:#fff}
+#view-handson .ho-list{max-height:520px;overflow-y:auto;border:1px solid #e5e8eb;border-radius:10px}
+#view-handson .ho-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #f2f4f6;cursor:grab;font-size:13.5px}
+#view-handson .ho-row:last-child{border-bottom:0}
+#view-handson .ho-row:hover{background:#f7f9fb}
+#view-handson .ho-row.in{color:#8b95a1;cursor:default;background:#fafbfc}
+#view-handson .ho-row input{flex:0 0 auto;width:17px;height:17px;margin:0}
+#view-handson .ho-row .nm{font-weight:600;flex:1 1 auto;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+#view-handson .ho-row .mt{flex:0 1 auto;max-width:46%;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;color:#8b95a1;white-space:nowrap;text-align:right}
+#view-handson .ho-g{display:inline-block;min-width:22px;text-align:center;border-radius:6px;padding:1px 6px;font-size:11.5px;font-weight:700;color:#4e5968;background:#eef0f3;white-space:nowrap}
+#view-handson .ho-drop{border:2px dashed #c9d3df;border-radius:12px;padding:10px;min-height:160px;transition:background .12s,border-color .12s}
+#view-handson .ho-drop.over{border-color:#1b64da;background:#f0f6ff}
+#view-handson .ho-drop .hint{color:#8b95a1;font-size:13px;text-align:center;padding:36px 8px;line-height:1.6}
+#view-handson .ho-ih,#view-handson .ho-it{display:grid;grid-template-columns:minmax(120px,1.3fr) 96px minmax(90px,.8fr) minmax(110px,1.3fr) 58px;gap:8px;align-items:center}
+#view-handson .ho-ih{font-size:12px;color:#6b7684;font-weight:600;padding:4px 4px 6px;border-bottom:1px solid #e5e8eb}
+#view-handson .ho-it{padding:8px 4px;border-bottom:1px solid #f2f4f6;font-size:13.5px}
+#view-handson .ho-it.ro,#view-handson .ho-it.ro+.ho-it.ro{grid-template-columns:minmax(120px,1.3fr) 96px minmax(90px,.8fr) minmax(110px,1.3fr)}
+#view-handson .ho-it .nm{min-width:0;overflow-wrap:anywhere;word-break:keep-all}
+#view-handson .ho-it .nm small{display:block;font-size:11.5px;color:#8b95a1;font-weight:400}
+#view-handson .ho-it .nm small.pg{color:#4e5968;margin-top:2px}
+#view-handson .ho-it .fs{display:contents}
+#view-handson .ho-it .fs span{min-width:0;overflow-wrap:anywhere;font-size:13px}
+#view-handson .ho-it input[type=text]{width:100%;min-width:0;box-sizing:border-box;padding:6px 8px;font-size:14px;margin:0}
+#view-handson .ho-it .btn{flex:0 0 auto;margin:0;padding:5px 9px;font-size:12px;min-height:0}
+#view-handson .ho-foot{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
+#view-handson .ho-foot .btn{flex:0 0 auto;margin:0}
+#view-handson .ho-warn{border:1px solid #f0c36d;background:#fff8e6;color:#7a4d00;border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.55;margin:0 0 8px}
+#view-handson .ho-warn.soft{border-color:#c9d3df;background:#f7f9fb;color:#4e5968}
+#view-handson .ho-pr{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #e5e8eb;border-radius:12px;background:#fff;margin-bottom:6px}
+#view-handson .ho-pr[draggable=true]{cursor:grab}
+#view-handson .ho-pr.over{border-color:#1b64da;box-shadow:0 -3px 0 #1b64da}
+#view-handson .ho-no{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:#191f28;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+#view-handson .ho-pr .bd{flex:1;min-width:0;font-size:13.5px;line-height:1.5}
+#view-handson .ho-pr .bd .sub{font-size:12.5px;color:#5f6b7a;overflow-wrap:anywhere}
+#view-handson .ho-pr .ac{display:flex;gap:6px;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end}
+#view-handson .ho-pr .ac .btn{flex:0 0 auto;margin:0;padding:6px 10px;font-size:12.5px;min-height:0}
+#view-handson .ho-pr.fin{background:#f1faf5;border-color:#bfe3cf}
+#view-handson .ho-pr.no{background:#f7f8fa;color:#8b95a1}
+#view-handson .ho-st{display:inline-block;border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:700;background:#eef0f3;color:#4e5968;white-space:nowrap}
+#view-handson .ho-st.s2{background:#fff4dd;color:#9a6200}#view-handson .ho-st.s3{background:#e3edff;color:#1b64da}#view-handson .ho-st.s4{background:#fde8ec;color:#d0223a}#view-handson .ho-st.ok{background:#05754a;color:#fff}
+#view-handson .ho-form{border:1px solid #9db8e6;background:#f7faff;border-radius:12px;padding:12px;margin:-2px 0 10px 44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#view-handson .ho-form label{font-size:12px;color:#4e5968;display:block}
+#view-handson .ho-form input,#view-handson .ho-form select,#view-handson .ho-form textarea{width:100%;box-sizing:border-box;margin:3px 0 0;font-size:14px}
+#view-handson .ho-form input[type=time]{padding:11px 12px;border:1px solid #d1d6db;border-radius:10px;background:#fff;font-family:inherit;color:inherit;min-height:44px}
+#view-handson .ho-form .wide,#view-handson .ho-form .wide2{grid-column:1/-1}
+#view-handson .ho-sum{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+#view-handson .ho-sum span{background:#f2f4f6;border-radius:999px;padding:4px 12px;font-size:12.5px;color:#4e5968}
+@media(max-width:1399px){#view-handson .ho-ih{display:none}#view-handson .ho-it,#view-handson .ho-it.ro,#view-handson .ho-it.ro+.ho-it.ro{grid-template-columns:minmax(0,1fr) auto auto}#view-handson .ho-it .fs{display:grid;grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px;order:4}#view-handson .ho-it .btn{order:3}}
+@media(max-width:1199px){#view-handson .ho-two{grid-template-columns:minmax(0,1fr)}#view-handson .ho-list{max-height:340px}#view-handson .ho-months{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:899px){#view-handson .ho-steps{grid-template-columns:repeat(2,minmax(0,1fr))}#view-handson .ho-form{margin-left:0;grid-template-columns:repeat(2,minmax(0,1fr))}#view-handson .ho-pr{flex-wrap:wrap}#view-handson .ho-pr .ac{width:100%}#view-handson input[type=text],#view-handson input[type=date],#view-handson input[type=time],#view-handson select,#view-handson textarea,#view-handson .ho-it input[type=text],#view-handson .ho-form input,#view-handson .ho-form select,#view-handson .ho-form textarea{font-size:16px}}
+@media(max-width:519px){#view-handson .ho-months{grid-template-columns:repeat(4,minmax(0,1fr))}#view-handson .ho-form{grid-template-columns:minmax(0,1fr)}#view-handson .ho-it .fs{grid-template-columns:minmax(0,1fr)}}
 /* 워룸(12-09) — 등급 색: A 초록 · B 파랑 · C 주황 · D 빨강. 확정 전 제안은 점선 테두리 */
 #view-warroom .wr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));grid-auto-rows:1fr;gap:12px;margin:10px 0 24px}
 #view-warroom .wr-card{min-height:184px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;text-align:left;background:#fff;border:2px solid #d1d6db;border-radius:16px;padding:14px;cursor:pointer;font:inherit;color:inherit;min-width:0;transition:transform .12s ease,box-shadow .12s ease}
@@ -1316,6 +1389,12 @@
   <div id="wrRepTabs" class="wr-chips" role="tablist" aria-label="담당자별 보기" style="margin-top:10px;"></div>
   <div id="wrBody"><div class="card empty">불러오는 중…</div></div>
 </div></div>
+<!-- 핸즈온 세미나(12-15) — 영업지원. 월별 Pool → MA 우선순위 → 영업 일정 → MA 주제·확정 -->
+<div class="view" id="view-handson"><div class="wrap">
+  <div class="kicker"><div class="bar"></div><div class="lbl">핸즈온 세미나</div></div>
+  <div class="gnote">매월 ① 국내영업팀이 N-Care 병원에서 Pool을 만들어 확정하고 ② MA가 우선순위를 정해 확정하면 ③ 국내영업팀이 우선순위 순으로 원장님을 컨택해 일정을 넣고 ④ MA가 세미나 주제를 정해 확정합니다.</div>
+  <div id="hoBody" onfocusout="hoBlur_(event)" onclick="hoAfter_()"><div class="card empty">불러오는 중…</div></div>
+</div></div>
 <div id="calModal" style="display:none" role="dialog" aria-modal="true" aria-label="출장·외근 등록" onclick="if(event.target===this)calBackdrop_()">
   <div class="card cal-dialog" id="calForm"></div>
 </div>
@@ -1620,7 +1699,7 @@
 <section class="menu-group" data-menu-group="0"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-0" onclick="salesNavToggle('0')">성과·분석</button><div class="mlist" id="menu-items-0" hidden><button type="button" class="mrow" id="more-inbound" style="display:none" onclick="show('inbound')"><div class="mi" style="background:#2468cf">입</div><div class="mb2"><div class="mn">유입·데모 배정</div><div class="ms2">문의 연락 · 담당자 접수 · 예약</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-qudoli" style="display:none" onclick="show('qudoli')"><div class="mi" style="background:#2468cf">주</div><div class="mb2"><div class="mn">내 주간 목표</div><div class="ms2">큐돌이 배정 · 주간 목표 보고서 · 한 주 정리</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-performance" style="display:none" onclick="q4OpenGoals()"><div class="mi" style="background:#1b64da">성</div><div class="mb2"><div class="mn">성과관리</div><div class="ms2">직원 목표 · 4분기 달성 현황</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-dash" onclick="show('dash')"><div class="mi" style="background:#1b64da">현</div><div class="mb2"><div class="mn">현황</div><div class="ms2">방문 활동 · 영업 실적</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-flow" onclick="show('flow')"><div class="mi" style="background:#1b64da">흐</div><div class="mb2"><div class="mn">흐름</div><div class="ms2">월별 영업 퍼널 · 리드 유입</div></div><div class="mc">›</div></button></div></section>
 <section class="menu-group" data-menu-group="1"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-1" onclick="salesNavToggle('1')">영업활동</button><div class="mlist" id="menu-items-1" hidden><button type="button" class="mrow" id="more-plan" onclick="show('plan')"><div class="mi" style="background:#188d83">계</div><div class="mb2"><div class="mn">계획</div><div class="ms2">방문 계획 등록</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-log" onclick="show('log')"><div class="mi" style="background:#188d83">기</div><div class="mb2"><div class="mn">기록</div><div class="ms2">방문 결과 · 제품 · 실적 입력</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-mine" onclick="show('mine')"><div class="mi" style="background:#188d83">내</div><div class="mb2"><div class="mn">내 입력</div><div class="ms2">내가 쓴 기록 보기 · 수정</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-brief" style="display:none" onclick="show('brief')"><div class="mi" style="background:#188d83">브</div><div class="mb2"><div class="mn">병원 브리핑</div><div class="ms2">제안서 만들기 · 원장·병원 브리핑 보기</div></div><div class="mc">›</div></button></div></section>
 <section class="menu-group" data-menu-group="2"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-2" onclick="salesNavToggle('2')">고객관리</button><div class="mlist" id="menu-items-2" hidden><button type="button" class="mrow" id="more-hosp" style="display:none" onclick="show('hosp')"><div class="mi" style="background:#92703d">병</div><div class="mb2"><div class="mn">병원</div><div class="ms2">병원별 방문 · 데모 · 리드 이력</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-meta" onclick="show('meta')"><div class="mi" style="background:#92703d">M</div><div class="mb2"><div class="mn">Meta DB</div><div class="ms2">광고 문의 · 통화 · 리드 전환</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-ncare" onclick="show('ncare')"><div class="mi" style="background:#92703d">N</div><div class="mb2"><div class="mn">N-Care</div><div class="ms2">고객 케어 · 온보딩 · 노즐</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-demofail" style="display:none" onclick="show('demofail')"><div class="mi" style="background:#92703d">실</div><div class="mb2"><div class="mn">실패관리</div><div class="ms2">실패 이력 · 재접촉 · 재데모</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-mkt" onclick="show('mkt')"><div class="mi" style="background:#92703d">마</div><div class="mb2"><div class="mn">마케팅</div><div class="ms2">숙련도 · 마케팅 이력 · 인스타 순위</div></div><div class="mc">›</div></button></div></section>
-<section class="menu-group" data-menu-group="3"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-3" onclick="salesNavToggle('3')">영업지원</button><div class="mlist" id="menu-items-3" hidden><button type="button" class="mrow" id="more-mat" onclick="show('mat')"><div class="mi" style="background:#7b61a8">자</div><div class="mb2"><div class="mn">자료</div><div class="ms2">공식 영업 자료실</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-evt" onclick="show('evt')"><div class="mi" style="background:#7b61a8">학</div><div class="mb2"><div class="mn">학회/세미나</div><div class="ms2">행사별 참석자 · 성과</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-guide" onclick="show('guide')"><div class="mi" style="background:#7b61a8">사</div><div class="mb2"><div class="mn">사용 가이드</div><div class="ms2">SalesOn 사용 안내</div></div><div class="mc">›</div></button></div></section>
+<section class="menu-group" data-menu-group="3"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-3" onclick="salesNavToggle('3')">영업지원</button><div class="mlist" id="menu-items-3" hidden><button type="button" class="mrow" id="more-mat" onclick="show('mat')"><div class="mi" style="background:#7b61a8">자</div><div class="mb2"><div class="mn">자료</div><div class="ms2">공식 영업 자료실</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-evt" onclick="show('evt')"><div class="mi" style="background:#7b61a8">학</div><div class="mb2"><div class="mn">학회/세미나</div><div class="ms2">행사별 참석자 · 성과</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-handson" style="display:none" onclick="show('handson')"><div class="mi" style="background:#7b61a8">핸</div><div class="mb2"><div class="mn">핸즈온 세미나</div><div class="ms2">월별 Pool · MA 우선순위 · 일정 확정</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-guide" onclick="show('guide')"><div class="mi" style="background:#7b61a8">사</div><div class="mb2"><div class="mn">사용 가이드</div><div class="ms2">SalesOn 사용 안내</div></div><div class="mc">›</div></button></div></section>
 </div></div>
 
 <div class="nav" aria-label="주 메뉴">
@@ -1643,9 +1722,10 @@
 <button id="nav-ncare" data-nav-category="2" onclick="show('ncare')">N-Care</button>
 <button id="nav-demofail" data-nav-category="2" style="display:none" onclick="show('demofail')">실패관리</button>
 <button id="nav-mkt" data-nav-category="2" onclick="show('mkt')">마케팅</button>
-<button type="button" class="nav-group-label" data-nav-group="3" aria-expanded="false" aria-controls="nav-mat nav-evt nav-guide" onclick="salesNavToggle(this.dataset.navGroup)">영업지원</button>
+<button type="button" class="nav-group-label" data-nav-group="3" aria-expanded="false" aria-controls="nav-mat nav-evt nav-handson nav-guide" onclick="salesNavToggle(this.dataset.navGroup)">영업지원</button>
 <button id="nav-mat" data-nav-category="3" onclick="show('mat')">자료</button>
 <button id="nav-evt" data-nav-category="3" onclick="show('evt')">학회/세미나</button>
+<button id="nav-handson" data-nav-category="3" style="display:none" onclick="show('handson')">핸즈온 세미나</button>
 <button id="nav-guide" data-nav-category="3" onclick="show('guide')">사용 가이드</button>
 <button id="nav-more" onclick="show('more')">전체 메뉴</button>
 </div>
@@ -2110,7 +2190,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612131141-6b37d95';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612151647-5f5ffc5';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -2166,7 +2246,7 @@ function 모달떠나도되나_() {
   return 모달표_().every(function(m) { var f = m.확인 && globalThis[m.확인]; return !f || !모달보임_(m.id) || typeof f !== 'function' || f(); });
 }
 document.addEventListener('touchstart', function(e) {
-  당김중_ = window.scrollY <= 0 && !모달열림_();
+  당김중_ = window.scrollY <= 0 && !모달열림_() && !(현재뷰_ === 'handson' && typeof ho쓰던것_ === 'function' && ho쓰던것_());   // 핸즈온에 쓰던 것이 있으면 당겨서 새로고침하지 않는다(화면의 [새로고침]을 쓴다)
   당김시작_ = e.touches[0].clientY;
 }, { passive: true });
 document.addEventListener('touchmove', function(e) {
@@ -2463,6 +2543,7 @@ function q4Navigation(){
  var mk=!viewer||['MA','C-Labs'].indexOf(String(DATA.me.team||'').trim())>=0;['nav-mkt','more-mkt'].forEach(function(id){document.getElementById(id).style.display=mk?'':'none';});
  ['nav-brief','more-brief'].forEach(function(id){document.getElementById(id).style.display=브리핑열람_()?'':'none';});
  ['nav-hosp','more-hosp'].forEach(function(id){document.getElementById(id).style.display=병원이력가능_()?'':'none';});
+ ['nav-handson','more-handson'].forEach(function(id){document.getElementById(id).style.display=hoAllowed()?'':'none';});
  document.querySelectorAll('.nav-group-label').forEach(function(label){var entries=Array.from(document.querySelectorAll('[data-nav-category="'+label.dataset.navGroup+'"]'));label.style.display=entries.some(function(el){return el.style.display!=='none';})?'':'none';});
  document.querySelectorAll('#view-more .menu-group').forEach(function(group){group.style.display=Array.from(group.querySelectorAll('.mrow')).some(function(el){return el.style.display!=='none';})?'':'none';});
  salesNavRender();
@@ -2538,6 +2619,7 @@ function 세션비우기_() {
   if (typeof 모달닫기_ === 'function') 모달닫기_();
   if (typeof HOSP !== 'undefined') { HOSP = null; HOSPQ = ''; HOSPSEG = '전체'; HOSPLIM = 50; var 찾기칸 = document.getElementById('hospQ'); if (찾기칸) 찾기칸.value = ''; }
   if (typeof wrReset === 'function') wrReset();   // 워룸 목록·상세·늦은 응답(반증리뷰 채택12)
+  if (typeof hoReset === 'function') hoReset();   // 핸즈온 세미나 — 앞사람의 Pool·늦은 응답이 다음 사람 화면에 남지 않게
   if (typeof calReset === 'function') calReset();   // 영업 달력 — 앞사람의 일정·늦은 응답이 다음 사람 화면에 남지 않게
   // 앞 세션의 「갱신 중…」 셈을 끊는다 — 그 세션 응답이 늦게 와 내려도 0 아래로는 안 간다(Math.max)
   if (typeof 갱신중_ !== 'undefined') { 갱신중_ = 0; var 알약 = document.getElementById('refreshBar'); if (알약) 알약.style.display = 'none'; }
@@ -2824,8 +2906,8 @@ function doOtp() {
 }
 /* 모바일 하단 탭에 자리가 없어 '더보기' 안으로 들어간 화면들.
    이 화면에 있을 때 활성 탭이 하나도 없으면 지금 어디인지 알 수 없다 — 더보기를 켠 채로 둔다. */
-var UNDER_MORE = ['plan', 'log', 'mat', 'evt', 'guide', 'mine', 'meta', 'flow', 'performance', 'dash', 'ncare', 'demofail', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp'];
-var 화면목록_ = ['home', 'plan', 'log', 'lead', 'mat', 'evt', 'flow', 'kpi', 'dash', 'guide', 'more', 'mine', 'meta', 'ncare', 'week', 'demofail', 'warroom', 'performance', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp'];
+var UNDER_MORE = ['plan', 'log', 'mat', 'evt', 'guide', 'mine', 'meta', 'flow', 'performance', 'dash', 'ncare', 'demofail', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp', 'handson'];
+var 화면목록_ = ['home', 'plan', 'log', 'lead', 'mat', 'evt', 'flow', 'kpi', 'dash', 'guide', 'more', 'mine', 'meta', 'ncare', 'week', 'demofail', 'warroom', 'performance', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp', 'handson'];
 var 현재뷰_ = 'home';
 function show(v) {
   if (v === 'inbound' && !ibAllowed()) { toast('장비영업 또는 관리자 계정으로 로그인해 주세요.'); return; }
@@ -2836,6 +2918,7 @@ function show(v) {
   if (v === 'performance' && !q4Allowed()) { toast('DB 연결된 영업 계정에서 사용할 수 있습니다.', true); return; }
   if (v === 'demofail' && (!DEMO_FAILURE_ON || !DATA || !DATA.dbSrc || DATA.me.viewer)) { toast('데모 실패관리는 아직 사용할 수 없습니다.', true); return; }
   if (v === 'warroom' && !wrAllowed()) { toast('워룸은 아직 사용할 수 없습니다.', true); return; }
+  if (v === 'handson' && !hoAllowed()) { toast('핸즈온 세미나는 이 계정에서 사용할 수 없습니다.', true); return; }
   if (v === 'brief' && !브리핑열람_()) { toast('병원 브리핑은 아직 사용할 수 없습니다.', true); return; }
   if (v === 'hosp' && !병원이력가능_()) { toast('병원 이력은 영업·관리자 계정에서 볼 수 있습니다.', true); return; }
   if (typeof wkFlush === 'function' && 현재뷰_ === 'week' && v !== 'week') wkFlush();
@@ -2882,6 +2965,7 @@ function show(v) {
   if (v === 'week') { if (WEEK) { renderWeek(); loadWeek(true); } else loadWeek(); }
   if (v === 'demofail') loadDemoFailures();
   if (v === 'warroom') loadWarRoom();
+  if (v === 'handson') hoRefresh();
   if (v === 'brief') renderBrief();
   if (v === 'performance') loadPerformance();
   if (v === 'qudoli') loadQudoli();
@@ -2941,6 +3025,7 @@ function 갈수있나_(v) {
   if (['kpi','week','lead'].indexOf(v)>=0) return false;
   if (화면목록_.indexOf(v) < 0) return false;
   if (v === 'brief') return 브리핑열람_();
+  if (v === 'handson') return hoAllowed();   // MA 조회 계정은 우선순위·주제 확정까지, 그 밖의 조회 계정은 보기만, C-Labs는 막는다 — 관문 _공유/핸즈온.mjs 역할_과 같은 선
   if (v === 'performance') return q4Allowed();
   if (!DATA || !DATA.me || !DATA.me.viewer) return !!DATA;
   var cl = String(DATA.me.team || '').trim() === 'C-Labs';
@@ -5963,7 +6048,8 @@ function 관문호출_(경로, 몸통) {
   var 타이머 = 제어 ? setTimeout(function() { 제어.abort(); }, API_TIMEOUT) : 0;
   var 읽기 = 경로 === '/saleson-inquiries' || 경로 === '/saleson-hospital'
     || 경로 === '/saleson-war-room' && /"action":"(list|detail|probe)"/.test(String(몸통 || ''))   // 워룸 조회는 읽기(반증리뷰 채택18)
-    || 경로 === '/saleson-calendar' && /"action":"range"/.test(String(몸통 || ''));   // 영업 달력 조회는 읽기
+    || 경로 === '/saleson-calendar' && /"action":"range"/.test(String(몸통 || ''))   // 영업 달력 조회는 읽기
+    || 경로 === '/saleson-handson' && /"action":"(month|hospitals)"/.test(String(몸통 || ''));   // 핸즈온 세미나 조회는 읽기
   return fetch(GATE_URL + 경로, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -5975,6 +6061,11 @@ function 관문호출_(경로, 몸통) {
       if (res.status === 401 && 경로 === '/saleson-calendar') {
         // 달력은 홈이 저절로 부른다 — 이 함수 설정 실수(verify_jwt 등)가 전원 로그아웃 고리가 되지 않게 달력 카드 오류로만 둔다(반증리뷰 2판)
         throw Object.assign(new Error('달력 서버가 로그인을 확인하지 못했습니다. 잠시 뒤 다시 불러와 주세요.'), { 상태: 401, 결과: '거절' });
+      }
+      if (res.status === 401 && 경로 === '/saleson-handson' && !(j && j.ok === false && typeof j.error === 'string')) {
+        // 핸즈온 세미나도 자체 토큰 관문이다 — 함수 설정 실수(verify_jwt 누락 등)로 게이트가 낸 401이 탭을 연 사람을 로그아웃시키지 않게 화면 오류로만 둔다.
+        // 함수 자신이 낸 401({ok:false,error} — 토큰 만료·PIN 재설정)은 아래 일반 갈래로 가서 새 토큰 잇기·로그인 안내를 받는다(반증리뷰 12-15 2판)
+        throw Object.assign(new Error('핸즈온 세미나 서버가 로그인을 확인하지 못했습니다. 잠시 뒤 [새로고침]을 눌러 주세요.'), { 상태: 401, 결과: '거절' });
       }
       if (res.status === 401) {
         // 토큰이 죽었다 — 재시도해 봐야 같다. 설명과 함께 로그인으로 보낸다(저장소에 연장분이 있으면 새로 띄워 잇는다)
@@ -8567,6 +8658,531 @@ function calWrite_(b, 문구) {
   });
 }
 // ── 영업 달력 끝 ──
+
+/* 핸즈온 세미나(12-15, 유영환 이사) — 영업지원 탭. 서버 saleson-handson(_공유/핸즈온.mjs)이 단계·역할(국내영업/MA)·판 번호를 판정한다.
+   화면은 서버가 준 me(sales·ma)와 stage로 단추만 가린다 — 막는 것은 서버다. GAS 폴백 없음.
+   한 달의 흐름: ① 국내영업 Pool 작성·확정 → ② MA 우선순위 확정 → ③ 국내영업 컨택·일정 입력 → ④ MA 주제·확정.
+   반증리뷰 12-15에서 정한 것
+    · 초안(끌어 옮긴 순서 HO.order, 열어 둔 입력 창 HO.edit)은 그 초안이 본 판 번호와 함께 든다. 다시 받은 판이 다르면 순서 초안은 버리고,
+      입력 창은 「남이 바꿨다」와 지금 저장된 값을 보여 준 뒤에만 다시 저장된다(거절·새로고침이 판 번호 확인을 비켜 가지 않게).
+    · 쓰는 중인 글은 화면을 다시 그려도 남는다 — 원장·기타는 HO.draft, 입력 창은 그리기 전에 칸에서 읽어 둔다.
+    · 원장·기타 저장은 한 줄로 세우고(앞 저장이 끝난 뒤 다음), 조회·다른 쓰기는 그 뒤에 보낸다 — 보낸 순서와 서버가 저장한 순서가 같다.
+    · 늦게 온 응답은 자기가 건 잠금만 푼다. 함수가 아직 없으면(404) 「준비되지 않았습니다」만 보인다.
+   ⚠ 시험(test/handson-ui.test.mjs)이 아래 HO 선언부터 「핸즈온 세미나 끝」 표지까지를 떼어 돌린다. 표지를 지우지 않는다. */
+var HO = { ym: '', win: '', data: null, hosp: null, hospErr: '', hospLoading: false, q: '', grade: '', sel: {}, gen: 0, sess: 0, order: null, orderVer: 0, orderNote: '',
+  edit: null, busy: 0, seq: 0, draft: {}, sent: {}, tail: null, later: false, domFor: '', lost: [], orderMaybe: false };
+/** 메뉴를 여는 계정 — C-Labs 조회 계정만 뺀다(서버 역할_과 같은 선). 그 밖의 조회 전용 계정은 보기만 한다 */
+function hoAllowed() { return !!(DATA && DATA.dbSrc && DATA.me && (!DATA.me.viewer || String(DATA.me.team || '').trim() !== 'C-Labs')); }
+function hoCall(body) { body.토큰 = TOKEN; return 관문호출_('/saleson-handson', JSON.stringify(body)); }
+function hoReset() {
+  var 잠금 = HO.busy;
+  HO.gen++; HO.sess++; HO.ym = ''; HO.win = ''; HO.data = null; HO.hosp = null; HO.hospErr = ''; HO.hospLoading = false; HO.q = ''; HO.grade = ''; HO.sel = {};
+  HO.order = null; HO.orderVer = 0; HO.orderNote = ''; HO.edit = null; HO.busy = 0; HO.draft = {}; HO.sent = {}; HO.tail = null; HO.later = false; HO.domFor = ''; HO.lost = []; HO.orderMaybe = false;
+  var 몸 = document.getElementById('hoBody'); if (몸) 몸.innerHTML = '';   // 앞사람이 본 원장·메모·주제를 화면에 남기지 않는다
+  if (잠금 && typeof busy === 'function') busy(false);   // 앞사람이 건 저장 덮개 — 그 응답은 이제 아무것도 풀지 않는다
+}
+function hoToday_() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
+/** ym에서 n달 옮긴 달 */
+function ho월이동_(ym, n) { var y = Number(ym.slice(0, 4)), m = Number(ym.slice(5, 7)) - 1 + n; y += Math.floor(m / 12); m = ((m % 12) + 12) % 12; return y + '-' + (m < 9 ? '0' : '') + (m + 1); }
+function ho월글_(ym) { return Number(ym.slice(0, 4)) + '년 ' + Number(ym.slice(5, 7)) + '월'; }
+var HO_단계글 = ['', 'Pool 작성', 'MA 순위', '일정 조율', '완료'];
+var HO_단계풀이 = ['', '국내영업팀이 Pool 작성 중', 'MA 우선순위 차례', '컨택·일정 조율과 MA 확정 진행 중', '모든 병원 완료'];
+/** 노즐 등급 딱지 — 색은 N-Care 탭(NC_GCOLOR)과 같다 */
+function ho등급_(x) {
+  var c = typeof NC_GCOLOR !== 'undefined' && x.grade && NC_GCOLOR[x.grade];
+  return x.grade ? '<span class="ho-g"' + (c ? ' style="color:' + c[0] + ';background:' + c[1] + '"' : '') + ' title="노즐 등급 ' + esc(x.grade) + '">' + esc(x.grade) + '</span>'
+    : '<span class="ho-g" title="노즐 등급 없음">–</span>';
+}
+function ho등급글_(x) { return ho등급_(x) + (x.tier ? ' <span style="font-size:11px;color:#6b7684;white-space:nowrap">' + esc(x.tier) + '</span>' : ''); }
+function ho항목_(id) { var xs = HO.data ? HO.data.items : []; for (var i = 0; i < xs.length; i++) if (xs[i].id === id) return xs[i]; return null; }
+/** 그 줄에 3·4단계에서 사람이 넣은 것(컨택 상태·날짜·메모·주제)이 있는가 — 서버 진행있음_과 같은 판정 */
+function ho진행있음_(x) { return (x.status || '미컨택') !== '미컨택' || !!x.date || !!String(x.memo || '').trim() || !!String(x.topic || '').trim(); }
+/** 세미나 날짜 글 — 그 달과 해가 다르면 연도까지(연도 오타가 드러나게) */
+function ho일정글_(x, ym) {
+  if (!x.date) return '';
+  var 날 = x.date.slice(5).replace('-', '/');
+  return (ym && x.date.slice(0, 4) !== ym.slice(0, 4) ? x.date.slice(0, 4) + '/' : '') + 날 + (x.time ? ' ' + x.time : '');
+}
+function ho진행글_(x, ym) {
+  return '<span class="ho-st ' + (HO_상태색[x.status] || '') + '">' + esc(x.status) + '</span>' + (x.date ? ' <b>' + esc(ho일정글_(x, ym)) + '</b>' : '')
+    + (x.memo ? ' · ' + esc(x.memo) : '') + (x.topic ? ' · 주제: ' + esc(x.topic) : '');
+}
+function ho바쁨_() { if (!HO.busy) return false; toast('저장 중입니다 — 잠시 뒤 다시 눌러 주세요', true); return true; }
+/** 앞선 원장·기타 저장이 끝난 뒤에 보낸다(없으면 바로). 조회·쓰기가 그 저장보다 먼저 서버에 닿아 옛 값을 받아 오지 않게.
+ *  줄을 선 사이 로그아웃·다른 사람 로그인이 있었으면 보내지 않는다 — 보낼 때 읽는 토큰이 다음 사람 것이라 앞사람의 글이 다음 사람 이름으로 저장된다 */
+function ho뒤에_(fn) {
+  var sess = HO.sess, 하기 = function() { return sess === HO.sess ? fn() : Promise.reject(Object.assign(new Error('로그인이 바뀌어 보내지 않았습니다.'), { 결과: '거절', 세션끝: true })); };
+  return HO.tail ? HO.tail.then(하기, 하기) : 하기();
+}
+function ho띠_() { return { from: HO.win, to: ho월이동_(HO.win, 11) }; }
+
+/** 달을 받는다 — 처음에는 다음 달(Pool은 한 달 앞서 만든다)을 고르고, 월 띠는 지난달부터 열두 달. ym을 주면 그 달로 옮긴다 */
+function loadHandson(ym) {
+  var el = document.getElementById('hoBody'), 이달 = hoToday_().slice(0, 7);
+  // 달을 옮기기 전에 아직 저장 안 된 원장·기타 칸을 먼저 보낸다. 초안(HO.draft)은 줄 번호가 열쇠라 달을 옮겨도 지우지 않는다 — 실패해 남은 글은 그 달로 돌아오면 다시 보인다
+  if (ym && ym !== HO.ym) { ho초안보내기_(); HO.ym = ym; HO.sel = {}; HO.order = null; HO.orderNote = ''; HO.edit = null; }
+  if (!HO.ym) HO.ym = ho월이동_(이달, 1);
+  if (!HO.win) HO.win = ho월이동_(이달, -1);
+  if (HO.ym < HO.win || HO.ym > ho월이동_(HO.win, 11)) HO.win = ho월이동_(HO.ym, -1);   // 고른 달이 띠 밖이면 띠를 옮긴다
+  var gen = ++HO.gen, sess = HO.sess, 달 = HO.ym, 띠 = ho띠_();
+  if (el && (!HO.data || HO.data.ym !== 달)) el.innerHTML = '<div class="card empty">불러오는 중…</div>';
+  ho뒤에_(function() { return hoCall({ action: 'month', ym: 달, from: 띠.from, to: 띠.to }); }).then(function(r) {
+    if (gen !== HO.gen || sess !== HO.sess) return;
+    if (r.off) { ho준비중_(); return; }
+    HO.data = r; ho그리기_();
+  }, function(e) {
+    if (gen !== HO.gen || sess !== HO.sess) return;
+    if (e && e.세션끝) return;
+    if ((e || {}).상태 === 404) { ho준비중_(); return; }   // 함수가 아직 없다(화면이 먼저 나갔다) — 오류 상자가 아니라 준비 안내
+    if (HO.data && HO.data.ym === 달) { toast('최신 내용을 받지 못했습니다 — ' + ((e && e.message) || '') + ' [새로고침]을 눌러 주세요', true); return; }   // 그려 둔 화면·쓰던 글을 지우지 않는다
+    HO.data = null; 실패카드_('hoBody', e, function() { hoRefresh(); });
+  });
+  if (!HO.hosp && !HO.hospErr) hoHospLoad_();
+}
+function ho준비중_() { HO.data = null; var el = document.getElementById('hoBody'); if (el) el.innerHTML = '<div class="card empty">핸즈온 세미나가 아직 준비되지 않았습니다.</div>'; }
+/** N-Care 병원 목록 — 화면을 열 때와 [새로고침] 때마다 다시 받는다(N-Care 탭에서 추가·수정한 병원이 보이게). 받는 중에는 한 번만, 실패 뒤에는 사람이 다시 누를 때만 */
+function hoHospLoad_() {
+  if (HO.hospLoading) return;
+  var sess = HO.sess; HO.hospLoading = true; HO.hospErr = '';
+  hoCall({ action: 'hospitals' }).then(function(r) {
+    if (sess !== HO.sess) return;
+    HO.hospLoading = false;
+    if (r.off) return;
+    HO.hosp = r.hospitals || []; hoListDraw_();
+  }, function(e) {
+    if (sess !== HO.sess) return;
+    HO.hospLoading = false;
+    if (e && e.상태 === 404) return;
+    HO.hospErr = (e && e.message) || '병원 목록을 받지 못했습니다'; hoListDraw_();
+  });
+}
+/** 화면 열기·[새로고침] — 그 달과 병원 목록을 함께 다시 받는다 */
+function hoRefresh() { loadHandson(); hoHospLoad_(); }
+
+/** 쓰기 한 번 — 응답은 그 달 전체다. 거절(409 등)이면 최신으로 다시 받는다(초안은 판 번호가 달라졌으면 그리기에서 걸러진다).
+ *  잠금(HO.busy)은 건 요청만 푼다 — 세션이 바뀐 뒤 늦게 온 응답이 다음 사람의 잠금·입력 창을 건드리지 않는다 */
+function hoSend(body, 글, 뒤) {
+  if (ho바쁨_()) return;
+  var 나 = HO.busy = ++HO.seq, gen = ++HO.gen, sess = HO.sess, 띠 = ho띠_();
+  busy(true, '저장 중…');
+  body.from = 띠.from; body.to = 띠.to;
+  var 풀기 = function() { if (HO.busy !== 나) return false; HO.busy = 0; busy(false); return true; };
+  ho초안보내기_();   // 아직 저장 안 된 원장·기타 칸을 먼저 보낸다(이 쓰기는 그 뒤에 선다)
+  ho뒤에_(function() { return hoCall(body); }).then(function(r) {
+    if (!풀기() || sess !== HO.sess) return;
+    if (r.ym !== HO.ym) return;                       // 저장하는 사이 다른 달로 옮겼다 — 그 달 화면·입력 창을 건드리지 않는다
+    if (뒤) 뒤(r);
+    if (r.stale || gen !== HO.gen) { loadHandson(); } else { HO.data = r; ho그리기_(true); }
+    if (글) toast(typeof 글 === 'function' ? 글(r) : 글);
+  }, function(e) {
+    if (!풀기() || sess !== HO.sess) return;
+    if (e && e.세션끝) return;
+    // 결과 모름 — 저장됐을 수 있다. 다시 받은 값이 내가 보낸 값과 같으면 「남이 바꿨다」가 아니라 내 저장으로 본다(ho초안맞추기_)
+    if (e && e.결과 === '모름') { if (HO.edit) HO.edit.maybe = true; if (HO.order) HO.orderMaybe = true; }
+    toast(e && e.결과 === '모름' ? '저장됐는지 확인하지 못했습니다 — 목록을 다시 불러왔으니 확인해 주세요.' : ((e && e.message) || '저장하지 못했습니다'), true);
+    loadHandson();
+  });
+}
+
+/** 월 띠를 n달 옮긴다(고른 달은 그대로 — 띠 밖이 되면 띠의 첫 달 다음 달을 고른다) */
+function hoShift(n) {
+  HO.win = ho월이동_(HO.win, n);
+  loadHandson(HO.ym < HO.win || HO.ym > ho월이동_(HO.win, 11) ? ho월이동_(HO.win, 1) : undefined);
+}
+
+function ho머리_(d) {
+  var 요약 = {}, h = '', 끝 = ho월이동_(HO.win, 11);
+  (d.months || []).forEach(function(m) { 요약[m.ym] = m; });
+  h += '<div class="ho-top"><button class="btn ghost" aria-label="앞 여섯 달" onclick="hoShift(-6)">◀</button><b>' + esc(ho월글_(HO.win)) + ' ~ ' + esc(ho월글_(끝)) + '</b>'
+    + '<button class="btn ghost" aria-label="뒤 여섯 달" onclick="hoShift(6)">▶</button>'
+    + '<button class="btn ghost" style="margin-left:auto" onclick="hoRefresh()">새로고침</button></div>';
+  h += '<div class="ho-months" role="tablist" aria-label="월 선택">';
+  for (var i = 0; i < 12; i++) {
+    var ym = ho월이동_(HO.win, i), m = 요약[ym], 달 = Number(ym.slice(5, 7)), 해표시 = i === 0 || 달 === 1;
+    var 글 = m && m.n ? m.n + '곳 · ' + HO_단계글[m.stage] : m && m.stage > 1 ? HO_단계글[m.stage] : '–';
+    var 풀이 = ho월글_(ym) + (m && (m.n || m.stage > 1) ? ' — ' + (m.n ? m.n + '곳, ' : '') + HO_단계풀이[m.stage] : ' — 아직 Pool 없음');
+    h += '<button type="button" role="tab" aria-selected="' + (ym === d.ym) + '" title="' + esc(풀이) + '" class="ho-m' + (ym === d.ym ? ' on' : '') + (m && m.n ? ' has' : '')
+      + '" onclick="loadHandson(\'' + ym + '\')"><b>' + (해표시 ? '<i>' + ym.slice(0, 4) + '</i> ' : '') + 달 + '월</b><span>' + esc(글) + '</span></button>';
+  }
+  h += '</div>';
+  var 단계 = [['① Pool 작성·확정', '국내영업팀'], ['② 우선순위 확정', 'MA'], ['③ 컨택·일정 입력', '국내영업팀'], ['④ 주제·최종 확정', 'MA']];
+  // 3·4단계는 병원마다 번갈아 진행된다 — 우선순위가 확정되면 둘 다 「진행 중」, 모든 병원이 끝나면 둘 다 「완료」
+  h += '<div class="ho-steps">' + 단계.map(function(s, i) {
+    var n = i + 1, cls = d.stage === 4 ? 'done' : d.stage === 3 ? (n < 3 ? 'done' : 'now') : n < d.stage ? 'done' : n === d.stage ? 'now' : '';
+    return '<div class="ho-step ' + cls + '"><b>' + s[0] + '</b>' + s[1] + (cls === 'done' ? ' · 완료' : cls === 'now' ? ' · 진행 중' : '') + '</div>';
+  }).join('') + '</div>';
+  return h;
+}
+
+/** 원장·기타 칸에 글을 쓰는 중인가 — 그리면 쓰던 자리(커서)가 사라지므로 칸을 벗어난 뒤로 미룬다 */
+function ho쓰는중_() {
+  var a = document.activeElement, 몸 = document.getElementById('hoBody');
+  return !!(a && 몸 && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName || '') && 몸.contains(a));
+}
+/** 받은 데이터를 그린다. 쓰는 중이면 미뤘다가 칸을 벗어난 뒤(hoBlur_·hoAfter_) 그린다. 꼭 = 내가 누른 저장의 결과라 바로 그린다 */
+function ho그리기_(꼭) {
+  if (!꼭 && ho쓰는중_()) { HO.later = true; return; }
+  renderHandson();
+}
+/** 칸을 벗어났다 — 미뤄 둔 그리기를 한다. 단, 초점이 화면 안의 단추·다른 칸으로 옮겨 가는 중이면 그리지 않는다:
+ *  지금 그리면 누르는 중인 단추가 갈아 끼워져 첫 클릭이 사라진다. 그 클릭이 끝난 뒤 hoAfter_가 그린다 */
+function hoBlur_(ev) {
+  if (!HO.later) return;
+  var 몸 = document.getElementById('hoBody'), 갈곳 = ev && ev.relatedTarget;
+  if (갈곳 && 몸 && 몸.contains(갈곳)) return;
+  setTimeout(function() { if (HO.later && !ho쓰는중_()) renderHandson(); }, 300);   // 초점을 안 받는 단추(사파리)의 클릭이 끝날 틈
+}
+/** 화면 안 클릭이 끝난 뒤(단추의 onclick 다음) — 미뤄 둔 그리기가 있고 글 칸에 있지 않으면 그린다 */
+function hoAfter_() {
+  if (HO.later && !ho쓰는중_()) renderHandson();
+}
+/** 쓰던 것이 있는가 — 당겨서 새로고침이 묻지 않고 지우지 않게(열어 둔 입력 창·옮기던 순서·저장 안 된 원장·기타) */
+function ho쓰던것_() { return !!(HO.edit || HO.order || Object.keys(HO.draft).length); }
+
+/** 입력 창에 쓰던 값이 지금 저장된 값과 같은가 — 「결과 모름」 뒤 다시 받았을 때 내 저장이 들어갔는지 가린다 */
+function ho창같음_(e, x) {
+  var v = e.v, 글 = function(s) { return String(s || '').trim(); };
+  if (e.kind === 't') return 글(v.topic) === x.topic;
+  var 비움 = v.status === '미컨택' || v.status === '불가';
+  return v.status === x.status && (비움 || ((v.date || '') === (x.date || '') && (v.date ? (v.time || '') === (x.time || '') : true)))
+    && 글(v.memo) === x.memo && 글(v.director) === x.director && 글(v.note) === x.note;
+}
+function ho창글_(e) {
+  var v = e.v;
+  return e.kind === 't' ? '주제: ' + v.topic
+    : [v.status, v.date, v.time, v.director ? '원장: ' + v.director : '', v.memo ? '메모: ' + v.memo : '', v.note ? '기타: ' + v.note : ''].filter(Boolean).join(' · ');
+}
+/** 더는 저장할 수 없게 된 글 — 지우지 않고 화면 위에 보여 준다(사람이 복사하고 닫는다) */
+function ho잃은글_(제목, 글) { if (String(글 || '').trim()) HO.lost.push({ t: 제목, v: String(글) }); }
+function hoLostClose() { HO.lost = []; renderHandson(); }
+/** 초안을 다시 받은 데이터에 맞춘다 — 그리기 전에 늘 부른다.
+ *  순서 초안: 본 판과 지금 판이 다르면(남이 순서·Pool을 바꿨다) 버리고 알린다. 단 지금 순서가 내 순서와 같으면(결과 모름이던 내 저장이 들어갔다) 알리지 않는다.
+ *  입력 창: 줄 판이 달라졌으면 「남이 바꿨다」를 창 안에 띄우고 판을 새로 맞춘다(다음 저장은 그 안내를 본 뒤다). 결과 모름 뒤 내 값이 저장돼 있으면 닫는다.
+ *   줄이 없어졌거나 단계가 물러났거나 MA 확정됐으면 닫되, 쓰던 글은 「저장되지 않은 글」로 남긴다.
+ *  원장·기타 초안: 이미 같은 값이면 걷고, Pool이 확정돼 더 못 고치게 됐으면 「저장되지 않은 글」로 옮긴다. 다른 달의 줄은 그대로 둔다 */
+function ho초안맞추기_(d) {
+  if (HO.order && (d.stage !== 2 || HO.orderVer !== d.month.version)) {
+    var 같음 = d.stage >= 2 && HO.order.join() === d.items.map(function(x) { return x.id; }).join();
+    if (같음) { if (HO.orderMaybe) toast('순서가 저장된 것을 확인했습니다'); }
+    else if (d.stage === 2) HO.orderNote = '다른 사람이 순서나 Pool을 바꿔 최신 순서로 다시 불러왔습니다. 옮기던 순서는 반영되지 않았으니 다시 확인해 주세요.';
+    HO.order = null; HO.orderVer = 0;
+  }
+  HO.orderMaybe = false;
+  if (d.stage !== 2) HO.orderNote = '';
+  var e = HO.edit;
+  if (e) {
+    var x = ho항목_(e.id), 내것 = !!x && ho창같음_(e, x);
+    if (e.maybe && 내것 && x.version !== e.ver) { HO.edit = null; toast('저장된 것을 확인했습니다'); }
+    else if (!x || d.stage < 3 || x.maConfirmed) {
+      if (!내것) ho잃은글_((x ? x.hname : '병원') + (e.kind === 's' ? ' 일정 입력' : ' 주제'), ho창글_(e));
+      HO.edit = null;
+      toast((x && x.maConfirmed ? 'MA가 확정한 병원이라 입력 창을 닫았습니다' : '단계가 바뀌어 입력 창을 닫았습니다') + (내것 ? '' : ' — 저장되지 않은 글은 화면 위에 남겨 두었습니다'), true);
+    }
+    else if (x.version !== e.ver) { e.ver = x.version; e.changed = !내것; }
+    if (HO.edit) HO.edit.maybe = false;
+  }
+  Object.keys(HO.draft).forEach(function(k) {
+    var p = k.split(':'), y = ho항목_(Number(p[0]));
+    if (!y) return;
+    if (String(HO.draft[k]).trim() === y[p[1]]) { delete HO.draft[k]; return; }
+    if (d.stage !== 1) { ho잃은글_(y.hname + (p[1] === 'director' ? ' 원장' : ' 기타'), HO.draft[k]); delete HO.draft[k]; delete HO.sent[k]; }
+  });
+}
+
+function renderHandson() {
+  var el = document.getElementById('hoBody'), d = HO.data;
+  if (!el || !d) return;
+  ho칸읽기_();   // 열려 있는 입력 창에 쓰던 글을 먼저 옮겨 둔다 — 어떤 경로로 다시 그려도 남는다
+  ho초안맞추기_(d);
+  HO.later = false;
+  var h = ho머리_(d);
+  if (HO.lost.length) h += '<div class="ho-warn" role="alert"><b>저장되지 않은 글</b> — 단계가 바뀌어 저장하지 못했습니다. 필요하면 복사해 두세요.'
+    + HO.lost.map(function(l) { return '<div><b>' + esc(l.t) + '</b>: ' + esc(l.v) + '</div>'; }).join('')
+    + '<div class="ho-foot" style="margin-top:6px"><button class="btn ghost" onclick="hoLostClose()">닫기</button></div></div>';
+  h += d.stage === 1 ? hoPool_(d) : d.stage === 2 ? hoPriority_(d) : hoSchedule_(d);
+  el.innerHTML = h;
+  HO.domFor = HO.edit ? HO.edit.id + ':' + HO.edit.kind : '';   // 지금 화면의 입력 칸이 누구 것인가 — ho칸읽기_가 다른 병원의 칸을 읽지 않게
+  if (d.stage === 1 && d.me.sales) hoListDraw_();
+}
+
+// ── ① Pool 작성 ──
+function ho칸값_(x, 칸) { var k = x.id + ':' + 칸; return k in HO.draft ? HO.draft[k] : x[칸]; }
+function ho담긴표_(d, 고침) {
+  if (!d.items.length) return '';
+  var h = '<div class="ho-ih"><span>병원명</span><span>노즐 등급</span><span>원장</span><span>기타</span>' + (고침 ? '<span></span>' : '') + '</div>';
+  d.items.forEach(function(x) {
+    h += '<div class="ho-it' + (고침 ? '' : ' ro') + '"><div class="nm"><b>' + esc(x.hname) + '</b>'
+      + (x.region || x.careRep ? '<small>' + esc([x.region, x.careRep].filter(Boolean).join(' · ')) + '</small>' : '')
+      + (ho진행있음_(x) ? '<small class="pg">' + ho진행글_(x, d.ym) + '</small>' : '') + '</div>'
+      + '<div class="gr">' + ho등급글_(x) + '</div><div class="fs">'
+      + (고침 ? '<input type="text" maxlength="40" aria-label="' + esc(x.hname) + ' 원장" placeholder="원장 이름" value="' + esc(ho칸값_(x, 'director')) + '" oninput="hoDraft(' + x.id + ',\'director\',this.value)" onchange="hoEdit(' + x.id + ',\'director\')">'
+              + '<input type="text" maxlength="500" aria-label="' + esc(x.hname) + ' 기타" placeholder="기타(추가 정보)" value="' + esc(ho칸값_(x, 'note')) + '" oninput="hoDraft(' + x.id + ',\'note\',this.value)" onchange="hoEdit(' + x.id + ',\'note\')">'
+              : '<span>' + esc(x.director ? x.director + ' 원장' : '원장 미입력') + '</span><span>' + esc(x.note || '') + '</span>')
+      + '</div>' + (고침 ? '<button class="btn ghost" onclick="hoRemove(' + x.id + ')">빼기</button>' : '') + '</div>';
+  });
+  return h;
+}
+function hoPool_(d) {
+  var 달 = ho월글_(d.ym);
+  if (!d.me.sales) {
+    return '<div class="card"><div class="ho-h">' + esc(달) + ' Pool <small>' + d.items.length + '곳 · 작성 중</small></div>'
+      + '<div class="gnote">국내영업팀이 Pool을 만들고 있습니다.' + (d.me.ma ? ' [Pool 리스트 확정] 뒤에 여기서 우선순위를 정할 수 있습니다.' : '') + '</div>' + ho담긴표_(d, false) + '</div>';
+  }
+  var h = '<div class="ho-two">';
+  h += '<div class="card"><div class="ho-h">N-Care 병원 리스트 <small id="hoListCount"></small></div>'
+    + '<input type="text" id="hoQ" aria-label="병원 찾기" placeholder="병원명·지역·담당자로 찾기" value="' + esc(HO.q) + '" oninput="HO.q=this.value;hoListDraw_()">'
+    + '<div class="ho-filter" id="hoGrades"></div><div class="ho-list" id="hoList"></div>'
+    + '<div class="ho-foot"><button class="btn ghost" onclick="hoPickAll(true)">보이는 병원 모두 선택</button><button class="btn ghost" onclick="hoPickAll(false)">선택 해제</button>'
+    + '<button class="btn pri" id="hoAddBtn" onclick="hoAddPicked()">선택한 병원 Pool에 넣기</button></div></div>';
+  h += '<div class="card"><div class="ho-h">' + esc(달) + ' Pool <small>' + d.items.length + '곳</small></div>'
+    + '<div class="ho-drop" id="hoDrop" ondragover="hoOver(event)" ondragleave="hoLeave(event)" ondrop="hoDrop(event)">'
+    + (d.items.length ? ho담긴표_(d, true) : '<div class="hint">왼쪽 병원을 체크해 [선택한 병원 Pool에 넣기]를 누르거나,<br>마우스로 끌어 여기에 놓으세요.</div>') + '</div>'
+    + (ho미저장_().length ? '<div class="ho-warn" role="alert" style="margin-top:8px">저장되지 않은 원장·기타 칸이 ' + ho미저장_().length + '개 있습니다. <button class="btn ghost" style="padding:3px 10px;margin-left:6px" onclick="ho초안보내기_()">지금 저장</button></div>' : '')
+    + '<div class="gnote" style="margin-top:8px">원장·기타 칸은 입력하고 칸을 벗어나면 바로 저장됩니다. MA가 우선순위를 확정한 뒤에는 원장·기타를 [일정 입력]에서 고칩니다.</div>'
+    + '<div class="ho-foot"><button class="btn pri"' + (d.items.length ? '' : ' disabled') + ' onclick="hoConfirmPool()">Pool 리스트 확정 (' + d.items.length + '곳)</button></div></div>';
+  return h + '</div>';
+}
+/** 왼쪽 목록에서 지금 보이는 병원(찾기·등급 거르기). 이미 담긴 병원도 보이되 고를 수 없다 */
+function ho보이는_() {
+  var q = HO.q.replace(/\s/g, '').toLowerCase(), g = HO.grade;
+  return (HO.hosp || []).filter(function(x) {
+    if (g && (g === '없음' ? x.grade : x.grade !== g)) return false;
+    return !q || (x.hname + x.region + x.careRep).replace(/\s/g, '').toLowerCase().indexOf(q) >= 0;
+  });
+}
+function ho담김_() { var m = {}; (HO.data ? HO.data.items : []).forEach(function(x) { m[x.poolId] = 1; }); return m; }
+function hoListDraw_() {
+  var el = document.getElementById('hoList'), gs = document.getElementById('hoGrades');
+  if (!el) return;
+  if (gs) gs.innerHTML = ['', 'A', 'B', 'C', 'D', '없음'].map(function(g) {
+    return '<button type="button" class="ho-chip' + (HO.grade === g ? ' on' : '') + '" onclick="HO.grade=\'' + g + '\';hoListDraw_()">' + (g ? (g === '없음' ? '등급 없음' : g + '등급') : '전체') + '</button>'; }).join('');
+  if (!HO.hosp) {
+    if (HO.hospErr) 실패카드_('hoList', HO.hospErr, hoHospLoad_);
+    else el.innerHTML = '<div class="hint" style="padding:24px;text-align:center;color:#8b95a1">병원 목록을 불러오는 중…</div>';
+    return;
+  }
+  var 담김 = ho담김_(), xs = ho보이는_(), h = '';
+  xs.forEach(function(x) {
+    var 안 = !!담김[x.id], 표지 = x.churned ? '해지' : x.tier || (x.joined ? '가입' : '');
+    h += '<label class="ho-row' + (안 ? ' in' : '') + '"' + (안 ? '' : ' draggable="true" ondragstart="hoDrag(event,' + x.id + ')"') + '>'
+      + '<input type="checkbox"' + (안 ? ' disabled' : HO.sel[x.id] ? ' checked' : '') + ' onchange="hoPick(' + x.id + ',this.checked)">'
+      + ho등급_(x) + '<span class="nm">' + esc(x.hname) + '</span>'
+      + '<span class="mt">' + (안 ? '담김' : esc([표지, x.region, x.careRep].filter(Boolean).join(' · '))) + '</span></label>';
+  });
+  el.innerHTML = h || '<div class="hint" style="padding:24px;text-align:center;color:#8b95a1">조건에 맞는 병원이 없습니다.</div>';
+  var c = document.getElementById('hoListCount');
+  if (c) c.textContent = xs.length + '곳 / 전체 ' + HO.hosp.length + '곳' + (HO.hospErr ? ' · 최신 목록을 받지 못했습니다' : '');
+  hoPickLabel_();
+}
+function ho고른_() { var 담김 = ho담김_(); return Object.keys(HO.sel).map(Number).filter(function(id) { return HO.sel[id] && !담김[id]; }); }
+function hoPickLabel_() { var b = document.getElementById('hoAddBtn'), n = ho고른_().length; if (b) { b.textContent = n ? '선택한 ' + n + '곳 Pool에 넣기' : '선택한 병원 Pool에 넣기'; b.disabled = !n; } }
+function hoPick(id, on) { if (on) HO.sel[id] = 1; else delete HO.sel[id]; hoPickLabel_(); }
+function hoPickAll(on) { var 담김 = ho담김_(); if (on) ho보이는_().forEach(function(x) { if (!담김[x.id]) HO.sel[x.id] = 1; }); else HO.sel = {}; hoListDraw_(); }
+function hoAdd(ids) {
+  if (!ids.length) { toast('넣을 병원을 고르세요', true); return; }
+  if (ids.length > 200) { toast('한 번에 200곳까지 넣을 수 있습니다', true); return; }
+  hoSend({ action: 'add', ym: HO.ym, poolIds: ids }, function(r) {
+    return r.added + '곳을 Pool에 넣었습니다' + (r.restored ? ' (전에 뺐던 ' + r.restored + '곳은 입력해 둔 내용 그대로)' : '') + (r.skipped ? ' (이미 담긴 ' + r.skipped + '곳 제외)' : '');
+  }, function() { ids.forEach(function(id) { delete HO.sel[id]; }); });
+}
+function hoAddPicked() { hoAdd(ho고른_()); }
+/** 끌기 — 체크한 병원 중 하나를 끌면 체크한 것 전부, 아니면 그 한 곳 */
+function hoDrag(ev, id) {
+  var 고른 = ho고른_(), ids = HO.sel[id] && 고른.length ? 고른 : [id];
+  ev.dataTransfer.setData('text/plain', 'ho:' + ids.join(','));
+  ev.dataTransfer.effectAllowed = 'copy';
+}
+function hoOver(ev) { ev.preventDefault(); var el = document.getElementById('hoDrop'); if (el) el.classList.add('over'); }
+function hoLeave(ev) { var el = document.getElementById('hoDrop'); if (el && !el.contains(ev.relatedTarget)) el.classList.remove('over'); }
+function hoDrop(ev) {
+  ev.preventDefault();
+  var el = document.getElementById('hoDrop'); if (el) el.classList.remove('over');
+  var t = String(ev.dataTransfer.getData('text/plain') || '');
+  if (t.indexOf('ho:') !== 0) return;                 // 다른 데서 끌어온 글·파일은 무시한다
+  var 담김 = ho담김_();
+  hoAdd(t.slice(3).split(',').map(Number).filter(function(n) { return Number.isSafeInteger(n) && n > 0 && !담김[n]; }));
+}
+/** 원장·기타 — 치는 대로 초안(HO.draft)에 담아 두고, 칸을 벗어날 때 그 칸만 저장한다. 초안은 서버가 그 값을 저장했다고 답할 때만 걷는다 */
+function hoDraft(id, 칸, 값) { HO.draft[id + ':' + 칸] = 값; }
+function hoEdit(id, 칸) {
+  var k = id + ':' + 칸;
+  if (!(k in HO.draft) || HO.sent[k] === HO.draft[k]) return;   // 같은 값을 이미 보내는 중이면 또 보내지 않는다
+  var 값 = HO.draft[k], body = { action: 'edit', id: id }, sess = HO.sess, 달 = HO.ym, 띠 = ho띠_();
+  var gen = ++HO.gen;   // 번호는 부를 때 받는다 — 줄에서 출발할 때 올리면, 그보다 먼저 부른 조회(다른 달 누르기)의 응답이 옛 것으로 몰려 버려진다
+  body[칸] = 값; body.from = 띠.from; body.to = 띠.to;
+  HO.sent[k] = 값;
+  // 한 줄로 세운다 — 같은 칸을 잇달아 고쳐도 나중 것이 나중에 저장된다. 조회·다른 쓰기는 이 뒤에 선다(ho뒤에_)
+  var 내 = HO.tail = ho뒤에_(function() { return hoCall(body); }).then(function(r) {
+    if (HO.tail === 내) HO.tail = null;
+    if (sess !== HO.sess) return;
+    if (HO.sent[k] === 값) delete HO.sent[k];
+    if (HO.draft[k] === 값) delete HO.draft[k];       // 그사이 더 고쳤으면 그 초안은 남긴다(다음 저장이 보낸다)
+    if (r.stale && 달 === HO.ym && gen === HO.gen) { loadHandson(); return; }   // 저장은 됐는데 다시 읽지 못했다 — 판 번호가 올랐으니 다시 받는다
+    if (r.ym !== HO.ym || 달 !== HO.ym || gen !== HO.gen || r.stale) return;   // 뒤따른 조회·쓰기는 이 저장 뒤에 보내졌으니 그 응답이 이 값을 싣고 온다
+    HO.data = r; ho그리기_();
+  }, function(e) {
+    if (HO.tail === 내) HO.tail = null;
+    if (sess !== HO.sess) return;
+    if (HO.sent[k] === 값) delete HO.sent[k];
+    if (e && e.세션끝) return;
+    var 이름 = 칸 === 'director' ? '원장' : '기타';
+    // 결과 모름(응답 늦음·끊김·5xx)을 「저장 못 함」으로 단정하지 않는다. 쓰던 글은 칸에 남아 있고 다음 저장 때 다시 보낸다
+    if (e && e.결과 === '거절') toast(이름 + ' 칸을 저장하지 못했습니다 — ' + ((e && e.message) || ''), true);
+    else toast(이름 + ' 칸이 저장됐는지 확인하지 못했습니다. 쓰신 글은 칸에 남겨 두었습니다 — 표 위의 [지금 저장]을 누르거나 다음에 저장할 때 다시 보냅니다.', true);
+    if (달 === HO.ym && gen === HO.gen) loadHandson();   // 그 뒤에 부른 조회·쓰기가 있으면 그 응답이 최신을 가져온다
+  });
+}
+/** 아직 서버 값과 다른 원장·기타 초안을 다시 보낸다(저장 실패 뒤 남은 것) — 다른 쓰기 앞에서 부른다 */
+function ho미저장_() {
+  return Object.keys(HO.draft).filter(function(k) { var p = k.split(':'), x = ho항목_(Number(p[0])); return x && HO.sent[k] !== HO.draft[k] && String(HO.draft[k]).trim() !== x[p[1]]; });
+}
+function ho초안보내기_() { ho미저장_().forEach(function(k) { var p = k.split(':'); hoEdit(Number(p[0]), p[1]); }); }
+function hoRemove(id) {
+  var x = ho항목_(id); if (!x || ho바쁨_()) return;
+  var 진행 = ho진행있음_(x);
+  if (진행 && !confirm(x.hname + '에는 이미 넣어 둔 내용이 있습니다.\n\n' + [x.status + (x.date ? ' ' + ho일정글_(x, HO.ym) : ''), x.memo ? '메모: ' + x.memo : '', x.topic ? '주제: ' + x.topic : ''].filter(Boolean).join('\n')
+    + '\n\nPool에서 뺄까요? (이 달에 다시 담으면 내용은 그대로 돌아옵니다)')) return;
+  hoSend(진행 ? { action: 'remove', id: id, force: true } : { action: 'remove', id: id }, x.hname + '을(를) Pool에서 뺐습니다');
+}
+function hoConfirmPool() {
+  var d = HO.data;
+  if (ho바쁨_()) return;
+  if (ho미저장_().length || HO.tail) { ho초안보내기_(); toast('원장·기타 칸을 저장하는 중입니다 — 저장된 뒤 다시 눌러 주세요', true); return; }
+  if (!confirm(ho월글_(d.ym) + ' Pool ' + d.items.length + '곳을 확정할까요?\n확정하면 MA가 우선순위를 정합니다. (MA가 확정하기 전까지는 취소할 수 있습니다)')) return;
+  hoSend({ action: 'confirmPool', ym: d.ym, expectedVersion: d.month.version }, 'Pool 리스트를 확정했습니다 — MA 우선순위 차례입니다');
+}
+
+// ── ② MA 우선순위 ──
+/** 지금 화면의 순서 — 내가 옮기던 순서(HO.order)는 그 순서가 본 판과 지금 판이 같을 때만 쓴다(ho초안맞추기_가 걸러 둔다) */
+function ho순서_() { var d = HO.data, 있는 = d.items.map(function(x) { return x.id; }); if (HO.order && HO.orderVer === d.month.version && HO.order.length === 있는.length && HO.order.every(function(id) { return 있는.indexOf(id) >= 0; })) return HO.order; return 있는; }
+function ho줄글_(x, ym) {
+  return '<b>' + esc(x.hname) + '</b> ' + ho등급글_(x) + (x.director ? ' · ' + esc(x.director) + ' 원장' : '')
+    + (x.note ? '<div class="sub">기타: ' + esc(x.note) + '</div>' : '');
+}
+function hoPriority_(d) {
+  var ids = ho순서_(), ma = d.me.ma, h = '<div class="card"><div class="ho-h">' + esc(ho월글_(d.ym)) + ' Pool · 우선순위 <small>' + d.items.length + '곳 · Pool 확정 ' + esc(d.month.poolBy || '') + '</small></div>';
+  h += '<div class="gnote">' + (ma ? '줄을 끌어 옮기거나 ▲▼로 순서를 정한 뒤 [우선순위 확정]을 누르세요. 위에 있을수록 먼저 컨택합니다.' : 'MA가 우선순위를 정하고 있습니다. 확정되면 순서대로 컨택·일정 입력을 시작할 수 있습니다.') + '</div>';
+  if (HO.orderNote) h += '<div class="ho-warn" role="alert">' + esc(HO.orderNote) + '</div>';
+  if (HO.order) h += '<div class="ho-warn soft">순서를 옮겼습니다 — 아직 저장되지 않았습니다.</div>';
+  ids.forEach(function(id, i) {
+    var x = ho항목_(id);
+    h += '<div class="ho-pr"' + (ma ? ' draggable="true" ondragstart="hoRDrag(event,' + i + ')" ondragover="hoROver(event,this)" ondragleave="this.classList.remove(\'over\')" ondrop="hoRDrop(event,' + i + ')"' : '') + '>'
+      + '<div class="ho-no">' + (i + 1) + '</div><div class="bd">' + ho줄글_(x, d.ym) + (ho진행있음_(x) ? '<div class="sub">' + ho진행글_(x, d.ym) + '</div>' : '') + '</div>'
+      + (ma ? '<div class="ac"><button class="btn ghost" aria-label="' + esc(x.hname) + ' 위로"' + (i ? '' : ' disabled') + ' onclick="hoMove(' + i + ',' + (i - 1) + ')">▲</button>'
+        + '<button class="btn ghost" aria-label="' + esc(x.hname) + ' 아래로"' + (i < ids.length - 1 ? '' : ' disabled') + ' onclick="hoMove(' + i + ',' + (i + 1) + ')">▼</button></div>' : '') + '</div>';
+  });
+  h += '<div class="ho-foot">';
+  if (d.me.sales) h += '<button class="btn ghost" onclick="hoReopen(\'reopenPool\')">Pool 확정 취소 (다시 고치기)</button>';
+  if (ma) h += '<button class="btn" onclick="hoOrderSave(false)">순서 임시 저장</button><button class="btn pri" onclick="hoOrderSave(true)">우선순위 확정</button>';
+  return h + '</div></div>';
+}
+function hoMove(a, b) {
+  var ids = ho순서_().slice(); if (b < 0 || b >= ids.length || a === b) return;
+  ids.splice(b, 0, ids.splice(a, 1)[0]); HO.order = ids; HO.orderVer = HO.data.month.version; HO.orderNote = ''; renderHandson();
+}
+function hoRDrag(ev, i) { ev.dataTransfer.setData('text/plain', 'hor:' + i); ev.dataTransfer.effectAllowed = 'move'; }
+function hoROver(ev, el) { ev.preventDefault(); el.classList.add('over'); }
+function hoRDrop(ev, i) { ev.preventDefault(); var t = String(ev.dataTransfer.getData('text/plain') || ''); if (t.indexOf('hor:') !== 0) return; hoMove(Number(t.slice(4)), i); }
+function hoOrderSave(확정) {
+  var d = HO.data, ids = ho순서_(), 판 = HO.order ? HO.orderVer : d.month.version;   // 초안이 본 판을 보낸다 — 그사이 남이 바꿨으면 서버가 거절한다
+  if (ho바쁨_()) return;
+  if (확정 && !confirm(ho월글_(d.ym) + ' 우선순위를 이 순서로 확정할까요?\n확정하면 국내영업팀이 순서대로 컨택을 시작합니다.')) return;
+  hoSend({ action: 확정 ? 'confirmPriority' : 'order', ym: d.ym, ids: ids, expectedVersion: 판 },
+    확정 ? '우선순위를 확정했습니다 — 국내영업팀 컨택 차례입니다' : '순서를 저장했습니다', function() { HO.order = null; HO.orderVer = 0; HO.orderNote = ''; });
+}
+function hoReopen(action) {
+  var d = HO.data, 글 = action === 'reopenPool' ? 'Pool 확정을 취소하고 다시 고칠까요?\n이미 넣어 둔 일정·주제는 남습니다(그런 병원을 뺄 때는 한 번 더 확인합니다).'
+    : '우선순위 확정을 취소할까요?\n입력된 일정·주제는 그대로 남고, 순서를 다시 정해 확정할 수 있습니다.';
+  if (ho바쁨_() || !confirm(글)) return;
+  hoSend({ action: action, ym: d.ym, expectedVersion: d.month.version }, '확정을 취소했습니다', function() { HO.order = null; HO.orderVer = 0; HO.edit = null; });
+}
+
+// ── ③ 컨택·일정 ④ 주제·확정 ──
+var HO_상태색 = { '미컨택': '', '컨택중': 's2', '일정확정': 's3', '불가': 's4' };
+function hoSchedule_(d) {
+  var n = d.items.length, 수 = function(f) { return d.items.filter(f).length; };
+  var h = '<div class="card"><div class="ho-h">' + esc(ho월글_(d.ym)) + ' 핸즈온 세미나 <small>우선순위 확정 ' + esc(d.month.priorityBy || '') + '</small></div>';
+  h += '<div class="ho-sum"><span>전체 ' + n + '곳</span><span>컨택중 ' + 수(function(x) { return x.status === '컨택중'; }) + '</span><span>일정확정 ' + 수(function(x) { return x.status === '일정확정'; })
+    + '</span><span>MA 확정 ' + 수(function(x) { return x.maConfirmed; }) + '</span><span>불가 ' + 수(function(x) { return x.status === '불가'; }) + '</span></div>';
+  var 안내 = [d.me.sales ? '국내영업팀: 우선순위 순으로 컨택하고 [일정 입력]에서 상태·날짜를 넣어 주세요.' : '', d.me.ma ? 'MA: 일정이 확정된 병원은 [주제·확정]에서 세미나 주제를 적고 확정해 주세요.' : ''].filter(Boolean).join(' ');
+  if (안내) h += '<div class="gnote">' + 안내 + '</div>';
+  d.items.forEach(function(x, i) {
+    var 열림 = HO.edit && HO.edit.id === x.id;
+    h += '<div class="ho-pr' + (x.maConfirmed ? ' fin' : x.status === '불가' ? ' no' : '') + '"><div class="ho-no">' + (i + 1) + '</div><div class="bd">' + ho줄글_(x, d.ym)
+      + '<div class="sub"><span class="ho-st ' + HO_상태색[x.status] + '">' + esc(x.status) + '</span>'
+      + (x.date ? ' <b>' + esc(ho일정글_(x, d.ym)) + '</b>' : '') + (x.memo ? ' · ' + esc(x.memo) : '') + (x.scheduledBy ? ' <span style="color:#8b95a1">(' + esc(x.scheduledBy) + ')</span>' : '') + '</div>'
+      + (x.topic || x.maConfirmed ? '<div class="sub">주제: <b>' + esc(x.topic) + '</b>' + (x.maConfirmed ? ' <span class="ho-st ok">MA 확정</span> <span style="color:#8b95a1">(' + esc(x.maBy) + ')</span>' : ' <span style="color:#8b95a1">(확정 전)</span>') + '</div>' : '')
+      + '</div><div class="ac">'
+      + (d.me.sales && !x.maConfirmed ? '<button class="btn' + (열림 && HO.edit.kind === 's' ? ' pri' : '') + '" onclick="hoOpen(' + x.id + ',\'s\')">일정 입력</button>' : '')
+      + (d.me.ma && !x.maConfirmed ? '<button class="btn' + (열림 && HO.edit.kind === 't' ? ' pri' : '') + '" onclick="hoOpen(' + x.id + ',\'t\')">주제·확정</button>' : '')
+      + (d.me.ma && x.maConfirmed ? '<button class="btn ghost" onclick="hoItemReopen(' + x.id + ')">확정 취소</button>' : '')
+      + '</div></div>';
+    if (열림 && !x.maConfirmed) h += hoForm_(x, d);
+  });
+  if (d.me.ma && !d.items.some(function(x) { return x.maConfirmed; })) h += '<div class="ho-foot"><button class="btn ghost" onclick="hoReopen(\'reopenPriority\')">우선순위 확정 취소 (순서 다시 정하기)</button></div>';
+  return h + '</div>';
+}
+function hoForm_(x, d) {
+  var v = HO.edit.v, r = d.dateRange || {};
+  // 창을 연 뒤 남이 이 병원을 고쳤다 — 지금 저장된 값을 보여 주고, 아래 내 글로 덮을지 사람이 정한다
+  var 알림 = HO.edit.changed ? '<div class="wide ho-warn" role="alert">창을 연 뒤 다른 사람이 이 병원을 고쳤습니다. 지금 저장된 내용: ' + ho진행글_(x, d.ym)
+    + (x.director ? ' · ' + esc(x.director) + ' 원장' : '') + '<br>아래는 내가 쓰던 내용입니다. 저장하면 위 내용이 아래 내용으로 바뀝니다 — 확인하고 저장해 주세요.</div>' : '';
+  if (HO.edit.kind === 's') {
+    return '<div class="ho-form">' + 알림 + '<label>컨택 상태<select id="hoFStatus">' + ['미컨택', '컨택중', '일정확정', '불가'].map(function(s) { return '<option' + (v.status === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></label>'
+      + '<label>세미나 날짜<input type="date" id="hoFDate"' + (r.min ? ' min="' + esc(r.min) + '" max="' + esc(r.max) + '"' : '') + ' value="' + esc(v.date) + '"></label><label>시작 시각<input type="time" id="hoFTime" value="' + esc(v.time) + '"></label>'
+      + '<label>원장<input type="text" id="hoFDirector" maxlength="40" placeholder="원장 이름" value="' + esc(v.director) + '"></label>'
+      + '<label class="wide2">메모 (조율 내용)<textarea id="hoFMemo" rows="2" maxlength="500">' + esc(v.memo) + '</textarea></label>'
+      + '<label class="wide2">기타 (Pool 표의 기타 칸)<input type="text" id="hoFNote" maxlength="500" placeholder="기타(추가 정보)" value="' + esc(v.note) + '"></label>'
+      + '<div class="wide ho-foot" style="margin:0"><button class="btn ghost" onclick="hoClose()">닫기</button><button class="btn pri" onclick="hoScheduleSave()">일정 저장</button></div></div>';
+  }
+  var 가능 = x.status === '일정확정' && x.date;
+  return '<div class="ho-form">' + 알림 + '<label class="wide">세미나 주제<input type="text" id="hoFTopic" maxlength="200" placeholder="예: 흉터 시술 핸즈온" value="' + esc(v.topic) + '"></label>'
+    + (가능 ? '' : '<div class="wide" style="font-size:12.5px;color:#9a6200">국내영업팀이 일정을 확정하면 MA 확정을 할 수 있습니다. 주제는 미리 저장해 둘 수 있습니다.</div>')
+    + '<div class="wide ho-foot" style="margin:0"><button class="btn ghost" onclick="hoClose()">닫기</button><button class="btn" onclick="hoTopicSave(false)">주제만 저장</button>'
+    + '<button class="btn pri"' + (가능 ? '' : ' disabled') + ' onclick="hoTopicSave(true)">MA 확정</button></div></div>';
+}
+function hoOpen(id, kind) {
+  var x = ho항목_(id); if (!x) return;
+  ho칸읽기_();
+  if (HO.edit && HO.edit.id === id && HO.edit.kind === kind) { HO.edit = null; renderHandson(); return; }
+  // ver = 이 창이 본 줄의 판. 저장은 이 판으로 보낸다 — 그사이 남이 고쳤으면 서버가 거절하고, 다시 그릴 때 「남이 바꿨다」가 뜬다
+  HO.edit = { id: id, kind: kind, ver: x.version, changed: false,
+    v: { status: x.status, date: x.date || '', time: x.time || '', memo: x.memo || '', topic: x.topic || '', director: x.director || '', note: x.note || '' } };   // 상태는 지금 값 그대로 — 원장만 고치려고 연 창이 미컨택을 컨택중으로 바꾸지 않게
+  renderHandson();
+}
+function hoClose() { HO.edit = null; renderHandson(); }
+/** 열려 있는 입력 칸의 값을 HO.edit.v로 옮긴다 — 화면을 다시 그리기 전에 늘 부른다.
+ *  화면의 칸이 지금 편집 대상의 것일 때만 읽는다(HO.domFor) — 다른 병원 창을 막 열었을 때 화면에는 아직 앞 병원의 칸이 있다 */
+function ho칸읽기_() {
+  var e = HO.edit, 칸 = function(id) { return document.getElementById(id); };
+  if (!e) return null;
+  if (HO.domFor !== e.id + ':' + e.kind) return e;
+  if (e.kind === 's' && 칸('hoFStatus')) {
+    e.v.status = 칸('hoFStatus').value || e.v.status; e.v.date = (칸('hoFDate') || {}).value || ''; e.v.time = (칸('hoFTime') || {}).value || '';
+    e.v.memo = (칸('hoFMemo') || {}).value || ''; if (칸('hoFDirector')) e.v.director = 칸('hoFDirector').value || ''; if (칸('hoFNote')) e.v.note = 칸('hoFNote').value || '';
+  }
+  if (e.kind === 't' && 칸('hoFTopic')) e.v.topic = 칸('hoFTopic').value || '';
+  return e;
+}
+function hoScheduleSave() {
+  var e = ho칸읽기_(), x = e && ho항목_(e.id); if (!x || ho바쁨_()) return;
+  var 날짜씀 = e.v.status === '컨택중' || e.v.status === '일정확정', r = HO.data.dateRange;
+  if (e.v.status === '일정확정' && !e.v.date) { toast('일정확정은 세미나 날짜를 넣어야 합니다', true); return; }
+  if (날짜씀 && e.v.time && !e.v.date) { toast('시각만 넣을 수 없습니다 — 세미나 날짜도 넣어 주세요', true); return; }
+  if (날짜씀 && e.v.date && r && (e.v.date < r.min || e.v.date > r.max)) { toast('세미나 날짜의 연도를 확인해 주세요 — ' + r.min + ' ~ ' + r.max + ' 사이만 넣을 수 있습니다', true); return; }
+  hoSend({ action: 'schedule', id: x.id, status: e.v.status, date: e.v.date, time: e.v.time, memo: e.v.memo, director: e.v.director, note: e.v.note, expectedVersion: e.ver },
+    e.v.status === '일정확정' ? '일정을 확정으로 저장했습니다 — MA 확정 차례입니다' : '저장했습니다', function() { HO.edit = null; });
+}
+function hoTopicSave(확정) {
+  var e = ho칸읽기_(), x = e && ho항목_(e.id); if (!x || ho바쁨_()) return;
+  if (확정 && !e.v.topic.trim()) { toast('세미나 주제를 입력해 주세요', true); return; }
+  hoSend({ action: 확정 ? 'confirmItem' : 'topic', id: x.id, topic: e.v.topic, expectedVersion: e.ver }, 확정 ? 'MA 확정했습니다' : '주제를 저장했습니다', function() { HO.edit = null; });
+}
+function hoItemReopen(id) {
+  var x = ho항목_(id); if (!x || ho바쁨_() || !confirm(x.hname + '의 MA 확정을 취소할까요?')) return;
+  hoSend({ action: 'reopenItem', id: id, expectedVersion: x.version }, '확정을 취소했습니다');
+}
+// ── 핸즈온 세미나 끝 ──
 
 /* 워룸(12-09, 유영환 이사) — 장비 데모 진행·대기 병원 현황판. 서버 saleson-war-room(_공유/워룸.mjs)이 대상·등급 제안·권한·회차를 판정한다.
    GAS 폴백 없음. 서버 플래그가 꺼져 있으면 메뉴가 안 보인다(부팅 뒤 한 번 묻는다). 설계: docs/워룸_설계_261209.md */
