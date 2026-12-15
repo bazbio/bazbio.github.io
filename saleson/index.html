@@ -2190,7 +2190,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612151647-5f5ffc5';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612151750-5d92631';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -8930,6 +8930,7 @@ function hoPool_(d) {
   }
   var h = '<div class="ho-two">';
   h += '<div class="card"><div class="ho-h">N-Care 병원 리스트 <small id="hoListCount"></small></div>'
+    + '<div class="gnote" style="margin:0 0 8px">N-Care 가입등급 높은 순, 같으면 노즐 사용량 A → D 순</div>'
     + '<input type="text" id="hoQ" aria-label="병원 찾기" placeholder="병원명·지역·담당자로 찾기" value="' + esc(HO.q) + '" oninput="HO.q=this.value;hoListDraw_()">'
     + '<div class="ho-filter" id="hoGrades"></div><div class="ho-list" id="hoList"></div>'
     + '<div class="ho-foot"><button class="btn ghost" onclick="hoPickAll(true)">보이는 병원 모두 선택</button><button class="btn ghost" onclick="hoPickAll(false)">선택 해제</button>'
@@ -8942,13 +8943,21 @@ function hoPool_(d) {
     + '<div class="ho-foot"><button class="btn pri"' + (d.items.length ? '' : ' disabled') + ' onclick="hoConfirmPool()">Pool 리스트 확정 (' + d.items.length + '곳)</button></div></div>';
   return h + '</div>';
 }
-/** 왼쪽 목록에서 지금 보이는 병원(찾기·등급 거르기). 이미 담긴 병원도 보이되 고를 수 없다 */
+/** 가입 표지 — 목록 글자와 정렬이 같은 값을 본다 */
+function ho표지_(x) { return x.churned ? '해지' : x.tier || (x.joined ? '가입' : ''); }
+/** 목록 순서(12-15 이사) — N-Care 가입등급 높은 순, 같으면 노즐 사용량 등급 A→D→없음, 같으면 서버가 준 이름 순.
+ *  상품이 안 적힌 가입은 BASIC 다음, 그다음 미가입, 해지는 맨 아래 */
+function ho목록순_(x) {
+  var 가입 = ['PREMIUM', 'PRO', 'STANDARD', 'BASIC', '가입', '', '해지'].indexOf(ho표지_(x).toUpperCase()), 사용 = ['A', 'B', 'C', 'D'].indexOf(x.grade);
+  return (가입 < 0 ? 4 : 가입) * 10 + (사용 < 0 ? 4 : 사용);
+}
+/** 왼쪽 목록에서 지금 보이는 병원(찾기·등급 거르기 → ho목록순_). 이미 담긴 병원도 보이되 고를 수 없다 */
 function ho보이는_() {
   var q = HO.q.replace(/\s/g, '').toLowerCase(), g = HO.grade;
   return (HO.hosp || []).filter(function(x) {
     if (g && (g === '없음' ? x.grade : x.grade !== g)) return false;
     return !q || (x.hname + x.region + x.careRep).replace(/\s/g, '').toLowerCase().indexOf(q) >= 0;
-  });
+  }).sort(function(a, b) { return ho목록순_(a) - ho목록순_(b); });
 }
 function ho담김_() { var m = {}; (HO.data ? HO.data.items : []).forEach(function(x) { m[x.poolId] = 1; }); return m; }
 function hoListDraw_() {
@@ -8963,7 +8972,7 @@ function hoListDraw_() {
   }
   var 담김 = ho담김_(), xs = ho보이는_(), h = '';
   xs.forEach(function(x) {
-    var 안 = !!담김[x.id], 표지 = x.churned ? '해지' : x.tier || (x.joined ? '가입' : '');
+    var 안 = !!담김[x.id], 표지 = ho표지_(x);
     h += '<label class="ho-row' + (안 ? ' in' : '') + '"' + (안 ? '' : ' draggable="true" ondragstart="hoDrag(event,' + x.id + ')"') + '>'
       + '<input type="checkbox"' + (안 ? ' disabled' : HO.sel[x.id] ? ' checked' : '') + ' onchange="hoPick(' + x.id + ',this.checked)">'
       + ho등급_(x) + '<span class="nm">' + esc(x.hname) + '</span>'
