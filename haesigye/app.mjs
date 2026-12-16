@@ -6,7 +6,7 @@ const sections=['loading','login','apply','setpw','waiting','home','admin'];
 const MESSAGES={
  LOGIN_REQUIRED:'로그인이 필요합니다.',NOT_APPROVED:'아직 승인되지 않았습니다.',FORBIDDEN:'관리자만 할 수 있습니다.',
  LOW_ACCURACY:'위치가 정확하지 않아요. 창가나 건물 밖에서 다시 시도해 주세요.',INVALID_LOCATION:'위치를 읽지 못했습니다.',
- NO_SITE:'등록된 근무지가 없습니다. 관리자에게 알려 주세요.',NO_CLOCK_IN:'오늘 출근 기록이 없어 퇴근할 수 없습니다.',
+ NO_SITE:'등록된 근무지가 없습니다. 관리자에게 알려 주세요.',NO_CLOCK_IN:'20시간 안에 출근한 기록이 없어 퇴근을 저장하지 않았어요. 지난날 퇴근은 달력에서 「출퇴근 고치기」로 적어 주세요.',
  CONSENT_REQUIRED:'위치정보 동의가 필요합니다.',INVALID_INPUT:'입력 내용을 확인해 주세요.',RATE_LIMITED:'신청이 많습니다. 잠시 후 다시 시도해 주세요.',
  REASON_REQUIRED:'사유를 적어 주세요.',SELF_DECISION:'본인 상태는 바꿀 수 없습니다.',HAS_ACCOUNT:'이 이메일은 이미 사내 로그인 계정이 있어 링크를 만들지 않습니다. 기존 비밀번호로 로그인하거나, 다른 앱 초대를 먼저 수락하게 해 주세요.',
  NOT_INVITABLE:'승인된 사람에게만 링크를 만들 수 있습니다.',LINK_FAILED:'링크를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.',
@@ -69,12 +69,16 @@ async function send(name,args){
   catch(e){if(attempt||e.status)throw e;}
  }
 }
+// 퇴근은 화면에 보이던 근무일을 함께 보낸다. 그사이 회사 PC가 새 날 출근을 남겼거나 취소됐으면 서버가 거절한다.
+let shownDay=null;
+const dayArg=kind=>kind==='퇴근'&&shownDay?{p_day:shownDay}:{};
+const OUT_CHANGED=new Set(['DAY_CHANGED','VOIDED','NO_CLOCK_IN']);
 async function byGeo(kind,key){
  const c=await position();
  if(!(c.accuracy<=200))throw new ApiError('LOW_ACCURACY');
- return send('hs_clock',{p_kind:kind,p_lat:c.latitude,p_lng:c.longitude,p_accuracy:Math.round(c.accuracy),p_key:key});
+ return send('hs_clock',{p_kind:kind,p_lat:c.latitude,p_lng:c.longitude,p_accuracy:Math.round(c.accuracy),p_key:key,...dayArg(kind)});
 }
-const byNet=(kind,key)=>send('hs_clock_net',{p_kind:kind,p_key:key});
+const byNet=(kind,key)=>send('hs_clock_net',{p_kind:kind,p_key:key,...dayArg(kind)});
 let clocking=false;
 async function clock(kind){
  if(clocking)return;clocking=true;
@@ -100,6 +104,8 @@ async function clock(kind){
    $('clock-retry').hidden=false;$('clock-retry').dataset.kind=kind;
   }else await refresh();
  }catch(e){
+  // 누른 것은 퇴근이므로, 상태만 다시 그리고 자동 출근은 하지 않는다.
+  if(kind==='퇴근'&&OUT_CHANGED.has(e.code)){try{await refresh(false);}catch{}notice(say(e),true);return;}
   $('clock-card').dataset.state='error';
   $('clock-state').textContent=`${kind}을 등록하지 못했어요`;
   $('clock-detail').textContent=geoMessage(e);
@@ -108,18 +114,26 @@ async function clock(kind){
 }
 function renderClock(){
  const card=$('clock-card'),past=me.openDay!==me.today;
- card.dataset.state='done';
+ card.dataset.state='done';shownDay=me.openDay||null;
+ if(!me.clockIn){
+  card.dataset.state='out';$('clock-state').textContent='오늘 출근 기록이 없어요';$('clock-detail').textContent='지난날 퇴근은 달력에서 그날을 눌러 「출퇴근 고치기」로 적어 주세요.';
+  $('clock-out').hidden=$('clock-retry').hidden=true;$('clock-in').hidden=false;return;
+ }
+ if(me.voided&&!past){
+  $('clock-state').textContent='오늘 출근은 취소됐어요';$('clock-detail').textContent=me.todayPending?'고치기 요청을 보냈어요. 관리자가 승인하면 반영되고 퇴근도 찍을 수 있어요.':'실제로 출근했다면 달력에서 오늘을 눌러 「출퇴근 고치기」로 시각을 적어 주세요.';
+  $('clock-out').hidden=$('clock-in').hidden=$('clock-retry').hidden=true;return;
+ }
  const label=past?`${fmtDay(me.openDay)} 근무 · `:'';
  $('clock-state').textContent=me.clockOut?`퇴근 ${fmtTime(me.clockOut)}`:`출근 ${fmtTime(me.clockIn)}`;
  $('clock-detail').textContent=label+(me.clockOut?`출근 ${fmtTime(me.clockIn)} · ${me.site||''}`:`${me.site||''}에서 출근했어요`);
  $('clock-out').hidden=false;$('clock-out').textContent=me.clockOut?'퇴근 다시 찍기':'퇴근하기';
- $('clock-in').hidden=!past; // 어제 근무가 아직 열려 있으면 오늘 출근은 직접 누른다
+ $('clock-in').hidden=!past||me.voided; // 어제 근무가 아직 열려 있으면 오늘 출근은 직접 누른다
  $('clock-retry').hidden=true;
 }
 // 자동 출근: 열린 근무(20시간 안 출근)가 없을 때, 또는 지난 근무를 퇴근한 지 4시간이 지났을 때만.
 // 자정 넘겨 퇴근한 직후 화면이 새 날 출근을 보내 아침 출근을 막는 일을 피한다.
-const autoClockIn=()=>!me.clockIn||(me.openDay!==me.today&&me.clockOut&&Date.now()-new Date(me.clockOut).getTime()>4*3600e3);
-async function refresh(){
+const autoClockIn=()=>!me.voided&&(!me.clockIn||me.openDay!==me.today&&me.clockOut&&Date.now()-new Date(me.clockOut).getTime()>4*3600e3);
+async function refresh(auto){ // false면 상태만 다시 그린다(자동 출근 없음)
  me=await rpc('hs_me');
  if(me.state==='none'){$('waiting-title').textContent='가입 신청 기록이 없어요';$('waiting-text').textContent='로그아웃한 뒤 「가입 신청」을 해 주세요. 신청한 이메일과 로그인한 이메일이 같아야 합니다.';return show('waiting');}
  if(me.state!=='승인'){
@@ -131,7 +145,7 @@ async function refresh(){
  show('home');if(currentM==='org'&&innerWidth>=1040)currentM='cal';mtab(currentM);
  renderOutCard();startPing();
  await Promise.all([loadPane(currentM),currentM==='org'?null:loadOrg().catch(e=>notice(say(e),true))]);
- if(autoClockIn())clock('출근'); // 접속하면 바로 위치를 확인해 출근을 등록한다
+ if(auto!==false&&autoClockIn())clock('출근'); // 접속하면 바로 위치를 확인해 출근을 등록한다
  else renderClock();
 }
 
@@ -154,7 +168,7 @@ const badge=(state,text)=>el('span',{className:'badge s-'+state,textContent:text
 const tripLine=t=>`${t.start}~${t.end} · ${t.place}`+(t.purpose?` · ${t.purpose}`:'')+(t.directIn?' · 직출':'')+(t.directOut?' · 직퇴':'');
 const LEAVE_KINDS=['연차','오전반차','오후반차','병가','경조사','공가','기타'];
 const leaveLine=v=>v.kind+(v.from!==v.to?` · ${fmtDay(v.from)}~${fmtDay(v.to)}`:'');
-const fixLine=f=>[f.in?`출근 ${hm(f.in)}`:null,f.out?`퇴근 ${outLabel(f.day,f.out)}`:null].filter(Boolean).join(' · ');
+const fixLine=f=>f.void?'출근 취소(이날 기록 없음으로)':[f.in?`출근 ${hm(f.in)}`:null,f.out?`퇴근 ${outLabel(f.day,f.out)}`:null].filter(Boolean).join(' · ');
 async function act(btn,fn){btn.disabled=true;notice('');try{await fn();}catch(e){notice(say(e),true);}finally{btn.disabled=false;}}
 const button=(label,fn,cls='secondary')=>{const b=el('button',{type:'button',className:cls,textContent:label});b.onclick=()=>act(b,fn);return b;};
 
@@ -225,17 +239,34 @@ function startPing(){
 
 // ── PC 연결 ──
 const fmtWhen=t=>t?`${fmtDay(kstDay(t))} ${hm(t)}`:'—';
+// 종료 기록 보고가 되는 것과 자동 출근이 되는 것은 다르다. 확인된 것만 된다고 적는다.
+const STALE=4; // 며칠째 신호가 없으면 「정상」이라 하지 않는다(주말+하루, 임의로 정한 값)
+function pcClockState(p,now=Date.now()){
+ const days=t=>Math.floor((now-Date.parse(t))/864e5);
+ if(!p.lastReport)return ['대기','설치 파일을 실행하면 시작됩니다'];
+ if(!p.version)return ['반려','자동 출근 안 됨 · 옛 프로그램이에요. 위에서 다시 연결한 뒤 이 연결은 해제해 주세요'];
+ if(days(p.lastReport)>=STALE)return ['대기',`${days(p.lastReport)}일째 신호가 없어요. 지금 쓰고 있는 PC라면 위에서 다시 연결해 주세요`];
+ if(p.watch===false)return ['반려','자동 출근 안 됨 · 이 PC의 보안 설정이 막고 있어요. 해시계를 열어 출근해 주세요'];
+ if(p.clockFailed)return ['반려','자동 출근 안 됨 · 출근 등록이 서버에 닿지 못했어요. 해시계를 열어 출근해 주세요'];
+ if(!p.clockTriedAt)return ['대기','자동 출근 준비됨 · 아직 시도한 적이 없어요'];
+ const when=` (${fmtWhen(p.clockTriedAt)})`;
+ if(!p.onNet)return ['반려',`자동 출근 안 됨 · 등록된 회사 인터넷이 아니었어요${when}. 회사 안이라면 관리자에게 사내 인터넷 등록을 요청해 주세요`];
+ if(days(p.clockTriedAt)>=STALE)return ['대기',`${days(p.clockTriedAt)}일째 출근을 확인하지 않았어요. 지금 쓰고 있는 PC라면 위에서 다시 연결해 주세요`];
+ if(p.clockResult==='open_shift')return ['대기',`어제 근무가 열려 있어 오늘 출근을 넣지 않았어요${when}. 어제 퇴근을 확인해 주세요`];
+ return ['승인',`자동 출근 켜짐${when}`];
+}
 async function loadPcs(){
  const list=await rpc('hs_pc_list');
  $('my-pcs').replaceChildren(...(list.length?list.map(p=>el('li',{},
   el('div',{className:'who'},el('b',{textContent:p.name}),el('span',{className:'muted small',textContent:p.lastReport?'마지막 보고 '+fmtWhen(p.lastReport):'아직 보고 없음'})),
   el('p',{className:'muted small',textContent:'연결 '+fmtWhen(p.createdAt)+(p.lastSignal?' · 마지막 종료·절전 '+fmtWhen(p.lastSignal):'')}),
+  (([s,t])=>el('p',{className:'small pc-state'},badge(s,s==='승인'?'정상':s==='반려'?'확인 필요':'대기'),' '+t))(pcClockState(p)),
   el('div',{className:'actions'},button('연결 해제',async()=>{if(!confirm(`「${p.name}」 연결을 해제할까요? 그 PC의 프로그램은 더 보내지 못합니다.`))return;await rpc('hs_pc_revoke',{p_id:p.id});notice('연결을 해제했습니다.');await loadPcs();})))):
   [el('li',{className:'muted',textContent:'연결된 PC가 없습니다.'})]));
 }
 // 설치 파일(.cmd): 연결 키를 config.json에 쓰고, 에이전트를 내려받아 시작프로그램에 등록한다. 관리자 권한이 필요 없다. ASCII만 쓴다.
 function setupCmd(token){
- const agentUrl=new URL('agent.ps1?v=2026121401',location.href).href;
+ const agentUrl=new URL('agent.ps1?v=2026121701',location.href).href;
  const cfg=JSON.stringify({url:config.supabaseUrl,key:config.publishableKey,token});
  if(!/^[\x20-\x7e]+$/.test(cfg+agentUrl)||/[%&|<>^!"']/.test(agentUrl)||/[%&|<>^!']/.test(cfg))throw new ApiError('INVALID_INPUT');
  return ['@echo off','setlocal','set "HS_DIR=%LOCALAPPDATA%\\Haesigye"','if not exist "%HS_DIR%" mkdir "%HS_DIR%"',
@@ -364,6 +395,14 @@ function dayDetail(box,data,d,{mode,reload,member}){
     await reload(data.month,d);
    });
    actions.replaceWith(form);form.querySelector('input').focus();
+  }));
+  // 잘못 등록된 출근(쉬는 날 잠깐 쓴 PC, 다른 사람이 쓴 PC)을 없던 일로 한다. 원본은 남는다.
+  if(!pending&&r)actions.append(button(mode==='me'?'출근 취소 요청':'출근 취소',async()=>{
+   const why=prompt(`${fmtDay(d)} 출퇴근 기록을 없던 일로 할까요?`+(mode==='me'?' 관리자가 승인하면 반영됩니다.':' 바로 반영됩니다.')+'\n사유를 적어 주세요(예: 휴가 중 잠깐 PC를 썼어요).')?.trim();
+   if(!why)return;
+   if(mode==='me')await rpc('hs_fix_void',{p_day:d,p_reason:why});else await rpc('hs_admin_fix_void',{p_member:member,p_day:d,p_reason:why});
+   notice(mode==='me'?'출근 취소를 요청했습니다. 관리자가 승인하면 반영됩니다.':'출근을 취소했습니다.');
+   await reload(data.month,d);
   }));
  }
  // 외근은 달력에서 날짜를 누른 그 자리에서 바로 등록한다(외근 탭으로 옮기지 않는다).
@@ -560,7 +599,7 @@ async function loadSites(){
  if(!list.length)$('sites').append(el('li',{className:'muted',textContent:'근무지가 없습니다. 본사·공장에서 등록해 주세요.'}));
 }
 let lastRecords=[];
-const METHOD={'위치':'휴대폰 위치','사내망':'사내 인터넷'};
+const METHOD={'위치':'휴대폰 위치','사내망':'사내 인터넷','PC자동':'회사 PC 자동'};
 async function loadRecords(){
  lastRecords=await rpc('hs_admin_records',{p_from:$('rec-from').value,p_to:$('rec-to').value});
  const note=r=>[r.fixed?'고침':'',r.trips?`외근 ${r.trips}`:''].filter(Boolean).join(' · ');
@@ -594,7 +633,7 @@ $('setpw-form').onsubmit=guard(async()=>{
 });
 Object.assign(MESSAGES,{FIX_PENDING:'이날은 이미 기다리는 고치기 요청이 있어요. 취소한 뒤 다시 요청해 주세요.',NEED_CLOCK_IN:'출근 시각이 없어 퇴근만 넣을 수 없어요. 출근 시각도 함께 적어 주세요.',
  INVALID_TIME:'시각을 확인해 주세요. 출근은 그날, 퇴근은 출근 뒤 24시간 안이어야 합니다.',FUTURE_TIME:'아직 오지 않은 시각은 넣을 수 없어요.',TRIP_OVERLAP:'같은 날 다른 외근과 시간이 겹쳐요.',TRIP_TIME:'끝 시각이 시작 시각보다 늦어야 해요.',TRIP_MIDNIGHT:'끝 시각 「오전 12:00」은 자정이에요. 낮 12시는 「오후 12:00」으로 넣어 주세요.',
- NOTHING_CHANGED:'바뀐 시각이 없어요.',LEAVE_OVERLAP:'그 기간에 이미 신청한 휴가가 있어요.',NOT_FOUND:'대상을 찾지 못했습니다. 새로 고침해 주세요.'});
+ NOTHING_CHANGED:'바뀐 시각이 없어요.',DAY_CHANGED:'그사이 오늘 출근이 등록돼 퇴근을 저장하지 않았어요. 화면의 날짜를 확인한 뒤 다시 눌러 주세요. 지난날 퇴근은 달력에서 고칠 수 있어요.',VOIDED:'취소된 출근이라 퇴근을 저장하지 않았어요. 실제로 근무했다면 달력에서 「출퇴근 고치기」로 시각을 적어 주세요.',NO_RECORD:'이날은 취소할 출퇴근 기록이 없어요.',LEAVE_OVERLAP:'그 기간에 이미 신청한 휴가가 있어요.',NOT_FOUND:'대상을 찾지 못했습니다. 새로 고침해 주세요.'});
 MESSAGES.PW_MISMATCH='두 비밀번호가 다릅니다.';MESSAGES.ADMIN_TARGET='관리자의 상태는 여기서 바꿀 수 없습니다.';MESSAGES.INVALID_TRANSITION='지금 상태에서는 할 수 없는 처리입니다.';
 $('logout').onclick=async()=>{const old=session;save(null);me=null;show('login');notice('로그아웃했습니다.');if(old)fetch(config.supabaseUrl+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:config.publishableKey,Authorization:'Bearer '+old.access_token}}).catch(()=>{});};
 $('waiting-refresh').onclick=guard(refresh);

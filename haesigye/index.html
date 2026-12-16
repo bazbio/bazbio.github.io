@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.supabase.co; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="theme-color" content="#3486E8">
 <title>해시계 · BAZ 근태</title>
-<link rel="stylesheet" href="style.css?v=2026121402">
+<link rel="stylesheet" href="style.css?v=2026121701">
 </head>
 <body>
 <header class="bar">
@@ -44,9 +44,9 @@
     <summary>위치정보 수집·이용 동의 (필수)</summary>
     <ul>
      <li><b>목적</b>: 출근·퇴근 버튼을 누른 순간 회사(본사·공장) 안에 있는지 확인</li>
-     <li><b>수집 시점</b>: 해시계를 열어 출근·퇴근할 때 한 번. 계속 따라다니며 수집하지 않습니다</li>
+     <li><b>수집 시점</b>: 위치는 해시계를 열어 출근·퇴근할 때 한 번. 계속 따라다니며 수집하지 않습니다</li>
      <li><b>저장 항목</b>: 가장 가까운 근무지 이름, 그곳까지의 거리, GPS 정확도. 정확한 좌표는 저장하지 않습니다</li>
-     <li><b>회사 PC</b>: 회사 인터넷에 연결된 PC에서는 위치 대신 회사 인터넷에서 접속했는지만 확인합니다. 접속 주소는 출퇴근 기록에 저장하지 않습니다</li>
+     <li><b>회사 PC</b>: 회사 인터넷에 연결된 PC에서는 위치 대신 회사 인터넷에서 접속했는지만 확인합니다. 접속 주소는 출퇴근 기록에 저장하지 않습니다. 본인이 「PC 연결」을 한 PC는 회사에서 쓰기 시작하면 출근이 자동으로 등록됩니다</li>
      <li><b>보관 기간</b>: 근로기준법에 따라 3년</li>
      <li><b>보는 사람</b>: 본인과 해시계 관리자</li>
      <li>동의하지 않으면 해시계 대신 지금처럼 아마란스로 출근하시면 됩니다</li>
@@ -141,9 +141,10 @@
 
   <div data-mpane="pc" hidden>
    <div class="card">
-    <h3>회사 PC 연결 · 퇴근 자동 확인</h3>
-    <p class="muted small">퇴근 버튼을 못 눌렀을 때, 회사 PC를 끄거나(종료·재시작·로그오프) 절전에 들어간 시각을 「퇴근 후보」로 보여 드립니다. 다음에 해시계를 열면 「맞아요」 한 번으로 확정됩니다. 본인이 확인하지 않으면 확정되지 않습니다.</p>
-    <p class="muted small">PC 프로그램은 Windows 기록에서 <b>종료·재시작·로그오프·절전 시각만</b> 보냅니다. 파일·화면·키보드·위치는 보지 않습니다. 회사 PC에서 연결해 주세요.</p>
+    <h3>회사 PC 연결 · 출근 자동 등록 · 퇴근 자동 확인</h3>
+    <p class="muted small"><b>출근</b>: 연결한 PC를 회사 인터넷에서 켜거나 깨워 쓰기 시작하면, 해시계를 열지 않아도 그 시각으로 그날 출근이 바로 등록됩니다(하루 한 번, 오전 6시부터). 이미 출근했거나 회사 밖이면 등록하지 않습니다. 시각이 다르면 달력에서 「출퇴근 고치기」를, 쉬는 날 잠깐 쓴 것처럼 출근이 아니면 「출근 취소 요청」을 해 주세요. 밤새 이어서 쓰고 있으면 어제 근무로 보고 새로 등록하지 않습니다.</p>
+    <p class="muted small"><b>퇴근</b>: 퇴근 버튼을 못 눌렀을 때, 회사 PC를 끄거나(종료·재시작·로그오프) 절전에 들어간 시각을 「퇴근 후보」로 보여 드립니다. 다음에 해시계를 열면 「맞아요」 한 번으로 확정됩니다. 본인이 확인하지 않으면 확정되지 않습니다.</p>
+    <p class="muted small">PC 프로그램은 Windows 기록에서 <b>종료·재시작·로그오프·절전 시각만</b> 보내고, 출근 전에는 잠금이 풀려 있고 방금 사용했는지를 PC 안에서 확인해 얼마나 이어서 썼는지(시간)만 보냅니다. 파일·화면·입력한 글자·위치는 보지 않습니다. 본인만 쓰는 회사 PC에서 연결해 주세요. 원격 접속으로 쓸 때는 출근을 등록하지 않습니다.</p>
     <form id="pc-form" class="form grid2">
      <label class="span2">이 PC 이름<input id="pc-name" required maxlength="80" placeholder="예: 본사 사무실 PC"></label>
      <button class="primary span2" type="submit">이 PC 연결하고 설치 파일 받기</button>
@@ -235,6 +236,6 @@
   <button id="back-home" class="secondary" type="button">내 출근 화면</button>
  </section>
 </main>
-<script type="module" src="app.mjs?v=2026121402"></script>
+<script type="module" src="app.mjs?v=2026121701"></script>
 </body>
 </html>
