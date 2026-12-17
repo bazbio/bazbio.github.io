@@ -1020,6 +1020,18 @@
 #view-manage .mg-sub{display:block;font-size:11.5px;color:#8b95a1;font-weight:400}
 #view-manage .mg-name{font-weight:700;color:#191f28}
 #view-manage .mg-note{font-size:12.5px;color:#6b7684;line-height:1.6;margin:2px 4px 16px}
+#view-manage td select{width:auto;font-size:13px;padding:5px 8px}
+#view-manage .mg-dec{background:#fff;border:1px solid #e5e8eb;border-radius:16px;padding:14px 16px;margin-bottom:10px}
+#view-manage .mg-dec .hd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14.5px}
+#view-manage .mg-dec .bd{font-size:13.5px;color:#333d4b;line-height:1.6;margin:8px 0 0;overflow-wrap:anywhere}
+#view-manage .mg-dec .bd dt{float:left;clear:left;width:76px;color:#6b7684}
+#view-manage .mg-dec .bd dd{margin:0 0 2px 76px}
+#view-manage .mg-dec .act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+#view-manage .mg-dec .act input{flex:1;min-width:180px;font-size:14px;padding:8px 12px}
+#wrModal .wl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:6px}
+#wrModal .wl-grid label{display:block;font-size:12px;color:#6b7684}
+#wrModal .wl-grid select,#wrModal .wl-grid input{width:100%;font-size:14px;padding:8px 10px;margin-top:3px}
+#wrModal .wl-due{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px}
 @media(max-width:899px){.nav button{display:none}.nav #nav-home,.nav #nav-warroom,.nav #nav-performance,.nav #nav-log,.nav #nav-more{display:block}.nav[data-viewer="true"] #nav-dash,.nav[data-viewer="true"] #nav-ncare,.nav[data-viewer="true"] #nav-mkt{display:block}.nav-group-label{display:none!important}}
 #homePerformance{margin:0 0 24px;--qh-blue:#1b64da;--qh-muted:#6b7684;font-variant-numeric:tabular-nums}
 .qh-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}.qh-eyebrow{font-size:12px;font-weight:600;color:#6b7684;margin-bottom:6px}.qh-heading h2{font-size:22px;font-weight:700;letter-spacing:-.03em;margin:0 0 6px;color:#191f28}.qh-sub{font-size:13px;color:var(--qh-muted);line-height:1.65}.qh-months{display:flex;gap:4px;padding:4px;border:1px solid #e5e8eb;border-radius:12px;background:#f2f4f6}.qh-months button{border:0;background:transparent;color:#4e5968;border-radius:8px;padding:9px 14px;min-height:40px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer}.qh-months button[aria-pressed="true"]{background:#fff;color:#1b64da;box-shadow:0 1px 3px #191f2810}
@@ -1412,7 +1424,7 @@
 <!-- 관리(12-17) — 이사 전용. 일지 입력·계획 이행·데모 건 결론 기한·기한 지난 과제 -->
 <div class="view" id="view-manage"><div class="wrap">
   <div class="kicker"><div class="bar"></div><div class="lbl">관리 · 이사 전용</div></div>
-  <div class="gnote">국내영업 인원의 일지 입력과 계획 이행, 데모 건의 결론 기한을 한 화면에서 확인합니다. 결론 기한은 데모일(없으면 최근 접촉일)에서 14일입니다. 이 화면은 조회만 합니다.</div>
+  <div class="gnote">국내영업 인원의 일지 입력과 계획 이행, 데모 건의 결론 기한을 한 화면에서 확인합니다. 결론 기한은 데모일(없으면 최근 접촉일)에서 14일이며, 승인한 연장 일수를 더합니다. 기한 연장과 제시 조건 승인 요청은 「결정 대기」에서 처리합니다.</div>
   <div id="mgSummary" class="mg-tiles" role="status"></div>
   <div class="mg-bar">
     <div id="mgTabs" class="chips" role="tablist" aria-label="관리 보기"></div>
@@ -2222,7 +2234,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612170801-0c74638';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612171301-42ad679';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -6084,8 +6096,9 @@ function 관문호출_(경로, 몸통) {
   var 제어 = (typeof AbortController !== 'undefined') ? new AbortController() : null;
   var 타이머 = 제어 ? setTimeout(function() { 제어.abort(); }, API_TIMEOUT) : 0;
   var 읽기 = 경로 === '/saleson-inquiries' || 경로 === '/saleson-hospital'
-    || 경로 === '/saleson-manage'   // 관리 탭은 조회만 한다
+    || 경로 === '/saleson-manage' && /"action":"(probe|summary)"/.test(String(몸통 || ''))   // 관리 탭 조회는 읽기 — 결정·유닛 배정은 쓰기(12-17)
     || 경로 === '/saleson-war-room' && /"action":"(list|detail|probe)"/.test(String(몸통 || ''))   // 워룸 조회는 읽기(반증리뷰 채택18)
+    || 경로 === '/saleson-war-room' && /"action":"ledgerGet"/.test(String(몸통 || ''))   // 데모 건 원장 조회도 읽기(12-17)
     || 경로 === '/saleson-calendar' && /"action":"range"/.test(String(몸통 || ''))   // 영업 달력 조회는 읽기
     || 경로 === '/saleson-handson' && /"action":"(month|hospitals)"/.test(String(몸통 || ''));   // 핸즈온 세미나 조회는 읽기
   return fetch(GATE_URL + 경로, {
@@ -9231,9 +9244,10 @@ function hoItemReopen(id) {
 }
 // ── 핸즈온 세미나 끝 ──
 
-/* 관리(12-17, 유영환 이사) — 이사 전용 탭. 일지 입력·계획 이행·데모 건 결론 기한(데모일 + 14일)·기한 지난 과제를 한 화면에 모은다. 조회만 한다.
-   서버 saleson-manage(_공유/관리현황.mjs)가 권한(이사 한 사람)·집계를 판정한다. GAS 폴백 없음. 기획: 큐돌이_영업관리인프라_기획안_261217 */
-var MG = { data:null, gen:0, pgen:0, probed:false, available:false, tab:'people', filter:'all', rep:'' };
+/* 관리(12-17, 유영환 이사) — 이사 전용 탭. 일지 입력·계획 이행·데모 건 결론 기한(데모일 + 14일 + 승인한 연장)·원장·기한 지난 과제를 한 화면에 모은다.
+   쓰는 것은 둘뿐이다: 결정 대기열 승인·반려(mgDecide), 인원의 유닛 배정(mgSetUnit).
+   서버 saleson-manage(_공유/관리현황.mjs 조회 · _공유/데모원장.mjs 결정)가 권한(이사 한 사람)·집계를 판정한다. GAS 폴백 없음. 기획: 큐돌이_영업관리인프라_기획안_261217 */
+var MG = { data:null, gen:0, pgen:0, probed:false, available:false, tab:'people', filter:'all', rep:'', busy:false, dreq:null };
 function mgAllowed() { return !!(MG.available && DATA && DATA.dbSrc && DATA.me && !DATA.me.viewer); }
 function mgCall(body) { body.토큰 = TOKEN; return 관문호출_('/saleson-manage', JSON.stringify(body)); }
 function mgNav(on) {
@@ -9247,7 +9261,7 @@ function mg켜짐저장_(on) { try { localStorage.setItem('saleson_mg_on', on ? 
 /* 세션 경계 — 앞사람(이사)의 화면·늦은 응답이 다음 사람에게 남지 않게. 세션비우기_가 부른다 */
 function mgReset() {
   MG.gen++; MG.pgen++;
-  MG.data = null; MG.probed = false; MG.tab = 'people'; MG.filter = 'all'; MG.rep = ''; mgNav(false); mg켜짐저장_(false);
+  MG.data = null; MG.probed = false; MG.tab = 'people'; MG.filter = 'all'; MG.rep = ''; MG.busy = false; MG.dreq = null; mgNav(false); mg켜짐저장_(false);
   ['mgSummary', 'mgTabs', 'mgBody'].forEach(function(id) { var el = document.getElementById(id); if (el) el.innerHTML = ''; });
 }
 /* 켜짐 확인 — 세션마다 한 번. 이사가 아니면 서버가 「없음」을 준다(거절이 아니다). 실패하면 다음 onData 때 다시 묻는다 */
@@ -9292,7 +9306,8 @@ var MG_필터 = {
   late: function(d) { return d.state === '경과' || d.state === '기준일 없음'; },
   soon: function(d) { return d.state === '임박'; },
   noNext: function(d) { return !d.nextPlan; },
-  noOwner: function(d) { return !d.repActive; }
+  noOwner: function(d) { return !d.repActive; },
+  noLedger: function(d) { return !d.ledger || !d.ledger.status; }
 };
 function renderManage() {
   var r = MG.data; if (!r) return;
@@ -9305,22 +9320,95 @@ function renderManage() {
     + T('데모 건 기한 지남', (s.late + s.noBase) + '<small>/ ' + s.deals + '건</small>', '기준일 없음 ' + s.noBase + '건 포함 · 임박 ' + s.soon + '건', s.late + s.noBase > 0)
     + T('다음 일정 없는 데모 건', s.noNext + '<small>/ ' + s.deals + '건</small>', '최근 ' + r.rules.noTouchDays + '일 접촉 없음 ' + s.noTouch + '건', s.noNext > 0)
     + T('담당 공백 데모 건', String(s.noOwner), '담당 없음 또는 퇴사·비활성', s.noOwner > 0)
-    + T('기한 지난 과제', String(s.lateTasks), '지난 예정 계획 ' + s.stalePlans + '건', s.lateTasks > 0);
-  var 탭 = [['people', '인원 ' + s.people], ['deals', '데모 건 ' + s.deals], ['tasks', '기한 지난 과제 ' + s.lateTasks]];
+    + T('기한 지난 과제', String(s.lateTasks), '지난 예정 계획 ' + s.stalePlans + '건', s.lateTasks > 0)
+    + T('결정 대기', String(s.pending), '기한 연장·제시 조건 승인 요청', s.pending > 0);
+  var 탭 = [['people', '인원 ' + s.people], ['deals', '데모 건 ' + s.deals], ['decisions', '결정 대기 ' + s.pending], ['tasks', '기한 지난 과제 ' + s.lateTasks]];
   document.getElementById('mgTabs').innerHTML = 탭.map(function(x) {
     return '<button type="button" class="chip' + (MG.tab === x[0] ? ' on' : '') + '" role="tab" aria-selected="' + (MG.tab === x[0]) + '" onclick="mg탭_(\'' + x[0] + '\')">' + x[1] + '</button>';
   }).join('');
-  document.getElementById('mgBody').innerHTML = MG.tab === 'deals' ? mg건들_(r) : MG.tab === 'tasks' ? mg과제들_(r) : mg인원들_(r);
+  document.getElementById('mgBody').innerHTML = MG.tab === 'deals' ? mg건들_(r) : MG.tab === 'tasks' ? mg과제들_(r) : MG.tab === 'decisions' ? mg결정들_(r) : mg인원들_(r);
+}
+/* 유닛 칸 — 리더는 이름만(리더를 바꾸는 일은 이 화면에서 하지 않는다), 나머지는 고르는 즉시 저장한다 */
+function mg유닛칸_(p, r) {
+  if (p.leader) return esc(p.unitName) + '<span class="mg-sub">리더</span>';
+  return '<select aria-label="' + mkiAttr_(p.name + ' 유닛') + '" onchange="mgSetUnit(' + p.id + ',this.value)"' + (MG.busy ? ' disabled' : '') + '><option value="">미지정</option>'
+    + r.units.map(function(u) { return '<option value="' + u.id + '"' + (p.unitId === u.id ? ' selected' : '') + '>' + esc(u.name) + '</option>'; }).join('') + '</select>';
+}
+function mgSetUnit(repId, v) {
+  if (MG.busy) return;
+  var g = MG.pgen; MG.busy = true;
+  mgCall({ action:'setUnit', repId:repId, unitId: v ? Number(v) : null }).then(function() {
+    if (g !== MG.pgen) return; MG.busy = false; toast('유닛을 바꿨습니다'); loadManage();
+  }, function(e) { if (g !== MG.pgen) return; MG.busy = false; toast((e && e.message) || '유닛을 바꾸지 못했습니다', true); loadManage(); });
+}
+/* 결정 — 승인·반려. 결과를 모르는(응답 없음) 요청을 같은 내용으로 다시 누르면 같은 요청 ID로 보낸다(서버가 한 번만 처리) */
+function mgDecide(id, approve) {
+  if (MG.busy) return;
+  var el = document.getElementById('mgNote_' + id), note = el ? el.value.trim() : '';
+  if (!approve && !note) { toast('반려 사유를 적어 주세요', true); if (el) el.focus(); return; }
+  var 건 = ((MG.data && MG.data.decisions) || []).filter(function(d) { return d.id === id; })[0];
+  if (!confirm((건 ? 건.hospital + ' ' + 건.kind + ' 요청을 ' : '이 요청을 ') + (approve ? '승인' : '반려') + '합니다. 처리한 뒤에는 이 화면에서 되돌릴 수 없습니다. 계속할까요?')) return;
+  var 열쇠 = id + '|' + approve + '|' + note, g = MG.pgen;
+  if (!MG.dreq || MG.dreq.열쇠 !== 열쇠) MG.dreq = { 열쇠:열쇠, requestId: crypto.randomUUID() };
+  MG.busy = true; renderManage();
+  mgCall({ action:'decide', id:id, approve:!!approve, note:note, requestId: MG.dreq.requestId }).then(function(x) {
+    if (g !== MG.pgen) return; MG.busy = false; MG.dreq = null; toast(x.status + ' 처리했습니다'); loadManage();
+  }, function(e) {
+    if (g !== MG.pgen) return; MG.busy = false;
+    var 모름 = e && (e.결과 === '모름' || e.결과 === '끊김');
+    if (!모름) MG.dreq = null;
+    toast(모름 ? '응답을 받지 못했습니다. 처리됐을 수 있으니 목록을 다시 불러왔습니다 — 남아 있으면 같은 내용으로 다시 눌러 주세요(두 번 처리되지 않습니다).' : ((e && e.message) || '처리하지 못했습니다.'), true);
+    loadManage();
+  });
+}
+function mg결정내용_(d) {
+  var p = d.payload || {};
+  if (d.kind === '기한 연장') return esc(String(p.days)) + '일 연장 (결론 기한 ' + mg날_(p.dueBefore) + ' → ' + mg날_(p.dueAfter) + ')';
+  return esc(p.label || '') + (p.text ? ' — ' + esc(p.text) : '') + (p.offeredOn ? ' · 제시일 ' + mg날_(p.offeredOn) : '');
+}
+function mg결정들_(r) {
+  var 대기 = r.decisions.filter(function(d) { return d.status === '대기'; }), 끝 = r.decisions.filter(function(d) { return d.status !== '대기'; }).reverse();
+  var h = 대기.map(function(d) {
+    var 건 = d.deal, 지금 = 건 ? esc(건.stage) + ' · ' + (건.base ? 건.baseKind + ' ' + mg날_(건.base) + ' · 결론 기한 ' + mg날_(건.due) + ' · ' + mg남은_(건) : '<span class="mg-bad">기준일 없음</span>')
+      : '진행 중인 데모 건이 아닙니다(그 사이 계약·실패·보류로 바뀜)';
+    return '<div class="mg-dec"><div class="hd"><span class="tag-blue">' + esc(d.kind) + '</span><span class="mg-name">' + esc(d.hospital) + '</span>'
+      + '<span class="mg-sub" style="display:inline">담당 ' + (d.repName ? esc(d.repName) : '없음') + ' · 요청 ' + esc(d.requestedBy) + ' ' + mg날_(d.requestedOn) + '</span></div>'
+      + '<dl class="bd"><dt>요청 내용</dt><dd>' + mg결정내용_(d) + '</dd>' + (d.kind === '기한 연장' ? '<dt>사유</dt><dd>' + esc(d.reason) + '</dd>' : '')
+      + '<dt>현재</dt><dd>' + 지금 + '</dd></dl>'
+      + '<div class="act"><input id="mgNote_' + d.id + '" maxlength="500" placeholder="의견(반려할 때는 사유 필수)" aria-label="' + mkiAttr_(d.hospital + ' 의견') + '">'
+      + '<button class="btn pri"' + (MG.busy ? ' disabled' : '') + ' onclick="mgDecide(' + d.id + ',true)">승인</button>'
+      + '<button class="btn ghost" style="color:#d0223a"' + (MG.busy ? ' disabled' : '') + ' onclick="mgDecide(' + d.id + ',false)">반려</button></div></div>';
+  }).join('');
+  if (!대기.length) h += '<div class="card empty">결정을 기다리는 건이 없습니다.</div>';
+  if (끝.length) {
+    h += '<div class="mg-scroll" style="margin-top:14px"><table><thead><tr><th>결과</th><th>구분</th><th>병원</th><th>요청 내용</th><th>요청</th><th>처리일</th><th>의견</th></tr></thead><tbody>';
+    끝.forEach(function(d) {
+      h += '<tr><td class="nw"><span class="' + (d.status === '승인' ? 'tag-green' : 'tag-grey') + '">' + esc(d.status) + '</span></td><td class="nw">' + esc(d.kind) + '</td>'
+        + '<td><span class="mg-name">' + esc(d.hospital) + '</span></td><td>' + mg결정내용_(d) + '</td><td class="nw">' + esc(d.requestedBy) + ' ' + mg날_(d.requestedOn) + '</td>'
+        + '<td class="nw">' + mg날_(d.decidedOn) + '</td><td>' + (d.note ? esc(d.note) : '–') + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+  }
+  return h + '<div class="mg-note">기한 연장은 데모 회차당 1회·최대 ' + r.rules.extendMax + '일이며, 승인하면 그 건의 결론 기한에 연장 일수가 더해집니다. 제시 조건은 선택 목록의 승인 대상 항목과 목록 외 조건이 올라옵니다. '
+    + '처리 결과는 담당자가 워룸의 그 병원 상세(데모 건 원장)에서 확인합니다. 아래 표는 최근 처리한 20건.</div>';
 }
 function mg인원들_(r) {
   var B = function(n, bad) { return bad ? '<span class="mg-bad">' + n + '</span>' : String(n); };
-  var h = '<div class="mg-scroll"><table><thead><tr><th>이름</th><th class="num">일지 ' + mg날_(r.prevDay) + '</th><th class="num">이번 주 일지</th><th class="num">당일 입력(4주)</th>'
+  var 유닛있음 = !!(r.units && r.units.length), 칸수 = 유닛있음 ? 11 : 10;
+  var h = '<div class="mg-scroll"><table><thead><tr><th>이름</th>' + (유닛있음 ? '<th>유닛</th>' : '') + '<th class="num">일지 ' + mg날_(r.prevDay) + '</th><th class="num">이번 주 일지</th><th class="num">당일 입력(4주)</th>'
     + '<th class="num">이번 주 계획</th><th class="num">지난 예정</th><th class="num">다음 주 계획</th><th class="num">과제</th><th class="num">데모 건</th><th>마지막 일지</th></tr></thead><tbody>';
   // 다음 주 계획 0건은 금요일(차주 계획 미팅)부터 붉게 — 주 초에는 아직 세우기 전이다
+  // 유닛이 있으면 유닛별로 묶는다(서버가 유닛 순·리더 먼저로 준다). 없으면 예전처럼 팀별
   var 팀 = null, 주말 = [5, 6, 0].indexOf(new Date(Date.parse(r.today)).getUTCDay()) >= 0;
+  var 묶음 = function(p) { return 유닛있음 ? (p.unitId == null ? '' : 'u' + p.unitId) : p.team; };
   r.people.forEach(function(p) {
-    if (p.team !== 팀) { 팀 = p.team; h += '<tr class="mg-team"><td colspan="10">' + esc(팀) + '</td></tr>'; }
-    h += '<tr><td class="nw"><span class="mg-name">' + esc(p.name) + '</span></td>'
+    if (묶음(p) !== 팀) {
+      팀 = 묶음(p);
+      var 수 = r.people.filter(function(x) { return 묶음(x) === 팀; }).length;
+      h += '<tr class="mg-team"><td colspan="' + 칸수 + '">' + (유닛있음 ? (p.unitId == null ? '유닛 미지정' : esc(p.unitName)) + ' · ' + 수 + '명' : esc(팀)) + '</td></tr>';
+    }
+    h += '<tr><td class="nw"><span class="mg-name">' + esc(p.name) + '</span>' + (유닛있음 ? '<span class="mg-sub">' + esc(p.team) + '</span>' : '') + '</td>'
+      + (유닛있음 ? '<td class="nw">' + mg유닛칸_(p, r) + '</td>' : '')
       + '<td class="num">' + B(p.prevLogs + '건', p.prevLogs === 0) + '</td>'
       + '<td class="num">' + p.weekLogs + '건<span class="mg-sub">다음 방문일 기재 ' + p.weekNext + '건</span></td>'
       + '<td class="num">' + mg율_(p.monthSameDay, p.monthLogs) + '<span class="mg-sub">' + p.monthSameDay + ' / ' + p.monthLogs + '건</span></td>'
@@ -9331,14 +9419,15 @@ function mg인원들_(r) {
       + '<td class="num">' + p.deals + '건<span class="mg-sub">' + (p.dealsLate ? '<span class="mg-bad">기한 지남 ' + p.dealsLate + '건</span>' : '기한 지남 0건') + '</span></td>'
       + '<td class="nw">' + mg날_(p.lastLog) + '</td></tr>';
   });
-  if (!r.people.length) h += '<tr><td colspan="10" class="empty">대상 인원이 없습니다.</td></tr>';
+  if (!r.people.length) h += '<tr><td colspan="' + 칸수 + '" class="empty">대상 인원이 없습니다.</td></tr>';
   h += '</tbody></table></div>';
   return h + '<div class="mg-note">대상: ' + esc(r.rules.teams.join('·')) + ' 재직 인원(조회 전용 계정 제외). 이번 주 ' + mg날_(r.week.start) + '~' + mg날_(r.week.end)
-    + '. 당일 입력은 ' + mg날_(r.since28) + '부터 오늘까지 일지 중 등록일이 방문일과 같은 건. 지난 예정은 날짜가 지났는데 완료·취소·연기 처리가 없는 계획(최근 4주). 과제는 큐돌이 배정 과제.</div>';
+    + '. 당일 입력은 ' + mg날_(r.since28) + '부터 오늘까지 일지 중 등록일이 방문일과 같은 건. 지난 예정은 날짜가 지났는데 완료·취소·연기 처리가 없는 계획(최근 4주). 과제는 큐돌이 배정 과제.'
+    + (유닛있음 ? ' 유닛 칸에서 고르면 바로 저장되며, 유닛 리더는 구성원의 데모 건 원장을 고칠 수 있습니다.' : '') + '</div>';
 }
 function mg건들_(r) {
-  var s = r.summary, 수 = { all: s.deals, late: s.late + s.noBase, soon: s.soon, noNext: s.noNext, noOwner: s.noOwner };
-  var 칩 = [['all', '전체'], ['late', '기한 지남'], ['soon', '임박'], ['noNext', '다음 일정 없음'], ['noOwner', '담당 공백']];
+  var s = r.summary, 수 = { all: s.deals, late: s.late + s.noBase, soon: s.soon, noNext: s.noNext, noOwner: s.noOwner, noLedger: s.noLedger };
+  var 칩 = [['all', '전체'], ['late', '기한 지남'], ['soon', '임박'], ['noNext', '다음 일정 없음'], ['noOwner', '담당 공백'], ['noLedger', '원장 미입력']];
   var 담당들 = [];
   r.deals.forEach(function(d) { if (d.repName && 담당들.indexOf(d.repName) < 0) 담당들.push(d.repName); });
   담당들.sort(function(a, b) { return a.localeCompare(b, 'ko'); });
@@ -9351,24 +9440,32 @@ function mg건들_(r) {
   var 보일 = r.deals.filter(MG_필터[MG.filter] || MG_필터.all).filter(function(d) { return !MG.rep || d.repName === MG.rep; });
   var 색 = { '경과': 'tag-red', '기준일 없음': 'tag-red', '임박': 'tag-blue', '정상': 'tag-grey' }, 말 = { '경과': '기한 지남' };
   h += '<div class="mg-scroll"><table><thead><tr><th>상태</th><th>병원</th><th>담당</th><th>단계</th><th>기준일</th><th>결론 기한</th><th class="num">남은 날</th>'
-    + '<th>최근 접촉</th><th>다음 일정</th><th class="num">데모·제안</th><th>등급</th></tr></thead><tbody>';
+    + '<th>최근 접촉</th><th>다음 일정</th><th>원장</th><th class="num">데모·제안</th><th>등급</th></tr></thead><tbody>';
+  var 조건색 = { '재량': 'tag-grey', '승인 대기': 'tag-blue', '승인': 'tag-green', '반려': 'tag-red' };
+  var 원장칸 = function(d) {
+    var L = d.ledger; if (!L || (!L.status && !L.nextAction && !L.offer)) return '<span class="mg-sub">미입력</span>';
+    return (L.status ? esc(L.status) : '<span class="mg-sub" style="display:inline">상태 미입력</span>')
+      + (L.nextAction ? '<span class="mg-sub">다음 ' + mg날_(L.nextOn) + ' ' + esc(L.nextAction) + '</span>' : '')
+      + (L.offer ? '<span class="mg-sub">조건 ' + esc(L.offer.label) + ' <span class="' + 조건색[L.offer.state] + '">' + esc(L.offer.state) + '</span></span>' : '');
+  };
   보일.forEach(function(d) {
     h += '<tr><td class="nw"><span class="' + 색[d.state] + '">' + (말[d.state] || d.state) + '</span></td>'
       + '<td><span class="mg-name">' + esc(d.hospital) + '</span>' + (d.ambiguous ? '<span class="mg-sub">병원 확인 필요</span>' : '') + '</td>'
-      + '<td class="nw">' + (d.repName ? esc(d.repName) : '–') + (d.repActive ? '' : '<span class="mg-sub mg-bad">' + (d.repName ? '퇴사·비활성' : '담당 없음') + '</span>') + '</td>'
+      + '<td class="nw">' + (d.repName ? esc(d.repName) : '–') + (d.repActive ? (d.unitName ? '<span class="mg-sub">' + esc(d.unitName) + '</span>' : '') : '<span class="mg-sub mg-bad">' + (d.repName ? '퇴사·비활성' : '담당 없음') + '</span>') + '</td>'
       + '<td class="nw">' + esc(d.stage) + '</td>'
       + '<td class="nw">' + mg날_(d.base) + (d.baseKind ? '<span class="mg-sub">' + d.baseKind + '</span>' : '') + '</td>'
-      + '<td class="nw">' + mg날_(d.due) + '</td>'
+      + '<td class="nw">' + mg날_(d.due) + (d.extended ? '<span class="mg-sub">연장 +' + d.extended + '일</span>' : '') + '</td>'
       + '<td class="num">' + mg남은_(d) + '</td>'
       + '<td class="nw">' + mg날_(d.lastTouch) + (d.sinceTouch == null ? '' : '<span class="mg-sub">' + (d.sinceTouch <= 0 ? '오늘' : d.sinceTouch + '일 전') + '</span>') + '</td>'
       + '<td class="nw">' + (d.nextPlan ? mg날_(d.nextPlan) : '<span class="mg-bad">없음</span>') + (d.overduePlan ? '<span class="mg-sub">지난 예정 ' + mg날_(d.overduePlan) + '</span>' : '') + '</td>'
+      + '<td>' + 원장칸(d) + '</td>'
       + '<td class="num">' + d.demos + '회 · ' + d.proposals + '회</td>'
       + '<td class="nw">' + (d.grade ? esc(d.grade) : '–') + '</td></tr>';
   });
-  if (!보일.length) h += '<tr><td colspan="11" class="empty">해당하는 데모 건이 없습니다.</td></tr>';
+  if (!보일.length) h += '<tr><td colspan="12" class="empty">해당하는 데모 건이 없습니다.</td></tr>';
   h += '</tbody></table></div>';
   return h + '<div class="mg-note">대상: 워룸의 진행 줄(장비 판매 리드 중 데모중·협의중, 계약·납품 기록이 있는 건 제외). 결론 기한 = 데모일 + ' + r.rules.dueDays + '일, 데모일이 없으면 최근 접촉일 + ' + r.rules.dueDays
-    + '일. 남은 날이 ' + r.rules.soonDays + '일 이하면 임박. 보류 ' + (s.lanes['보류'] || 0) + '건, 첫 데모 예정 ' + (s.lanes['예정'] || 0) + '건, 계약·납품 완료 ' + (s.lanes['완료'] || 0)
+    + '일, 이사가 승인한 연장 일수를 더함(연장 ' + s.extended + '건). 원장(진행 상태·다음 행동·제시 조건)은 담당자와 유닛 리더가 워룸의 병원 상세에서 적음. 남은 날이 ' + r.rules.soonDays + '일 이하면 임박. 보류 ' + (s.lanes['보류'] || 0) + '건, 첫 데모 예정 ' + (s.lanes['예정'] || 0) + '건, 계약·납품 완료 ' + (s.lanes['완료'] || 0)
     + '건은 싣지 않았습니다. 등급은 워룸에서 확정한 값. ' + r.rules.longDays + '일 넘은 건 ' + s.long + '건.</div>';
 }
 function mg과제들_(r) {
@@ -9552,7 +9649,7 @@ function wr고친칸_() {
   return o;
 }
 function wrMemoChanged() { var o = wr고친칸_(); return Object.keys(o).some(function(id){ return id !== 'wrReqText'; }); }
-function wrDirty() { return Object.keys(wr고친칸_()).length > 0; }
+function wrDirty() { return Object.keys(wr고친칸_()).length > 0 || wlDirty(); }
 function wr보관상자_(o) {
   var 이름 = { wrReqText:'병원 요청' }; WR_메모.forEach(function(k){ 이름[k[0]] = k[2]; });
   var ids = Object.keys(o || {}).filter(function(id){ return String(o[id]).trim(); });
@@ -9601,6 +9698,7 @@ function wrClose(force) {
     if (WR.open.d && wrDirty() && !confirm(저장중 ? '저장 중입니다. 결과는 알림으로 알려 드리고, 실패하면 다시 열 때 입력을 보여 드립니다. 저장하지 않은 다른 입력은 사라집니다. 닫을까요?' : '저장하지 않은 입력이 있습니다. 닫을까요?')) return false;
   }
   WR.open = null; WR.dgen++; document.getElementById('wrModal').style.display = 'none';
+  wlReset();
   return true;
 }
 function wr칸(id, 제목, 값, 쓰기, 안내) {
@@ -9671,6 +9769,7 @@ function wrDetailRender(남길) {
   // 계약이 됐거나 실패로 판정하면 여기서 바로 처리한다(흐름 화면의 단계 변경·실패 처리와 같은 서버 길)
   if (c.sheetNo != null && wr줄_(c) !== '완료') h += '<h4>결과 분류</h4><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn pri" id="wrDealBtn" onclick="wrDeal()">계약 완료로 분류</button><button class="btn ghost" id="wrFailBtn" onclick="wrFail()" style="color:#d0223a;">실패로 분류</button></div><div class="gnote">계약은 단계를 「계약」으로 바꾸고 계약일을 오늘로 적습니다. 실패는 사유를 적은 뒤 실패 탭에서 계속 추적합니다. 권한이 없으면 서버가 거절합니다.</div>';
   if (wr줄_(c) === '진행') {
+    h += '<div id="wlBox"></div>';   // 데모 건 원장(12-17) — 아래 wlMount가 따로 읽어 그린다
     h += '<h4>계약 가능성 등급</h4><div class="wr-line">시스템 제안 <span class="wr-badge wr-b' + c.suggested.grade + '">' + c.suggested.grade + '</span> — ' + esc(c.suggested.reason)
       + (c.grade ? '<br>확정 <span class="wr-badge wr-b' + c.grade + '">' + c.grade + '</span> ' + esc(n.grade_confirmed_on || '') : '<br><span class="gnote">아직 확정하지 않았습니다.</span>')
       + (c.review.length ? '<br><span style="color:#d0223a">확인 필요: ' + esc(c.review.join(' · ')) + '</span>' : '') + '</div>';
@@ -9714,7 +9813,9 @@ function wrDetailRender(남길) {
   }).join('');
   if (!w && !d.off) h += '<div class="gnote" style="margin-top:12px;">이 병원의 담당자와 관리자만 고칠 수 있습니다.</div>';
   h += wr보관상자_(상자);
+  var 원장옮김 = 남길 ? wl고친_() : {};
   document.getElementById('wrDetail').innerHTML = h;
+  wlMount(c.leadId, 원장옮김);
   WR.open.base = 새base; WR.open.episodeNo = c.episodeNo;
   Object.keys(칸에).forEach(function(id) { var el = document.getElementById(id); if (el) el.value = 칸에[id]; });
   wr잠금_();
@@ -9816,6 +9917,136 @@ function wrReqAdd() {
   wrWrite({ action:'addRequest', text:t }, function() { var x = document.getElementById('wrReqText'); if (x && x.value.trim() === t) x.value = ''; }, { wrReqText:t });
 }
 function wrReq(itemId, done) { wrWrite({ action:'requestStatus', itemId:itemId, done:!!done }); }
+
+/* 데모 건 원장(12-17, 유영환 이사) — 워룸 상세의 「진행」 줄 병원에만 붙는다. 진행 상태·다음 행동과 날짜·제시 조건·기한 연장 요청.
+   서버 saleson-war-room의 ledger* 동작(_공유/데모원장.mjs)이 권한(담당자·담당자의 유닛 리더·관리자)과 규칙을 판정한다.
+   상세를 다시 그려도 사람이 고친 칸은 옮긴다(WL.base = 지난번 그린 서버 값). 결론(계약·실패)은 위 「결과 분류」가 맡는다 */
+var WL = { id:null, d:null, gen:0, base:{}, saving:false, req:null };
+var WL_칸 = ['wlStatus', 'wlNext', 'wlNextOn', 'wlOfferSel', 'wlOfferText', 'wlOfferOn', 'wlExtDays', 'wlExtReason'];
+function wlReset() { WL.gen++; WL.id = null; WL.d = null; WL.base = {}; WL.saving = false; WL.req = null; }
+function wl고친_() {
+  var o = {};
+  WL_칸.forEach(function(id) { var el = document.getElementById(id); if (el && String(el.value).trim() !== String(WL.base[id] == null ? '' : WL.base[id]).trim()) o[id] = el.value; });
+  return o;
+}
+function wlDirty() { return Object.keys(wl고친_()).length > 0; }
+function wlMount(leadId, 옮김) {
+  var box = document.getElementById('wlBox'); if (!box) return;
+  if (WL.id !== leadId) { WL.gen++; WL.id = leadId; WL.d = null; WL.base = {}; WL.req = null; WL.saving = false; }
+  if (WL.d) wlRender(옮김); else box.innerHTML = '<h4>데모 건 원장</h4><div class="gnote">불러오는 중…</div>';
+  var gen = ++WL.gen;
+  wrCall({ action:'ledgerGet', leadId:leadId }).then(function(d) {
+    if (gen !== WL.gen || WL.id !== leadId) return;
+    var 지금 = WL.d ? wl고친_() : (옮김 || {});
+    WL.d = d; wlRender(지금);
+  }, function(e) {
+    if (gen !== WL.gen || WL.id !== leadId || WL.d) return;
+    var b = document.getElementById('wlBox');
+    if (b) b.innerHTML = '<h4>데모 건 원장</h4><div class="gnote" style="color:#d0223a">' + esc((e && e.message) || '원장을 읽지 못했습니다.') + '</div><button class="btn" onclick="wlMount(' + leadId + ')">다시 불러오기</button>';
+  });
+}
+function wl날_(d) { return d ? esc(d) : '–'; }
+function wl결정줄_(x) {
+  var p = x.payload || {}, 색 = { '대기': 'tag-blue', '승인': 'tag-green', '반려': 'tag-red' };
+  var 글 = x.kind === '기한 연장' ? p.days + '일 연장(' + wl날_(p.dueBefore) + ' → ' + wl날_(p.dueAfter) + ') · 사유: ' + esc(x.reason) : esc(p.label || '') + (p.text ? ' — ' + esc(p.text) : '');
+  return '<div class="wr-line"><span class="' + 색[x.status] + '">' + esc(x.kind) + ' ' + esc(x.status) + '</span> ' + 글
+    + '<span class="gnote" style="display:block">요청 ' + esc(x.requestedOn || '') + ' ' + esc(x.requestedBy) + (x.decidedOn ? ' · 결정 ' + esc(x.decidedOn) : ' · 이사 결정 대기') + (x.note ? ' · 의견: ' + esc(x.note) : '') + '</span></div>';
+}
+function wlRender(옮김) {
+  var box = document.getElementById('wlBox'), d = WL.d; if (!box || !d) return;
+  if (!d.available) { box.innerHTML = ''; WL.base = {}; return; }
+  var L = d.ledger, due = d.due, w = !!d.canWrite, of = L.offer, base = {};
+  var 상태색 = { '경과': 'tag-red', '기준일 없음': 'tag-red', '임박': 'tag-blue', '정상': 'tag-grey' }, 상태말 = { '경과': '기한 지남 ' + (-due.left) + '일', '임박': due.left === 0 ? '오늘까지' : due.left + '일 남음', '정상': due.left + '일 남음', '기준일 없음': '기준일 없음' };
+  var h = '<h4>데모 건 원장</h4><div class="wl-due"><span>결론 기한 <b>' + (due.due ? esc(due.due) : '–') + '</b></span><span class="' + 상태색[due.state] + '">' + 상태말[due.state] + '</span>'
+    + '<span class="gnote" style="display:inline">' + (due.base ? due.baseKind + ' ' + esc(due.base) + ' + ' + d.rules.dueDays + '일' + (due.extended ? ' + 연장 ' + due.extended + '일' : '') : '데모일도 접촉 기록도 없습니다 — 데모일이나 일지를 먼저 적어 주세요') + '</span></div>';
+  if (!d.target) { box.innerHTML = h + '<div class="gnote">데모중·협의중이고 계약·납품 기록이 없는 병원만 원장을 적습니다.</div>'; WL.base = {}; return; }
+  var 조건색 = { '재량': 'tag-grey', '승인 대기': 'tag-blue', '승인': 'tag-green', '반려': 'tag-red' };
+  var 조건글 = of ? esc(of.label) + (of.text ? ' — ' + esc(of.text) : '') + ' · 제시일 ' + wl날_(of.offeredOn) + ' <span class="' + 조건색[of.state] + '">' + esc(of.state === '재량' ? '담당자 재량' : of.state) + '</span>' : '<span class="gnote" style="display:inline">기록 없음</span>';
+  if (w) {
+    base.wlStatus = L.status; base.wlNext = L.nextAction; base.wlNextOn = L.nextOn || '';
+    h += '<div class="wl-grid"><label>진행 상태<select id="wlStatus" class="wr-w"><option value="">선택 안 함</option>' + d.rules.statuses.map(function(x) { return '<option' + (L.status === x ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select></label>'
+      + '<label>다음 행동<input id="wlNext" class="wr-w" maxlength="500" placeholder="다음 연락·방문의 목적" value="' + mkiAttr_(L.nextAction) + '"></label>'
+      + '<label>다음 행동 날짜<input id="wlNextOn" class="wr-w" type="date" min="' + esc(d.today) + '" value="' + esc(L.nextOn || '') + '"></label></div>';
+    h += '<div class="wr-line" style="margin-top:8px">제시 조건: ' + 조건글 + '</div>';
+    if (of && of.state === '승인 대기') h += '<div class="gnote">이사 승인을 기다리는 조건입니다. 결정이 난 뒤에 바꿀 수 있습니다.</div>';
+    else {
+      base.wlOfferSel = ''; base.wlOfferText = ''; base.wlOfferOn = d.today;
+      h += '<div class="wl-grid"><label>' + (of ? '조건 바꾸기' : '조건 적기') + '<select id="wlOfferSel" class="wr-w"><option value="">' + (of ? '그대로 둠' : '선택 안 함') + '</option>'
+        + d.options.map(function(x) { return '<option value="' + mkiAttr_(x.code) + '">' + esc(x.label) + (x.needsApproval ? ' (이사 승인 대상)' : '') + '</option>'; }).join('')
+        + '<option value="__other">목록 외 조건 (이사 승인 요청)</option>' + (of ? '<option value="__clear">조건 지우기</option>' : '') + '</select></label>'
+        + '<label>조건 내용<input id="wlOfferText" class="wr-w" maxlength="1000" placeholder="목록 외 조건은 내용을 적어 주세요"></label>'
+        + '<label>제시일<input id="wlOfferOn" class="wr-w" type="date" max="' + esc(d.today) + '" value="' + esc(d.today) + '"></label></div>';
+      if (!d.options.length) h += '<div class="gnote">제시 조건·프로모션 선택 목록은 확정 전입니다. 그 전에는 「목록 외 조건」으로 적으면 이사 승인 요청으로 올라갑니다.</div>';
+    }
+    h += '<div style="display:flex;gap:8px;align-items:center;margin-top:8px;"><button class="btn pri wr-w" id="wlSaveBtn" onclick="wlSave()">원장 저장</button><span class="gnote">다음 행동과 날짜는 함께 적습니다. 방문 계획은 계획 화면에서 따로 등록해 주세요.</span></div>';
+  } else {
+    h += '<div class="wr-line">진행 상태: ' + (L.status ? esc(L.status) : '<span class="gnote" style="display:inline">미입력</span>') + '</div>'
+      + '<div class="wr-line">다음 행동: ' + (L.nextAction ? esc(L.nextOn) + ' ' + esc(L.nextAction) : '<span class="gnote" style="display:inline">미입력</span>') + '</div>'
+      + '<div class="wr-line">제시 조건: ' + 조건글 + '</div>'
+      + '<div class="gnote">원장은 이 병원의 담당자, 담당자의 유닛 리더' + (d.unit ? '(' + esc(d.unit.leaderName) + ')' : '') + ', 관리자가 적습니다.</div>';
+  }
+  // 기한 연장 — 회차당 1회. 대기·승인된 요청이 있으면 입력 칸을 내지 않는다
+  var 연장건 = d.decisions.filter(function(x) { return x.kind === '기한 연장' && x.status !== '반려'; })[0];
+  if (w && !L.extendedDays && !연장건 && due.due) {
+    base.wlExtDays = ''; base.wlExtReason = '';
+    h += '<div class="wl-grid"><label>기한 연장 요청(일)<input id="wlExtDays" class="wr-w" type="number" min="1" max="' + d.rules.extendMax + '" placeholder="1~' + d.rules.extendMax + '"></label>'
+      + '<label style="grid-column:span 2">연장 사유<input id="wlExtReason" class="wr-w" maxlength="500" placeholder="결론이 늦어지는 사유"></label></div>'
+      + '<div style="display:flex;gap:8px;align-items:center;margin-top:8px;"><button class="btn wr-w" onclick="wlExtend()">연장 요청</button><span class="gnote">데모 회차당 1회, 최대 ' + d.rules.extendMax + '일. 이사가 승인하면 결론 기한에 더해집니다.</span></div>';
+  }
+  if (d.decisions.length) h += '<div style="margin-top:8px">' + d.decisions.map(wl결정줄_).join('') + '</div>';
+  box.innerHTML = h; WL.base = base;
+  Object.keys(옮김 || {}).forEach(function(id) { var el = document.getElementById(id); if (el) el.value = 옮김[id]; });
+  wl잠금_();
+}
+function wl잠금_() { Array.prototype.forEach.call(document.querySelectorAll('#wlBox .wr-w'), function(el) { el.disabled = !!WL.saving; }); }
+/* 쓰기 — 결과를 모르는 요청을 같은 내용으로 다시 누르면 같은 요청 ID를 보낸다(서버가 한 번만 처리). 응답은 출발한 세션·병원에서만 다룬다 */
+function wlWrite(body, 성공글) {
+  var d = WL.d, id = WL.id; if (!d || WL.saving) return;
+  body.leadId = id; body.episodeNo = d.episodeNo;
+  if (body.action === 'ledgerSave') body.expectedVersion = d.ledger.version;
+  var 열쇠 = JSON.stringify(body), sg = WR.sgen;
+  if (!WL.req || WL.req.열쇠 !== 열쇠) WL.req = { 열쇠:열쇠, requestId: crypto.randomUUID() };
+  body.requestId = WL.req.requestId;
+  WL.saving = true; wl잠금_();
+  wrCall(body).then(function(r) {
+    if (sg !== WR.sgen || WL.id !== id) return;
+    WL.saving = false; WL.req = null; WL.gen++; WL.d = r; wlRender({});
+    toast(typeof 성공글 === 'function' ? 성공글(r) : 성공글);
+  }, function(e) {
+    if (sg !== WR.sgen || WL.id !== id) return;
+    WL.saving = false;
+    var 모름 = e && (e.결과 === '모름' || e.결과 === '끊김');
+    if (!모름) WL.req = null;
+    toast(모름 ? '응답을 받지 못했습니다. 저장됐을 수 있으니 원장을 다시 불러왔습니다 — 반영되지 않았으면 같은 내용으로 다시 눌러 주세요(두 번 저장되지 않습니다).' : ((e && e.message) || '저장하지 못했습니다.'), true);
+    wlMount(id, wl고친_());
+  });
+}
+function wlSave() {
+  var d = WL.d; if (!d) return;
+  var g = wl고친_(), ch = {}, 값 = function(id) { var el = document.getElementById(id); return el ? String(el.value).trim() : ''; };
+  if ('wlStatus' in g) ch.status = 값('wlStatus');
+  if ('wlNext' in g || 'wlNextOn' in g) {
+    ch.nextAction = 값('wlNext'); ch.nextOn = 값('wlNextOn') || null;
+    if ((ch.nextAction === '') !== (ch.nextOn === null)) { toast('다음 행동과 날짜를 함께 적어 주세요', true); return; }
+  }
+  var sel = 값('wlOfferSel');
+  if (sel === '__clear') ch.offer = null;
+  else if (sel) {
+    ch.offer = { code: sel === '__other' ? null : sel, text: 값('wlOfferText'), offeredOn: 값('wlOfferOn') || d.today };
+    if (sel === '__other' && !ch.offer.text) { toast('목록 외 조건은 내용을 적어 주세요', true); return; }
+  } else if (값('wlOfferText')) { toast('조건을 먼저 고르세요(목록에 없으면 「목록 외 조건」)', true); return; }
+  if (!Object.keys(ch).length) { toast('바뀐 내용이 없습니다'); return; }
+  wlWrite({ action:'ledgerSave', changes:ch }, function(r) {
+    return r.ledger.offer && r.ledger.offer.state === '승인 대기' && ch.offer ? '원장을 저장했습니다 — 제시 조건은 이사 승인 요청으로 올렸습니다' : '원장을 저장했습니다';
+  });
+}
+function wlExtend() {
+  var d = WL.d; if (!d) return;
+  var days = Number((document.getElementById('wlExtDays') || {}).value), 사유 = String((document.getElementById('wlExtReason') || {}).value || '').trim();
+  if (!(days >= 1 && days <= d.rules.extendMax && days === Math.floor(days))) { toast('연장 일수는 1~' + d.rules.extendMax + '일로 적어 주세요', true); return; }
+  if (!사유) { toast('연장 사유를 적어 주세요', true); return; }
+  wlWrite({ action:'ledgerExtend', days:days, reason:사유 }, '기한 연장을 요청했습니다 — 이사 승인 뒤 기한에 반영됩니다');
+}
 
 // 데모 실패관리: 서버가 권한·전이·집계를 판정한다. GAS 쓰기 폴백 없음.
 var DF = { rows:[], cursor:null, satisfaction:'', generation:0, detailGeneration:0, current:null, data:null, pending:null, dirty:false, saving:false };
