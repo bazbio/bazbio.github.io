@@ -769,6 +769,101 @@
 #view-performance .q4-rule>span:first-child{color:#5f6b7a}
 #view-performance .q4-rule:last-child{border:0}
 #q4Modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:65;align-items:center;justify-content:center;padding:18px}
+/* 미팅 스케줄(12-18) */
+#view-meeting .mt-top{display:flex;align-items:center;gap:8px;margin:10px 0 10px;flex-wrap:wrap}
+#view-meeting .mt-top b{font-size:16px;min-width:0}
+#view-meeting .mt-top .btn{flex:0 0 auto;margin:0;padding:7px 12px;min-height:0}
+#view-meeting .mt-top .sp{flex:1 1 auto}
+#view-meeting .mt-seg{display:inline-flex;border:1px solid #d1d6db;border-radius:10px;overflow:hidden;background:#fff}
+#view-meeting .mt-seg button{border:0;background:#fff;padding:7px 14px;font:inherit;font-size:13.5px;cursor:pointer;color:#4e5968}
+#view-meeting .mt-seg button.on{background:#191f28;color:#fff;font-weight:700}
+#view-meeting .mt-sum{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+#view-meeting .mt-sum span{background:#f2f4f6;border-radius:999px;padding:5px 13px;font-size:13px;color:#4e5968}
+#view-meeting .mt-sum span b{color:#191f28}
+#view-meeting .mt-sum span.hot{background:#fff4dd;color:#9a6200}#view-meeting .mt-sum span.hot b{color:#9a6200}
+#view-meeting .mt-h{font-weight:700;font-size:15px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#view-meeting .mt-h small{font-weight:400;color:#6b7684;font-size:12px}
+#view-meeting .mt-h .btn{flex:0 0 auto;margin:0;padding:6px 11px;font-size:12.5px;min-height:0}
+#view-meeting .mt-pend{border:1px solid #f0c36d;background:#fffaf0}
+#view-meeting .mt-pr{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #f3e6c8;flex-wrap:wrap}
+#view-meeting .mt-pr .bd{flex:1 1 220px;min-width:0;font-size:13.5px;line-height:1.5;cursor:pointer}
+#view-meeting .mt-pr .bd small{display:block;color:#6b7684;font-size:12.5px;overflow-wrap:anywhere}
+#view-meeting .mt-pr .ac{display:flex;gap:6px;flex:0 0 auto}
+#view-meeting .mt-pr .ac .btn{flex:0 0 auto;margin:0;padding:6px 12px;font-size:12.5px;min-height:0}
+#view-meeting .mt-b,#mtModal .mt-b{display:inline-block;border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:700;background:#eef0f3;color:#4e5968;white-space:nowrap;vertical-align:1px}
+#view-meeting .mt-b.rq,#mtModal .mt-b.rq{background:#fff4dd;color:#9a6200}
+#view-meeting .mt-b.ok,#mtModal .mt-b.ok{background:#e3edff;color:#1b64da}
+#view-meeting .mt-b.no,#mtModal .mt-b.no{background:#fde8ec;color:#d0223a}
+#view-meeting .mt-b.mn,#mtModal .mt-b.mn{background:#e7f6ee;color:#05754a}
+#view-meeting .mt-b.wn,#mtModal .mt-b.wn{background:#fff;color:#9a6200;border:1px solid #f0c36d}
+#view-meeting .mt-week{display:grid;grid-template-columns:repeat(var(--mt-cols,5),minmax(0,1fr));gap:8px;margin-bottom:14px}
+#view-meeting .mt-day{background:#fff;border:1px solid #e5e8eb;border-radius:12px;padding:8px;min-height:120px;min-width:0}
+#view-meeting .mt-day.today{border-color:#1b64da;box-shadow:inset 0 0 0 1px #1b64da}
+#view-meeting .mt-day .dh{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;margin-bottom:6px;cursor:pointer}
+#view-meeting .mt-day .dh small{font-weight:400;color:#8b95a1;font-size:12px}
+#view-meeting .mt-day .none{color:#b0b8c1;font-size:12.5px;padding:10px 2px}
+#view-meeting .mt-it{display:block;width:100%;text-align:left;border:0;border-left:3px solid #1b64da;background:#f4f8ff;border-radius:8px;padding:6px 8px;margin:0 0 6px;font:inherit;cursor:pointer;min-width:0}
+#view-meeting .mt-it.rq{border-left-color:#e0a020;background:#fffaf0}
+#view-meeting .mt-it.no{border-left-color:#d0223a;background:#fff5f6;color:#8b95a1}
+#view-meeting .mt-it .tm{display:block;font-size:11.5px;color:#6b7684}
+#view-meeting .mt-it .tt{display:block;font-size:13px;font-weight:600;overflow-wrap:anywhere;word-break:keep-all;line-height:1.35}
+#view-meeting .mt-it .bs{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+#view-meeting .mt-list .mt-it{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 12px;margin-bottom:8px}
+#view-meeting .mt-list .mt-it .tm{font-size:13.5px;color:#191f28;font-weight:700}
+#view-meeting .mt-list .mt-it .tt{font-size:14.5px}
+#view-meeting .mt-list .mt-it .tt small{display:block;font-weight:400;color:#6b7684;font-size:12.5px;margin-top:2px}
+#view-meeting .mt-list .mt-it .bs{justify-content:flex-end;margin:0}
+#view-meeting .mt-month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:14px}
+#view-meeting .mt-month .wd{text-align:center;font-size:12px;color:#6b7684;font-weight:600;padding:2px 0}
+#view-meeting .mt-cell{background:#fff;border:1px solid #e5e8eb;border-radius:10px;min-height:92px;padding:5px;cursor:pointer;min-width:0;overflow:hidden}
+#view-meeting .mt-cell.out{background:transparent;border-color:transparent;cursor:default}
+#view-meeting .mt-cell.today{border-color:#1b64da;box-shadow:inset 0 0 0 1px #1b64da}
+#view-meeting .mt-cell .n{font-size:12.5px;font-weight:700;color:#4e5968;margin-bottom:3px}
+#view-meeting .mt-cell .n.sun{color:#d0223a}
+#view-meeting .mt-cell .ch{display:block;font-size:11px;line-height:1.35;border-radius:5px;padding:1px 5px;margin-bottom:2px;background:#e3edff;color:#1b4fa8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view-meeting .mt-cell .ch.rq{background:#fff4dd;color:#9a6200}#view-meeting .mt-cell .ch.no{background:#fde8ec;color:#d0223a}
+#view-meeting .mt-cell .more{font-size:11px;color:#8b95a1}
+#view-meeting .mt-cell .cnt{display:none}
+#view-meeting .mt-act{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid #f2f4f6}
+#view-meeting .mt-act:first-of-type{border-top:0}
+#view-meeting .mt-act .bd,#mtModal .mt-act .bd{flex:1;min-width:0;font-size:13.5px;line-height:1.5;overflow-wrap:anywhere}
+#view-meeting .mt-act .bd small,#mtModal .mt-act .bd small{display:block;color:#6b7684;font-size:12.5px}
+#view-meeting .mt-act .bd small a,#mtModal .mt-act .bd small a{color:#1b64da;cursor:pointer;text-decoration:underline}
+#view-meeting .mt-act .btn,#mtModal .mt-act .btn{flex:0 0 auto;margin:0;padding:5px 10px;font-size:12.5px;min-height:0}
+#view-meeting .mt-act .late,#mtModal .mt-act .late{color:#d0223a;font-weight:700}
+#view-meeting .mt-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
+#view-meeting .mt-chip{border:1px solid #d1d6db;background:#fff;border-radius:999px;padding:4px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+#view-meeting .mt-chip.on{background:#191f28;border-color:#191f28;color:#fff}
+#mtModal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;align-items:center;justify-content:center;padding:16px}
+#mtModal .mt-dialog{max-width:640px;width:100%;margin:0;max-height:90vh;overflow-y:auto}
+#mtModal h3{font-size:17px;margin:0 0 4px;line-height:1.4;overflow-wrap:anywhere}
+#mtModal .mt-meta{font-size:13.5px;color:#4e5968;line-height:1.7;margin:6px 0 10px;overflow-wrap:anywhere}
+#mtModal .mt-meta b{color:#191f28;font-weight:600}
+#mtModal .mt-sec{border-top:1px solid #e5e8eb;margin-top:12px;padding-top:12px}
+#mtModal .mt-sec h4{font-size:14px;margin:0 0 6px}
+#mtModal .mt-sec p,#mtModal .mt-sec li{font-size:13.5px;line-height:1.65;overflow-wrap:anywhere}
+#mtModal .mt-sec ul{margin:0;padding-left:18px}
+#mtModal .mt-pre{white-space:pre-wrap;font-size:13px;line-height:1.65;background:#f7f8fa;border-radius:10px;padding:12px;max-height:340px;overflow-y:auto;overflow-wrap:anywhere}
+#mtModal .mt-act{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-top:1px solid #f2f4f6}
+#mtModal .mt-act.done .bd{color:#8b95a1;text-decoration:line-through}
+#mtModal .mt-warn{border:1px solid #f0c36d;background:#fff8e6;color:#7a4d00;border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.55;margin:8px 0}
+#mtModal .mt-warn.red{border-color:#f3b4be;background:#fff5f6;color:#a01228}
+#mtModal .mt-foot{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px}
+#mtModal .mt-foot .btn{flex:0 0 auto;margin:0}
+#mtModal .mt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#mtModal .mt-grid label,#mtModal .mt-rows label{font-size:12.5px;color:#4e5968;display:block;min-width:0}
+#mtModal .mt-grid .wide{grid-column:1/-1}
+#mtModal .mt-grid input,#mtModal .mt-grid select,#mtModal .mt-grid textarea,#mtModal .mt-rows input,#mtModal .mt-rows select{width:100%;box-sizing:border-box;margin:3px 0 0;font-size:16px;min-width:0}
+#mtModal .mt-grid input[type=time],#mtModal .mt-grid input[type=date],#mtModal .mt-rows input[type=date]{padding:11px 12px;border:1px solid #d1d6db;border-radius:10px;background:#fff;font-family:inherit;color:inherit;min-height:44px}
+#mtModal .mt-grid textarea{min-height:84px}
+#mtModal .mt-att{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+#mtModal .mt-att label{display:inline-flex;align-items:center;gap:5px;border:1px solid #d1d6db;border-radius:999px;padding:5px 11px;font-size:13px;color:#191f28;cursor:pointer;background:#fff}
+#mtModal .mt-att input{width:auto;margin:0}
+#mtModal .mt-rows .r{display:grid;grid-template-columns:86px minmax(0,1fr) 116px 150px 34px;gap:6px;align-items:end;margin-bottom:6px}
+#mtModal .mt-rows .r button{border:1px solid #d1d6db;background:#fff;border-radius:8px;height:44px;cursor:pointer;font-size:15px;color:#6b7684}
+@media(max-width:899px){#view-meeting .mt-week{grid-template-columns:minmax(0,1fr)}#view-meeting .mt-day{min-height:0}#view-meeting .mt-list .mt-it{grid-template-columns:minmax(0,1fr)}#view-meeting .mt-list .mt-it .bs{justify-content:flex-start}}
+@media(max-width:619px){#view-meeting .mt-cell{min-height:58px;text-align:center}#view-meeting .mt-cell .ch,#view-meeting .mt-cell .more{display:none}#view-meeting .mt-cell .cnt{display:inline-block;min-width:20px;border-radius:999px;background:#1b64da;color:#fff;font-size:11.5px;font-weight:700;padding:1px 6px}#view-meeting .mt-cell .cnt.rq{background:#e0a020}
+#mtModal .mt-grid{grid-template-columns:minmax(0,1fr)}#mtModal .mt-rows .r{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px}#mtModal .mt-rows .r .tx{grid-column:1/-1;order:-1}#view-meeting .mt-top b{flex:1 1 100%;order:-1}}
 /* 핸즈온 세미나(12-15) */
 #view-handson .ho-top{display:flex;align-items:center;gap:8px;margin:10px 0 8px;flex-wrap:wrap}
 #view-handson .ho-top b{font-size:15px;text-align:center}
@@ -1440,6 +1535,15 @@
   <div class="gnote">매월 ① 국내영업팀이 N-Care 병원에서 Pool을 만들어 확정하고 ② MA가 우선순위를 정해 확정하면 ③ 국내영업팀이 우선순위 순으로 원장님을 컨택해 일정을 넣고 ④ MA가 세미나 주제를 정해 확정합니다.</div>
   <div id="hoBody" onfocusout="hoBlur_(event)" onclick="hoAfter_()"><div class="card empty">불러오는 중…</div></div>
 </div></div>
+<!-- 미팅 스케줄(12-18) — 영업활동. 영업사원이 운영 리듬에 맞춰 미팅을 잡고 → 이사 승인으로 확정 → 미팅마다 회의록·할 일·미결 -->
+<div class="view" id="view-meeting"><div class="wrap">
+  <div class="kicker"><div class="bar"></div><div class="lbl">미팅 스케줄</div></div>
+  <div class="gnote">국내영업 운영 리듬(일일 08:00~09:15 · 금요일 차주 계획 14:00~16:00)에 맞춰 미팅을 잡으면 유영환 이사 승인 뒤 확정됩니다. 미팅마다 회의록이 붙고, 누구나 열어 결정 사항·미결사항·내 할 일을 확인할 수 있습니다.</div>
+  <div id="mtBody"><div class="card empty">불러오는 중…</div></div>
+</div></div>
+<div id="mtModal" style="display:none" role="dialog" aria-modal="true" aria-label="미팅" onclick="if(event.target===this)mtBackdrop_()">
+  <div class="card mt-dialog" id="mtForm" oninput="mtDirty_()"></div>
+</div>
 <div id="calModal" style="display:none" role="dialog" aria-modal="true" aria-label="출장·외근 등록" onclick="if(event.target===this)calBackdrop_()">
   <div class="card cal-dialog" id="calForm"></div>
 </div>
@@ -1742,7 +1846,7 @@
 <div class="view" id="view-more"><div class="wrap">
 <div class="kicker"><div class="bar"></div><div class="lbl">전체 메뉴</div></div>
 <section class="menu-group" data-menu-group="0"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-0" onclick="salesNavToggle('0')">성과·분석</button><div class="mlist" id="menu-items-0" hidden><button type="button" class="mrow" id="more-manage" style="display:none" onclick="show('manage')"><div class="mi" style="background:#212b7d">관</div><div class="mb2"><div class="mn">관리</div><div class="ms2">일지 입력 · 계획 이행 · 데모 건 기한</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-inbound" style="display:none" onclick="show('inbound')"><div class="mi" style="background:#2468cf">입</div><div class="mb2"><div class="mn">유입·데모 배정</div><div class="ms2">문의 연락 · 담당자 접수 · 예약</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-qudoli" style="display:none" onclick="show('qudoli')"><div class="mi" style="background:#2468cf">주</div><div class="mb2"><div class="mn">내 주간 목표</div><div class="ms2">큐돌이 배정 · 주간 목표 보고서 · 한 주 정리</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-performance" style="display:none" onclick="q4OpenGoals()"><div class="mi" style="background:#1b64da">성</div><div class="mb2"><div class="mn">성과관리</div><div class="ms2">직원 목표 · 4분기 달성 현황</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-dash" onclick="show('dash')"><div class="mi" style="background:#1b64da">현</div><div class="mb2"><div class="mn">현황</div><div class="ms2">방문 활동 · 영업 실적</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-flow" onclick="show('flow')"><div class="mi" style="background:#1b64da">흐</div><div class="mb2"><div class="mn">흐름</div><div class="ms2">월별 영업 퍼널 · 리드 유입</div></div><div class="mc">›</div></button></div></section>
-<section class="menu-group" data-menu-group="1"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-1" onclick="salesNavToggle('1')">영업활동</button><div class="mlist" id="menu-items-1" hidden><button type="button" class="mrow" id="more-plan" onclick="show('plan')"><div class="mi" style="background:#188d83">계</div><div class="mb2"><div class="mn">계획</div><div class="ms2">방문 계획 등록</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-log" onclick="show('log')"><div class="mi" style="background:#188d83">기</div><div class="mb2"><div class="mn">기록</div><div class="ms2">방문 결과 · 제품 · 실적 입력</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-mine" onclick="show('mine')"><div class="mi" style="background:#188d83">내</div><div class="mb2"><div class="mn">내 입력</div><div class="ms2">내가 쓴 기록 보기 · 수정</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-brief" style="display:none" onclick="show('brief')"><div class="mi" style="background:#188d83">브</div><div class="mb2"><div class="mn">병원 브리핑</div><div class="ms2">제안서 만들기 · 원장·병원 브리핑 보기</div></div><div class="mc">›</div></button></div></section>
+<section class="menu-group" data-menu-group="1"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-1" onclick="salesNavToggle('1')">영업활동</button><div class="mlist" id="menu-items-1" hidden><button type="button" class="mrow" id="more-plan" onclick="show('plan')"><div class="mi" style="background:#188d83">계</div><div class="mb2"><div class="mn">계획</div><div class="ms2">방문 계획 등록</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-log" onclick="show('log')"><div class="mi" style="background:#188d83">기</div><div class="mb2"><div class="mn">기록</div><div class="ms2">방문 결과 · 제품 · 실적 입력</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-mine" onclick="show('mine')"><div class="mi" style="background:#188d83">내</div><div class="mb2"><div class="mn">내 입력</div><div class="ms2">내가 쓴 기록 보기 · 수정</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-meeting" style="display:none" onclick="show('meeting')"><div class="mi" style="background:#188d83">미</div><div class="mb2"><div class="mn">미팅 스케줄</div><div class="ms2">일일·주간·월간 미팅 · 승인 · 회의록 · 할 일</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-brief" style="display:none" onclick="show('brief')"><div class="mi" style="background:#188d83">브</div><div class="mb2"><div class="mn">병원 브리핑</div><div class="ms2">제안서 만들기 · 원장·병원 브리핑 보기</div></div><div class="mc">›</div></button></div></section>
 <section class="menu-group" data-menu-group="2"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-2" onclick="salesNavToggle('2')">고객관리</button><div class="mlist" id="menu-items-2" hidden><button type="button" class="mrow" id="more-hosp" style="display:none" onclick="show('hosp')"><div class="mi" style="background:#92703d">병</div><div class="mb2"><div class="mn">병원</div><div class="ms2">병원별 방문 · 데모 · 리드 이력</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-meta" onclick="show('meta')"><div class="mi" style="background:#92703d">M</div><div class="mb2"><div class="mn">Meta DB</div><div class="ms2">광고 문의 · 통화 · 리드 전환</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-ncare" onclick="show('ncare')"><div class="mi" style="background:#92703d">N</div><div class="mb2"><div class="mn">N-Care</div><div class="ms2">고객 케어 · 온보딩 · 노즐</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-demofail" style="display:none" onclick="show('demofail')"><div class="mi" style="background:#92703d">실</div><div class="mb2"><div class="mn">실패관리</div><div class="ms2">실패 이력 · 재접촉 · 재데모</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-mkt" onclick="show('mkt')"><div class="mi" style="background:#92703d">마</div><div class="mb2"><div class="mn">마케팅</div><div class="ms2">숙련도 · 마케팅 이력 · 인스타 순위</div></div><div class="mc">›</div></button></div></section>
 <section class="menu-group" data-menu-group="3"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-3" onclick="salesNavToggle('3')">영업지원</button><div class="mlist" id="menu-items-3" hidden><button type="button" class="mrow" id="more-mat" onclick="show('mat')"><div class="mi" style="background:#7b61a8">자</div><div class="mb2"><div class="mn">자료</div><div class="ms2">공식 영업 자료실</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-evt" onclick="show('evt')"><div class="mi" style="background:#7b61a8">학</div><div class="mb2"><div class="mn">학회/세미나</div><div class="ms2">행사별 참석자 · 성과</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-handson" style="display:none" onclick="show('handson')"><div class="mi" style="background:#7b61a8">핸</div><div class="mb2"><div class="mn">핸즈온 세미나</div><div class="ms2">월별 Pool · MA 우선순위 · 일정 확정</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-guide" onclick="show('guide')"><div class="mi" style="background:#7b61a8">사</div><div class="mb2"><div class="mn">사용 가이드</div><div class="ms2">SalesOn 사용 안내</div></div><div class="mc">›</div></button></div></section>
 </div></div>
@@ -1758,10 +1862,11 @@
 <button id="nav-performance" data-nav-category="0" style="display:none" onclick="q4OpenGoals()">성과관리</button>
 <button id="nav-dash" data-nav-category="0" onclick="show('dash')">현황</button>
 <button id="nav-flow" data-nav-category="0" onclick="show('flow')">흐름</button>
-<button type="button" class="nav-group-label" data-nav-group="1" aria-expanded="false" aria-controls="nav-plan nav-log nav-mine" onclick="salesNavToggle(this.dataset.navGroup)">영업활동</button>
+<button type="button" class="nav-group-label" data-nav-group="1" aria-expanded="false" aria-controls="nav-plan nav-log nav-mine nav-meeting" onclick="salesNavToggle(this.dataset.navGroup)">영업활동</button>
 <button id="nav-plan" data-nav-category="1" onclick="show('plan')">계획</button>
 <button id="nav-log" data-nav-category="1" onclick="show('log')">기록</button>
 <button id="nav-mine" data-nav-category="1" onclick="show('mine')">내 입력</button>
+<button id="nav-meeting" data-nav-category="1" style="display:none" onclick="show('meeting')">미팅 스케줄</button>
 <button type="button" class="nav-group-label" data-nav-group="2" aria-expanded="false" aria-controls="nav-hosp nav-meta nav-ncare nav-demofail nav-mkt" onclick="salesNavToggle(this.dataset.navGroup)">고객관리</button>
 <button id="nav-hosp" data-nav-category="2" style="display:none" onclick="show('hosp')">병원</button>
 <button id="nav-meta" data-nav-category="2" onclick="show('meta')">Meta DB</button>
@@ -2236,7 +2341,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612180716-da15316';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612180718-da15316';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -2279,7 +2384,7 @@ function 모달표_() {
   return [
     { id: 'hospModal' }, { id: 'failModal' }, { id: 'intelModal' }, { id: 'maModal', 닫기: 'closeMA' }, { id: 'q4Modal', 닫기: 'q4Close' },
     { id: 'evtPersonModal' }, { id: 'flowStageModal' }, { id: 'calModal', 닫기: 'calClose', 확인: 'calLeaveOk_' },
-    { id: 'propModal', 닫기: 'closeProp' }, { id: 'pvModal', 닫기: 'closePropView' }
+    { id: 'propModal', 닫기: 'closeProp' }, { id: 'pvModal', 닫기: 'closePropView' }, { id: 'mtModal', 닫기: 'mtClose', 확인: 'mtLeaveOk_' }
   ];
 }
 function 모달보임_(id) { var m = document.getElementById(id); return !!(m && m.style.display && m.style.display !== 'none'); }
@@ -2591,6 +2696,7 @@ function q4Navigation(){
  ['nav-brief','more-brief'].forEach(function(id){document.getElementById(id).style.display=브리핑열람_()?'':'none';});
  ['nav-hosp','more-hosp'].forEach(function(id){document.getElementById(id).style.display=병원이력가능_()?'':'none';});
  ['nav-handson','more-handson'].forEach(function(id){document.getElementById(id).style.display=hoAllowed()?'':'none';});
+ ['nav-meeting','more-meeting'].forEach(function(id){document.getElementById(id).style.display=mtAllowed()?'':'none';});
  document.querySelectorAll('.nav-group-label').forEach(function(label){var entries=Array.from(document.querySelectorAll('[data-nav-category="'+label.dataset.navGroup+'"]'));label.style.display=entries.some(function(el){return el.style.display!=='none';})?'':'none';});
  document.querySelectorAll('#view-more .menu-group').forEach(function(group){group.style.display=Array.from(group.querySelectorAll('.mrow')).some(function(el){return el.style.display!=='none';})?'':'none';});
  salesNavRender();
@@ -2669,6 +2775,7 @@ function 세션비우기_() {
   if (typeof wrReset === 'function') wrReset();   // 워룸 목록·상세·늦은 응답(반증리뷰 채택12)
   if (typeof mgReset === 'function') mgReset();   // 관리 탭 — 이사의 화면·늦은 응답이 다음 사람에게 남지 않게
   if (typeof hoReset === 'function') hoReset();   // 핸즈온 세미나 — 앞사람의 Pool·늦은 응답이 다음 사람 화면에 남지 않게
+  if (typeof mtReset === 'function') mtReset();   // 미팅 스케줄 — 앞사람의 미팅·회의록·늦은 응답이 다음 사람 화면에 남지 않게
   if (typeof calReset === 'function') calReset();   // 영업 달력 — 앞사람의 일정·늦은 응답이 다음 사람 화면에 남지 않게
   // 앞 세션의 「갱신 중…」 셈을 끊는다 — 그 세션 응답이 늦게 와 내려도 0 아래로는 안 간다(Math.max)
   if (typeof 갱신중_ !== 'undefined') { 갱신중_ = 0; var 알약 = document.getElementById('refreshBar'); if (알약) 알약.style.display = 'none'; }
@@ -2955,8 +3062,8 @@ function doOtp() {
 }
 /* 모바일 하단 탭에 자리가 없어 '더보기' 안으로 들어간 화면들.
    이 화면에 있을 때 활성 탭이 하나도 없으면 지금 어디인지 알 수 없다 — 더보기를 켠 채로 둔다. */
-var UNDER_MORE = ['plan', 'log', 'mat', 'evt', 'guide', 'mine', 'meta', 'flow', 'performance', 'dash', 'ncare', 'demofail', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp', 'handson', 'manage'];
-var 화면목록_ = ['home', 'plan', 'log', 'lead', 'mat', 'evt', 'flow', 'kpi', 'dash', 'guide', 'more', 'mine', 'meta', 'ncare', 'week', 'demofail', 'warroom', 'performance', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp', 'handson', 'manage'];
+var UNDER_MORE = ['plan', 'log', 'mat', 'evt', 'guide', 'mine', 'meta', 'flow', 'performance', 'dash', 'ncare', 'demofail', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp', 'handson', 'manage', 'meeting'];
+var 화면목록_ = ['home', 'plan', 'log', 'lead', 'mat', 'evt', 'flow', 'kpi', 'dash', 'guide', 'more', 'mine', 'meta', 'ncare', 'week', 'demofail', 'warroom', 'performance', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp', 'handson', 'manage', 'meeting'];
 var 현재뷰_ = 'home';
 function show(v) {
   if (v === 'inbound' && !ibAllowed()) { toast('장비영업 또는 관리자 계정으로 로그인해 주세요.'); return; }
@@ -2969,6 +3076,7 @@ function show(v) {
   if (v === 'warroom' && !wrAllowed()) { toast('워룸은 아직 사용할 수 없습니다.', true); return; }
   if (v === 'manage' && !mgAllowed()) { toast('이 화면은 이사 전용입니다.', true); return; }
   if (v === 'handson' && !hoAllowed()) { toast('핸즈온 세미나는 이 계정에서 사용할 수 없습니다.', true); return; }
+  if (v === 'meeting' && !mtAllowed()) { toast('미팅 스케줄은 이 계정에서 사용할 수 없습니다.', true); return; }
   if (v === 'brief' && !브리핑열람_()) { toast('병원 브리핑은 아직 사용할 수 없습니다.', true); return; }
   if (v === 'hosp' && !병원이력가능_()) { toast('병원 이력은 영업·관리자 계정에서 볼 수 있습니다.', true); return; }
   if (typeof wkFlush === 'function' && 현재뷰_ === 'week' && v !== 'week') wkFlush();
@@ -3017,6 +3125,7 @@ function show(v) {
   if (v === 'warroom') loadWarRoom();
   if (v === 'manage') loadManage();
   if (v === 'handson') hoRefresh();
+  if (v === 'meeting') loadMeeting();
   if (v === 'brief') renderBrief();
   if (v === 'performance') loadPerformance();
   if (v === 'qudoli') loadQudoli();
@@ -6118,7 +6227,8 @@ function 관문호출_(경로, 몸통) {
     || 경로 === '/saleson-war-room' && /"action":"(list|detail|probe)"/.test(String(몸통 || ''))   // 워룸 조회는 읽기(반증리뷰 채택18)
     || 경로 === '/saleson-war-room' && /"action":"ledgerGet"/.test(String(몸통 || ''))   // 데모 건 원장 조회도 읽기(12-17)
     || 경로 === '/saleson-calendar' && /"action":"range"/.test(String(몸통 || ''))   // 영업 달력 조회는 읽기
-    || 경로 === '/saleson-handson' && /"action":"(month|hospitals)"/.test(String(몸통 || ''));   // 핸즈온 세미나 조회는 읽기
+    || 경로 === '/saleson-handson' && /"action":"(month|hospitals)"/.test(String(몸통 || ''))   // 핸즈온 세미나 조회는 읽기
+    || 경로 === '/saleson-meeting' && /"action":"(range|one)"/.test(String(몸통 || ''));   // 미팅 스케줄 조회는 읽기
   return fetch(GATE_URL + 경로, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -6135,6 +6245,10 @@ function 관문호출_(경로, 몸통) {
         // 핸즈온 세미나도 자체 토큰 관문이다 — 함수 설정 실수(verify_jwt 누락 등)로 게이트가 낸 401이 탭을 연 사람을 로그아웃시키지 않게 화면 오류로만 둔다.
         // 함수 자신이 낸 401({ok:false,error} — 토큰 만료·PIN 재설정)은 아래 일반 갈래로 가서 새 토큰 잇기·로그인 안내를 받는다(반증리뷰 12-15 2판)
         throw Object.assign(new Error('핸즈온 세미나 서버가 로그인을 확인하지 못했습니다. 잠시 뒤 [새로고침]을 눌러 주세요.'), { 상태: 401, 결과: '거절' });
+      }
+      if (res.status === 401 && 경로 === '/saleson-meeting' && !(j && j.ok === false && typeof j.error === 'string')) {
+        // 미팅 스케줄도 자체 토큰 관문이다 — 게이트가 낸 401(함수 설정 실수)은 로그아웃이 아니라 화면 오류로만 둔다. 함수 자신의 401은 아래 일반 갈래로 간다
+        throw Object.assign(new Error('미팅 스케줄 서버가 로그인을 확인하지 못했습니다. 잠시 뒤 [새로고침]을 눌러 주세요.'), { 상태: 401, 결과: '거절' });
       }
       if (res.status === 401) {
         // 토큰이 죽었다 — 재시도해 봐야 같다. 설명과 함께 로그인으로 보낸다(저장소에 연장분이 있으면 새로 띄워 잇는다)
@@ -9490,6 +9604,422 @@ function mg과제들_(r) {
   h += '</tbody></table></div>';
   return h + '<div class="mg-note">큐돌이 배정 과제 중 완료 처리가 없고 기한이 지난 건(재직 인원, 최대 100건). 미팅 회의록의 할 일은 회의록 연결 기능을 붙인 뒤 이 탭에 함께 싣습니다.</div>';
 }
+
+/* 미팅 스케줄(12-18, 유영환 이사) — 영업활동 탭. 서버 saleson-meeting(_공유/미팅.mjs)이 권한·상태·판 번호를 판정한다.
+   화면은 서버가 준 me(sales·admin·approver)로 단추만 가린다 — 막는 것은 서버다. GAS 폴백 없음.
+   흐름: ① 영업사원이 미팅을 잡는다(요청) → ② 승인자(유영환 이사)가 승인(확정)·반려 → ③ 잡은 사람이 고친다(확정 뒤 날짜·시각을 바꾸면 다시 요청)
+        → ④ 미팅마다 회의록(AI 자동 등록 또는 직접 등록)과 할 일·미결사항. 회의록은 누구나 읽는다.
+   · 쓰기 응답은 보던 기간 전체(+열어 둔 미팅)다. 늦게 온 응답은 자기가 건 잠금만 푼다. 함수가 아직 없으면(404) 「준비되지 않았습니다」만 보인다.
+   · 입력 창(등록·수정·회의록·반려)은 다시 그리지 않는다 — 쓰던 글이 남는다. 닫기·뒤로가기는 쓰던 것이 있으면 묻는다.
+   ⚠ 시험·하네스가 아래 MT 선언부터 「미팅 스케줄 끝」 표지까지를 떼어 쓴다. 표지를 지우지 않는다. */
+var MT = { view: 'week', anchor: '', data: null, gen: 0, sess: 0, busy: 0, seq: 0, modal: null, detail: null, dirty: false, filter: 'all', one: 0 };
+var MT_요일 = ['일', '월', '화', '수', '목', '금', '토'];
+var MT_상태색 = { '요청': 'rq', '확정': 'ok', '반려': 'no' };
+var MT_상태글 = { '요청': '승인 대기', '확정': '확정', '반려': '반려' };
+/* 운영 리듬 기본값 — 종류를 고르면 이름·시각·반복이 채워진다(고칠 수 있다) */
+var MT_리듬 = { '일일': { title: '일일 영업 활동 미팅', start: '08:00', end: '09:15', repeat: '평일' }, '주간': { title: '차주 계획 미팅', start: '14:00', end: '16:00', repeat: '매주' },
+  '월간': { title: '월간 영업 미팅', start: '10:00', end: '11:30', repeat: '매월' }, '수시': { title: '', start: '10:00', end: '11:00', repeat: '없음' } };
+/** 메뉴를 여는 계정 — C-Labs 조회 계정만 뺀다(서버 역할_과 같은 선). 그 밖의 조회 전용 계정은 보기만 한다 */
+function mtAllowed() { return !!(DATA && DATA.dbSrc && DATA.me && (!DATA.me.viewer || String(DATA.me.team || '').trim() !== 'C-Labs')); }
+function mtCall(body) { body.토큰 = TOKEN; return 관문호출_('/saleson-meeting', JSON.stringify(body)); }
+function mtReset() {
+  var 잠금 = MT.busy;
+  MT.gen++; MT.sess++; MT.one++; MT.view = 'week'; MT.anchor = ''; MT.data = null; MT.busy = 0; MT.modal = null; MT.detail = null; MT.dirty = false; MT.filter = 'all';
+  var 몸 = document.getElementById('mtBody'); if (몸) 몸.innerHTML = '';   // 앞사람이 본 미팅·회의록을 화면에 남기지 않는다
+  var 창 = document.getElementById('mtModal'); if (창) 창.style.display = 'none';
+  var 폼 = document.getElementById('mtForm'); if (폼) 폼.innerHTML = '';
+  if (잠금 && typeof busy === 'function') busy(false);
+}
+function mtToday_() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
+function mt날더하기_(d, n) { return new Date(Date.parse(d + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
+function mt요일_(d) { return new Date(Date.parse(d + 'T00:00:00Z')).getUTCDay(); }
+function mt날글_(d, 길게) { return (길게 ? Number(d.slice(0, 4)) + '년 ' : '') + Number(d.slice(5, 7)) + '월 ' + Number(d.slice(8, 10)) + '일 (' + MT_요일[mt요일_(d)] + ')'; }
+function mt짧은날_(d) { return Number(d.slice(5, 7)) + '/' + Number(d.slice(8, 10)) + '(' + MT_요일[mt요일_(d)] + ')'; }
+/** 지금 보기(일·주·월)의 조회 기간 — 주는 월요일~일요일 */
+function mt기간_() {
+  var a = MT.anchor || mtToday_();
+  if (MT.view === 'day') return { from: a, to: a };
+  if (MT.view === 'week') { var 월 = mt날더하기_(a, -((mt요일_(a) + 6) % 7)); return { from: 월, to: mt날더하기_(월, 6) }; }
+  var 끝 = new Date(Date.UTC(Number(a.slice(0, 4)), Number(a.slice(5, 7)), 0)).getUTCDate();
+  return { from: a.slice(0, 8) + '01', to: a.slice(0, 8) + (끝 < 10 ? '0' : '') + 끝 };
+}
+function mt미팅_(id) { var xs = MT.data ? MT.data.meetings : []; for (var i = 0; i < xs.length; i++) if (xs[i].id === id) return xs[i]; return MT.detail && MT.detail.meeting.id === id ? MT.detail.meeting : null; }
+function mt고칠수있나_(m) { var me = MT.data && MT.data.me; return !!(me && m && (me.admin || me.approver || (me.sales && m.ownerId === me.id))); }
+function mt회의록올릴수있나_(m) {
+  var me = MT.data && MT.data.me; if (!me || !m) return false;
+  return me.admin || me.approver || m.ownerId === me.id || m.attendees.some(function(a) { return a.id === me.id; });
+}
+
+function loadMeeting() {
+  var el = document.getElementById('mtBody');
+  if (!MT.anchor) MT.anchor = mtToday_();
+  var gen = ++MT.gen, sess = MT.sess, p = mt기간_();
+  if (el && !MT.data) el.innerHTML = '<div class="card empty">불러오는 중…</div>'; else mt그리기_();
+  mtCall({ action: 'range', from: p.from, to: p.to }).then(function(r) {
+    if (gen !== MT.gen || sess !== MT.sess) return;
+    if (r.off) { mt준비중_(); return; }
+    MT.data = r; mt그리기_();
+  }, function(e) {
+    if (gen !== MT.gen || sess !== MT.sess) return;
+    if ((e || {}).상태 === 404) { mt준비중_(); return; }   // 함수가 아직 없다(화면이 먼저 나갔다) — 오류 상자가 아니라 준비 안내
+    if (MT.data && MT.data.from === p.from && MT.data.to === p.to) { toast('최신 내용을 받지 못했습니다 — ' + ((e && e.message) || '') + ' [새로고침]을 눌러 주세요', true); return; }
+    MT.data = null; 실패카드_('mtBody', e, function() { loadMeeting(); });
+  });
+}
+function mt준비중_() { MT.data = null; var el = document.getElementById('mtBody'); if (el) el.innerHTML = '<div class="card empty">미팅 스케줄이 아직 준비되지 않았습니다.</div>'; }
+
+/** 쓰기 한 번 — 응답은 보던 기간 전체(+열어 둔 미팅)다. 잠금(MT.busy)은 건 요청만 푼다 */
+function mtSend(body, 글, 뒤, 실패) {
+  if (MT.busy) { toast('저장 중입니다 — 잠시 뒤 다시 눌러 주세요', true); return; }
+  var 나 = MT.busy = ++MT.seq, gen = ++MT.gen, sess = MT.sess, p = mt기간_();
+  busy(true, '저장 중…');
+  body.from = p.from; body.to = p.to;
+  if (MT.detail && body.detailId == null) body.detailId = MT.detail.meeting.id;
+  var 풀기 = function() { if (MT.busy !== 나) return false; MT.busy = 0; busy(false); return true; };
+  mtCall(body).then(function(r) {
+    if (!풀기() || sess !== MT.sess) return;
+    var 낡음 = r.stale || gen !== MT.gen;
+    if (!낡음) { MT.data = r; if (r.detail && MT.detail && r.detail.meeting.id === MT.detail.meeting.id) MT.detail = r.detail; }
+    if (뒤) 뒤(r);
+    if (낡음) loadMeeting(); else mt그리기_();
+    mt창그리기_();
+    if (글) toast(typeof 글 === 'function' ? 글(r) : 글);
+  }, function(e) {
+    if (!풀기() || sess !== MT.sess) return;
+    // 결과 모름 — 저장됐을 수 있다. 입력 창은 그대로 두고 목록만 다시 받는다
+    toast(e && e.결과 === '모름' ? '저장됐는지 확인하지 못했습니다 — 목록을 다시 불러왔으니 확인한 뒤 필요하면 다시 눌러 주세요.' : ((e && e.message) || '저장하지 못했습니다'), true);
+    if (실패) 실패(e);
+    loadMeeting();
+  });
+}
+
+function mtView(v) { if (MT.view === v) return; MT.view = v; loadMeeting(); }
+function mtMove(n) {
+  var a = MT.anchor || mtToday_();
+  if (MT.view === 'month') { var y = Number(a.slice(0, 4)), m = Number(a.slice(5, 7)) - 1 + n; MT.anchor = new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 10); }
+  else MT.anchor = mt날더하기_(a, MT.view === 'week' ? 7 * n : n);
+  loadMeeting();
+}
+function mtGoToday() { MT.anchor = mtToday_(); loadMeeting(); }
+function mtDay(d) { MT.anchor = d; MT.view = 'day'; loadMeeting(); }
+function mtFilter(f) { MT.filter = f; mt그리기_(); }
+
+function mt딱지_(m, today) {
+  var h = '<span class="mt-b ' + (MT_상태색[m.status] || '') + '">' + MT_상태글[m.status] + '</span>';
+  if (m.hasMinutes) h += '<span class="mt-b mn">회의록</span>' + (m.openActions ? '<span class="mt-b wn">미결·할 일 ' + m.openActions + '</span>' : '');
+  else if (m.status === '확정' && m.date < today) h += '<span class="mt-b wn">회의록 없음</span>';
+  return h;
+}
+/** 미팅 한 줄(주·월 칸의 작은 카드, 일 보기의 넓은 줄) */
+function mt줄_(m, today, 넓게) {
+  return '<button type="button" class="mt-it ' + (MT_상태색[m.status] || '') + '" onclick="mtOpen(' + m.id + ')">'
+    + '<span class="tm">' + esc(m.start + '~' + m.end) + (넓게 ? '' : ' · ' + esc(m.kind)) + '</span>'
+    + '<span class="tt">' + esc(m.title) + (넓게 ? '<small>' + esc(m.kind) + ' · ' + esc(m.owner || '자동 등록') + (m.place ? ' · ' + esc(m.place) : '')
+      + (m.attendees.length ? ' · 참석 ' + m.attendees.length + '명' : '') + '</small>' : '') + '</span>'
+    + '<span class="bs">' + mt딱지_(m, today) + '</span></button>';
+}
+function mt머리_(p) {
+  var 글 = MT.view === 'day' ? mt날글_(p.from, true) : MT.view === 'week' ? mt날글_(p.from, true) + ' ~ ' + mt날글_(p.to) : Number(p.from.slice(0, 4)) + '년 ' + Number(p.from.slice(5, 7)) + '월';
+  var 보기 = [['day', '일'], ['week', '주'], ['month', '월']].map(function(v) { return '<button type="button" class="' + (MT.view === v[0] ? 'on' : '') + '" onclick="mtView(\'' + v[0] + '\')">' + v[1] + '</button>'; }).join('');
+  return '<div class="mt-top"><button type="button" class="btn" onclick="mtMove(-1)" aria-label="이전">‹</button><b>' + esc(글) + '</b>'
+    + '<button type="button" class="btn" onclick="mtMove(1)" aria-label="다음">›</button><button type="button" class="btn" onclick="mtGoToday()">오늘</button>'
+    + '<span class="mt-seg" role="group" aria-label="보기">' + 보기 + '</span><span class="sp"></span>'
+    + '<button type="button" class="btn" onclick="loadMeeting()">새로고침</button>'
+    + (MT.data.me.sales ? '<button type="button" class="btn pri" onclick="mtNew()">+ 미팅 잡기</button>' : '') + '</div>';
+}
+/** 승인 대기 — 반복 등록은 한 줄로 묶는다. 승인자에게는 [승인]·[반려], 그 밖에는 누가 기다리는지만 */
+function mt대기글_(대기, me) {
+  if (!대기.length) return '';
+  var 묶음 = {}, 순서 = [];
+  대기.forEach(function(m) { var k = m.seriesId ? 's' + m.seriesId + '|' + m.start + '|' + m.end + '|' + m.title : 'm' + m.id; if (!묶음[k]) { 묶음[k] = []; 순서.push(k); } 묶음[k].push(m); });
+  var h = '<div class="card mt-pend"><div class="mt-h"><span>승인 대기 ' + 대기.length + '건 <small>' + (me.approver ? '승인하면 확정됩니다' : esc(MT.data.approverName) + ' 이사 승인 뒤 확정됩니다') + '</small></span>'
+    + (me.approver && 대기.length > 1 ? '<button type="button" class="btn pri" onclick="mtDecideAll()">모두 승인</button>' : '') + '</div>';
+  순서.forEach(function(k) {
+    var xs = 묶음[k], m = xs[0], ids = xs.map(function(x) { return x.id; }).join(',');
+    var 날 = xs.length > 1 ? mt짧은날_(m.date) + ' ~ ' + mt짧은날_(xs[xs.length - 1].date) + ' · ' + xs.length + '건' : mt짧은날_(m.date);
+    h += '<div class="mt-pr"><div class="bd" onclick="mtOpen(' + m.id + ')"><b>' + esc(m.title) + '</b> <span class="mt-b">' + esc(m.kind) + '</span>'
+      + '<small>' + esc(날) + ' ' + esc(m.start + '~' + m.end) + ' · ' + esc(m.owner) + (m.place ? ' · ' + esc(m.place) : '') + '</small></div>'
+      + (me.approver ? '<div class="ac"><button type="button" class="btn pri" onclick="mtDecide([' + ids + '],\'확정\')">승인</button><button type="button" class="btn" onclick="mtReject([' + ids + '])">반려</button></div>' : '') + '</div>';
+  });
+  return h + '</div>';
+}
+function mt달력글_(d, p) {
+  var today = d.today, xs = d.meetings.filter(function(m) { return m.date >= p.from && m.date <= p.to; }), 날별 = {};
+  xs.forEach(function(m) { (날별[m.date] = 날별[m.date] || []).push(m); });
+  var h = '', i, 날;
+  if (MT.view === 'day') {
+    h = '<div class="mt-list">' + (xs.length ? xs.map(function(m) { return mt줄_(m, today, true); }).join('') : '<div class="card empty">이 날 잡힌 미팅이 없습니다.</div>') + '</div>';
+  } else if (MT.view === 'week') {
+    var 주말 = (날별[mt날더하기_(p.from, 5)] || []).length + (날별[p.to] || []).length > 0, 칸 = 주말 ? 7 : 5;
+    h = '<div class="mt-week" style="--mt-cols:' + 칸 + '">';
+    for (i = 0; i < 칸; i++) {
+      날 = mt날더하기_(p.from, i);
+      h += '<div class="mt-day' + (날 === today ? ' today' : '') + '"><div class="dh" onclick="mtDay(\'' + 날 + '\')"><span>' + MT_요일[mt요일_(날)] + ' ' + Number(날.slice(5, 7)) + '/' + Number(날.slice(8, 10)) + '</span>'
+        + (날 === today ? '<small>오늘</small>' : '') + '</div>'
+        + ((날별[날] || []).map(function(m) { return mt줄_(m, today, false); }).join('') || '<div class="none">미팅 없음</div>') + '</div>';
+    }
+    h += '</div>';
+  } else {
+    h = '<div class="mt-month">' + MT_요일.map(function(w) { return '<div class="wd">' + w + '</div>'; }).join('');
+    for (i = 0; i < mt요일_(p.from); i++) h += '<div class="mt-cell out"></div>';
+    for (날 = p.from; 날 <= p.to; 날 = mt날더하기_(날, 1)) {
+      var ms = 날별[날] || [], 대기 = ms.some(function(m) { return m.status === '요청'; });
+      h += '<div class="mt-cell' + (날 === today ? ' today' : '') + '" onclick="mtDay(\'' + 날 + '\')"><div class="n' + (mt요일_(날) === 0 ? ' sun' : '') + '">' + Number(날.slice(8, 10)) + '</div>'
+        + ms.slice(0, 3).map(function(m) { return '<span class="ch ' + (MT_상태색[m.status] || '') + '">' + esc(m.start + ' ' + m.title) + '</span>'; }).join('')
+        + (ms.length > 3 ? '<span class="more">+' + (ms.length - 3) + '건</span>' : '')
+        + (ms.length ? '<span class="cnt' + (대기 ? ' rq' : '') + '">' + ms.length + '</span>' : '') + '</div>';
+    }
+    h += '</div>';
+  }
+  return h;
+}
+/** 할 일·미결 한 줄 — 완료 단추는 담당자 본인·미팅을 잡은 사람·관리자에게만 */
+function mt할일줄_(a, today, 미팅보임) {
+  var me = MT.data.me, m = mt미팅_(a.meetingId), 완료 = a.status === '완료';
+  var 닫을수 = me.admin || me.approver || a.ownerId === me.id || (m && me.sales && m.ownerId === me.id);
+  var 늦음 = !완료 && a.due && a.due < today;
+  return '<div class="mt-act' + (완료 ? ' done' : '') + '"><div class="bd"><span class="mt-b ' + (a.kind === '미결' ? 'no' : 'ok') + '">' + (a.kind === '미결' ? '미결' : '할 일') + '</span> ' + esc(a.text)
+    + '<small>' + (a.owner ? '담당 ' + esc(a.owner) : '담당 미정') + (a.due ? ' · <span class="' + (늦음 ? 'late' : '') + '">기한 ' + esc(mt짧은날_(a.due)) + (늦음 ? ' 지남' : '') + '</span>' : '')
+    + (완료 ? ' · 완료' + (a.doneBy ? '(' + esc(a.doneBy) + ')' : '') : '')
+    + (미팅보임 ? ' · <a onclick="mtOpen(' + a.meetingId + ')">' + esc(mt짧은날_(a.meetingDate) + ' ' + a.meetingTitle) + '</a>' : '') + '</small></div>'
+    + (닫을수 ? '<button type="button" class="btn' + (완료 ? '' : ' pri') + '" onclick="mtDone(' + a.id + ',' + (완료 ? 'false' : 'true') + ')">' + (완료 ? '되돌리기' : '완료') + '</button>' : '') + '</div>';
+}
+function mt그리기_() {
+  var el = document.getElementById('mtBody'); if (!el || !MT.data) return;
+  var d = MT.data, me = d.me, p = mt기간_(), 맞음 = d.from === p.from && d.to === p.to;
+  var 대기 = d.meetings.filter(function(m) { return m.status === '요청'; });
+  var 내것 = d.open.filter(function(a) { return a.ownerId === me.id; });
+  var 미결 = d.open.filter(function(a) { return a.kind === '미결'; }).length;
+  var 보임 = d.open.filter(function(a) { return MT.filter === 'all' || (MT.filter === 'issue' ? a.kind === '미결' : a.kind === '할일'); });
+  var 칩 = [['all', '전체 ' + d.open.length], ['issue', '미결 ' + 미결], ['todo', '할 일 ' + (d.open.length - 미결)]].map(function(c) {
+    return '<button type="button" class="mt-chip' + (MT.filter === c[0] ? ' on' : '') + '" onclick="mtFilter(\'' + c[0] + '\')">' + c[1] + '</button>'; }).join('');
+  el.innerHTML = mt머리_(p)
+    + '<div class="mt-sum"><span class="' + (대기.length ? 'hot' : '') + '">승인 대기 <b>' + 대기.length + '</b></span><span class="' + (내것.length ? 'hot' : '') + '">내 할 일 <b>' + 내것.length + '</b></span><span>열린 미결·할 일 <b>' + d.open.length + '</b></span></div>'
+    + mt대기글_(대기, me)
+    + (맞음 ? mt달력글_(d, p) : '<div class="card empty">불러오는 중…</div>')
+    + '<div class="card"><div class="mt-h"><span>내 할 일 <small>회의록에서 내 이름으로 잡힌 일</small></span></div>'
+    + (내것.length ? 내것.map(function(a) { return mt할일줄_(a, d.today, true); }).join('') : '<div class="empty">지금 열려 있는 내 할 일이 없습니다.</div>') + '</div>'
+    + '<div class="card"><div class="mt-h"><span>열린 미결사항·할 일 <small>모든 미팅</small></span></div><div class="mt-chips">' + 칩 + '</div>'
+    + (보임.length ? 보임.map(function(a) { return mt할일줄_(a, d.today, true); }).join('') : '<div class="empty">열려 있는 항목이 없습니다.</div>') + '</div>';
+}
+
+// ── 창(상세·등록·수정·회의록·반려) ──
+function mt창열기_() { var 창 = document.getElementById('mtModal'); if (창) 창.style.display = 'flex'; }
+function mtDirty_() { if (MT.modal && MT.modal.type !== 'detail') MT.dirty = true; }
+/** 닫아도 되나 — 쓰던 입력이 있으면 묻는다(뒤로가기·바깥 누름·닫기 단추가 같이 쓴다) */
+function mtLeaveOk_() { return !(MT.modal && MT.modal.type !== 'detail' && MT.dirty) || confirm('쓰던 내용이 있습니다. 닫을까요?'); }
+function mtBackdrop_() { if (mtLeaveOk_()) mtClose(); }
+function mtClose() {
+  MT.modal = null; MT.detail = null; MT.dirty = false; MT.one++;
+  var 창 = document.getElementById('mtModal'); if (창) 창.style.display = 'none';
+  var 폼 = document.getElementById('mtForm'); if (폼) 폼.innerHTML = '';
+}
+/** 입력 창에서 상세로 돌아간다(쓰던 것이 있으면 묻는다) */
+function mtBack() { if (!mtLeaveOk_()) return; MT.dirty = false; if (MT.detail) { MT.modal = { type: 'detail', id: MT.detail.meeting.id }; mt창그리기_(); } else mtClose(); }
+function mtOpen(id) {
+  if (MT.modal && MT.modal.type !== 'detail' && !mtLeaveOk_()) return;
+  MT.modal = { type: 'detail', id: id }; MT.detail = null; MT.dirty = false;
+  var 폼 = document.getElementById('mtForm'); if (폼) 폼.innerHTML = '<div class="empty">불러오는 중…</div>';
+  mt창열기_();
+  var 나 = ++MT.one, sess = MT.sess;
+  mtCall({ action: 'one', id: id }).then(function(r) {
+    if (나 !== MT.one || sess !== MT.sess) return;
+    MT.detail = { meeting: r.meeting, minutes: r.minutes, actions: r.actions }; mt창그리기_();
+  }, function(e) {
+    if (나 !== MT.one || sess !== MT.sess) return;
+    var 폼2 = document.getElementById('mtForm');
+    if (폼2) 폼2.innerHTML = '<div class="empty">' + esc((e && e.message) || '미팅을 불러오지 못했습니다') + '</div><div class="mt-foot"><button type="button" class="btn" onclick="mtClose()">닫기</button></div>';
+  });
+}
+/** 상세 창만 다시 그린다 — 입력 창은 건드리지 않는다(쓰던 글 보존) */
+function mt창그리기_() {
+  if (!MT.modal || MT.modal.type !== 'detail' || !MT.detail) return;
+  var 폼 = document.getElementById('mtForm'); if (!폼) return;
+  var m = MT.detail.meeting, mm = MT.detail.minutes, acts = MT.detail.actions, me = MT.data ? MT.data.me : {}, today = MT.data ? MT.data.today : mtToday_();
+  var h = '<h3>' + esc(m.title) + '</h3><div><span class="mt-b">' + esc(m.kind) + '</span> <span class="mt-b ' + (MT_상태색[m.status] || '') + '">' + (MT_상태글[m.status] || esc(m.status)) + '</span>'
+    + (m.auto ? ' <span class="mt-b wn">일정 없이 열린 미팅(회의록으로 자동 등록)</span>' : '') + (m.seriesId ? ' <span class="mt-b">반복</span>' : '') + '</div>'
+    + '<div class="mt-meta"><b>일시</b> ' + esc(mt날글_(m.date, true)) + ' ' + esc(m.start + '~' + m.end) + (m.place ? '<br><b>장소</b> ' + esc(m.place) : '')
+    + '<br><b>잡은 사람</b> ' + esc(m.owner || '자동 등록') + '<br><b>참석</b> ' + (m.attendees.length ? esc(m.attendees.map(function(a) { return a.name; }).join(', ')) : '지정 안 함')
+    + (m.agenda ? '<br><b>안건</b> ' + esc(m.agenda).replace(/\n/g, '<br>') : '') + '</div>';
+  if (m.status === '취소') h += '<div class="mt-warn red">취소된 미팅입니다.</div>';
+  if (m.status === '반려') h += '<div class="mt-warn red">반려됨' + (m.decidedBy ? ' (' + esc(m.decidedBy) + ')' : '') + (m.decideNote ? ' — ' + esc(m.decideNote) : '') + '<br>고쳐서 저장하면 다시 승인을 요청합니다.</div>';
+  if (m.status === '요청') h += '<div class="mt-warn">' + esc((MT.data && MT.data.approverName) || '') + ' 이사 승인을 기다리는 중입니다.</div>';
+  if (m.status === '확정' && m.decidedBy) h += '<div class="mt-meta" style="margin-top:-6px"><b>승인</b> ' + esc(m.decidedBy) + '</div>';
+  // 회의록
+  h += '<div class="mt-sec"><h4>회의록 ' + (mm ? '<span class="mt-b mn">' + (mm.source === 'AI' ? 'AI 자동 등록' : '직접 등록' + (mm.uploadedBy ? ' · ' + esc(mm.uploadedBy) : '')) + '</span>' : '') + '</h4>';
+  if (!mm) h += '<p style="color:#6b7684">아직 회의록이 없습니다. 미팅을 녹음해 두면 AI가 정리해 이곳에 자동으로 올립니다.</p>';
+  else {
+    h += '<p>' + esc(mm.summary).replace(/\n/g, '<br>') + '</p>';
+    if (mm.decisions.length) h += '<h4 style="margin-top:10px">결정 사항</h4><ul>' + mm.decisions.map(function(x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+  }
+  if (acts.length) h += '<h4 style="margin-top:10px">할 일·미결사항</h4>' + acts.map(function(a) { return mt할일줄_(a, today, false); }).join('');
+  if (mm && mm.body) h += '<details style="margin-top:10px"><summary style="cursor:pointer;font-size:13.5px;color:#1b64da">회의록 전문 보기</summary><div class="mt-pre">' + esc(mm.body) + '</div></details>';
+  if (mm && mm.sourceRef) h += '<p style="color:#8b95a1;font-size:12.5px;margin-top:6px">출처: ' + esc(mm.sourceRef) + '</p>';
+  h += '</div><div class="mt-foot">';
+  if (m.status !== '취소') {
+    if (mt회의록올릴수있나_(m)) h += '<button type="button" class="btn" onclick="mtMinEdit()">' + (mm ? '회의록 고치기' : '회의록 직접 올리기') + '</button>';
+    if (mt고칠수있나_(m)) h += '<button type="button" class="btn" onclick="mtEdit()">수정</button>' + (mm ? '' : '<button type="button" class="btn" onclick="mtCancel()">미팅 취소</button>');
+    if (me.approver && m.status === '요청') h += '<button type="button" class="btn" onclick="mtReject([' + m.id + '])">반려</button><button type="button" class="btn pri" onclick="mtDecide([' + m.id + '],\'확정\')">승인</button>';
+    if (me.approver && (m.status === '확정' || m.status === '반려')) h += '<button type="button" class="btn" onclick="mtReopen()">' + (m.status === '확정' ? '승인 취소' : '반려 취소') + '</button>';
+  }
+  폼.innerHTML = h + '<button type="button" class="btn" onclick="mtClose()">닫기</button></div>';
+}
+
+/** 등록·수정 창. x가 없으면 새 미팅(오늘 보던 날짜·일일 미팅 기본값) */
+function mt폼_(x) {
+  var 새 = !x, d = MT.data, 기본 = MT_리듬['일일'], today = d.today;
+  var v = x ? { kind: x.kind, title: x.title, date: x.date, start: x.start, end: x.end, place: x.place, agenda: x.agenda, att: x.attendees.map(function(a) { return a.id; }) }
+    : { kind: '일일', title: 기본.title, date: MT.view === 'day' && MT.anchor >= today ? MT.anchor : today, start: 기본.start, end: 기본.end, place: '', agenda: '', att: [d.me.id] };
+  var 종류 = ['일일', '주간', '월간', '수시'].map(function(k) { return '<option' + (k === v.kind ? ' selected' : '') + '>' + k + '</option>'; }).join('');
+  // 참석자 후보 — 영업 계정(조회 전용 아님)과 이미 참석자로 들어 있는 사람
+  var 후보 = d.reps.filter(function(r) { return !r.viewer || v.att.indexOf(r.id) >= 0; });
+  var 참석 = 후보.map(function(r) { return '<label><input type="checkbox" name="mtAtt" value="' + r.id + '"' + (v.att.indexOf(r.id) >= 0 ? ' checked' : '') + '>' + esc(r.name) + '</label>'; }).join('');
+  var h = '<h3>' + (새 ? '미팅 잡기' : '미팅 수정') + '</h3>'
+    + (새 ? (d.me.approver ? '' : '<div class="mt-warn">저장하면 ' + esc(d.approverName) + ' 이사에게 승인 요청이 갑니다. 승인되면 확정됩니다.</div>')
+      : (x.status === '확정' && !d.me.approver ? '<div class="mt-warn">확정된 미팅입니다. 날짜·시각을 바꾸면 다시 승인을 받습니다(이름·장소·안건·참석자만 고치면 확정 그대로).</div>' : ''))
+    + '<div class="mt-grid"><label>종류<select id="mtKind" onchange="mtKindPick_()">' + 종류 + '</select></label>'
+    + '<label>미팅 이름<input type="text" id="mtTitle" maxlength="80" value="' + esc(v.title) + '" placeholder="예: 유닛 A 일일 영업 활동 미팅"></label>'
+    + '<label>날짜<input type="date" id="mtDate" value="' + esc(v.date) + '"></label>'
+    + '<label>장소·방식<input type="text" id="mtPlace" maxlength="80" value="' + esc(v.place) + '" placeholder="예: 본사 회의실 · 화상"></label>'
+    + '<label>시작<input type="time" id="mtStart" value="' + esc(v.start) + '"></label><label>끝<input type="time" id="mtEnd" value="' + esc(v.end) + '"></label>'
+    + (새 ? '<label>반복<select id="mtRepeat" onchange="mtRepeatPick_()"><option value="없음">반복 안 함(이 날만)</option><option value="평일" selected>평일마다(월~금)</option><option value="매주">매주 같은 요일</option><option value="매월">매월 같은 날짜</option></select></label>'
+        + '<label id="mtUntilBox">반복 끝 날짜<input type="date" id="mtUntil" value="' + mt날더하기_(v.date, 27) + '"></label>'
+      : (x.seriesId ? '<label class="wide">고칠 범위<select id="mtScope"><option value="one">이 미팅만</option><option value="series">이 날부터 뒤의 반복 미팅 전체(날짜는 그대로)</option></select></label>' : ''))
+    + '<label class="wide">안건<textarea id="mtAgenda" maxlength="1000" placeholder="예: 전일 활동 결과 · 오늘 방문 계획 · 데모 건 진행 상황 · 지원 요청">' + esc(v.agenda) + '</textarea></label>'
+    + '<div class="wide"><label>참석자</label><div class="mt-att">' + 참석 + '</div></div></div>'
+    + '<div class="mt-foot"><button type="button" class="btn" onclick="' + (새 ? 'mtBackdrop_()' : 'mtBack()') + '">' + (새 ? '닫기' : '돌아가기') + '</button><button type="button" class="btn pri" onclick="mtSave()">' + (새 ? (d.me.approver ? '확정으로 잡기' : '승인 요청') : '저장') + '</button></div>';
+  document.getElementById('mtForm').innerHTML = h;
+  MT.dirty = false; mt창열기_();
+}
+function mtNew() {
+  if (!MT.data || !MT.data.me.sales) return;
+  if (MT.modal && MT.modal.type !== 'detail' && !mtLeaveOk_()) return;
+  MT.detail = null; MT.one++; MT.modal = { type: 'new', preset: MT_리듬['일일'].title }; mt폼_(null);
+}
+function mtEdit() { if (!MT.detail || !mt고칠수있나_(MT.detail.meeting)) return; MT.modal = { type: 'edit', id: MT.detail.meeting.id, version: MT.detail.meeting.version }; mt폼_(MT.detail.meeting); }
+/** 종류를 고르면 운영 리듬의 이름·시각·반복을 채운다 — 새 미팅에서, 이름을 직접 고친 적이 없을 때만 이름을 바꾼다 */
+function mtKindPick_() {
+  if (!MT.modal || MT.modal.type !== 'new') return;
+  var k = document.getElementById('mtKind').value, r = MT_리듬[k] || MT_리듬['수시'], 이름 = document.getElementById('mtTitle');
+  if (이름.value.trim() === '' || 이름.value === MT.modal.preset) { 이름.value = r.title; MT.modal.preset = r.title; }
+  document.getElementById('mtStart').value = r.start; document.getElementById('mtEnd').value = r.end; document.getElementById('mtRepeat').value = r.repeat;
+  if (k === '주간') { var 날 = document.getElementById('mtDate'), d = 날.value || mtToday_(); 날.value = mt날더하기_(d, (5 - mt요일_(d) + 7) % 7); }   // 주간은 금요일로
+  mtRepeatPick_();
+}
+function mtRepeatPick_() {
+  var r = document.getElementById('mtRepeat'), 칸 = document.getElementById('mtUntilBox'), d = document.getElementById('mtDate').value || mtToday_();
+  if (!r || !칸) return;
+  칸.style.display = r.value === '없음' ? 'none' : '';
+  document.getElementById('mtUntil').value = mt날더하기_(d, r.value === '매월' ? 92 : r.value === '매주' ? 84 : 27);
+}
+function mtSave() {
+  var g = function(id) { var el = document.getElementById(id); return el ? el.value : ''; };
+  var body = { kind: g('mtKind'), title: g('mtTitle').trim(), date: g('mtDate'), start: g('mtStart'), end: g('mtEnd'), place: g('mtPlace').trim(), agenda: g('mtAgenda').trim(),
+    attendees: Array.prototype.map.call(document.querySelectorAll('#mtForm input[name=mtAtt]:checked'), function(el) { return Number(el.value); }) };
+  if (!body.title) { 검증실패_('미팅 이름을 입력해 주세요', 'mtTitle'); return; }
+  if (!body.date) { 검증실패_('날짜를 입력해 주세요', 'mtDate'); return; }
+  if (!body.start || !body.end) { 검증실패_('시작·끝 시각을 입력해 주세요', body.start ? 'mtEnd' : 'mtStart'); return; }
+  if (body.end <= body.start) { 검증실패_('끝 시각이 시작 시각보다 늦어야 합니다', 'mtEnd'); return; }
+  var 새 = MT.modal && MT.modal.type === 'new', 승인자 = MT.data.me.approver;
+  if (새) {
+    body.action = 'create'; body.repeat = g('mtRepeat') || '없음';
+    if (body.repeat !== '없음') { body.until = g('mtUntil'); if (!body.until) { 검증실패_('반복 끝 날짜를 입력해 주세요', 'mtUntil'); return; } }
+    mtSend(body, function(r) { var n = r.result.created, 건 = r.result.skipped ? ' (이미 있던 ' + r.result.skipped + '건은 건너뜀)' : '';
+      return 승인자 ? n + '건을 확정으로 잡았습니다' + 건 : n + '건을 승인 요청했습니다 — ' + MT.data.approverName + ' 이사 승인 뒤 확정됩니다' + 건; },
+      function() { MT.dirty = false; mtClose(); });
+  } else {
+    body.action = 'update'; body.id = MT.modal.id; body.expectedVersion = MT.modal.version; body.scope = g('mtScope') || 'one';
+    mtSend(body, function(r) { return r.result.reRequested ? '고쳤습니다 — 다시 승인을 받습니다(' + r.result.reRequested + '건)' : '고쳤습니다'; },
+      function(r) { MT.dirty = false; if (r.detail) { MT.detail = r.detail; MT.modal = { type: 'detail', id: r.detail.meeting.id }; } else mtClose(); });
+  }
+}
+function mtCancel() {
+  var m = MT.detail && MT.detail.meeting; if (!m) return;
+  var 묶음 = !!m.seriesId && confirm('반복 미팅입니다.\n[확인] 이 날부터 뒤의 반복 미팅을 모두 취소\n[취소] 이 미팅만 취소(다음 창에서 확인)');
+  if (!묶음 && !confirm('「' + m.title + '」 ' + mt짧은날_(m.date) + ' 미팅을 취소할까요?')) return;
+  mtSend({ action: 'cancel', id: m.id, expectedVersion: m.version, scope: 묶음 ? 'series' : 'one', detailId: null },
+    function(r) { return r.result.canceled + '건을 취소했습니다'; }, function() { mtClose(); });
+}
+function mt판들_(ids) { return ids.map(function(id) { var m = mt미팅_(id); return m ? { id: id, version: m.version } : null; }).filter(Boolean); }
+function mtDecide(ids, 결정, 사유) {
+  var items = mt판들_(ids); if (!items.length) return;
+  mtSend({ action: 'decide', decision: 결정, note: 사유 || '', items: items }, function(r) {
+    var 말 = r.result.decided + '건을 ' + (결정 === '확정' ? '승인했습니다' : '반려했습니다');
+    return r.result.skipped ? 말 + ' — ' + r.result.skipped + '건은 그 사이 내용이 바뀌어 넘겼습니다. 확인 뒤 다시 눌러 주세요.' : 말; },
+    function() { if (MT.modal && MT.modal.type === 'reject') { MT.dirty = false; if (MT.detail) MT.modal = { type: 'detail', id: MT.detail.meeting.id }; else mtClose(); } });
+}
+function mtDecideAll() {
+  var ids = MT.data.meetings.filter(function(m) { return m.status === '요청'; }).map(function(m) { return m.id; });
+  if (ids.length && confirm('승인 대기 ' + ids.length + '건을 모두 승인할까요?')) mtDecide(ids, '확정');
+}
+function mtReject(ids) {
+  if (MT.modal && MT.modal.type !== 'detail' && !mtLeaveOk_()) return;
+  var m = mt미팅_(ids[0]); if (!m) return;
+  if (!(MT.detail && MT.detail.meeting.id === m.id)) { MT.detail = null; MT.one++; }
+  MT.modal = { type: 'reject', ids: ids };
+  document.getElementById('mtForm').innerHTML = '<h3>반려</h3><div class="mt-meta">' + esc(m.title) + ' · ' + esc(mt짧은날_(m.date)) + (ids.length > 1 ? ' 외 ' + (ids.length - 1) + '건' : '') + ' · ' + esc(m.owner) + '</div>'
+    + '<div class="mt-grid"><label class="wide">반려 사유(잡은 사람에게 보입니다)<textarea id="mtNote" maxlength="300" placeholder="예: 금요일 14시로 옮겨 주세요"></textarea></label></div>'
+    + '<div class="mt-foot"><button type="button" class="btn" onclick="mtBack()">돌아가기</button><button type="button" class="btn pri" onclick="mtRejectGo()">반려</button></div>';
+  MT.dirty = false; mt창열기_();
+}
+function mtRejectGo() {
+  var 사유 = document.getElementById('mtNote').value.trim();
+  if (!사유) { 검증실패_('반려 사유를 입력해 주세요', 'mtNote'); return; }
+  mtDecide(MT.modal.ids, '반려', 사유);
+}
+function mtReopen() {
+  var m = MT.detail && MT.detail.meeting; if (!m) return;
+  mtSend({ action: 'reopen', id: m.id, expectedVersion: m.version }, '승인 대기로 되돌렸습니다');
+}
+function mtDone(id, done) {
+  var a = null, xs = (MT.data ? MT.data.open : []).concat(MT.detail ? MT.detail.actions : []);
+  for (var i = 0; i < xs.length; i++) if (xs[i].id === id) a = xs[i];
+  if (!a) return;
+  mtSend({ action: 'actionDone', id: id, done: done, expectedVersion: a.version }, done ? '완료 처리했습니다' : '다시 열었습니다');
+}
+
+// ── 회의록 직접 올리기·고치기 ──
+function mt할일칸_(a) {
+  var reps = MT.data.reps, 옵션 = '<option value="">담당 미정</option>' + reps.map(function(r) { return '<option value="' + r.id + '"' + (a && a.ownerId === r.id ? ' selected' : '') + '>' + esc(r.name) + '</option>'; }).join('');
+  return '<div class="r"><label>구분<select class="k"><option value="할일">할 일</option><option value="미결"' + (a && a.kind === '미결' ? ' selected' : '') + '>미결</option></select></label>'
+    + '<label class="tx">내용<input type="text" class="t" maxlength="500" value="' + esc(a ? a.text : '') + '"></label>'
+    + '<label>담당<select class="o"' + (a && !a.ownerId && a.owner ? ' data-name="' + esc(a.owner) + '"' : '') + '>' + 옵션 + '</select></label>'
+    + '<label>기한<input type="date" class="d" value="' + esc(a && a.due ? a.due : '') + '"></label>'
+    + '<button type="button" aria-label="이 줄 지우기" onclick="mtRowDel_(this)">×</button></div>';
+}
+function mtMinEdit() {
+  var dt = MT.detail; if (!dt || !mt회의록올릴수있나_(dt.meeting)) return;
+  var mm = dt.minutes, 열린 = dt.actions.filter(function(a) { return a.status !== '완료'; }), 닫힌 = dt.actions.length - 열린.length;
+  MT.modal = { type: 'minutes', id: dt.meeting.id, version: mm ? mm.version : 0 };
+  document.getElementById('mtForm').innerHTML = '<h3>' + (mm ? '회의록 고치기' : '회의록 직접 올리기') + '</h3><div class="mt-meta">' + esc(dt.meeting.title) + ' · ' + esc(mt날글_(dt.meeting.date)) + '</div>'
+    + (mm && mm.source === 'AI' ? '<div class="mt-warn">AI가 자동으로 올린 회의록입니다. 고쳐서 저장하면 「직접 등록」으로 바뀝니다.</div>' : '')
+    + '<div class="mt-grid"><label class="wide">요약(필수)<textarea id="mtSum" maxlength="2000" placeholder="어떤 미팅이었는지 3~5줄">' + esc(mm ? mm.summary : '') + '</textarea></label>'
+    + '<label class="wide">결정 사항(한 줄에 하나)<textarea id="mtDec" placeholder="예: 스노우의원 데모 12/22 진행">' + esc(mm ? mm.decisions.join('\n') : '') + '</textarea></label></div>'
+    + '<div class="mt-sec"><h4>할 일·미결사항</h4>' + (닫힌 ? '<p style="color:#6b7684;font-size:12.5px;margin:0 0 6px">이미 완료된 ' + 닫힌 + '건은 그대로 남습니다.</p>' : '')
+    + '<div class="mt-rows" id="mtRows">' + (열린.length ? 열린.map(mt할일칸_).join('') : mt할일칸_(null)) + '</div>'
+    + '<button type="button" class="btn" style="margin:4px 0 0" onclick="mtRowAdd_()">+ 줄 추가</button></div>'
+    + '<div class="mt-grid" style="margin-top:12px"><label class="wide">회의록 전문(선택)<textarea id="mtBodyTxt" style="min-height:140px" placeholder="녹취 정리본이나 회의록 전체를 붙여 넣습니다">' + esc(mm ? mm.body : '') + '</textarea></label></div>'
+    + '<div class="mt-foot"><button type="button" class="btn" onclick="mtBack()">돌아가기</button><button type="button" class="btn pri" onclick="mtMinSave()">저장</button></div>';
+  MT.dirty = false; mt창열기_();
+}
+function mtRowAdd_() { var 칸 = document.getElementById('mtRows'); if (칸) { 칸.insertAdjacentHTML('beforeend', mt할일칸_(null)); MT.dirty = true; } }
+function mtRowDel_(b) { var r = b && b.parentNode; if (r && r.parentNode) { r.parentNode.removeChild(r); MT.dirty = true; } }
+function mtMinSave() {
+  var 요약 = document.getElementById('mtSum').value.trim();
+  if (!요약) { 검증실패_('요약을 입력해 주세요', 'mtSum'); return; }
+  var actions = [];
+  Array.prototype.forEach.call(document.querySelectorAll('#mtRows .r'), function(r) {
+    var t = r.querySelector('.t').value.trim(), o = r.querySelector('.o');
+    if (!t) return;
+    // 명부에서 못 찾아 이름만 남아 있던 담당자는, 담당을 새로 고르지 않으면 그 이름을 그대로 둔다
+    actions.push({ kind: r.querySelector('.k').value, text: t, ownerId: o.value ? Number(o.value) : null, owner: o.value ? '' : (o.getAttribute('data-name') || ''), due: r.querySelector('.d').value || null });
+  });
+  mtSend({ action: 'minutes', id: MT.modal.id, minutesVersion: MT.modal.version, summary: 요약,
+    decisions: document.getElementById('mtDec').value.split('\n').map(function(s) { return s.trim(); }).filter(Boolean),
+    body: document.getElementById('mtBodyTxt').value, actions: actions }, '회의록을 저장했습니다',
+    function(r) { MT.dirty = false; if (r.detail) { MT.detail = r.detail; MT.modal = { type: 'detail', id: r.detail.meeting.id }; } else mtClose(); });
+}
+// ── 미팅 스케줄 끝 ──
 
 /* 워룸(12-09, 유영환 이사) — 장비 데모 진행·대기 병원 현황판. 서버 saleson-war-room(_공유/워룸.mjs)이 대상·등급 제안·권한·회차를 판정한다.
    GAS 폴백 없음. 서버 플래그가 꺼져 있으면 메뉴가 안 보인다(부팅 뒤 한 번 묻는다). 설계: docs/워룸_설계_261209.md */
