@@ -2341,7 +2341,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612180718-da15316';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612180851-33c41fb';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -9612,7 +9612,7 @@ function mg과제들_(r) {
    · 쓰기 응답은 보던 기간 전체(+열어 둔 미팅)다. 늦게 온 응답은 자기가 건 잠금만 푼다. 함수가 아직 없으면(404) 「준비되지 않았습니다」만 보인다.
    · 입력 창(등록·수정·회의록·반려)은 다시 그리지 않는다 — 쓰던 글이 남는다. 닫기·뒤로가기는 쓰던 것이 있으면 묻는다.
    ⚠ 시험·하네스가 아래 MT 선언부터 「미팅 스케줄 끝」 표지까지를 떼어 쓴다. 표지를 지우지 않는다. */
-var MT = { view: 'week', anchor: '', data: null, gen: 0, sess: 0, busy: 0, seq: 0, modal: null, detail: null, dirty: false, filter: 'all', one: 0 };
+var MT = { view: 'week', anchor: '', data: null, gen: 0, sess: 0, busy: 0, seq: 0, modal: null, detail: null, dirty: false, filter: 'all', one: 0, re: 0 };
 var MT_요일 = ['일', '월', '화', '수', '목', '금', '토'];
 var MT_상태색 = { '요청': 'rq', '확정': 'ok', '반려': 'no' };
 var MT_상태글 = { '요청': '승인 대기', '확정': '확정', '반려': '반려' };
@@ -9624,7 +9624,7 @@ function mtAllowed() { return !!(DATA && DATA.dbSrc && DATA.me && (!DATA.me.view
 function mtCall(body) { body.토큰 = TOKEN; return 관문호출_('/saleson-meeting', JSON.stringify(body)); }
 function mtReset() {
   var 잠금 = MT.busy;
-  MT.gen++; MT.sess++; MT.one++; MT.view = 'week'; MT.anchor = ''; MT.data = null; MT.busy = 0; MT.modal = null; MT.detail = null; MT.dirty = false; MT.filter = 'all';
+  MT.gen++; MT.sess++; MT.one++; MT.view = 'week'; MT.anchor = ''; MT.data = null; MT.busy = 0; MT.modal = null; MT.detail = null; MT.dirty = false; MT.filter = 'all'; MT.re = 0;
   var 몸 = document.getElementById('mtBody'); if (몸) 몸.innerHTML = '';   // 앞사람이 본 미팅·회의록을 화면에 남기지 않는다
   var 창 = document.getElementById('mtModal'); if (창) 창.style.display = 'none';
   var 폼 = document.getElementById('mtForm'); if (폼) 폼.innerHTML = '';
@@ -9647,7 +9647,25 @@ function mt미팅_(id) { var xs = MT.data ? MT.data.meetings : []; for (var i = 
 function mt고칠수있나_(m) { var me = MT.data && MT.data.me; return !!(me && m && (me.admin || me.approver || (me.sales && m.ownerId === me.id))); }
 function mt회의록올릴수있나_(m) {
   var me = MT.data && MT.data.me; if (!me || !m) return false;
+  if (!(me.sales || me.admin || me.approver)) return false;   // 조회 전용 계정은 참석자·잡은 사람이어도 못 쓴다(서버 쓰기_와 같은 선)
   return me.admin || me.approver || m.ownerId === me.id || m.attendees.some(function(a) { return a.id === me.id; });
+}
+/** 승인·반려·승인 취소에 보낼 미팅 — 상세 창이 열려 있으면 **창에 그려진 판**을 쓴다. 목록(MT.data)만 새로 받아진 사이에 못 본 변경을 승인하지 않게 */
+function mt본미팅_(id) { return MT.detail && MT.detail.meeting.id === id ? MT.detail.meeting : mt미팅_(id); }
+/** 열어 둔 상세를 조용히 다시 받는다 — 입력 창은 건드리지 않는다. 목록의 판이 창과 다르거나 쓰기 결과를 모를 때 부른다 */
+function mt상세다시_() {
+  if (!MT.detail) return;
+  var id = MT.detail.meeting.id, 나 = MT.re = ++MT.one, sess = MT.sess;
+  mtCall({ action: 'one', id: id }).then(function(r) {
+    if (MT.re === 나) MT.re = 0;
+    if (나 !== MT.one || sess !== MT.sess || !MT.detail || MT.detail.meeting.id !== id) return;
+    MT.detail = { meeting: r.meeting, minutes: r.minutes, actions: r.actions }; mt창그리기_();
+  }, function() { if (MT.re === 나) MT.re = 0; });
+}
+function mt상세낡음확인_() {
+  if (!MT.detail || !MT.data || MT.re) return;   // 이미 다시 받는 중이면 또 부르지 않는다
+  var xs = MT.data.meetings, id = MT.detail.meeting.id;
+  for (var i = 0; i < xs.length; i++) if (xs[i].id === id && xs[i].version !== MT.detail.meeting.version) { mt상세다시_(); return; }
 }
 
 function loadMeeting() {
@@ -9658,7 +9676,7 @@ function loadMeeting() {
   mtCall({ action: 'range', from: p.from, to: p.to }).then(function(r) {
     if (gen !== MT.gen || sess !== MT.sess) return;
     if (r.off) { mt준비중_(); return; }
-    MT.data = r; mt그리기_();
+    MT.data = r; mt그리기_(); mt상세낡음확인_();
   }, function(e) {
     if (gen !== MT.gen || sess !== MT.sess) return;
     if ((e || {}).상태 === 404) { mt준비중_(); return; }   // 함수가 아직 없다(화면이 먼저 나갔다) — 오류 상자가 아니라 준비 안내
@@ -9679,7 +9697,7 @@ function mtSend(body, 글, 뒤, 실패) {
   mtCall(body).then(function(r) {
     if (!풀기() || sess !== MT.sess) return;
     var 낡음 = r.stale || gen !== MT.gen;
-    if (!낡음) { MT.data = r; if (r.detail && MT.detail && r.detail.meeting.id === MT.detail.meeting.id) MT.detail = r.detail; }
+    if (!낡음) { MT.data = r; if (r.detail && MT.detail && r.detail.meeting.id === MT.detail.meeting.id) MT.detail = r.detail; else mt상세낡음확인_(); }
     if (뒤) 뒤(r);
     if (낡음) loadMeeting(); else mt그리기_();
     mt창그리기_();
@@ -9689,6 +9707,7 @@ function mtSend(body, 글, 뒤, 실패) {
     // 결과 모름 — 저장됐을 수 있다. 입력 창은 그대로 두고 목록만 다시 받는다
     toast(e && e.결과 === '모름' ? '저장됐는지 확인하지 못했습니다 — 목록을 다시 불러왔으니 확인한 뒤 필요하면 다시 눌러 주세요.' : ((e && e.message) || '저장하지 못했습니다'), true);
     if (실패) 실패(e);
+    mt상세다시_();   // 열어 둔 상세도 다시 받는다 — 목록만 새 판이 되면 창에 보이는 것과 보내는 판이 갈린다
     loadMeeting();
   });
 }
@@ -9776,7 +9795,7 @@ function mt달력글_(d, p) {
 /** 할 일·미결 한 줄 — 완료 단추는 담당자 본인·미팅을 잡은 사람·관리자에게만 */
 function mt할일줄_(a, today, 미팅보임) {
   var me = MT.data.me, m = mt미팅_(a.meetingId), 완료 = a.status === '완료';
-  var 닫을수 = me.admin || me.approver || a.ownerId === me.id || (m && me.sales && m.ownerId === me.id);
+  var 닫을수 = me.admin || me.approver || (me.sales && (a.ownerId === me.id || (m && m.ownerId === me.id)));
   var 늦음 = !완료 && a.due && a.due < today;
   return '<div class="mt-act' + (완료 ? ' done' : '') + '"><div class="bd"><span class="mt-b ' + (a.kind === '미결' ? 'no' : 'ok') + '">' + (a.kind === '미결' ? '미결' : '할 일') + '</span> ' + esc(a.text)
     + '<small>' + (a.owner ? '담당 ' + esc(a.owner) : '담당 미정') + (a.due ? ' · <span class="' + (늦음 ? 'late' : '') + '">기한 ' + esc(mt짧은날_(a.due)) + (늦음 ? ' 지남' : '') + '</span>' : '')
@@ -9874,6 +9893,9 @@ function mt폼_(x) {
   // 참석자 후보 — 영업 계정(조회 전용 아님)과 이미 참석자로 들어 있는 사람
   var 후보 = d.reps.filter(function(r) { return !r.viewer || v.att.indexOf(r.id) >= 0; });
   var 참석 = 후보.map(function(r) { return '<label><input type="checkbox" name="mtAtt" value="' + r.id + '"' + (v.att.indexOf(r.id) >= 0 ? ' checked' : '') + '>' + esc(r.name) + '</label>'; }).join('');
+  // 이미 참석자인데 지금 명부에 없는 사람(퇴사·비활성) — 체크된 채 보여 준다. 안 그리면 저장할 때 말없이 빠진다
+  if (x) 참석 += x.attendees.filter(function(a) { return !d.reps.some(function(r) { return r.id === a.id; }); }).map(function(a) {
+    return '<label><input type="checkbox" name="mtAtt" value="' + a.id + '" checked>' + esc(a.name) + ' (비활성)</label>'; }).join('');
   var h = '<h3>' + (새 ? '미팅 잡기' : '미팅 수정') + '</h3>'
     + (새 ? (d.me.approver ? '' : '<div class="mt-warn">저장하면 ' + esc(d.approverName) + ' 이사에게 승인 요청이 갑니다. 승인되면 확정됩니다.</div>')
       : (x.status === '확정' && !d.me.approver ? '<div class="mt-warn">확정된 미팅입니다. 날짜·시각을 바꾸면 다시 승인을 받습니다(이름·장소·안건·참석자만 고치면 확정 그대로).</div>' : ''))
@@ -9929,7 +9951,8 @@ function mtSave() {
       function() { MT.dirty = false; mtClose(); });
   } else {
     body.action = 'update'; body.id = MT.modal.id; body.expectedVersion = MT.modal.version; body.scope = g('mtScope') || 'one';
-    mtSend(body, function(r) { return r.result.reRequested ? '고쳤습니다 — 다시 승인을 받습니다(' + r.result.reRequested + '건)' : '고쳤습니다'; },
+    mtSend(body, function(r) { return (r.result.reRequested ? '고쳤습니다 — 다시 승인을 받습니다(' + r.result.reRequested + '건)' : '고쳤습니다')
+        + (r.result.keptOwn ? ' · 따로 고쳐 둔 ' + r.result.keptOwn + '일은 그 날 값을 그대로 뒀습니다' : ''); },
       function(r) { MT.dirty = false; if (r.detail) { MT.detail = r.detail; MT.modal = { type: 'detail', id: r.detail.meeting.id }; } else mtClose(); });
   }
 }
@@ -9940,7 +9963,7 @@ function mtCancel() {
   mtSend({ action: 'cancel', id: m.id, expectedVersion: m.version, scope: 묶음 ? 'series' : 'one', detailId: null },
     function(r) { return r.result.canceled + '건을 취소했습니다'; }, function() { mtClose(); });
 }
-function mt판들_(ids) { return ids.map(function(id) { var m = mt미팅_(id); return m ? { id: id, version: m.version } : null; }).filter(Boolean); }
+function mt판들_(ids) { return ids.map(function(id) { var m = mt본미팅_(id); return m ? { id: id, version: m.version } : null; }).filter(Boolean); }
 function mtDecide(ids, 결정, 사유) {
   var items = mt판들_(ids); if (!items.length) return;
   mtSend({ action: 'decide', decision: 결정, note: 사유 || '', items: items }, function(r) {
@@ -9981,7 +10004,9 @@ function mtDone(id, done) {
 // ── 회의록 직접 올리기·고치기 ──
 function mt할일칸_(a) {
   var reps = MT.data.reps, 옵션 = '<option value="">담당 미정</option>' + reps.map(function(r) { return '<option value="' + r.id + '"' + (a && a.ownerId === r.id ? ' selected' : '') + '>' + esc(r.name) + '</option>'; }).join('');
-  return '<div class="r"><label>구분<select class="k"><option value="할일">할 일</option><option value="미결"' + (a && a.kind === '미결' ? ' selected' : '') + '>미결</option></select></label>'
+  // 지금 담당자가 명부에 없으면(퇴사·비활성) 그 사람을 고른 채로 둔다 — 안 넣으면 「담당 미정」으로 저장된다
+  if (a && a.ownerId && !reps.some(function(r) { return r.id === a.ownerId; })) 옵션 += '<option value="' + a.ownerId + '" selected>' + esc(a.owner || '담당자') + ' (비활성)</option>';
+  return '<div class="r"' + (a && a.id ? ' data-id="' + a.id + '"' : '') + '><label>구분<select class="k"><option value="할일">할 일</option><option value="미결"' + (a && a.kind === '미결' ? ' selected' : '') + '>미결</option></select></label>'
     + '<label class="tx">내용<input type="text" class="t" maxlength="500" value="' + esc(a ? a.text : '') + '"></label>'
     + '<label>담당<select class="o"' + (a && !a.ownerId && a.owner ? ' data-name="' + esc(a.owner) + '"' : '') + '>' + 옵션 + '</select></label>'
     + '<label>기한<input type="date" class="d" value="' + esc(a && a.due ? a.due : '') + '"></label>'
@@ -10012,7 +10037,7 @@ function mtMinSave() {
     var t = r.querySelector('.t').value.trim(), o = r.querySelector('.o');
     if (!t) return;
     // 명부에서 못 찾아 이름만 남아 있던 담당자는, 담당을 새로 고르지 않으면 그 이름을 그대로 둔다
-    actions.push({ kind: r.querySelector('.k').value, text: t, ownerId: o.value ? Number(o.value) : null, owner: o.value ? '' : (o.getAttribute('data-name') || ''), due: r.querySelector('.d').value || null });
+    actions.push({ id: r.getAttribute('data-id') ? Number(r.getAttribute('data-id')) : null, kind: r.querySelector('.k').value, text: t, ownerId: o.value ? Number(o.value) : null, owner: o.value ? '' : (o.getAttribute('data-name') || ''), due: r.querySelector('.d').value || null });
   });
   mtSend({ action: 'minutes', id: MT.modal.id, minutesVersion: MT.modal.version, summary: 요약,
     decisions: document.getElementById('mtDec').value.split('\n').map(function(s) { return s.trim(); }).filter(Boolean),
