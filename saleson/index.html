@@ -789,9 +789,6 @@
 #view-handson .ho-two>.card{margin:0}
 #view-handson .ho-h{font-weight:700;font-size:15px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 #view-handson .ho-h small{font-weight:400;color:#6b7684;font-size:12px}
-#view-handson .ho-filter{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-#view-handson .ho-chip{border:1px solid #d1d6db;background:#fff;border-radius:999px;padding:4px 11px;font:inherit;font-size:12.5px;cursor:pointer}
-#view-handson .ho-chip.on{background:#191f28;border-color:#191f28;color:#fff}
 #view-handson .ho-list{max-height:520px;overflow-y:auto;border:1px solid #e5e8eb;border-radius:10px}
 #view-handson .ho-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #f2f4f6;cursor:grab;font-size:13.5px}
 #view-handson .ho-row:last-child{border-bottom:0}
@@ -2239,7 +2236,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612171530-cfbc41d';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612180702-da15316';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -8741,14 +8738,14 @@ function calWrite_(b, 문구) {
     · 원장·기타 저장은 한 줄로 세우고(앞 저장이 끝난 뒤 다음), 조회·다른 쓰기는 그 뒤에 보낸다 — 보낸 순서와 서버가 저장한 순서가 같다.
     · 늦게 온 응답은 자기가 건 잠금만 푼다. 함수가 아직 없으면(404) 「준비되지 않았습니다」만 보인다.
    ⚠ 시험(test/handson-ui.test.mjs)이 아래 HO 선언부터 「핸즈온 세미나 끝」 표지까지를 떼어 돌린다. 표지를 지우지 않는다. */
-var HO = { ym: '', win: '', data: null, hosp: null, hospErr: '', hospLoading: false, q: '', grade: '', sel: {}, gen: 0, sess: 0, order: null, orderVer: 0, orderNote: '',
+var HO = { ym: '', win: '', data: null, hosp: null, hospErr: '', hospLoading: false, q: '', sel: {}, gen: 0, sess: 0, order: null, orderVer: 0, orderNote: '',
   edit: null, busy: 0, seq: 0, draft: {}, sent: {}, tail: null, later: false, domFor: '', lost: [], orderMaybe: false };
 /** 메뉴를 여는 계정 — C-Labs 조회 계정만 뺀다(서버 역할_과 같은 선). 그 밖의 조회 전용 계정은 보기만 한다 */
 function hoAllowed() { return !!(DATA && DATA.dbSrc && DATA.me && (!DATA.me.viewer || String(DATA.me.team || '').trim() !== 'C-Labs')); }
 function hoCall(body) { body.토큰 = TOKEN; return 관문호출_('/saleson-handson', JSON.stringify(body)); }
 function hoReset() {
   var 잠금 = HO.busy;
-  HO.gen++; HO.sess++; HO.ym = ''; HO.win = ''; HO.data = null; HO.hosp = null; HO.hospErr = ''; HO.hospLoading = false; HO.q = ''; HO.grade = ''; HO.sel = {};
+  HO.gen++; HO.sess++; HO.ym = ''; HO.win = ''; HO.data = null; HO.hosp = null; HO.hospErr = ''; HO.hospLoading = false; HO.q = ''; HO.sel = {};
   HO.order = null; HO.orderVer = 0; HO.orderNote = ''; HO.edit = null; HO.busy = 0; HO.draft = {}; HO.sent = {}; HO.tail = null; HO.later = false; HO.domFor = ''; HO.lost = []; HO.orderMaybe = false;
   var 몸 = document.getElementById('hoBody'); if (몸) 몸.innerHTML = '';   // 앞사람이 본 원장·메모·주제를 화면에 남기지 않는다
   if (잠금 && typeof busy === 'function') busy(false);   // 앞사람이 건 저장 덮개 — 그 응답은 이제 아무것도 풀지 않는다
@@ -8759,13 +8756,9 @@ function ho월이동_(ym, n) { var y = Number(ym.slice(0, 4)), m = Number(ym.sli
 function ho월글_(ym) { return Number(ym.slice(0, 4)) + '년 ' + Number(ym.slice(5, 7)) + '월'; }
 var HO_단계글 = ['', 'Pool 작성', 'MA 순위', '일정 조율', '완료'];
 var HO_단계풀이 = ['', '국내영업팀이 Pool 작성 중', 'MA 우선순위 차례', '컨택·일정 조율과 MA 확정 진행 중', '모든 병원 완료'];
-/** 노즐 등급 딱지 — 색은 N-Care 탭(NC_GCOLOR)과 같다 */
-function ho등급_(x) {
-  var c = typeof NC_GCOLOR !== 'undefined' && x.grade && NC_GCOLOR[x.grade];
-  return x.grade ? '<span class="ho-g"' + (c ? ' style="color:' + c[0] + ';background:' + c[1] + '"' : '') + ' title="노즐 등급 ' + esc(x.grade) + '">' + esc(x.grade) + '</span>'
-    : '<span class="ho-g" title="노즐 등급 없음">–</span>';
-}
-function ho등급글_(x) { return ho등급_(x) + (x.tier ? ' <span style="font-size:11px;color:#6b7684;white-space:nowrap">' + esc(x.tier) + '</span>' : ''); }
+/** 지역 딱지 — 핸즈온에서는 노즐 등급(A~D)을 보이지 않고 N-Care 병원 목록에 등록된 지역을 보여 준다(12-18). 순서를 정할 때만 등급을 쓴다(ho목록순_) */
+function ho지역_(x) { return x.region ? '<span class="ho-g" title="지역">' + esc(x.region) + '</span>' : '<span class="ho-g" title="지역 미등록">–</span>'; }
+function ho지역글_(x) { return ho지역_(x) + (x.tier ? ' <span style="font-size:11px;color:#6b7684;white-space:nowrap">' + esc(x.tier) + '</span>' : ''); }
 function ho항목_(id) { var xs = HO.data ? HO.data.items : []; for (var i = 0; i < xs.length; i++) if (xs[i].id === id) return xs[i]; return null; }
 /** 그 줄에 3·4단계에서 사람이 넣은 것(컨택 상태·날짜·메모·주제)이 있는가 — 서버 진행있음_과 같은 판정 */
 function ho진행있음_(x) { return (x.status || '미컨택') !== '미컨택' || !!x.date || !!String(x.memo || '').trim() || !!String(x.topic || '').trim(); }
@@ -8981,12 +8974,12 @@ function renderHandson() {
 function ho칸값_(x, 칸) { var k = x.id + ':' + 칸; return k in HO.draft ? HO.draft[k] : x[칸]; }
 function ho담긴표_(d, 고침) {
   if (!d.items.length) return '';
-  var h = '<div class="ho-ih"><span>병원명</span><span>노즐 등급</span><span>원장</span><span>기타</span>' + (고침 ? '<span></span>' : '') + '</div>';
+  var h = '<div class="ho-ih"><span>병원명</span><span>지역</span><span>원장</span><span>기타</span>' + (고침 ? '<span></span>' : '') + '</div>';
   d.items.forEach(function(x) {
     h += '<div class="ho-it' + (고침 ? '' : ' ro') + '"><div class="nm"><b>' + esc(x.hname) + '</b>'
-      + (x.region || x.careRep ? '<small>' + esc([x.region, x.careRep].filter(Boolean).join(' · ')) + '</small>' : '')
+      + (x.careRep ? '<small>' + esc(x.careRep) + '</small>' : '')
       + (ho진행있음_(x) ? '<small class="pg">' + ho진행글_(x, d.ym) + '</small>' : '') + '</div>'
-      + '<div class="gr">' + ho등급글_(x) + '</div><div class="fs">'
+      + '<div class="gr">' + ho지역글_(x) + '</div><div class="fs">'
       + (고침 ? '<input type="text" maxlength="40" aria-label="' + esc(x.hname) + ' 원장" placeholder="원장 이름" value="' + esc(ho칸값_(x, 'director')) + '" oninput="hoDraft(' + x.id + ',\'director\',this.value)" onchange="hoEdit(' + x.id + ',\'director\')">'
               + '<input type="text" maxlength="500" aria-label="' + esc(x.hname) + ' 기타" placeholder="기타(추가 정보)" value="' + esc(ho칸값_(x, 'note')) + '" oninput="hoDraft(' + x.id + ',\'note\',this.value)" onchange="hoEdit(' + x.id + ',\'note\')">'
               : '<span>' + esc(x.director ? x.director + ' 원장' : '원장 미입력') + '</span><span>' + esc(x.note || '') + '</span>')
@@ -9002,9 +8995,9 @@ function hoPool_(d) {
   }
   var h = '<div class="ho-two">';
   h += '<div class="card"><div class="ho-h">N-Care 병원 리스트 <small id="hoListCount"></small></div>'
-    + '<div class="gnote" style="margin:0 0 8px">N-Care 가입등급 높은 순, 같으면 노즐 사용량 A → D 순</div>'
+    + '<div class="gnote" style="margin:0 0 8px">N-Care 가입등급 높은 순, 같으면 노즐 사용량 많은 순</div>'
     + '<input type="text" id="hoQ" aria-label="병원 찾기" placeholder="병원명·지역·담당자로 찾기" value="' + esc(HO.q) + '" oninput="HO.q=this.value;hoListDraw_()">'
-    + '<div class="ho-filter" id="hoGrades"></div><div class="ho-list" id="hoList"></div>'
+    + '<div class="ho-list" id="hoList" style="margin-top:8px"></div>'
     + '<div class="ho-foot"><button class="btn ghost" onclick="hoPickAll(true)">보이는 병원 모두 선택</button><button class="btn ghost" onclick="hoPickAll(false)">선택 해제</button>'
     + '<button class="btn pri" id="hoAddBtn" onclick="hoAddPicked()">선택한 병원 Pool에 넣기</button></div></div>';
   h += '<div class="card"><div class="ho-h">' + esc(달) + ' Pool <small>' + d.items.length + '곳</small></div>'
@@ -9023,20 +9016,17 @@ function ho목록순_(x) {
   var 가입 = ['PREMIUM', 'PRO', 'STANDARD', 'BASIC', '가입', '', '해지'].indexOf(ho표지_(x).toUpperCase()), 사용 = ['A', 'B', 'C', 'D'].indexOf(x.grade);
   return (가입 < 0 ? 4 : 가입) * 10 + (사용 < 0 ? 4 : 사용);
 }
-/** 왼쪽 목록에서 지금 보이는 병원(찾기·등급 거르기 → ho목록순_). 이미 담긴 병원도 보이되 고를 수 없다 */
+/** 왼쪽 목록에서 지금 보이는 병원(찾기 → ho목록순_). 이미 담긴 병원도 보이되 고를 수 없다 */
 function ho보이는_() {
-  var q = HO.q.replace(/\s/g, '').toLowerCase(), g = HO.grade;
+  var q = HO.q.replace(/\s/g, '').toLowerCase();
   return (HO.hosp || []).filter(function(x) {
-    if (g && (g === '없음' ? x.grade : x.grade !== g)) return false;
     return !q || (x.hname + x.region + x.careRep).replace(/\s/g, '').toLowerCase().indexOf(q) >= 0;
   }).sort(function(a, b) { return ho목록순_(a) - ho목록순_(b); });
 }
 function ho담김_() { var m = {}; (HO.data ? HO.data.items : []).forEach(function(x) { m[x.poolId] = 1; }); return m; }
 function hoListDraw_() {
-  var el = document.getElementById('hoList'), gs = document.getElementById('hoGrades');
+  var el = document.getElementById('hoList');
   if (!el) return;
-  if (gs) gs.innerHTML = ['', 'A', 'B', 'C', 'D', '없음'].map(function(g) {
-    return '<button type="button" class="ho-chip' + (HO.grade === g ? ' on' : '') + '" onclick="HO.grade=\'' + g + '\';hoListDraw_()">' + (g ? (g === '없음' ? '등급 없음' : g + '등급') : '전체') + '</button>'; }).join('');
   if (!HO.hosp) {
     if (HO.hospErr) 실패카드_('hoList', HO.hospErr, hoHospLoad_);
     else el.innerHTML = '<div class="hint" style="padding:24px;text-align:center;color:#8b95a1">병원 목록을 불러오는 중…</div>';
@@ -9047,8 +9037,8 @@ function hoListDraw_() {
     var 안 = !!담김[x.id], 표지 = ho표지_(x);
     h += '<label class="ho-row' + (안 ? ' in' : '') + '"' + (안 ? '' : ' draggable="true" ondragstart="hoDrag(event,' + x.id + ')"') + '>'
       + '<input type="checkbox"' + (안 ? ' disabled' : HO.sel[x.id] ? ' checked' : '') + ' onchange="hoPick(' + x.id + ',this.checked)">'
-      + ho등급_(x) + '<span class="nm">' + esc(x.hname) + '</span>'
-      + '<span class="mt">' + (안 ? '담김' : esc([표지, x.region, x.careRep].filter(Boolean).join(' · '))) + '</span></label>';
+      + ho지역_(x) + '<span class="nm">' + esc(x.hname) + '</span>'
+      + '<span class="mt">' + (안 ? '담김' : esc([표지, x.careRep].filter(Boolean).join(' · '))) + '</span></label>';
   });
   el.innerHTML = h || '<div class="hint" style="padding:24px;text-align:center;color:#8b95a1">조건에 맞는 병원이 없습니다.</div>';
   var c = document.getElementById('hoListCount');
@@ -9137,7 +9127,7 @@ function hoConfirmPool() {
 /** 지금 화면의 순서 — 내가 옮기던 순서(HO.order)는 그 순서가 본 판과 지금 판이 같을 때만 쓴다(ho초안맞추기_가 걸러 둔다) */
 function ho순서_() { var d = HO.data, 있는 = d.items.map(function(x) { return x.id; }); if (HO.order && HO.orderVer === d.month.version && HO.order.length === 있는.length && HO.order.every(function(id) { return 있는.indexOf(id) >= 0; })) return HO.order; return 있는; }
 function ho줄글_(x, ym) {
-  return '<b>' + esc(x.hname) + '</b> ' + ho등급글_(x) + (x.director ? ' · ' + esc(x.director) + ' 원장' : '')
+  return '<b>' + esc(x.hname) + '</b> ' + ho지역글_(x) + (x.director ? ' · ' + esc(x.director) + ' 원장' : '')
     + (x.note ? '<div class="sub">기타: ' + esc(x.note) + '</div>' : '');
 }
 function hoPriority_(d) {
