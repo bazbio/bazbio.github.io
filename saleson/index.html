@@ -1104,6 +1104,11 @@
      '그려졌다 사라지는' 레이아웃 시프트가 기록된다(실측 CLS 0.79). 부팅 전 첫 화면은
      #loading이고, 홈은 boot()가 show('home')으로 켠다. -->
 <div class="view" id="view-home"><div class="wrap">
+  <!-- 오늘 일지 미입력 안내 (2026-12-17) — 일지는 당일 20시까지. 17시부터 띄운다 -->
+  <div id="homeLogDue" class="warnbox" style="display:none;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin:0 0 16px;">
+    <span id="homeLogDueTxt"></span>
+    <button type="button" class="btn sm" onclick="show('log')">기록 쓰기</button>
+  </div>
   <!-- 영업 달력(12-11) — 첫 화면 맨 위. 출장·외근 등록, 월·주·일 보기, 해시계 외근·휴가·출퇴근 자동 반영. renderCal이 그린다 -->
   <section id="homeCal" class="card" aria-label="영업 달력" style="display:none"></section>
   <section id="homeWork" aria-label="주간 목표와 실행 업무" style="display:none"></section>
@@ -2234,7 +2239,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612171301-42ad679';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612171530-cfbc41d';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -2532,6 +2537,7 @@ function 홈받기_() {
     열쇠매기기_(d.plans); 열쇠매기기_(d.leads);
     DATA.plans = d.plans;
     DATA.leads = d.leads;
+    DATA.logDue = d.logDue || null;
     if (d.leadNames && d.leadNames.length) DATA.leadNames = d.leadNames;
     /* 타일 숫자도 갈아끼운다 (2026-08-11). 여태 계획·리드만 받아서, 기록을 써도
        「이달 방문」과 「팀 미기록」은 앱을 다시 열기 전까지 그대로였다.
@@ -3486,6 +3492,20 @@ function tile(label, val, cls, sub) {
  * 이어 쓰기 버튼은 **그 탭으로 보내기만 한다** — 되돌리는 일은 각 탭의 배너가 이미 한다.
  * 복구 로직을 두 벌로 만들면 한쪽만 고쳐지는 자리가 생긴다.
  */
+/* 오늘 일지 미입력 안내 (2026-12-17) — 서버가 준 날짜(logDue.day)가 지금의 한국 날짜와 같고, 오늘 일지가 0건이고,
+   안내 시작 시각(17시)이 지났을 때만 띄운다. 시각은 화면을 열어 둔 채 지나도 맞도록 여기서 다시 센다. */
+function 홈일지알림_() {
+  var el = document.getElementById('homeLogDue');
+  if (!el) return;
+  var d = DATA && DATA.logDue, k = new Date(Date.now() + 9 * 3600000);
+  var 오늘 = k.toISOString().slice(0, 10), 시 = k.getUTCHours();
+  if (!d || d.day !== 오늘 || d.logs > 0 || 시 < d.fromHour) { el.style.display = 'none'; return; }
+  document.getElementById('homeLogDueTxt').textContent = 시 < d.dueHour
+    ? '오늘 영업 일지가 아직 없습니다. 일지는 당일 ' + d.dueHour + '시까지 입력합니다.'
+    : '오늘 영업 일지가 없습니다. 입력 기한(' + d.dueHour + '시)이 지났습니다 — 지금이라도 입력해 주세요.';
+  el.style.display = 'flex';
+}
+
 function 홈임시저장알림_() {
   var el = document.getElementById('homeDraft');
   if (!el) return;
@@ -3525,6 +3545,7 @@ function renderHome() {
   var team = DATA.kpi && DATA.kpi.scope === 'team' && DATA.team;
 
   홈임시저장알림_();
+  홈일지알림_();
   제안시작버튼_();
   브리핑갱신_();
 
