@@ -2341,7 +2341,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612180851-33c41fb';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612180047-8bcbcb6';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -9659,6 +9659,7 @@ function mt상세다시_() {
   mtCall({ action: 'one', id: id }).then(function(r) {
     if (MT.re === 나) MT.re = 0;
     if (나 !== MT.one || sess !== MT.sess || !MT.detail || MT.detail.meeting.id !== id) return;
+    if (r.meeting.version < MT.detail.meeting.version) return;   // 늦게 온 옛 판 — 쓰기 응답이 넣은 새 상세를 되돌리지 않는다
     MT.detail = { meeting: r.meeting, minutes: r.minutes, actions: r.actions }; mt창그리기_();
   }, function() { if (MT.re === 나) MT.re = 0; });
 }
@@ -9697,7 +9698,7 @@ function mtSend(body, 글, 뒤, 실패) {
   mtCall(body).then(function(r) {
     if (!풀기() || sess !== MT.sess) return;
     var 낡음 = r.stale || gen !== MT.gen;
-    if (!낡음) { MT.data = r; if (r.detail && MT.detail && r.detail.meeting.id === MT.detail.meeting.id) MT.detail = r.detail; else mt상세낡음확인_(); }
+    if (!낡음) { MT.data = r; if (r.detail && MT.detail && r.detail.meeting.id === MT.detail.meeting.id) { MT.detail = r.detail; MT.one++; MT.re = 0; } else mt상세낡음확인_(); }   // 진행 중이던 상세 다시 받기는 버린다
     if (뒤) 뒤(r);
     if (낡음) loadMeeting(); else mt그리기_();
     mt창그리기_();
@@ -9964,8 +9965,8 @@ function mtCancel() {
     function(r) { return r.result.canceled + '건을 취소했습니다'; }, function() { mtClose(); });
 }
 function mt판들_(ids) { return ids.map(function(id) { var m = mt본미팅_(id); return m ? { id: id, version: m.version } : null; }).filter(Boolean); }
-function mtDecide(ids, 결정, 사유) {
-  var items = mt판들_(ids); if (!items.length) return;
+function mtDecide(ids, 결정, 사유, 쥔판) {
+  var items = 쥔판 || mt판들_(ids); if (!items.length) return;
   mtSend({ action: 'decide', decision: 결정, note: 사유 || '', items: items }, function(r) {
     var 말 = r.result.decided + '건을 ' + (결정 === '확정' ? '승인했습니다' : '반려했습니다');
     return r.result.skipped ? 말 + ' — ' + r.result.skipped + '건은 그 사이 내용이 바뀌어 넘겼습니다. 확인 뒤 다시 눌러 주세요.' : 말; },
@@ -9979,7 +9980,8 @@ function mtReject(ids) {
   if (MT.modal && MT.modal.type !== 'detail' && !mtLeaveOk_()) return;
   var m = mt미팅_(ids[0]); if (!m) return;
   if (!(MT.detail && MT.detail.meeting.id === m.id)) { MT.detail = null; MT.one++; }
-  MT.modal = { type: 'reject', ids: ids };
+  // 반려 창은 열 때 본 판을 쥔다 — 사유를 쓰는 사이 상세가 조용히 새 판으로 바뀌어도 보지 않은 판을 반려하지 않는다(서버가 넘긴다)
+  MT.modal = { type: 'reject', ids: ids, items: mt판들_(ids) };
   document.getElementById('mtForm').innerHTML = '<h3>반려</h3><div class="mt-meta">' + esc(m.title) + ' · ' + esc(mt짧은날_(m.date)) + (ids.length > 1 ? ' 외 ' + (ids.length - 1) + '건' : '') + ' · ' + esc(m.owner) + '</div>'
     + '<div class="mt-grid"><label class="wide">반려 사유(잡은 사람에게 보입니다)<textarea id="mtNote" maxlength="300" placeholder="예: 금요일 14시로 옮겨 주세요"></textarea></label></div>'
     + '<div class="mt-foot"><button type="button" class="btn" onclick="mtBack()">돌아가기</button><button type="button" class="btn pri" onclick="mtRejectGo()">반려</button></div>';
@@ -9988,7 +9990,7 @@ function mtReject(ids) {
 function mtRejectGo() {
   var 사유 = document.getElementById('mtNote').value.trim();
   if (!사유) { 검증실패_('반려 사유를 입력해 주세요', 'mtNote'); return; }
-  mtDecide(MT.modal.ids, '반려', 사유);
+  mtDecide(MT.modal.ids, '반려', 사유, MT.modal.items);
 }
 function mtReopen() {
   var m = MT.detail && MT.detail.meeting; if (!m) return;
