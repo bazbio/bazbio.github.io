@@ -796,6 +796,13 @@
 #view-meeting .mt-b.no,#mtModal .mt-b.no{background:#fde8ec;color:#d0223a}
 #view-meeting .mt-b.mn,#mtModal .mt-b.mn{background:#e7f6ee;color:#05754a}
 #view-meeting .mt-b.wn,#mtModal .mt-b.wn{background:#fff;color:#9a6200;border:1px solid #f0c36d}
+#view-meeting .mt-b.who,#mtModal .mt-b.who{background:#191f28;color:#fff}
+#view-meeting .mt-b.who.none,#mtModal .mt-b.who.none{background:#fff;color:#8b95a1;border:1px dashed #c4cad1}
+#view-meeting .mt-it .wl{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:2px 0 3px;font-size:11.5px;font-weight:400;color:#6b7684}
+#view-meeting .mt-b.nm{background:#1b64da;color:#fff;font-size:12.5px;padding:2px 8px;vertical-align:0}
+#view-meeting .mt-b.nm.none{background:#fff;color:#8b95a1;border:1px dashed #c4cad1;font-size:11.5px;padding:1px 7px}
+#view-meeting .mt-it.no .mt-b.nm:not(.none){background:#8b95a1}
+#view-meeting .mt-act .bd small b.wh{font-weight:700;color:#333d4b}
 #view-meeting .mt-week{display:grid;grid-template-columns:repeat(var(--mt-cols,5),minmax(0,1fr));gap:8px;margin-bottom:14px}
 #view-meeting .mt-day{background:#fff;border:1px solid #e5e8eb;border-radius:12px;padding:8px;min-height:120px;min-width:0}
 #view-meeting .mt-day.today{border-color:#1b64da;box-shadow:inset 0 0 0 1px #1b64da}
@@ -2329,7 +2336,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612181058-8638133';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612181600-214dfd8';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -9617,6 +9624,28 @@ function mtGoToday() { MT.anchor = mtToday_(); loadMeeting(); }
 function mtDay(d) { MT.anchor = d; MT.view = 'day'; loadMeeting(); }
 function mtFilter(f) { MT.filter = f; mt그리기_(); }
 
+/** 미팅에 있던 사람 — 잡은 사람 먼저, 그다음 참석자(겹치면 한 번). 서버 미팅사람들_과 같은 순서 */
+function mt미팅사람_(m) {
+  var xs = [], 본 = {};
+  (m.ownerId == null ? [] : [{ id: m.ownerId, name: m.owner }]).concat(m.attendees || []).forEach(function(p) { if (!본[p.id]) { 본[p.id] = 1; xs.push(p); } });
+  return xs;
+}
+/** 「누구와 한 미팅인지」 한 줄 — 내가 낀 미팅이면 나를 뺀 상대만(「상대 한송이」), 내가 없는 미팅이면 전원(「참석 유영환·한송이」). 넷부터는 「외 N명」 */
+function mt함께글_(people) {
+  var me = MT.data ? MT.data.me : {}, 남 = (people || []).filter(function(p) { return p.id !== me.id; });
+  if (!남.length) return '';
+  var 이름 = 남.slice(0, 3).map(function(p) { return p.name; }).join('·') + (남.length > 3 ? ' 외 ' + (남.length - 3) + '명' : '');
+  return (남.length < (people || []).length ? '상대 ' : '참석 ') + 이름;
+}
+/** 카드의 이름 줄 — 모든 카드가 「시각 · 종류 → 이름 → 미팅 이름 → 상태」 한 양식. 이름은 사람마다 파란 딱지, 참석자가 없으면 그 자리에 「참석자 미등록」 */
+function mt이름줄_(people) {
+  var me = MT.data ? MT.data.me : {}, 모두 = people || [], 남 = 모두.filter(function(p) { return p.id !== me.id; });
+  if (!모두.length) return '<span class="wl"><span class="mt-b nm none">참석자 미등록</span></span>';
+  var 보일 = 남.length ? 남 : 모두;   // 나뿐인 미팅은 내 이름
+  return '<span class="wl"><span>' + (남.length && 남.length < 모두.length ? '상대' : '참석') + '</span>'
+    + 보일.slice(0, 3).map(function(p) { return '<span class="mt-b nm">' + esc(p.name) + '</span>'; }).join('')
+    + (보일.length > 3 ? '<span>외 ' + (보일.length - 3) + '명</span>' : '') + '</span>';
+}
 function mt딱지_(m, today) {
   var h = '<span class="mt-b ' + (MT_상태색[m.status] || '') + '">' + MT_상태글[m.status] + '</span>';
   if (m.hasMinutes) h += '<span class="mt-b mn">회의록</span>' + (m.openActions ? '<span class="mt-b wn">미결·할 일 ' + m.openActions + '</span>' : '');
@@ -9627,8 +9656,7 @@ function mt딱지_(m, today) {
 function mt줄_(m, today, 넓게) {
   return '<button type="button" class="mt-it ' + (MT_상태색[m.status] || '') + '" onclick="mtOpen(' + m.id + ')">'
     + '<span class="tm">' + esc(m.start + '~' + m.end) + (넓게 ? '' : ' · ' + esc(m.kind)) + '</span>'
-    + '<span class="tt">' + esc(m.title) + (넓게 ? '<small>' + esc(m.kind) + ' · ' + esc(m.owner || '자동 등록') + (m.place ? ' · ' + esc(m.place) : '')
-      + (m.attendees.length ? ' · 참석 ' + m.attendees.length + '명' : '') + '</small>' : '') + '</span>'
+    + '<span class="tt">' + mt이름줄_(mt미팅사람_(m)) + esc(m.title) + (넓게 ? '<small>' + esc(m.kind) + ' · ' + esc(m.owner || '자동 등록') + (m.place ? ' · ' + esc(m.place) : '') + '</small>' : '') + '</span>'
     + '<span class="bs">' + mt딱지_(m, today) + '</span></button>';
 }
 function mt머리_(p) {
@@ -9691,10 +9719,13 @@ function mt할일줄_(a, today, 미팅보임) {
   var me = MT.data.me, m = mt미팅_(a.meetingId), 완료 = a.status === '완료';
   var 닫을수 = me.admin || me.approver || (me.sales && (a.ownerId === me.id || (m && m.ownerId === me.id)));
   var 늦음 = !완료 && a.due && a.due < today;
-  return '<div class="mt-act' + (완료 ? ' done' : '') + '"><div class="bd"><span class="mt-b ' + (a.kind === '미결' ? 'no' : 'ok') + '">' + (a.kind === '미결' ? '미결' : '할 일') + '</span> ' + esc(a.text)
-    + '<small>' + (a.owner ? '담당 ' + esc(a.owner) : '담당 미정') + (a.due ? ' · <span class="' + (늦음 ? 'late' : '') + '">기한 ' + esc(mt짧은날_(a.due)) + (늦음 ? ' 지남' : '') + '</span>' : '')
-    + (완료 ? ' · 완료' + (a.doneBy ? '(' + esc(a.doneBy) + ')' : '') : '')
-    + (미팅보임 ? ' · <a onclick="mtOpen(' + a.meetingId + ')">' + esc(mt짧은날_(a.meetingDate) + ' ' + a.meetingTitle) + '</a>' : '') + '</small></div>'
+  // 누구 일인지(담당)와 누구와 한 미팅에서 나왔는지 — 옛 서버 응답(meetingPeople 없음)이면 화면에 받아 둔 미팅에서 찾는다
+  var 함께 = 미팅보임 ? mt함께글_(a.meetingPeople || (m ? mt미팅사람_(m) : [])) : '';
+  return '<div class="mt-act' + (완료 ? ' done' : '') + '"><div class="bd"><span class="mt-b ' + (a.kind === '미결' ? 'no' : 'ok') + '">' + (a.kind === '미결' ? '미결' : '할 일') + '</span> <span class="mt-b who' + (a.owner ? '' : ' none') + '">' + (a.owner ? esc(a.owner) : '담당 미정') + '</span> ' + esc(a.text)
+    + '<small>' + [a.due ? '<span class="' + (늦음 ? 'late' : '') + '">기한 ' + esc(mt짧은날_(a.due)) + (늦음 ? ' 지남' : '') + '</span>' : '',
+      완료 ? '완료' + (a.doneBy ? '(' + esc(a.doneBy) + ')' : '') : '',
+      미팅보임 ? '<a onclick="mtOpen(' + a.meetingId + ')">' + esc(mt짧은날_(a.meetingDate) + ' ' + a.meetingTitle) + '</a>' : '',
+      함께 ? '<b class="wh">' + esc(함께) + '</b>' : ''].filter(Boolean).join(' · ') + '</small></div>'
     + (닫을수 ? '<button type="button" class="btn' + (완료 ? '' : ' pri') + '" onclick="mtDone(' + a.id + ',' + (완료 ? 'false' : 'true') + ')">' + (완료 ? '되돌리기' : '완료') + '</button>' : '') + '</div>';
 }
 function mt그리기_() {
