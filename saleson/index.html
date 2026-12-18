@@ -2336,7 +2336,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612181600-214dfd8';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612181619-8549776';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -14075,7 +14075,7 @@ function mktMode(m) {
   else renderMkt();
 }
 function renderMktSeg_() {
-  document.getElementById('mktModeSeg').innerHTML = [['inf', 'IG/NAVER 인플루언서 정보'], ['hosp', '협업 병원'], ['post', '인스타 게시물 순위']].map(function(m) {
+  document.getElementById('mktModeSeg').innerHTML = [['inf', 'IG/NAVER 인플루언서 정보'], ['hosp', '협업 병원'], ['post', '게시물 순위 (IG·NAVER)']].map(function(m) {
     return '<div class="chip' + (MKTMODE === m[0] ? ' on' : '') + '" onclick="mktMode(\'' + m[0] + '\')">' + m[1] + '</div>';
   }).join('');
 }
@@ -14172,7 +14172,8 @@ function renderMktPosts() {
   var el = document.getElementById('mktBody');
   if (!MKTP) return;
   var 기준 = MKTPF ? Date.now() - MKTPF * 86400000 : 0;
-  var rows = (MKTP.items || []).filter(function(p) { return !기준 || (p.postedAt && Date.parse(p.postedAt) >= 기준); });
+  // 게시일을 아직 못 읽은 게시물(등록 직후)은 기간 필터에서 빼지 않는다
+  var rows = (MKTP.items || []).filter(function(p) { return !기준 || !p.postedAt || Date.parse(p.postedAt) >= 기준; });
   var h = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">'
     + '<div class="chips">' + [[30, '최근 30일'], [90, '최근 90일'], [0, '전체']].map(function(f) {
         return '<button type="button" class="chip' + (MKTPF === f[0] ? ' on' : '') + '" onclick="MKTPF=' + f[0] + ';renderMkt()">' + f[1] + '</button>';
@@ -14182,10 +14183,17 @@ function renderMktPosts() {
   h += '<div style="margin:0 4px 10px;font-size:12.5px;color:#4e5968;line-height:1.6;">'
     + (MKTP.igReady
       ? '조회수 많은 순 · 1시간마다 자동 갱신' + (MKTP.refreshedAt ? ' · 마지막 ' + esc(mktWhen(MKTP.refreshedAt)) : '') + ' · 사진 게시물은 조회수가 없어 좋아요 순으로 뒤에 놓입니다'
-      : '<b style="color:#a35c11;">인스타 자동 연동 준비 중</b> — 연동 전에는 게시물별 [수기 입력]으로 숫자를 넣어 주세요. 순위는 넣은 숫자로 매깁니다')
+      : '조회수 많은 순 · 하루 한 번(아침) 자동으로 읽습니다' + (MKTP.refreshedAt ? ' · 마지막 자동 갱신 ' + esc(mktWhen(MKTP.refreshedAt)) : '')
+        + ' · 네이버 블로그 조회수는 공개되지 않아 병원 상세의 [수기 입력] 값을 씁니다(「수기」 표시)')
     + '</div>';
+  // 자동 읽기 멈춤 — 하루 한 번 작업이 돌지 않으면 숫자가 그대로 굳는다. 게시물이 있는데 staleHours 넘게 자동 갱신이 없으면 알린다
+  if (!MKTP.igReady && (MKTP.items || []).length && mktPostStale_(MKTP.refreshedAt)) {
+    h += '<div style="margin:0 4px 10px;padding:8px 12px;border-radius:10px;background:#fff4e5;font-size:12.5px;color:#a35c11;line-height:1.6;">'
+      + '<b>자동 읽기가 멈췄습니다</b> — ' + (MKTP.refreshedAt ? '마지막 자동 갱신 ' + esc(mktWhen(MKTP.refreshedAt)) : '아직 자동으로 읽은 숫자가 없습니다')
+      + '. 지금 보이는 숫자는 그 뒤로 바뀌지 않았습니다. 관리자에게 알려 주세요</div>';
+  }
   if (!rows.length) {
-    el.innerHTML = h + '<div class="card empty">' + (MKTPF ? '이 기간에 올라간 게시물이 없습니다' : '등록된 게시물이 없습니다 — 병원 상세에서 [+ 게시물 등록]') + '</div>';
+    el.innerHTML = h + '<div class="card empty">' + (MKTPF ? '이 기간에 올라간 게시물이 없습니다' : '등록된 게시물이 없습니다 — 인플루언서 카드에 업로드 링크를 넣거나 병원 상세에서 [+ 게시물 등록]') + '</div>';
     return;
   }
   h += '<div class="card" style="padding:4px 0;">' + rows.map(function(p, i) {
@@ -14193,23 +14201,38 @@ function renderMktPosts() {
       + '<div style="flex:0 0 28px;text-align:center;font-size:17px;font-weight:800;color:' + (i < 3 ? '#1b64da' : '#8b95a1') + ';">' + (i + 1) + '</div>'
       + '<div style="flex:1;min-width:0;">'
       + '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><a href="javascript:void(0)" data-code="' + mkiAttr_(p.code) + '" onclick="mktOpen(this.dataset.code)" style="font-size:14.5px;font-weight:700;color:#191f28;text-decoration:none;">' + esc(p.hospital) + '</a>'
-      + '<span style="font-size:12.5px;color:#4e5968;">@' + esc(p.username) + '</span>'
-      + (p.mediaType === 'REELS' ? '<span class="tag-blue">릴스</span>' : '')
-      + mktPostStatus_(p) + '</div>'
+      + '<span style="font-size:12.5px;color:#4e5968;">' + mktPostWho_(p) + '</span>'
+      + mktPostKind_(p) + mktPostStatus_(p) + '</div>'
       + '<div style="margin-top:5px;font-size:13px;color:#191f28;"><b style="font-size:16px;">' + mktNum(p.views) + '</b><span style="color:#5f6b7a;"> 조회</span>'
       + (p.views24h ? ' <span style="color:#05754a;font-weight:700;">+' + mktNum(p.views24h) + ' (24h)</span>' : '')
-      + ' · 좋아요 ' + mktNum(p.likes) + ' · 댓글 ' + mktNum(p.comments) + '</div>'
+      + (p.platform === '네이버' ? ' · 공감 ' : ' · 좋아요 ') + mktNum(p.likes) + ' · 댓글 ' + mktNum(p.comments) + '</div>'
       + '<div style="margin-top:3px;font-size:12px;color:#5f6b7a;">' + (p.postedAt ? '게시 ' + esc(mktDate(new Date(Date.parse(p.postedAt) + 9 * 3600000).toISOString())) + ' · ' : '')
-      + (p.rep ? '영업 ' + esc(p.rep) + ' · ' : '') + '<a href="' + esc(p.permalink) + '" target="_blank" rel="noopener" style="color:#1b64da;">게시물 열기</a></div>'
+      + (p.rep ? '영업 ' + esc(p.rep) + ' · ' : '') + (p.autoAt ? '자동 갱신 ' + esc(mktWhen(p.autoAt)) + ' · ' : '')
+      + '<a href="' + esc(p.permalink) + '" target="_blank" rel="noopener" style="color:#1b64da;">게시물 열기</a></div>'
       + '</div></div>';
   }).join('') + '</div>';
   el.innerHTML = h;
 }
+function mktPostWho_(p) { return p.platform === '네이버' ? '블로그 ' + esc(p.username) : '@' + esc(p.username); }
+function mktPostKind_(p) {
+  if (p.platform === '네이버') return '<span class="tag-green">네이버</span>';
+  return p.mediaType === 'REELS' ? '<span class="tag-blue">릴스</span>' : '';
+}
+function mktPostStale_(at) { return !at || Date.now() - Date.parse(at) > ((MKTP && MKTP.staleHours) || 36) * 3600000; }
 function mktPostStatus_(p) {
-  if (p.status === '성공') return '';
-  if (p.status === '수기') return '<span class="tag-grey" title="' + esc(p.error || '') + '">수기</span>';
-  if (p.status === '대기') return '<span class="tag-grey">갱신 대기</span>';
-  return '<span class="tag-orange" title="' + esc(p.error || '') + '">' + (p.status === '못찾음' ? '못 찾음' : '조회 실패') + '</span>';
+  var h = '';
+  // 수기 — 어느 칸이 사람 값인지·누가·언제. 자동 값이 있는 칸은 자동 값을 쓴다
+  if (p.manual && p.manual.fields && p.manual.fields.length) {
+    var 칸이름 = { views: '조회', likes: p.platform === '네이버' ? '공감' : '좋아요', comments: '댓글' };
+    h += '<span class="tag-grey" title="' + esc(p.manual.fields.map(function(k) { return 칸이름[k]; }).join('·') + ' 수기 입력') + '">수기 · ' + esc(p.manual.by) + ' · ' + esc(mktWhen(p.manual.at)) + '</span>';
+  }
+  if (p.status === '대기') return h + '<span class="tag-grey">갱신 대기</span>';
+  if (p.status === '못찾음') return h + '<span class="tag-orange" title="' + esc(p.error || '') + '">못 찾음</span>';
+  if (p.status === '실패') return h + '<span class="tag-orange" title="' + esc(p.error || '') + '">조회 실패</span>';
+  // 자동으로 읽던 게시물: 오늘 못 읽었거나, 자동 갱신이 오래됐으면 표시 — 묵은 숫자가 정상처럼 순위를 지키지 않게
+  if (p.error && (p.status === '브라우저' || p.status === '성공')) h += '<span class="tag-orange" title="' + esc(p.error) + '">못 읽음</span>';
+  else if ((p.status === '브라우저' || p.status === '성공') && mktPostStale_(p.autoAt)) h += '<span class="tag-orange">갱신 ' + esc(mktWhen(p.autoAt)) + '</span>';
+  return h;
 }
 function mktIgRefresh(btn) {
   if (btn) { btn.disabled = true; btn.textContent = '갱신 중…'; }
@@ -14408,36 +14431,42 @@ function mktRenderDetail() {
   });
 
   // 인스타 게시물
-  h += mktSec_('인스타 게시물 ' + d.posts.length, MKT_EDIT !== 'post' ? mktLink_('+ 게시물 등록', "MKT_EDIT='post';mktRenderDetail()") : '');
+  h += mktSec_('게시물 (인스타·네이버) ' + d.posts.length, MKT_EDIT !== 'post' ? mktLink_('+ 게시물 등록', "MKT_EDIT='post';mktRenderDetail()") : '');
   if (MKT_EDIT === 'post') {
     h += '<div style="margin-top:8px;border:1px solid #e8f3ff;background:#f7fbff;border-radius:12px;padding:10px 12px;">'
-      + '<input type="text" id="mktPostUrl" placeholder="게시물 링크 — https://www.instagram.com/reel/…" style="margin:0;">'
-      + '<input type="text" id="mktPostUser" placeholder="게시한 계정 @아이디 (링크에 없으면 필수)" style="margin:8px 0 0;">'
+      + '<input type="text" id="mktPostUrl" placeholder="게시물 링크 — instagram.com/reel/… 또는 blog.naver.com/아이디/글번호" style="margin:0;">'
+      + '<input type="text" id="mktPostUser" placeholder="인스타 게시 계정 @아이디 (인스타 링크에 없으면 필수 · 네이버는 비워 두기)" style="margin:8px 0 0;">'
       + (d.campaigns.length ? '<select id="mktPostCamp" style="margin:8px 0 0;"><option value="">연결할 마케팅 이력 (선택)</option>' + d.campaigns.map(function(c) {
           return '<option value="' + c.id + '">' + esc(c.runOn + ' ' + c.kind + (c.influencer ? ' · ' + c.influencer : '')) + '</option>';
         }).join('') + '</select>' : '')
       + '<div style="margin-top:8px;display:flex;gap:6px;"><button class="btn pri" onclick="mktPostAdd(this)">등록</button><button class="btn" onclick="MKT_EDIT=null;mktRenderDetail()">취소</button></div>'
-      + '<div style="margin-top:6px;font-size:12px;color:#5f6b7a;line-height:1.5;">' + (d.igReady ? '등록하면 바로 조회수·좋아요·댓글을 읽어 오고, 이후 1시간마다 갱신합니다. 인플루언서 계정이 비즈니스·크리에이터 계정이어야 자동으로 읽힙니다.' : '인스타 자동 연동 전이라 등록 뒤 [수기 입력]으로 숫자를 넣어 주세요.') + '</div></div>';
+      + '<div style="margin-top:6px;font-size:12px;color:#5f6b7a;line-height:1.5;">' + (d.igReady ? '인스타는 등록하면 바로 조회수·좋아요·댓글을 읽어 오고, 이후 1시간마다 갱신합니다. 인플루언서 계정이 비즈니스·크리에이터 계정이어야 자동으로 읽힙니다.' : '등록해 두면 다음 날 아침부터 하루 한 번 조회수·좋아요·댓글을 읽어 옵니다. 바로 순위에 넣으려면 [수기 입력]을 쓰세요.') + ' 네이버 블로그는 조회수가 공개되지 않아 [수기 입력]으로 넣습니다.' + '</div></div>';
   }
   d.posts.forEach(function(p) {
-    var 내것 = 전권 || p.createdBy === me.name;
+    // 카드에서 올라온 게시물은 카드처럼 함께 쓰는 것 — 쓰기 권한이 있으면 지울 수 있다(서버 게시물삭제_와 같은 규칙)
+    var 내것 = 전권 || p.createdBy === me.name || p.fromCard;
     h += '<div style="margin-top:8px;border:1px solid #f2f4f6;border-radius:12px;padding:10px 12px;">'
-      + '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><span style="font-size:13.5px;font-weight:700;">@' + esc(p.username) + '</span>'
-      + (p.mediaType === 'REELS' ? '<span class="tag-blue">릴스</span>' : '') + mktPostStatus_(p)
+      + '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><span style="font-size:13.5px;font-weight:700;">' + mktPostWho_(p) + '</span>'
+      + mktPostKind_(p) + mktPostStatus_(p)
       + '<span style="flex:1;"></span><a href="' + esc(p.permalink) + '" target="_blank" rel="noopener" style="font-size:12.5px;color:#1b64da;">열기</a></div>'
-      + '<div style="margin-top:5px;font-size:13px;color:#191f28;">조회 <b>' + mktNum(p.views) + '</b>' + (p.views24h ? ' <span style="color:#05754a;">+' + mktNum(p.views24h) + '</span>' : '') + ' · 좋아요 ' + mktNum(p.likes) + ' · 댓글 ' + mktNum(p.comments) + ' · 전체 ' + p.rank + '위</div>'
+      + '<div style="margin-top:5px;font-size:13px;color:#191f28;">조회 <b>' + mktNum(p.views) + '</b>' + (p.views24h ? ' <span style="color:#05754a;">+' + mktNum(p.views24h) + '</span>' : '') + (p.platform === '네이버' ? ' · 공감 ' : ' · 좋아요 ') + mktNum(p.likes) + ' · 댓글 ' + mktNum(p.comments) + ' · 전체 ' + p.rank + '위</div>'
       + (p.caption ? '<div style="margin-top:4px;font-size:12.5px;color:#5f6b7a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(p.caption) + '</div>' : '')
-      + (p.status !== '성공' && p.error ? '<div style="margin-top:4px;font-size:12px;color:#a35c11;">' + esc(p.error) + '</div>' : '')
-      + '<div style="margin-top:4px;font-size:11.5px;color:#8b95a1;">' + (p.campaignOn ? '이력 ' + esc(p.campaignOn) + ' · ' : '') + (p.metricsAt ? '갱신 ' + esc(mktWhen(p.metricsAt)) + ' · ' : '') + '등록 ' + esc(p.createdBy) + '</div>';
+      + (p.error ? '<div style="margin-top:4px;font-size:12px;color:#a35c11;">' + esc(p.error) + '</div>' : '')
+      + '<div style="margin-top:4px;font-size:11.5px;color:#8b95a1;">' + (p.campaignOn ? '이력 ' + esc(p.campaignOn) + ' · ' : '') + (p.autoAt ? '자동 갱신 ' + esc(mktWhen(p.autoAt)) + ' · ' : '')
+      + (p.manual ? '수기 ' + esc(p.manual.by) + ' ' + esc(mktWhen(p.manual.at)) + ' · ' : '')
+      + (p.fromCard ? '인플루언서 카드에서 자동 등록' + (p.cardBy ? ' (카드 ' + esc(p.cardBy) + ')' : '') : '등록 ' + esc(p.createdBy)) + '</div>';
     if (MKT_EDIT === 'manual:' + p.id) {
+      // 사람 칸만 미리 채운다(자동 값과 따로 저장 — 자동 값이 있는 칸은 자동 값이 이긴다). 저장은 바꾼 칸만 보낸다
+      var m = p.manual || {}, 값 = function(v) { return v == null ? '' : v; };
       h += '<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">'
-        + '<input type="text" inputmode="numeric" id="mktMv" placeholder="조회수" value="' + (p.views == null ? '' : p.views) + '" style="margin:0;flex:1;min-width:80px;">'
-        + '<input type="text" inputmode="numeric" id="mktMl" placeholder="좋아요" value="' + (p.likes == null ? '' : p.likes) + '" style="margin:0;flex:1;min-width:70px;">'
-        + '<input type="text" inputmode="numeric" id="mktMc" placeholder="댓글" value="' + (p.comments == null ? '' : p.comments) + '" style="margin:0;flex:1;min-width:60px;"></div>'
-        + '<div style="margin-top:6px;display:flex;gap:6px;"><button class="btn pri" onclick="mktPostManual(' + p.id + ',this)">저장</button><button class="btn" onclick="MKT_EDIT=null;mktRenderDetail()">취소</button></div>';
-    } else if (내것 || p.status !== '성공') {
+        + '<input type="text" inputmode="numeric" id="mktMv" placeholder="조회수" data-was="' + 값(m.views) + '" value="' + 값(m.views) + '" style="margin:0;flex:1;min-width:80px;">'
+        + '<input type="text" inputmode="numeric" id="mktMl" placeholder="' + (p.platform === '네이버' ? '공감' : '좋아요') + '" data-was="' + 값(m.likes) + '" value="' + 값(m.likes) + '" style="margin:0;flex:1;min-width:70px;">'
+        + '<input type="text" inputmode="numeric" id="mktMc" placeholder="댓글" data-was="' + 값(m.comments) + '" value="' + 값(m.comments) + '" style="margin:0;flex:1;min-width:60px;"></div>'
+        + '<div style="margin-top:4px;font-size:11.5px;color:#8b95a1;">자동으로 읽는 칸이 있으면 그 칸은 자동 값이 쓰입니다. 비우면 수기 값을 지웁니다</div>'
+        + '<div style="margin-top:6px;display:flex;gap:6px;"><button class="btn pri" data-at="' + mkiAttr_(m.atKey || '') + '" onclick="mktPostManual(' + p.id + ',this)">저장</button><button class="btn" onclick="MKT_EDIT=null;mktRenderDetail()">취소</button></div>';
+    } else {
       h += '<div style="margin-top:6px;display:flex;gap:6px;">'
-        + (p.status !== '성공' ? mktLink_('수기 입력', "MKT_EDIT='manual:" + p.id + "';mktRenderDetail()") : '')
+        + mktLink_('수기 입력', "MKT_EDIT='manual:" + p.id + "';mktRenderDetail()")
         + (내것 ? mktLink_('삭제', 'mktPostDel(' + p.id + ')') : '') + '</div>';
     }
     h += '</div>';
@@ -14537,10 +14566,15 @@ function mktPostDel(id) {
   mktCall_({ 동작: '게시물삭제', id: id }).then(function() { mktSaved_(null, '지웠습니다'); }, function(e) { toast(e.message, true); });
 }
 function mktPostManual(id, btn) {
-  var v = function(i) { return document.getElementById(i).value.replace(/[,\s]/g, ''); };
+  // 바꾼 칸만 보낸다 — 폼을 연 사이 다른 칸이 바뀌었어도 덮지 않게. 화면이 본 수기 시각(expectedAt)으로 서버가 충돌을 잡는다
+  var 몸통 = { 동작: '게시물수기', id: id, expectedAt: (btn && btn.dataset.at) || null };
+  [['mktMv', 'views'], ['mktMl', 'likes'], ['mktMc', 'comments']].forEach(function(f) {
+    var el = document.getElementById(f[0]); var v = el.value.replace(/[,\s]/g, '');
+    if (v !== String(el.dataset.was || '')) 몸통[f[1]] = v;
+  });
+  if (Object.keys(몸통).length <= 3) { toast('바꾼 숫자가 없습니다', true); return; }
   mktBusy_(btn, true);
-  mktCall_({ 동작: '게시물수기', id: id, views: v('mktMv'), likes: v('mktMl'), comments: v('mktMc') })
-    .then(function() { mktSaved_(btn); }, function(e) { mktBusy_(btn, false); toast(e.message, true); });
+  mktCall_(몸통).then(function() { mktSaved_(btn); }, function(e) { mktBusy_(btn, false); toast(e.message, true); });
 }
 
 /* ── IG/NAVER 인플루언서 정보 (2026-10-29, 마케팅 목록 변경 요청 · 0050) ──
@@ -14734,6 +14768,9 @@ function mkiCard_(x) {
       }).join('') : '<div class="vr"><b>미정</b></div>') + mkiRemindTxt_(x) + '</div>'
     + '<div class="mki-up"><small>업로드 일정</small>예상 ' + esc(mkiDay_(x.uploadExpectedOn)) + ' · 완료 ' + esc(mkiDay_(x.uploadDoneOn)) + '</div>'
     + (링크.length ? '<div class="mki-lk">' + 링크.join('') + '</div>' : '')
+    + ((x.uploadIssues || []).length ? '<div style="margin-top:6px;font-size:12px;color:#a35c11;line-height:1.5;">' + x.uploadIssues.map(function(u) {
+        return '<div>게시물 순위에 못 올림 · ' + esc(u.이유) + '</div>';
+      }).join('') + '</div>' : '')
     + '<div class="mki-tap">' + (x.memo ? '비고 · ' + esc(x.memo) : (ro ? '' : '눌러서 일정·비고·링크 입력')) + '</div>'
     + '<div class="mki-ft">최근 수정 ' + esc(mkiWhen_(x.updatedAt)) + ' · ' + esc(x.updatedBy || x.createdBy) + '</div></div>';
 }
@@ -14806,7 +14843,7 @@ function mkiEditor_(x) {
     + '<label for="mkiMemo">비고</label><textarea id="mkiMemo" rows="3" placeholder="인플루언서 특징을 적어주세요">' + esc(x.memo) + '</textarea>'
     + '<label for="mkiProfile">인스타그램·블로그 주소</label><input id="mkiProfile" type="text" inputmode="url" autocomplete="off" placeholder="' + mkiAttr_(x.defaultProfileUrl || 'https://instagram.com/아이디') + '" value="' + mkiAttr_(x.profileUrl) + '">'
     + '<label for="mkiUp">업로드된 게시물 링크</label><textarea id="mkiUp" rows="2" placeholder="인스타그램·네이버 블로그 게시물 주소">' + esc((x.uploads || []).join('\n')) + '</textarea>'
-    + '<div style="font-size:11.5px;color:#8b95a1;margin-top:3px;">여러 개면 한 줄에 하나씩 넣어주세요</div>';
+    + '<div style="font-size:11.5px;color:#8b95a1;margin-top:3px;">여러 개면 한 줄에 하나씩 넣어주세요 · 협업 병원이 정해져 있으면 15분 안에 게시물 순위에 자동으로 오릅니다</div>';
   if (x.log && x.log.length) h += '<label>진행 기록</label><div class="mki-hist">' + x.log.map(function(g) { return '<div>· ' + mkiLogTxt_(g) + '</div>'; }).join('') + '</div>';
   var 지우기 = !새 && !mkiRo_() && (mktEditAll_() || (MKT.me && x.createdBy === MKT.me.name));
   h += '<div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;">'
