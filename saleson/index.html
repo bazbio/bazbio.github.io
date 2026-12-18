@@ -1093,33 +1093,30 @@
 #view-more .mrow{width:100%;text-align:left;border:0;background:transparent;font-family:inherit}#view-more .mrow:hover{background:#f3f6fa}
 @media(min-width:900px){.nav{padding:24px 12px;gap:2px}.nav button{font-size:14px;padding:10px 16px;min-height:42px}.nav #nav-home{margin-bottom:2px}.nav #nav-more{display:none}}
 /* 관리(12-17) — 이사 전용. 표는 가로로 넘치면 상자 안에서만 스크롤한다. 색은 파랑·빨강·무채색만 */
-#view-manage .wrap{max-width:1180px}
-#view-manage .mg-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 14px}
-#view-manage .mg-tiles .tile{min-width:0}
-#view-manage .mg-tiles .tile .n{font-size:26px}
-#view-manage .mg-tiles .tile .n small{font-size:13px;font-weight:600;color:#6b7684;margin-left:4px;letter-spacing:0}
-#view-manage .mg-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px}
-#view-manage .mg-bar select{width:auto;font-size:14px;padding:8px 12px}
-#view-manage .mg-scroll{overflow-x:auto;background:#fff;border:1px solid #e5e8eb;border-radius:16px;margin-bottom:12px}
-#view-manage table{width:100%;min-width:860px;border-collapse:collapse;font-size:13.5px}
-#view-manage th{font-size:12px;font-weight:600;color:#6b7684;text-align:left;padding:10px 12px;background:#f9fafb;border-bottom:1px solid #e5e8eb;white-space:nowrap}
-#view-manage td{padding:10px 12px;border-bottom:1px solid #f2f4f6;vertical-align:top;line-height:1.45}
-#view-manage tr:last-child td{border-bottom:0}
-#view-manage th.num,#view-manage td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-#view-manage td.nw{white-space:nowrap}
-#view-manage tr.mg-team td{background:#f9fafb;font-size:12px;font-weight:700;color:#4e5968;padding:7px 12px}
-#view-manage .mg-bad{color:#d0223a;font-weight:700}
-#view-manage .mg-sub{display:block;font-size:11.5px;color:#8b95a1;font-weight:400}
-#view-manage .mg-name{font-weight:700;color:#191f28}
-#view-manage .mg-note{font-size:12.5px;color:#6b7684;line-height:1.6;margin:2px 4px 16px}
-#view-manage td select{width:auto;font-size:13px;padding:5px 8px}
-#view-manage .mg-dec{background:#fff;border:1px solid #e5e8eb;border-radius:16px;padding:14px 16px;margin-bottom:10px}
-#view-manage .mg-dec .hd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14.5px}
-#view-manage .mg-dec .bd{font-size:13.5px;color:#333d4b;line-height:1.6;margin:8px 0 0;overflow-wrap:anywhere}
-#view-manage .mg-dec .bd dt{float:left;clear:left;width:76px;color:#6b7684}
-#view-manage .mg-dec .bd dd{margin:0 0 2px 76px}
-#view-manage .mg-dec .act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-#view-manage .mg-dec .act input{flex:1;min-width:180px;font-size:14px;padding:8px 12px}
+#mgPanel:empty{display:none}
+#mgPanel .mg-box{background:#f9fafb;border:1px solid #e5e8eb;border-radius:16px;padding:12px 14px;margin:0 0 10px}
+#mgPanel .mg-box>summary{cursor:pointer;font-size:14.5px;font-weight:700;color:#191f28;line-height:1.5}
+#mgPanel .mg-box[open]>summary{margin-bottom:10px}
+#mgPanel .mg-scroll{overflow-x:auto;background:#fff;border:1px solid #e5e8eb;border-radius:16px;margin-bottom:12px}
+#mgPanel table{width:100%;min-width:640px;border-collapse:collapse;font-size:13.5px}
+#mgPanel th{font-size:12px;font-weight:600;color:#6b7684;text-align:left;padding:10px 12px;background:#f9fafb;border-bottom:1px solid #e5e8eb;white-space:nowrap}
+#mgPanel td{padding:10px 12px;border-bottom:1px solid #f2f4f6;vertical-align:top;line-height:1.45}
+#mgPanel tr:last-child td{border-bottom:0}
+#mgPanel th.num,#mgPanel td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#mgPanel td.nw{white-space:nowrap}
+#mgPanel tr.mg-team td{background:#f9fafb;font-size:12px;font-weight:700;color:#4e5968;padding:7px 12px}
+#mgPanel .mg-bad{color:#d0223a;font-weight:700}
+#mgPanel .mg-sub{display:block;font-size:11.5px;color:#8b95a1;font-weight:400}
+#mgPanel .mg-name{font-weight:700;color:#191f28}
+#mgPanel .mg-note{font-size:12.5px;color:#6b7684;line-height:1.6;margin:2px 4px 16px}
+#mgPanel td select{width:auto;font-size:13px;padding:5px 8px}
+#mgPanel .mg-dec{background:#fff;border:1px solid #e5e8eb;border-radius:16px;padding:14px 16px;margin-bottom:10px}
+#mgPanel .mg-dec .hd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14.5px}
+#mgPanel .mg-dec .bd{font-size:13.5px;color:#333d4b;line-height:1.6;margin:8px 0 0;overflow-wrap:anywhere}
+#mgPanel .mg-dec .bd dt{float:left;clear:left;width:76px;color:#6b7684}
+#mgPanel .mg-dec .bd dd{margin:0 0 2px 76px}
+#mgPanel .mg-dec .act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+#mgPanel .mg-dec .act input{flex:1;min-width:180px;font-size:14px;padding:8px 12px}
 #wrModal .wl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:6px}
 #wrModal .wl-grid label{display:block;font-size:12px;color:#6b7684}
 #wrModal .wl-grid select,#wrModal .wl-grid input{width:100%;font-size:14px;padding:8px 10px;margin-top:3px}
@@ -1508,26 +1505,17 @@
 <div class="view" id="view-warroom"><div class="wrap">
   <div class="kicker"><div class="bar"></div><div class="lbl">워룸 · 장비 데모 현황</div></div>
   <div class="gnote">데모 중인 병원을 계약 가능성 등급 색으로 보여 줍니다. 등급은 시스템이 기록으로 제안하고, 담당자·관리자가 확정합니다. 점선 테두리는 아직 확정하지 않은 제안입니다. 이번 데모 뒤 계약·납품 기록이 있는 병원은 맨 아래 「계약·납품 완료」로 따로 모읍니다. 장비를 이미 가진 병원은 「장비 보유」 표지만 붙입니다.</div>
+  <!-- 결정 대기·유닛 배정(12-18) — 이사 전용. 관리 탭을 없애며 여기로 옮겼다. 이사가 아니면 비어 있다 -->
+  <div id="mgPanel"></div>
   <div id="wrSummary" class="wr-chips" role="status"></div>
   <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
     <input id="wrQuery" type="text" aria-label="병원명 찾기" placeholder="병원명 찾기" oninput="renderWarRoom()" style="flex:1;min-width:140px;">
     <select id="wrRep" onchange="renderWarRoom()" aria-label="담당자" style="width:auto;"><option value="">전체 담당</option></select>
     <label style="font-size:13px;display:flex;gap:4px;align-items:center;"><input id="wrReview" type="checkbox" onchange="renderWarRoom()">확인 필요만</label>
-    <button class="btn ghost" onclick="loadWarRoom()">새로고침</button>
+    <button class="btn ghost" onclick="loadWarRoom();loadManage()">새로고침</button>
   </div>
   <div id="wrRepTabs" class="wr-chips" role="tablist" aria-label="담당자별 보기" style="margin-top:10px;"></div>
   <div id="wrBody"><div class="card empty">불러오는 중…</div></div>
-</div></div>
-<!-- 관리(12-17) — 이사 전용. 일지 입력·계획 이행·데모 건 결론 기한·기한 지난 과제 -->
-<div class="view" id="view-manage"><div class="wrap">
-  <div class="kicker"><div class="bar"></div><div class="lbl">관리 · 이사 전용</div></div>
-  <div class="gnote">국내영업 인원의 일지 입력과 계획 이행, 데모 건의 결론 기한을 한 화면에서 확인합니다. 결론 기한은 데모일(없으면 최근 접촉일)에서 14일이며, 승인한 연장 일수를 더합니다. 기한 연장과 제시 조건 승인 요청은 「결정 대기」에서 처리합니다.</div>
-  <div id="mgSummary" class="mg-tiles" role="status"></div>
-  <div class="mg-bar">
-    <div id="mgTabs" class="chips" role="tablist" aria-label="관리 보기"></div>
-    <button class="btn ghost" style="margin-left:auto" onclick="loadManage()">새로고침</button>
-  </div>
-  <div id="mgBody"><div class="card empty">불러오는 중…</div></div>
 </div></div>
 <!-- 핸즈온 세미나(12-15) — 영업지원. 월별 Pool → MA 우선순위 → 영업 일정 → MA 주제·확정 -->
 <div class="view" id="view-handson"><div class="wrap">
@@ -1845,8 +1833,9 @@
 <!-- 더보기 — 모바일에서 하단 탭 5개에 안 들어간 화면들 (PC는 사이드바에 다 있어 안 쓴다) -->
 <div class="view" id="view-more"><div class="wrap">
 <div class="kicker"><div class="bar"></div><div class="lbl">전체 메뉴</div></div>
-<section class="menu-group" data-menu-group="0"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-0" onclick="salesNavToggle('0')">성과·분석</button><div class="mlist" id="menu-items-0" hidden><button type="button" class="mrow" id="more-manage" style="display:none" onclick="show('manage')"><div class="mi" style="background:#212b7d">관</div><div class="mb2"><div class="mn">관리</div><div class="ms2">일지 입력 · 계획 이행 · 데모 건 기한</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-inbound" style="display:none" onclick="show('inbound')"><div class="mi" style="background:#2468cf">입</div><div class="mb2"><div class="mn">유입·데모 배정</div><div class="ms2">문의 연락 · 담당자 접수 · 예약</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-qudoli" style="display:none" onclick="show('qudoli')"><div class="mi" style="background:#2468cf">주</div><div class="mb2"><div class="mn">내 주간 목표</div><div class="ms2">큐돌이 배정 · 주간 목표 보고서 · 한 주 정리</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-performance" style="display:none" onclick="q4OpenGoals()"><div class="mi" style="background:#1b64da">성</div><div class="mb2"><div class="mn">성과관리</div><div class="ms2">직원 목표 · 4분기 달성 현황</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-dash" onclick="show('dash')"><div class="mi" style="background:#1b64da">현</div><div class="mb2"><div class="mn">현황</div><div class="ms2">방문 활동 · 영업 실적</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-flow" onclick="show('flow')"><div class="mi" style="background:#1b64da">흐</div><div class="mb2"><div class="mn">흐름</div><div class="ms2">월별 영업 퍼널 · 리드 유입</div></div><div class="mc">›</div></button></div></section>
-<section class="menu-group" data-menu-group="1"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-1" onclick="salesNavToggle('1')">영업활동</button><div class="mlist" id="menu-items-1" hidden><button type="button" class="mrow" id="more-plan" onclick="show('plan')"><div class="mi" style="background:#188d83">계</div><div class="mb2"><div class="mn">계획</div><div class="ms2">방문 계획 등록</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-log" onclick="show('log')"><div class="mi" style="background:#188d83">기</div><div class="mb2"><div class="mn">기록</div><div class="ms2">방문 결과 · 제품 · 실적 입력</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-mine" onclick="show('mine')"><div class="mi" style="background:#188d83">내</div><div class="mb2"><div class="mn">내 입력</div><div class="ms2">내가 쓴 기록 보기 · 수정</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-meeting" style="display:none" onclick="show('meeting')"><div class="mi" style="background:#188d83">미</div><div class="mb2"><div class="mn">미팅 스케줄</div><div class="ms2">일일·주간·월간 미팅 · 승인 · 회의록 · 할 일</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-brief" style="display:none" onclick="show('brief')"><div class="mi" style="background:#188d83">브</div><div class="mb2"><div class="mn">병원 브리핑</div><div class="ms2">제안서 만들기 · 원장·병원 브리핑 보기</div></div><div class="mc">›</div></button></div></section>
+<div class="mlist" id="menu-top" style="display:none"><button type="button" class="mrow" id="more-meeting" style="display:none" onclick="show('meeting')"><div class="mi" style="background:#188d83">미</div><div class="mb2"><div class="mn">미팅 스케줄</div><div class="ms2">일일·주간·월간 미팅 · 승인 · 회의록 · 할 일</div></div><div class="mc">›</div></button></div>
+<section class="menu-group" data-menu-group="0"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-0" onclick="salesNavToggle('0')">성과·분석</button><div class="mlist" id="menu-items-0" hidden><button type="button" class="mrow" id="more-inbound" style="display:none" onclick="show('inbound')"><div class="mi" style="background:#2468cf">입</div><div class="mb2"><div class="mn">유입·데모 배정</div><div class="ms2">문의 연락 · 담당자 접수 · 예약</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-qudoli" style="display:none" onclick="show('qudoli')"><div class="mi" style="background:#2468cf">주</div><div class="mb2"><div class="mn">내 주간 목표</div><div class="ms2">큐돌이 배정 · 주간 목표 보고서 · 한 주 정리</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-performance" style="display:none" onclick="q4OpenGoals()"><div class="mi" style="background:#1b64da">성</div><div class="mb2"><div class="mn">성과관리</div><div class="ms2">직원 목표 · 4분기 달성 현황</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-dash" onclick="show('dash')"><div class="mi" style="background:#1b64da">현</div><div class="mb2"><div class="mn">현황</div><div class="ms2">방문 활동 · 영업 실적</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-flow" onclick="show('flow')"><div class="mi" style="background:#1b64da">흐</div><div class="mb2"><div class="mn">흐름</div><div class="ms2">월별 영업 퍼널 · 리드 유입</div></div><div class="mc">›</div></button></div></section>
+<section class="menu-group" data-menu-group="1"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-1" onclick="salesNavToggle('1')">영업활동</button><div class="mlist" id="menu-items-1" hidden><button type="button" class="mrow" id="more-plan" onclick="show('plan')"><div class="mi" style="background:#188d83">계</div><div class="mb2"><div class="mn">계획</div><div class="ms2">방문 계획 등록</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-log" onclick="show('log')"><div class="mi" style="background:#188d83">기</div><div class="mb2"><div class="mn">기록</div><div class="ms2">방문 결과 · 제품 · 실적 입력</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-mine" onclick="show('mine')"><div class="mi" style="background:#188d83">내</div><div class="mb2"><div class="mn">내 입력</div><div class="ms2">내가 쓴 기록 보기 · 수정</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-brief" style="display:none" onclick="show('brief')"><div class="mi" style="background:#188d83">브</div><div class="mb2"><div class="mn">병원 브리핑</div><div class="ms2">제안서 만들기 · 원장·병원 브리핑 보기</div></div><div class="mc">›</div></button></div></section>
 <section class="menu-group" data-menu-group="2"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-2" onclick="salesNavToggle('2')">고객관리</button><div class="mlist" id="menu-items-2" hidden><button type="button" class="mrow" id="more-hosp" style="display:none" onclick="show('hosp')"><div class="mi" style="background:#92703d">병</div><div class="mb2"><div class="mn">병원</div><div class="ms2">병원별 방문 · 데모 · 리드 이력</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-meta" onclick="show('meta')"><div class="mi" style="background:#92703d">M</div><div class="mb2"><div class="mn">Meta DB</div><div class="ms2">광고 문의 · 통화 · 리드 전환</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-ncare" onclick="show('ncare')"><div class="mi" style="background:#92703d">N</div><div class="mb2"><div class="mn">N-Care</div><div class="ms2">고객 케어 · 온보딩 · 노즐</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-demofail" style="display:none" onclick="show('demofail')"><div class="mi" style="background:#92703d">실</div><div class="mb2"><div class="mn">실패관리</div><div class="ms2">실패 이력 · 재접촉 · 재데모</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-mkt" onclick="show('mkt')"><div class="mi" style="background:#92703d">마</div><div class="mb2"><div class="mn">마케팅</div><div class="ms2">숙련도 · 마케팅 이력 · 인스타 순위</div></div><div class="mc">›</div></button></div></section>
 <section class="menu-group" data-menu-group="3"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-3" onclick="salesNavToggle('3')">영업지원</button><div class="mlist" id="menu-items-3" hidden><button type="button" class="mrow" id="more-mat" onclick="show('mat')"><div class="mi" style="background:#7b61a8">자</div><div class="mb2"><div class="mn">자료</div><div class="ms2">공식 영업 자료실</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-evt" onclick="show('evt')"><div class="mi" style="background:#7b61a8">학</div><div class="mb2"><div class="mn">학회/세미나</div><div class="ms2">행사별 참석자 · 성과</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-handson" style="display:none" onclick="show('handson')"><div class="mi" style="background:#7b61a8">핸</div><div class="mb2"><div class="mn">핸즈온 세미나</div><div class="ms2">월별 Pool · MA 우선순위 · 일정 확정</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-guide" onclick="show('guide')"><div class="mi" style="background:#7b61a8">사</div><div class="mb2"><div class="mn">사용 가이드</div><div class="ms2">SalesOn 사용 안내</div></div><div class="mc">›</div></button></div></section>
 </div></div>
@@ -1855,18 +1844,17 @@
   <button id="nav-home" class="on" onclick="show('home')">홈</button>
 <button id="nav-brief" style="display:none" onclick="show('brief')">병원 브리핑</button>
 <button id="nav-warroom" style="display:none" onclick="show('warroom')">워룸</button>
-<button id="nav-manage" style="display:none" onclick="show('manage')">관리</button>
+<button id="nav-meeting" style="display:none" onclick="show('meeting')">미팅 스케줄</button>
 <button type="button" class="nav-group-label" data-nav-group="0" aria-expanded="false" aria-controls="nav-performance nav-dash nav-flow" onclick="salesNavToggle(this.dataset.navGroup)">성과·분석</button>
 <button id="nav-inbound" data-nav-category="0" style="display:none" onclick="show('inbound')">유입·데모 배정</button>
 <button id="nav-qudoli" data-nav-category="0" style="display:none" onclick="show('qudoli')">내 주간 목표</button>
 <button id="nav-performance" data-nav-category="0" style="display:none" onclick="q4OpenGoals()">성과관리</button>
 <button id="nav-dash" data-nav-category="0" onclick="show('dash')">현황</button>
 <button id="nav-flow" data-nav-category="0" onclick="show('flow')">흐름</button>
-<button type="button" class="nav-group-label" data-nav-group="1" aria-expanded="false" aria-controls="nav-plan nav-log nav-mine nav-meeting" onclick="salesNavToggle(this.dataset.navGroup)">영업활동</button>
+<button type="button" class="nav-group-label" data-nav-group="1" aria-expanded="false" aria-controls="nav-plan nav-log nav-mine" onclick="salesNavToggle(this.dataset.navGroup)">영업활동</button>
 <button id="nav-plan" data-nav-category="1" onclick="show('plan')">계획</button>
 <button id="nav-log" data-nav-category="1" onclick="show('log')">기록</button>
 <button id="nav-mine" data-nav-category="1" onclick="show('mine')">내 입력</button>
-<button id="nav-meeting" data-nav-category="1" style="display:none" onclick="show('meeting')">미팅 스케줄</button>
 <button type="button" class="nav-group-label" data-nav-group="2" aria-expanded="false" aria-controls="nav-hosp nav-meta nav-ncare nav-demofail nav-mkt" onclick="salesNavToggle(this.dataset.navGroup)">고객관리</button>
 <button id="nav-hosp" data-nav-category="2" style="display:none" onclick="show('hosp')">병원</button>
 <button id="nav-meta" data-nav-category="2" onclick="show('meta')">Meta DB</button>
@@ -2341,7 +2329,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612180948-8bcbcb6';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612181058-8638133';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -2696,7 +2684,7 @@ function q4Navigation(){
  ['nav-brief','more-brief'].forEach(function(id){document.getElementById(id).style.display=브리핑열람_()?'':'none';});
  ['nav-hosp','more-hosp'].forEach(function(id){document.getElementById(id).style.display=병원이력가능_()?'':'none';});
  ['nav-handson','more-handson'].forEach(function(id){document.getElementById(id).style.display=hoAllowed()?'':'none';});
- ['nav-meeting','more-meeting'].forEach(function(id){document.getElementById(id).style.display=mtAllowed()?'':'none';});
+ ['nav-meeting','more-meeting','menu-top'].forEach(function(id){document.getElementById(id).style.display=mtAllowed()?'':'none';});
  document.querySelectorAll('.nav-group-label').forEach(function(label){var entries=Array.from(document.querySelectorAll('[data-nav-category="'+label.dataset.navGroup+'"]'));label.style.display=entries.some(function(el){return el.style.display!=='none';})?'':'none';});
  document.querySelectorAll('#view-more .menu-group').forEach(function(group){group.style.display=Array.from(group.querySelectorAll('.mrow')).some(function(el){return el.style.display!=='none';})?'':'none';});
  salesNavRender();
@@ -2773,7 +2761,7 @@ function 세션비우기_() {
   if (typeof 모달닫기_ === 'function') 모달닫기_();
   if (typeof HOSP !== 'undefined') { HOSP = null; HOSPQ = ''; HOSPSEG = '전체'; HOSPLIM = 50; var 찾기칸 = document.getElementById('hospQ'); if (찾기칸) 찾기칸.value = ''; }
   if (typeof wrReset === 'function') wrReset();   // 워룸 목록·상세·늦은 응답(반증리뷰 채택12)
-  if (typeof mgReset === 'function') mgReset();   // 관리 탭 — 이사의 화면·늦은 응답이 다음 사람에게 남지 않게
+  if (typeof mgReset === 'function') mgReset();   // 결정 대기·유닛 배정 패널 — 이사의 화면·늦은 응답이 다음 사람에게 남지 않게
   if (typeof hoReset === 'function') hoReset();   // 핸즈온 세미나 — 앞사람의 Pool·늦은 응답이 다음 사람 화면에 남지 않게
   if (typeof mtReset === 'function') mtReset();   // 미팅 스케줄 — 앞사람의 미팅·회의록·늦은 응답이 다음 사람 화면에 남지 않게
   if (typeof calReset === 'function') calReset();   // 영업 달력 — 앞사람의 일정·늦은 응답이 다음 사람 화면에 남지 않게
@@ -3062,8 +3050,8 @@ function doOtp() {
 }
 /* 모바일 하단 탭에 자리가 없어 '더보기' 안으로 들어간 화면들.
    이 화면에 있을 때 활성 탭이 하나도 없으면 지금 어디인지 알 수 없다 — 더보기를 켠 채로 둔다. */
-var UNDER_MORE = ['plan', 'log', 'mat', 'evt', 'guide', 'mine', 'meta', 'flow', 'performance', 'dash', 'ncare', 'demofail', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp', 'handson', 'manage', 'meeting'];
-var 화면목록_ = ['home', 'plan', 'log', 'lead', 'mat', 'evt', 'flow', 'kpi', 'dash', 'guide', 'more', 'mine', 'meta', 'ncare', 'week', 'demofail', 'warroom', 'performance', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp', 'handson', 'manage', 'meeting'];
+var UNDER_MORE = ['plan', 'log', 'mat', 'evt', 'guide', 'mine', 'meta', 'flow', 'performance', 'dash', 'ncare', 'demofail', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp', 'handson', 'meeting'];
+var 화면목록_ = ['home', 'plan', 'log', 'lead', 'mat', 'evt', 'flow', 'kpi', 'dash', 'guide', 'more', 'mine', 'meta', 'ncare', 'week', 'demofail', 'warroom', 'performance', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp', 'handson', 'meeting'];
 var 현재뷰_ = 'home';
 function show(v) {
   if (v === 'inbound' && !ibAllowed()) { toast('장비영업 또는 관리자 계정으로 로그인해 주세요.'); return; }
@@ -3074,7 +3062,6 @@ function show(v) {
   if (v === 'performance' && !q4Allowed()) { toast('DB 연결된 영업 계정에서 사용할 수 있습니다.', true); return; }
   if (v === 'demofail' && (!DEMO_FAILURE_ON || !DATA || !DATA.dbSrc || DATA.me.viewer)) { toast('데모 실패관리는 아직 사용할 수 없습니다.', true); return; }
   if (v === 'warroom' && !wrAllowed()) { toast('워룸은 아직 사용할 수 없습니다.', true); return; }
-  if (v === 'manage' && !mgAllowed()) { toast('이 화면은 이사 전용입니다.', true); return; }
   if (v === 'handson' && !hoAllowed()) { toast('핸즈온 세미나는 이 계정에서 사용할 수 없습니다.', true); return; }
   if (v === 'meeting' && !mtAllowed()) { toast('미팅 스케줄은 이 계정에서 사용할 수 없습니다.', true); return; }
   if (v === 'brief' && !브리핑열람_()) { toast('병원 브리핑은 아직 사용할 수 없습니다.', true); return; }
@@ -3122,8 +3109,7 @@ function show(v) {
   if (v === 'mkt') { if (MKT) { renderMkt(); MKTMODE === 'post' ? loadMktPosts(true) : MKTMODE === 'inf' ? (MKTI && loadMktInf(true)) : loadMkt(true); } else loadMkt(); }
   if (v === 'week') { if (WEEK) { renderWeek(); loadWeek(true); } else loadWeek(); }
   if (v === 'demofail') loadDemoFailures();
-  if (v === 'warroom') loadWarRoom();
-  if (v === 'manage') loadManage();
+  if (v === 'warroom') { loadWarRoom(); loadManage(); }   // 이사에게는 워룸 위쪽에 결정 대기·유닛 배정 패널
   if (v === 'handson') hoRefresh();
   if (v === 'meeting') loadMeeting();
   if (v === 'brief') renderBrief();
@@ -3182,7 +3168,6 @@ function 모달닫기_() {
 function 갈수있나_(v) {
   if (v === 'inbound') return ibAllowed();
   if (v === 'qudoli') return qdAllowed();
-  if (v === 'manage') return mgAllowed();
   if (['kpi','week','lead'].indexOf(v)>=0) return false;
   if (화면목록_.indexOf(v) < 0) return false;
   if (v === 'brief') return 브리핑열람_();
@@ -9369,25 +9354,22 @@ function hoItemReopen(id) {
 }
 // ── 핸즈온 세미나 끝 ──
 
-/* 관리(12-17, 유영환 이사) — 이사 전용 탭. 일지 입력·계획 이행·데모 건 결론 기한(데모일 + 14일 + 승인한 연장)·원장·기한 지난 과제를 한 화면에 모은다.
-   쓰는 것은 둘뿐이다: 결정 대기열 승인·반려(mgDecide), 인원의 유닛 배정(mgSetUnit).
-   서버 saleson-manage(_공유/관리현황.mjs 조회 · _공유/데모원장.mjs 결정)가 권한(이사 한 사람)·집계를 판정한다. GAS 폴백 없음. 기획: 큐돌이_영업관리인프라_기획안_261217 */
-var MG = { data:null, gen:0, pgen:0, probed:false, available:false, tab:'people', filter:'all', rep:'', busy:false, dreq:null };
-function mgAllowed() { return !!(MG.available && DATA && DATA.dbSrc && DATA.me && !DATA.me.viewer); }
-function mgCall(body) { body.토큰 = TOKEN; return 관문호출_('/saleson-manage', JSON.stringify(body)); }
+/* 결정 대기·유닛 배정(12-17 관리 탭에서 시작 → 12-18 유영환 이사 「관리 탭 삭제 · 승인만 워룸으로」) — 이사 전용 패널(#mgPanel, 워룸 화면 위쪽).
+   관리 탭과 그 조회 화면(인원별 일지·계획, 데모 건 결론 기한, 기한 지난 과제)은 없앴다. 쓰는 것은 둘뿐이다: 결정 대기열 승인·반려(mgDecide), 인원의 유닛 배정(mgSetUnit).
+   서버 saleson-manage(_공유/관리현황.mjs 조회 · _공유/데모원장.mjs 결정)는 그대로다 — summary 응답에서 decisions·people·units·rules만 쓴다. 권한(이사 한 사람)은 서버가 판정한다. GAS 폴백 없음.
+   ⚠ 시험이 아래 MG 선언부터 「결정 대기·유닛 배정 끝」 표지까지를 떼어 쓴다. 표지를 지우지 않는다. */
+var MG = { data:null, gen:0, pgen:0, probed:false, available:false, busy:false, dreq:null, open:{ dec:null, unit:false } };
+function mg패널_(h) { var el = document.getElementById('mgPanel'); if (el) el.innerHTML = h; }
+/* 켜짐이 바뀌면 패널도 따라간다 — 꺼지면 비우고(받는 중이던 응답도 버린다), 워룸을 보고 있을 때 켜지면 바로 받는다 */
 function mgNav(on) {
-  MG.available = !!on;
-  ['nav-manage', 'more-manage'].forEach(function(id) { var el = document.getElementById(id); if (el) el.style.display = on ? '' : 'none'; });
-  // 더보기의 묶음은 보이는 줄이 하나라도 있어야 보인다(q4Navigation과 같은 규칙) — 켜짐 확인이 그보다 늦게 온다
-  var row = document.getElementById('more-manage'), g = row && row.closest ? row.closest('.menu-group') : null;
-  if (g) g.style.display = Array.from(g.querySelectorAll('.mrow')).some(function(el) { return el.style.display !== 'none'; }) ? '' : 'none';
+  var 전 = MG.available; MG.available = !!on;
+  if (!MG.available) { MG.gen++; MG.data = null; mg패널_(''); }
+  else if (!전 && 현재뷰_ === 'warroom') loadManage();
 }
-function mg켜짐저장_(on) { try { localStorage.setItem('saleson_mg_on', on ? '1' : '0'); } catch (e) {} }
-/* 세션 경계 — 앞사람(이사)의 화면·늦은 응답이 다음 사람에게 남지 않게. 세션비우기_가 부른다 */
+/* 세션 경계 — 앞사람(이사)의 패널·늦은 응답이 다음 사람에게 남지 않게. 세션비우기_가 부른다 */
 function mgReset() {
   MG.gen++; MG.pgen++;
-  MG.data = null; MG.probed = false; MG.tab = 'people'; MG.filter = 'all'; MG.rep = ''; MG.busy = false; MG.dreq = null; mgNav(false); mg켜짐저장_(false);
-  ['mgSummary', 'mgTabs', 'mgBody'].forEach(function(id) { var el = document.getElementById(id); if (el) el.innerHTML = ''; });
+  MG.data = null; MG.probed = false; MG.busy = false; MG.dreq = null; MG.open = { dec:null, unit:false }; mgNav(false); mg켜짐저장_(false);
 }
 /* 켜짐 확인 — 세션마다 한 번. 이사가 아니면 서버가 「없음」을 준다(거절이 아니다). 실패하면 다음 onData 때 다시 묻는다 */
 function mgProbe(d) {
@@ -9400,58 +9382,55 @@ function mgProbe(d) {
     if (gen !== MG.pgen) return;
     var on = !!(r && r.available);
     mgNav(on); mg켜짐저장_(on);
-    if (!on && 현재뷰_ === 'manage') { MG.data = null; show(기본화면_()); }
   }, function(e) {
     if (gen !== MG.pgen) return;
     if (e && e.결과 === '거절') { mgNav(false); mg켜짐저장_(false); } else MG.probed = false;
-    console.warn('[관리]', e && e.message);
+    console.warn('[결정 대기]', e && e.message);
   });
 }
+/* 워룸을 열 때·새로고침·결정이나 유닛 저장 뒤에 부른다. 이사가 아니면 아무것도 받지 않고 패널을 비운다 */
 function loadManage() {
-  var gen = ++MG.gen, body = document.getElementById('mgBody');
-  if (!MG.data) body.innerHTML = '<div class="card empty">불러오는 중…</div>';
+  if (!mgAllowed()) { MG.gen++; mg패널_(''); return; }
+  var gen = ++MG.gen;
   mgCall({ action:'summary' }).then(function(r) {
     if (gen !== MG.gen) return;
-    if (!r || !r.available) { MG.data = null; mgNav(false); mg켜짐저장_(false); body.innerHTML = '<div class="card empty">이 화면은 이사 전용입니다.</div>'; return; }
+    if (!r || !r.available) { mgNav(false); mg켜짐저장_(false); return; }
     MG.data = r; renderManage();
-  }, function(e) { if (gen === MG.gen) 실패카드_('mgBody', e, function() { loadManage(); }); });
+  }, function(e) { if (gen === MG.gen) 실패카드_('mgPanel', e, function() { loadManage(); }); });
 }
+/* 접이식 상자 둘 — 결정 대기는 기다리는 건이 있으면 펼쳐 보이고, 유닛 배정은 접어 둔다. 사람이 여닫은 뒤로는 그 상태를 지킨다 */
+function mg접힘_(k, el) { MG.open[k] = !!el.open; }
+function renderManage() {
+  var r = MG.data; if (!r || !mgAllowed()) return;
+  var 대기 = (r.decisions || []).filter(function(d) { return d.status === '대기'; }).length;
+  var 결정열림 = MG.open.dec == null ? 대기 > 0 : MG.open.dec, 유닛있음 = !!(r.units && r.units.length);
+  mg패널_('<details class="mg-box"' + (결정열림 ? ' open' : '') + ' ontoggle="mg접힘_(\'dec\',this)"><summary>결정 대기 <span class="' + (대기 ? 'mg-bad' : '') + '">' + 대기 + '건</span>'
+    + '<span class="mg-sub" style="display:inline"> · 기한 연장·제시 조건 승인 요청 · 이사 전용</span></summary>' + mg결정들_(r) + '</details>'
+    + (유닛있음 ? '<details class="mg-box"' + (MG.open.unit ? ' open' : '') + ' ontoggle="mg접힘_(\'unit\',this)"><summary>유닛 배정'
+      + '<span class="mg-sub" style="display:inline"> · 인원 ' + (r.people || []).length + '명 · 이사 전용</span></summary>' + mg유닛들_(r) + '</details>' : ''));
+}
+function mg유닛들_(r) {
+  var 사람 = r.people || [], 팀 = null, 묶음 = function(p) { return p.unitId == null ? '' : 'u' + p.unitId; };
+  var h = '<div class="mg-scroll"><table style="min-width:420px"><thead><tr><th>이름</th><th>팀</th><th>유닛</th></tr></thead><tbody>';
+  사람.forEach(function(p) {
+    if (묶음(p) !== 팀) {
+      팀 = 묶음(p);
+      var 수 = 사람.filter(function(x) { return 묶음(x) === 팀; }).length;
+      h += '<tr class="mg-team"><td colspan="3">' + (p.unitId == null ? '유닛 미지정' : esc(p.unitName)) + ' · ' + 수 + '명</td></tr>';
+    }
+    h += '<tr><td class="nw"><span class="mg-name">' + esc(p.name) + '</span></td><td class="nw">' + esc(p.team) + '</td><td class="nw">' + mg유닛칸_(p, r) + '</td></tr>';
+  });
+  if (!사람.length) h += '<tr><td colspan="3" class="empty">대상 인원이 없습니다.</td></tr>';
+  return h + '</tbody></table></div><div class="mg-note">유닛은 고르는 즉시 저장됩니다. 유닛 리더는 이 화면에서 바꾸지 않습니다.</div>';
+}
+function mgAllowed() { return !!(MG.available && DATA && DATA.dbSrc && DATA.me && !DATA.me.viewer); }
+function mgCall(body) { body.토큰 = TOKEN; return 관문호출_('/saleson-manage', JSON.stringify(body)); }
+function mg켜짐저장_(on) { try { localStorage.setItem('saleson_mg_on', on ? '1' : '0'); } catch (e) {} }
 function mg날_(d) { if (!d) return '–'; var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d)); return m ? Number(m[2]) + '/' + Number(m[3]) : esc(d); }
-function mg율_(a, b) { return b ? Math.round(a / b * 100) + '%' : '–'; }
 function mg남은_(d) {
   if (d.left == null) return '<span class="mg-bad">기준일 없음</span>';
   if (d.left < 0) return '<span class="mg-bad">' + (-d.left) + '일 지남</span>';
   return d.left === 0 ? '오늘' : d.left + '일 남음';
-}
-function mg탭_(t) { MG.tab = t; renderManage(); }
-function mg필터_(f) { MG.filter = f; renderManage(); }
-function mg담당_(v) { MG.rep = v; renderManage(); }
-var MG_필터 = {
-  all: function() { return true; },
-  late: function(d) { return d.state === '경과' || d.state === '기준일 없음'; },
-  soon: function(d) { return d.state === '임박'; },
-  noNext: function(d) { return !d.nextPlan; },
-  noOwner: function(d) { return !d.repActive; },
-  noLedger: function(d) { return !d.ledger || !d.ledger.status; }
-};
-function renderManage() {
-  var r = MG.data; if (!r) return;
-  var s = r.summary, T = function(t, n, sub, bad) {
-    return '<div class="tile"><div class="t">' + t + '</div><div class="n' + (bad ? ' red' : '') + '">' + n + '</div><div class="s">' + sub + '</div></div>';
-  };
-  document.getElementById('mgSummary').innerHTML =
-    T('일지 없는 인원 · ' + mg날_(r.prevDay), s.noPrevLog + '<small>/ ' + s.people + '명</small>', '직전 영업일 기준', s.noPrevLog > 0)
-    + T('당일 입력 · 최근 4주', mg율_(s.monthSameDay, s.monthLogs), s.monthSameDay + ' / ' + s.monthLogs + '건 · 목표 80%', false)
-    + T('데모 건 기한 지남', (s.late + s.noBase) + '<small>/ ' + s.deals + '건</small>', '기준일 없음 ' + s.noBase + '건 포함 · 임박 ' + s.soon + '건', s.late + s.noBase > 0)
-    + T('다음 일정 없는 데모 건', s.noNext + '<small>/ ' + s.deals + '건</small>', '최근 ' + r.rules.noTouchDays + '일 접촉 없음 ' + s.noTouch + '건', s.noNext > 0)
-    + T('담당 공백 데모 건', String(s.noOwner), '담당 없음 또는 퇴사·비활성', s.noOwner > 0)
-    + T('기한 지난 과제', String(s.lateTasks), '지난 예정 계획 ' + s.stalePlans + '건', s.lateTasks > 0)
-    + T('결정 대기', String(s.pending), '기한 연장·제시 조건 승인 요청', s.pending > 0);
-  var 탭 = [['people', '인원 ' + s.people], ['deals', '데모 건 ' + s.deals], ['decisions', '결정 대기 ' + s.pending], ['tasks', '기한 지난 과제 ' + s.lateTasks]];
-  document.getElementById('mgTabs').innerHTML = 탭.map(function(x) {
-    return '<button type="button" class="chip' + (MG.tab === x[0] ? ' on' : '') + '" role="tab" aria-selected="' + (MG.tab === x[0]) + '" onclick="mg탭_(\'' + x[0] + '\')">' + x[1] + '</button>';
-  }).join('');
-  document.getElementById('mgBody').innerHTML = MG.tab === 'deals' ? mg건들_(r) : MG.tab === 'tasks' ? mg과제들_(r) : MG.tab === 'decisions' ? mg결정들_(r) : mg인원들_(r);
 }
 /* 유닛 칸 — 리더는 이름만(리더를 바꾸는 일은 이 화면에서 하지 않는다), 나머지는 고르는 즉시 저장한다 */
 function mg유닛칸_(p, r) {
@@ -9517,93 +9496,7 @@ function mg결정들_(r) {
   return h + '<div class="mg-note">기한 연장은 데모 회차당 1회·최대 ' + r.rules.extendMax + '일이며, 승인하면 그 건의 결론 기한에 연장 일수가 더해집니다. 제시 조건은 선택 목록의 승인 대상 항목과 목록 외 조건이 올라옵니다. '
     + '처리 결과는 담당자가 워룸의 그 병원 상세(데모 건 원장)에서 확인합니다. 아래 표는 최근 처리한 20건.</div>';
 }
-function mg인원들_(r) {
-  var B = function(n, bad) { return bad ? '<span class="mg-bad">' + n + '</span>' : String(n); };
-  var 유닛있음 = !!(r.units && r.units.length), 칸수 = 유닛있음 ? 11 : 10;
-  var h = '<div class="mg-scroll"><table><thead><tr><th>이름</th>' + (유닛있음 ? '<th>유닛</th>' : '') + '<th class="num">일지 ' + mg날_(r.prevDay) + '</th><th class="num">이번 주 일지</th><th class="num">당일 입력(4주)</th>'
-    + '<th class="num">이번 주 계획</th><th class="num">지난 예정</th><th class="num">다음 주 계획</th><th class="num">과제</th><th class="num">데모 건</th><th>마지막 일지</th></tr></thead><tbody>';
-  // 다음 주 계획 0건은 금요일(차주 계획 미팅)부터 붉게 — 주 초에는 아직 세우기 전이다
-  // 유닛이 있으면 유닛별로 묶는다(서버가 유닛 순·리더 먼저로 준다). 없으면 예전처럼 팀별
-  var 팀 = null, 주말 = [5, 6, 0].indexOf(new Date(Date.parse(r.today)).getUTCDay()) >= 0;
-  var 묶음 = function(p) { return 유닛있음 ? (p.unitId == null ? '' : 'u' + p.unitId) : p.team; };
-  r.people.forEach(function(p) {
-    if (묶음(p) !== 팀) {
-      팀 = 묶음(p);
-      var 수 = r.people.filter(function(x) { return 묶음(x) === 팀; }).length;
-      h += '<tr class="mg-team"><td colspan="' + 칸수 + '">' + (유닛있음 ? (p.unitId == null ? '유닛 미지정' : esc(p.unitName)) + ' · ' + 수 + '명' : esc(팀)) + '</td></tr>';
-    }
-    h += '<tr><td class="nw"><span class="mg-name">' + esc(p.name) + '</span>' + (유닛있음 ? '<span class="mg-sub">' + esc(p.team) + '</span>' : '') + '</td>'
-      + (유닛있음 ? '<td class="nw">' + mg유닛칸_(p, r) + '</td>' : '')
-      + '<td class="num">' + B(p.prevLogs + '건', p.prevLogs === 0) + '</td>'
-      + '<td class="num">' + p.weekLogs + '건<span class="mg-sub">다음 방문일 기재 ' + p.weekNext + '건</span></td>'
-      + '<td class="num">' + mg율_(p.monthSameDay, p.monthLogs) + '<span class="mg-sub">' + p.monthSameDay + ' / ' + p.monthLogs + '건</span></td>'
-      + '<td class="num">완료 ' + p.weekDone + ' / ' + p.weekPlans + '건<span class="mg-sub">취소·연기 ' + p.weekDropped + '건</span></td>'
-      + '<td class="num">' + B(p.stalePlans + '건', p.stalePlans > 0) + '</td>'
-      + '<td class="num">' + B(p.nextPlans + '건', 주말 && p.nextPlans === 0) + '</td>'
-      + '<td class="num">열림 ' + p.openTasks + '건<span class="mg-sub">' + (p.lateTasks ? '<span class="mg-bad">기한 지남 ' + p.lateTasks + '건</span>' : '기한 지남 0건') + ' · 이번 주 완료 ' + p.doneTasks + '건</span></td>'
-      + '<td class="num">' + p.deals + '건<span class="mg-sub">' + (p.dealsLate ? '<span class="mg-bad">기한 지남 ' + p.dealsLate + '건</span>' : '기한 지남 0건') + '</span></td>'
-      + '<td class="nw">' + mg날_(p.lastLog) + '</td></tr>';
-  });
-  if (!r.people.length) h += '<tr><td colspan="' + 칸수 + '" class="empty">대상 인원이 없습니다.</td></tr>';
-  h += '</tbody></table></div>';
-  return h + '<div class="mg-note">대상: ' + esc(r.rules.teams.join('·')) + ' 재직 인원(조회 전용 계정 제외). 이번 주 ' + mg날_(r.week.start) + '~' + mg날_(r.week.end)
-    + '. 당일 입력은 ' + mg날_(r.since28) + '부터 오늘까지 일지 중 등록일이 방문일과 같은 건. 지난 예정은 날짜가 지났는데 완료·취소·연기 처리가 없는 계획(최근 4주). 과제는 큐돌이 배정 과제.'
-    + (유닛있음 ? ' 유닛 칸에서 고르면 바로 저장되며, 유닛 리더는 구성원의 데모 건 원장을 고칠 수 있습니다.' : '') + '</div>';
-}
-function mg건들_(r) {
-  var s = r.summary, 수 = { all: s.deals, late: s.late + s.noBase, soon: s.soon, noNext: s.noNext, noOwner: s.noOwner, noLedger: s.noLedger };
-  var 칩 = [['all', '전체'], ['late', '기한 지남'], ['soon', '임박'], ['noNext', '다음 일정 없음'], ['noOwner', '담당 공백'], ['noLedger', '원장 미입력']];
-  var 담당들 = [];
-  r.deals.forEach(function(d) { if (d.repName && 담당들.indexOf(d.repName) < 0) 담당들.push(d.repName); });
-  담당들.sort(function(a, b) { return a.localeCompare(b, 'ko'); });
-  if (MG.rep && 담당들.indexOf(MG.rep) < 0) MG.rep = '';
-  var h = '<div class="mg-bar"><div class="chips">' + 칩.map(function(x) {
-    return '<button type="button" class="chip' + (MG.filter === x[0] ? ' on' : '') + '" onclick="mg필터_(\'' + x[0] + '\')">' + x[1] + ' ' + 수[x[0]] + '</button>';
-  }).join('') + '</div><select aria-label="담당자" onchange="mg담당_(this.value)"><option value="">전체 담당</option>' + 담당들.map(function(n) {
-    return '<option value="' + esc(n) + '"' + (MG.rep === n ? ' selected' : '') + '>' + esc(n) + '</option>';
-  }).join('') + '</select></div>';
-  var 보일 = r.deals.filter(MG_필터[MG.filter] || MG_필터.all).filter(function(d) { return !MG.rep || d.repName === MG.rep; });
-  var 색 = { '경과': 'tag-red', '기준일 없음': 'tag-red', '임박': 'tag-blue', '정상': 'tag-grey' }, 말 = { '경과': '기한 지남' };
-  h += '<div class="mg-scroll"><table><thead><tr><th>상태</th><th>병원</th><th>담당</th><th>단계</th><th>기준일</th><th>결론 기한</th><th class="num">남은 날</th>'
-    + '<th>최근 접촉</th><th>다음 일정</th><th>원장</th><th class="num">데모·제안</th><th>등급</th></tr></thead><tbody>';
-  var 조건색 = { '재량': 'tag-grey', '승인 대기': 'tag-blue', '승인': 'tag-green', '반려': 'tag-red' };
-  var 원장칸 = function(d) {
-    var L = d.ledger; if (!L || (!L.status && !L.nextAction && !L.offer)) return '<span class="mg-sub">미입력</span>';
-    return (L.status ? esc(L.status) : '<span class="mg-sub" style="display:inline">상태 미입력</span>')
-      + (L.nextAction ? '<span class="mg-sub">다음 ' + mg날_(L.nextOn) + ' ' + esc(L.nextAction) + '</span>' : '')
-      + (L.offer ? '<span class="mg-sub">조건 ' + esc(L.offer.label) + ' <span class="' + 조건색[L.offer.state] + '">' + esc(L.offer.state) + '</span></span>' : '');
-  };
-  보일.forEach(function(d) {
-    h += '<tr><td class="nw"><span class="' + 색[d.state] + '">' + (말[d.state] || d.state) + '</span></td>'
-      + '<td><span class="mg-name">' + esc(d.hospital) + '</span>' + (d.ambiguous ? '<span class="mg-sub">병원 확인 필요</span>' : '') + '</td>'
-      + '<td class="nw">' + (d.repName ? esc(d.repName) : '–') + (d.repActive ? (d.unitName ? '<span class="mg-sub">' + esc(d.unitName) + '</span>' : '') : '<span class="mg-sub mg-bad">' + (d.repName ? '퇴사·비활성' : '담당 없음') + '</span>') + '</td>'
-      + '<td class="nw">' + esc(d.stage) + '</td>'
-      + '<td class="nw">' + mg날_(d.base) + (d.baseKind ? '<span class="mg-sub">' + d.baseKind + '</span>' : '') + '</td>'
-      + '<td class="nw">' + mg날_(d.due) + (d.extended ? '<span class="mg-sub">연장 +' + d.extended + '일</span>' : '') + '</td>'
-      + '<td class="num">' + mg남은_(d) + '</td>'
-      + '<td class="nw">' + mg날_(d.lastTouch) + (d.sinceTouch == null ? '' : '<span class="mg-sub">' + (d.sinceTouch <= 0 ? '오늘' : d.sinceTouch + '일 전') + '</span>') + '</td>'
-      + '<td class="nw">' + (d.nextPlan ? mg날_(d.nextPlan) : '<span class="mg-bad">없음</span>') + (d.overduePlan ? '<span class="mg-sub">지난 예정 ' + mg날_(d.overduePlan) + '</span>' : '') + '</td>'
-      + '<td>' + 원장칸(d) + '</td>'
-      + '<td class="num">' + d.demos + '회 · ' + d.proposals + '회</td>'
-      + '<td class="nw">' + (d.grade ? esc(d.grade) : '–') + '</td></tr>';
-  });
-  if (!보일.length) h += '<tr><td colspan="12" class="empty">해당하는 데모 건이 없습니다.</td></tr>';
-  h += '</tbody></table></div>';
-  return h + '<div class="mg-note">대상: 워룸의 진행 줄(장비 판매 리드 중 데모중·협의중, 계약·납품 기록이 있는 건 제외). 결론 기한 = 데모일 + ' + r.rules.dueDays + '일, 데모일이 없으면 최근 접촉일 + ' + r.rules.dueDays
-    + '일, 이사가 승인한 연장 일수를 더함(연장 ' + s.extended + '건). 원장(진행 상태·다음 행동·제시 조건)은 담당자와 유닛 리더가 워룸의 병원 상세에서 적음. 남은 날이 ' + r.rules.soonDays + '일 이하면 임박. 보류 ' + (s.lanes['보류'] || 0) + '건, 첫 데모 예정 ' + (s.lanes['예정'] || 0) + '건, 계약·납품 완료 ' + (s.lanes['완료'] || 0)
-    + '건은 싣지 않았습니다. 등급은 워룸에서 확정한 값. ' + r.rules.longDays + '일 넘은 건 ' + s.long + '건.</div>';
-}
-function mg과제들_(r) {
-  var h = '<div class="mg-scroll"><table><thead><tr><th>담당</th><th>과제</th><th>병원</th><th>기한</th><th>최초 기한</th><th class="num">지난 날</th></tr></thead><tbody>';
-  r.tasks.forEach(function(t) {
-    h += '<tr><td class="nw"><span class="mg-name">' + esc(t.repName) + '</span></td><td>' + esc(t.title) + '</td><td>' + (t.hospital ? esc(t.hospital) : '–') + '</td>'
-      + '<td class="nw">' + mg날_(t.dueOn) + '</td><td class="nw">' + (t.originalDueOn && t.originalDueOn !== t.dueOn ? mg날_(t.originalDueOn) : '–') + '</td>'
-      + '<td class="num"><span class="mg-bad">' + t.late + '일</span></td></tr>';
-  });
-  if (!r.tasks.length) h += '<tr><td colspan="6" class="empty">기한 지난 과제가 없습니다.</td></tr>';
-  h += '</tbody></table></div>';
-  return h + '<div class="mg-note">큐돌이 배정 과제 중 완료 처리가 없고 기한이 지난 건(재직 인원, 최대 100건). 미팅 회의록의 할 일은 회의록 연결 기능을 붙인 뒤 이 탭에 함께 싣습니다.</div>';
-}
+// ── 결정 대기·유닛 배정 끝 ──
 
 /* 미팅 스케줄(12-18, 유영환 이사) — 영업활동 탭. 서버 saleson-meeting(_공유/미팅.mjs)이 권한·상태·판 번호를 판정한다.
    화면은 서버가 준 me(sales·admin·approver)로 단추만 가린다 — 막는 것은 서버다. GAS 폴백 없음.
