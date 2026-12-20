@@ -2336,7 +2336,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612191015-6efc8bc';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612201835-c842981';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -8440,7 +8440,9 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
 });
 
 /** 고른 범위(전체·팀·사람·나)에 드는가 */
+var CAL_HIDE = { 10: 1, 15: 1 };   // 달력에서 빼는 담당자(saleson.reps id: 유영환·이윤아, 12-20 이사). 계정·기록은 그대로다
 function calPass_(repId, repTeam) {
+  if (CAL_HIDE[repId]) return false;
   var f = CAL.filter;
   if (f === 'all') return true;
   if (f === 'me') return !!(CAL.data && CAL.data.me) && Number(repId) === Number(CAL.data.me.id);   // 내 번호는 서버 응답이 준다(DATA.me에는 id가 없을 수 있다)
@@ -8529,7 +8531,7 @@ function renderCal() {
     + '<div class="cal-modes" role="tablist">' + [['month', '월별'], ['week', '주별'], ['day', '일별']].map(function(m) {
       return '<button type="button" role="tab" class="chip' + (CAL.mode === m[0] ? ' on' : '') + '" aria-selected="' + (CAL.mode === m[0]) + '" onclick="calMode(\'' + m[0] + '\')">' + m[1] + '</button>';
     }).join('') + '</div></div>';
-  var 팀들 = [], 사람 = d ? d.reps : [], 값들 = ['all', 'me'];
+  var 팀들 = [], 사람 = d ? d.reps.filter(function(r) { return !CAL_HIDE[r.id]; }) : [], 값들 = ['all', 'me'];
   사람.forEach(function(r) { if (r.team && 팀들.indexOf(r.team) < 0) 팀들.push(r.team); 값들.push('rep:' + r.id); });
   팀들.sort().forEach(function(t) { 값들.push('team:' + t); });
   // 받은 목록에 정말 없을 때만 '전체'로 되돌린다 — 본문을 그리기 **전에**(선택란과 본문이 어긋나지 않게, 반증리뷰 2판)
