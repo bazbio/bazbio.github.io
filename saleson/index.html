@@ -841,6 +841,12 @@
 #view-meeting .mt-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
 #view-meeting .mt-chip{border:1px solid #d1d6db;background:#fff;border-radius:999px;padding:4px 11px;font:inherit;font-size:12.5px;cursor:pointer}
 #view-meeting .mt-chip.on{background:#191f28;border-color:#191f28;color:#fff}
+#view-meeting .mt-who{display:inline-flex;align-items:center;gap:6px;margin:0;border:1px solid #d1d6db;background:#fff;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:400;color:#191f28;cursor:pointer;white-space:nowrap}
+#view-meeting .mt-who input{width:16px;height:16px;margin:0;flex:0 0 auto;accent-color:#1b64da}
+#view-meeting .mt-who b{color:#6b7684}
+#view-meeting .mt-who.on{border-color:#1b64da;background:#f0f6ff}
+#view-meeting .mt-grp{font-weight:700;font-size:14px;margin:16px 0 2px}
+#view-meeting .mt-grp small{font-weight:400;color:#6b7684;font-size:12.5px}
 #mtModal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;align-items:center;justify-content:center;padding:16px}
 #mtModal .mt-dialog{max-width:640px;width:100%;margin:0;max-height:90vh;overflow-y:auto}
 #mtModal h3{font-size:17px;margin:0 0 4px;line-height:1.4;overflow-wrap:anywhere}
@@ -2336,7 +2342,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612201835-c842981';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612202235-c842981';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -9514,7 +9520,7 @@ function mg결정들_(r) {
    · 쓰기 응답은 보던 기간 전체(+열어 둔 미팅)다. 늦게 온 응답은 자기가 건 잠금만 푼다. 함수가 아직 없으면(404) 「준비되지 않았습니다」만 보인다.
    · 입력 창(등록·수정·회의록·반려)은 다시 그리지 않는다 — 쓰던 글이 남는다. 닫기·뒤로가기는 쓰던 것이 있으면 묻는다.
    ⚠ 시험·하네스가 아래 MT 선언부터 「미팅 스케줄 끝」 표지까지를 떼어 쓴다. 표지를 지우지 않는다. */
-var MT = { view: 'week', anchor: '', data: null, gen: 0, sess: 0, busy: 0, seq: 0, modal: null, detail: null, dirty: false, filter: 'all', one: 0, re: 0 };
+var MT = { view: 'week', anchor: '', data: null, gen: 0, sess: 0, busy: 0, seq: 0, modal: null, detail: null, dirty: false, filter: 'all', who: {}, one: 0, re: 0 };
 var MT_요일 = ['일', '월', '화', '수', '목', '금', '토'];
 var MT_상태색 = { '요청': 'rq', '확정': 'ok', '반려': 'no' };
 var MT_상태글 = { '요청': '승인 대기', '확정': '확정', '반려': '반려' };
@@ -9526,7 +9532,7 @@ function mtAllowed() { return !!(DATA && DATA.dbSrc && DATA.me && (!DATA.me.view
 function mtCall(body) { body.토큰 = TOKEN; return 관문호출_('/saleson-meeting', JSON.stringify(body)); }
 function mtReset() {
   var 잠금 = MT.busy;
-  MT.gen++; MT.sess++; MT.one++; MT.view = 'week'; MT.anchor = ''; MT.data = null; MT.busy = 0; MT.modal = null; MT.detail = null; MT.dirty = false; MT.filter = 'all'; MT.re = 0;
+  MT.gen++; MT.sess++; MT.one++; MT.view = 'week'; MT.anchor = ''; MT.data = null; MT.busy = 0; MT.modal = null; MT.detail = null; MT.dirty = false; MT.filter = 'all'; MT.who = {}; MT.re = 0;
   var 몸 = document.getElementById('mtBody'); if (몸) 몸.innerHTML = '';   // 앞사람이 본 미팅·회의록을 화면에 남기지 않는다
   var 창 = document.getElementById('mtModal'); if (창) 창.style.display = 'none';
   var 폼 = document.getElementById('mtForm'); if (폼) 폼.innerHTML = '';
@@ -9625,6 +9631,23 @@ function mtMove(n) {
 function mtGoToday() { MT.anchor = mtToday_(); loadMeeting(); }
 function mtDay(d) { MT.anchor = d; MT.view = 'day'; loadMeeting(); }
 function mtFilter(f) { MT.filter = f; mt그리기_(); }
+/** 열린 항목을 담당자별로 묶는다 — 나 먼저, 이름순, 「담당 미정」은 맨 뒤. 체크해 둔 사람은 남은 일이 0이 돼도 자리를 지킨다 */
+function mt사람묶음_(open, 보임) {
+  var 사람 = {}, me = MT.data.me;
+  function 열쇠(a) { return !a.owner ? 'none' : a.ownerId != null ? String(a.ownerId) : '이름:' + a.owner; }   // 담당 딱지(mt할일줄_)와 같은 기준 · 계정 없이 이름만 적힌 담당은 이름으로 가른다
+  open.forEach(function(a) { var k = 열쇠(a); 사람[k] = 사람[k] || { key: k, name: a.owner || '담당 미정', items: [] }; });
+  Object.keys(MT.who).forEach(function(k) { 사람[k] = 사람[k] || { key: k, name: MT.who[k], items: [] }; });
+  보임.forEach(function(a) { 사람[열쇠(a)].items.push(a); });
+  function 순번(x) { return x.key === String(me.id) ? 0 : x.key === 'none' ? 2 : 1; }
+  return Object.keys(사람).map(function(k) { return 사람[k]; }).sort(function(a, b) { return 순번(a) - 순번(b) || a.name.localeCompare(b.name, 'ko'); });
+}
+/** 사람 체크 — k가 'all'이면 모두 켜거나 끈다 */
+function mtWho(k, on) {
+  if (k === 'all') MT.who = {};
+  mt사람묶음_(MT.data.open, []).forEach(function(x) { if (k !== 'all' && x.key !== k) return; if (on) MT.who[x.key] = x.name; else delete MT.who[x.key]; });
+  mt그리기_();
+  var 칸 = document.getElementById('mtWho_' + k); if (칸 && 칸.focus) 칸.focus({ preventScroll: true });   // 다시 그려도 키보드 자리를 지킨다
+}
 
 /** 미팅에 있던 사람 — 잡은 사람 먼저, 그다음 참석자(겹치면 한 번). 서버 미팅사람들_과 같은 순서 */
 function mt미팅사람_(m) {
@@ -9739,14 +9762,21 @@ function mt그리기_() {
   var 보임 = d.open.filter(function(a) { return MT.filter === 'all' || (MT.filter === 'issue' ? a.kind === '미결' : a.kind === '할일'); });
   var 칩 = [['all', '전체 ' + d.open.length], ['issue', '미결 ' + 미결], ['todo', '할 일 ' + (d.open.length - 미결)]].map(function(c) {
     return '<button type="button" class="mt-chip' + (MT.filter === c[0] ? ' on' : '') + '" onclick="mtFilter(\'' + c[0] + '\')">' + c[1] + '</button>'; }).join('');
+  var 묶음 = mt사람묶음_(d.open, 보임), 고름 = 묶음.filter(function(x) { return MT.who[x.key] != null; });
+  function 사람칸(k, 이름, 수, 켬) {
+    return '<label class="mt-who' + (켬 ? ' on' : '') + '"><input type="checkbox" id="mtWho_' + esc(k) + '" data-k="' + esc(k) + '"' + (켬 ? ' checked' : '') + ' onchange="mtWho(this.dataset.k,this.checked)">' + esc(이름) + ' <b>' + 수 + '</b></label>'; }
+  var 사람줄 = !묶음.length ? '' : '<div class="mt-chips" role="group" aria-label="담당자 고르기">' + 사람칸('all', '모두', 보임.length, 고름.length === 묶음.length)
+    + 묶음.map(function(x) { return 사람칸(x.key, x.name, x.items.length, MT.who[x.key] != null); }).join('') + '</div>';
+  var 목록 = !묶음.length ? '<div class="empty">열려 있는 항목이 없습니다.</div>' : !고름.length ? '<div class="empty">사람을 체크하면 그 사람의 미결사항·할 일이 나옵니다.</div>'
+    : 고름.map(function(x) { return '<div class="mt-grp">' + esc(x.name) + ' <small>' + x.items.length + '건</small></div>'
+      + (x.items.map(function(a) { return mt할일줄_(a, d.today, true); }).join('') || '<div class="empty">열려 있는 항목이 없습니다.</div>'); }).join('');
   el.innerHTML = mt머리_(p)
     + '<div class="mt-sum"><span class="' + (대기.length ? 'hot' : '') + '">승인 대기 <b>' + 대기.length + '</b></span><span class="' + (내것.length ? 'hot' : '') + '">내 할 일 <b>' + 내것.length + '</b></span><span>열린 미결·할 일 <b>' + d.open.length + '</b></span></div>'
     + mt대기글_(대기, me)
     + (맞음 ? mt달력글_(d, p) : '<div class="card empty">불러오는 중…</div>')
     + '<div class="card"><div class="mt-h"><span>내 할 일 <small>회의록에서 내 이름으로 잡힌 일</small></span></div>'
     + (내것.length ? 내것.map(function(a) { return mt할일줄_(a, d.today, true); }).join('') : '<div class="empty">지금 열려 있는 내 할 일이 없습니다.</div>') + '</div>'
-    + '<div class="card"><div class="mt-h"><span>열린 미결사항·할 일 <small>모든 미팅</small></span></div><div class="mt-chips">' + 칩 + '</div>'
-    + (보임.length ? 보임.map(function(a) { return mt할일줄_(a, d.today, true); }).join('') : '<div class="empty">열려 있는 항목이 없습니다.</div>') + '</div>';
+    + '<div class="card"><div class="mt-h"><span>열린 미결사항·할 일 <small>모든 미팅 · 담당자별</small></span></div><div class="mt-chips">' + 칩 + '</div>' + 사람줄 + 목록 + '</div>';
 }
 
 // ── 창(상세·등록·수정·회의록·반려) ──
