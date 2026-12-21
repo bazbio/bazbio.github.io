@@ -847,6 +847,31 @@
 #view-meeting .mt-who.on{border-color:#1b64da;background:#f0f6ff}
 #view-meeting .mt-grp{font-weight:700;font-size:14px;margin:16px 0 2px}
 #view-meeting .mt-grp small{font-weight:400;color:#6b7684;font-size:12.5px}
+/* 방문 전략(12-22) — 홈 카드와 상세 창 */
+#homeVS{margin:0 0 16px}
+#homeVS .vs-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+#homeVS .vs-h b{font-size:16px}
+#homeVS .vs-h span,#homeVS .vs-sub,#vsModal .vs-sub{color:#8b95a1;font-size:12.5px}
+#homeVS .vs-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #eef0f3}
+#homeVS .vs-row .tx{flex:1;min-width:0}
+#homeVS .vs-row .nm{font-weight:700}
+#homeVS .vs-row .gl{color:#4e5968;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#homeVS .vs-row .btn{flex:0 0 auto;margin:0;padding:7px 13px;min-height:0;font-size:13px}
+#homeVS details{margin-top:6px;border-top:1px solid #eef0f3;padding-top:8px}
+#homeVS summary{cursor:pointer;font-weight:700;font-size:13.5px}
+#homeVS .vs-b,#vsModal .vs-b{display:inline-block;border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:700;background:#eef0f3;color:#4e5968;white-space:nowrap;vertical-align:1px}
+#homeVS .vs-b.new,#vsModal .vs-b.ok{background:#e3edff;color:#1b64da}
+#vsModal .vs-b.wn{background:#fff4dd;color:#9a6200}
+#vsModal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;align-items:center;justify-content:center;padding:16px}
+#vsModal .vs-dialog{max-width:640px;width:100%;margin:0;max-height:90vh;overflow-y:auto}
+#vsModal h3{margin:0 0 2px;font-size:18px}
+#vsModal h4{margin:16px 0 4px;font-size:14px}
+#vsModal p{margin:4px 0}
+#vsModal .vs-sec{padding:8px 0;border-top:1px solid #eef0f3}
+#vsModal .vs-q{color:#6b7684;font-size:12.5px;margin:2px 0 0;padding-left:10px;border-left:2px solid #e5e8eb}
+#vsModal .vs-say{background:#f7f8fa;border-radius:8px;padding:9px 12px;margin:4px 0}
+#vsModal ol,#vsModal ul{margin:4px 0;padding-left:20px}
+#vsModal .vs-foot{display:flex;justify-content:flex-end;margin-top:14px}
 #mtModal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;align-items:center;justify-content:center;padding:16px}
 #mtModal .mt-dialog{max-width:640px;width:100%;margin:0;max-height:90vh;overflow-y:auto}
 #mtModal h3{font-size:17px;margin:0 0 4px;line-height:1.4;overflow-wrap:anywhere}
@@ -1212,6 +1237,8 @@
     <button type="button" class="btn sm" onclick="show('log')">기록 쓰기</button>
   </div>
   <!-- 영업 달력(12-11) — 첫 화면 맨 위. 출장·외근 등록, 월·주·일 보기, 해시계 외근·휴가·출퇴근 자동 반영. renderCal이 그린다 -->
+  <!-- 방문 전략(12-22) — 큐돌이가 방문 전날 지난 기록으로 만든 전략. 홈방문전략_이 그린다. 전략이 없으면 숨는다 -->
+  <section id="homeVS" class="card" aria-label="방문 전략" style="display:none"></section>
   <section id="homeCal" class="card" aria-label="영업 달력" style="display:none"></section>
   <section id="homeWork" aria-label="주간 목표와 실행 업무" style="display:none"></section>
   <!-- 데모처 제안서(2026-10-26) — 병원명으로 내 리드를 찾아 시작한다. 리드 탭이 빠졌고(10/14) 방문 계획 구역은
@@ -1542,6 +1569,9 @@
   <div class="gnote">국내영업 운영 리듬(일일 08:00~09:15 · 금요일 차주 계획 14:00~16:00)에 맞춰 미팅을 잡으면 유영환 이사 승인 뒤 확정됩니다. 미팅마다 회의록이 붙고, 누구나 열어 결정 사항·미결사항·내 할 일을 확인할 수 있습니다.</div>
   <div id="mtBody"><div class="card empty">불러오는 중…</div></div>
 </div></div>
+<div id="vsModal" style="display:none" role="dialog" aria-modal="true" aria-label="방문 전략" onclick="if(event.target===this)vsClose()">
+  <div class="card vs-dialog" id="vsBody"></div>
+</div>
 <div id="mtModal" style="display:none" role="dialog" aria-modal="true" aria-label="미팅" onclick="if(event.target===this)mtBackdrop_()">
   <div class="card mt-dialog" id="mtForm" oninput="mtDirty_()"></div>
 </div>
@@ -2342,7 +2372,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612202235-c842981';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612220735-52eaa0a';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -2385,7 +2415,7 @@ function 모달표_() {
   return [
     { id: 'hospModal' }, { id: 'failModal' }, { id: 'intelModal' }, { id: 'maModal', 닫기: 'closeMA' }, { id: 'q4Modal', 닫기: 'q4Close' },
     { id: 'evtPersonModal' }, { id: 'flowStageModal' }, { id: 'calModal', 닫기: 'calClose', 확인: 'calLeaveOk_' },
-    { id: 'propModal', 닫기: 'closeProp' }, { id: 'pvModal', 닫기: 'closePropView' }, { id: 'mtModal', 닫기: 'mtClose', 확인: 'mtLeaveOk_' }
+    { id: 'propModal', 닫기: 'closeProp' }, { id: 'pvModal', 닫기: 'closePropView' }, { id: 'mtModal', 닫기: 'mtClose', 확인: 'mtLeaveOk_' }, { id: 'vsModal', 닫기: 'vsClose' }
   ];
 }
 function 모달보임_(id) { var m = document.getElementById(id); return !!(m && m.style.display && m.style.display !== 'none'); }
@@ -3650,6 +3680,7 @@ function renderHome() {
 
   홈임시저장알림_();
   홈일지알림_();
+  if (typeof 홈방문전략_ === 'function') 홈방문전략_();
   제안시작버튼_();
   브리핑갱신_();
 
@@ -9512,6 +9543,107 @@ function mg결정들_(r) {
     + '처리 결과는 담당자가 워룸의 그 병원 상세(데모 건 원장)에서 확인합니다. 아래 표는 최근 처리한 20건.</div>';
 }
 // ── 결정 대기·유닛 배정 끝 ──
+/* 방문 전략(12-22, 유영환 이사) — 홈 카드. 서버 saleson-visit-strategy(_공유/방문전략.mjs)가 본인 것(mine)과 열람 범위의 팀 것(team)을 준다.
+   홈이 저절로 부르는 조회라 관문호출_을 거치지 않는다 — 이 함수가 아직 없거나 401을 내도 홈과 로그인은 그대로 둔다(카드만 숨는다). */
+var VS = { at: 0, busy: false, data: null, open: null };
+function vsCall_(body) {
+  body.토큰 = TOKEN;
+  return fetch(GATE_URL + '/saleson-visit-strategy', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+    .then(function(res) { return res.ok ? res.json() : null; }).catch(function() { return null; });
+}
+function vsDay_(d, 오늘) {
+  var n = Math.round((Date.parse(d + 'T00:00:00Z') - Date.parse(오늘 + 'T00:00:00Z')) / 86400000);
+  var 요일 = '일월화수목금토'.charAt(new Date(d + 'T00:00:00Z').getUTCDay());
+  var 날 = Number(d.slice(5, 7)) + '/' + Number(d.slice(8, 10)) + '(' + 요일 + ')';
+  return n === 0 ? '오늘 ' + 날 : n === 1 ? '내일 ' + 날 : 날;
+}
+function vsLine_(c) {
+  if (c.kind === 'ai') return c.goal;
+  if (c.kind === '기록없음') return 'SalesON에 이 병원의 방문 기록이 없습니다';
+  return '최근 방문 기록 요약';
+}
+function vsRow_(x, 오늘, 팀) {
+  var c = x.content || {};
+  return '<div class="vs-row"><div class="tx"><div><span class="nm">' + esc(c.hospital) + '</span> <span class="vs-b">' + esc(c.activity) + '</span>'
+    + (!팀 && !x.viewed ? ' <span class="vs-b new">새 전략</span>' : '') + '</div>'
+    + '<div class="vs-sub">' + esc(vsDay_(x.visitOn, 오늘)) + (팀 ? ' · ' + esc(x.rep) : '') + '</div>'
+    + '<div class="gl">' + esc(vsLine_(c)) + '</div></div>'
+    + '<button class="btn" onclick="vsOpen(' + Number(x.id) + ')">열기</button></div>';
+}
+function 홈방문전략_() {
+  var el = document.getElementById('homeVS');
+  if (!el || typeof TOKEN === 'undefined' || !TOKEN) return;
+  if (!VS.busy && Date.now() - VS.at > 5 * 60000) {
+    VS.busy = true;
+    vsCall_({ action: 'list' }).then(function(d) { VS.busy = false; VS.at = Date.now(); if (d && d.ok) { VS.data = d; 홈방문전략_(); } });
+  }
+  var d = VS.data;
+  if (!d || (!d.mine.length && !d.team.length)) { el.style.display = 'none'; return; }
+  var h = '<div class="vs-h"><b>방문 전략</b><span>큐돌이가 지난 방문 기록을 읽고 정리했습니다</span></div>';
+  h += d.mine.map(function(x) { return vsRow_(x, d.today, false); }).join('');
+  if (d.team.length) h += '<details' + (d.mine.length ? '' : ' open') + '><summary>팀 방문 전략 ' + d.team.length + '건</summary>' + d.team.map(function(x) { return vsRow_(x, d.today, true); }).join('') + '</details>';
+  el.innerHTML = h;
+  el.style.display = '';
+}
+function vsQuotes_(xs) {
+  return (xs || []).map(function(e) { return '<div class="vs-q">' + (e.date ? esc(vsDay_(e.date, '0000-01-01')) + ' 기록 · ' : '') + '「' + esc(e.quote) + '」</div>'; }).join('');
+}
+function vsOpen(id) {
+  var d = VS.data, x = null, 내것 = false;
+  if (!d) return;
+  d.mine.forEach(function(m) { if (m.id === id) { x = m; 내것 = true; } });
+  d.team.forEach(function(m) { if (m.id === id) x = m; });
+  if (!x) return;
+  var c = x.content || {}, L = c.lead, h = '';
+  h += '<h3>' + esc(c.hospital) + '</h3><div class="vs-sub">' + esc(vsDay_(c.visitOn, d.today)) + ' · ' + esc(c.activity) + (내것 ? '' : ' · ' + esc(x.rep)) + '</div>';
+  if (c.purpose) h += '<p class="vs-sub">계획에 적은 목적: ' + esc(c.purpose) + '</p>';
+  if (L && (L.stage || L.dueOn || L.offer || L.nextAction)) {
+    var 줄 = [];
+    if (L.stage) 줄.push('리드 단계 ' + esc(L.stage));
+    if (L.status) 줄.push('진행 상태 ' + esc(L.status));
+    if (L.demoOn) 줄.push('데모일 ' + esc(vsDay_(L.demoOn, '0000-01-01')));
+    if (L.dueOn) 줄.push('결론 기한 ' + esc(vsDay_(L.dueOn, '0000-01-01')));
+    h += '<p class="vs-sub">' + 줄.join(' · ') + '</p>';
+    if (L.offer) h += '<p class="vs-sub">제시 조건(' + esc(L.offerState || '기록') + '): ' + esc(L.offer) + '</p>';
+    if (L.nextAction) h += '<p class="vs-sub">데모 건 원장의 다음 행동: ' + esc(L.nextAction) + '</p>';
+  }
+  if (c.kind === 'ai') {
+    h += '<h4>이번 방문 목표</h4><div class="vs-say">' + esc(c.goal) + '</div>';
+    h += '<h4>지난 방문 분석 <span class="vs-sub">기록 ' + Number(c.records.total) + '건' + (c.records.more ? ' 이상(최근 것만 읽음)' : '') + '</span></h4>';
+    h += c.sections.map(function(s) {
+      return '<div class="vs-sec"><b>' + esc(s.label) + '</b> <span class="vs-b ' + (s.state === 'supported' ? 'ok' : s.state === 'unknown' ? '' : 'wn') + '">' + esc(s.stateLabel) + '</span><p>' + esc(s.summary) + '</p>' + vsQuotes_(s.evidence) + '</div>';
+    }).join('');
+    if (c.promises.length) h += '<h4>지난 약속</h4>' + c.promises.map(function(p) {
+      return '<div class="vs-sec">' + esc(p.item) + ' <span class="vs-b ' + (p.state === 'done' ? 'ok' : 'wn') + '">' + esc(p.stateLabel) + '</span>' + vsQuotes_(p.evidence) + '</div>';
+    }).join('');
+    h += '<h4>첫 한마디</h4><div class="vs-say">「' + esc(c.opener) + '」</div>';
+    h += '<h4>질문</h4><ol>' + c.questions.map(function(q) { return '<li>「' + esc(q.question) + '」<div class="vs-sub">' + esc(q.aimLabel) + ' 확인 · ' + esc(q.why) + '</div></li>'; }).join('') + '</ol>';
+    if (c.concerns.length) h += '<h4>기록에 나온 고객 우려</h4>' + c.concerns.map(function(k) {
+      return '<div class="vs-sec"><b>' + esc(k.concern) + '</b><p>' + esc(k.response) + '</p>' + vsQuotes_(k.evidence) + '</div>';
+    }).join('');
+    h += '<h4>마칠 때 확보할 약속</h4><div class="vs-say">' + esc(c.next) + '</div>';
+  } else if (c.kind === '기록없음') {
+    h += '<p style="margin-top:12px">SalesON에 이 병원의 방문 기록이 없습니다.</p>';
+  } else {
+    h += '<p class="vs-sub" style="margin-top:12px">' + (c.reason === '예산한도' ? '이번 달 AI 예산 한도에 도달해 최근 기록만 정리했습니다.' : '분석 문장을 만들지 못해 최근 기록만 정리했습니다.') + '</p>';
+  }
+  if (c.recent && c.recent.length) h += '<h4>최근 방문 기록</h4>' + c.recent.map(function(v) {
+    return '<div class="vs-sec"><span class="vs-sub">' + esc(vsDay_(v.date, '0000-01-01')) + ' · ' + esc(v.type) + (v.rep ? ' · ' + esc(v.rep) : '') + '</span><p>' + esc(v.note) + '</p>'
+      + (v.reaction ? '<p class="vs-sub">고객 반응: ' + esc(v.reaction) + '</p>' : '') + (v.followUp ? '<p class="vs-sub">후속 조치: ' + esc(v.followUp) + '</p>' : '') + '</div>';
+  }).join('');
+  if (c.briefHint) h += '<p class="vs-sub" style="margin-top:10px">병원 장비·시술 정보는 「병원 브리핑」 메뉴에서 확인합니다.</p>';
+  if (c.kind === 'ai') h += '<p class="vs-sub" style="margin-top:10px">질문과 멘트는 제안입니다. 고객의 뜻과 일정은 방문에서 직접 확인해 주세요. 방문 뒤 질문의 답을 일지에 적으면 다음 전략에 반영됩니다.</p>';
+  h += '<div class="vs-foot"><button class="btn" onclick="vsClose()">닫기</button></div>';
+  document.getElementById('vsBody').innerHTML = h;
+  document.getElementById('vsModal').style.display = 'flex';
+  VS.open = id;
+  if (내것 && !x.viewed) { x.viewed = true; vsCall_({ action: 'open', id: id }); 홈방문전략_(); }
+}
+function vsClose() {
+  VS.open = null;
+  var 창 = document.getElementById('vsModal'); if (창) 창.style.display = 'none';
+  var 몸 = document.getElementById('vsBody'); if (몸) 몸.innerHTML = '';
+}
 
 /* 미팅 스케줄(12-18, 유영환 이사) — 영업활동 탭. 서버 saleson-meeting(_공유/미팅.mjs)이 권한·상태·판 번호를 판정한다.
    화면은 서버가 준 me(sales·admin·approver)로 단추만 가린다 — 막는 것은 서버다. GAS 폴백 없음.
