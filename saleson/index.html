@@ -547,6 +547,16 @@
   .gpace b { font-weight:700; }
   .gpace b.ok { color:#05754a; } .gpace b.bad { color:#d0223a; }
   .gnote { font-size:12.5px; color:#4e5968; margin:8px 4px 0; line-height:1.6; }
+  /* 성공&실패 스토리 (12-22) */
+  .st-chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .st-chips .chip { font-size:13px; padding:7px 12px; }
+  .st-card { display:block; width:100%; text-align:left; cursor:pointer; font:inherit; color:inherit; }
+  .st-meta { margin-top:5px; font-size:12.5px; color:#4e5968; }
+  .st-quote { margin-top:6px; font-size:13.5px; color:#333d4b; overflow-wrap:anywhere; }
+  .st-row { display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px solid #f2f4f6; font-size:13.5px; }
+  .st-row:last-child { border-bottom:none; }
+  .st-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:12px; }
+  .st-h { font-size:14px; font-weight:700; margin:0 0 6px; }
 
   /* 목표 입력 경고 — 현황·KPI 탭 공용 */
   .warnbox { background:#fff4e0; border-radius:16px; padding:15px 17px; margin-top:10px; font-size:13.5px; color:#a35c11; line-height:1.65; }
@@ -1277,6 +1287,10 @@
           <div class="qi" style="background:#e5f7ef;color:#05754a;">재</div>
           <div class="qt">데모 실패관리</div><div class="qs">담당 배정 · 컨택 관리</div>
         </div>
+        <div class="qtile" id="quick-story" style="display:none" onclick="show('story')">
+          <div class="qi" style="background:#e8f3ff;color:#1b64da;">스</div>
+          <div class="qt">성공&amp;실패 스토리</div><div class="qs" id="quickStorySub">구매 · 실패 사유 모음</div>
+        </div>
       </div>
     </div>
     <div class="hcol" id="homeKpi"></div>
@@ -1602,6 +1616,26 @@
   <section id="dfDetail" class="card" style="display:none;margin-top:18px;overflow-wrap:anywhere;"></section>
 </div></div>
 
+<!-- 성공&실패 스토리 (12-22) — 계약·실패가 확정된 병원의 사유 모음. 서버가 권한·집계를 판정한다 -->
+<div class="view" id="view-story"><div class="wrap">
+  <div class="kicker"><div class="bar"></div><div class="lbl">성공&amp;실패 스토리</div></div>
+  <div class="gnote">계약했거나 실패한 병원의 사유를 모읍니다. 방문 전에 비슷한 병원의 사례를 찾아 준비하세요. 계약·실패 처리 뒤 7일 안에 작성합니다.</div>
+  <div id="stPending" class="card" style="display:none;margin-top:12px;"></div>
+  <div class="seg" id="stSeg" role="tablist" aria-label="스토리 구분" style="margin-top:14px;"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;">
+    <input type="text" id="stQuery" aria-label="병원명 검색" placeholder="병원명 검색" style="flex:1;min-width:140px;" onkeydown="if(event.key==='Enter')loadStories()">
+    <select id="stOwner" aria-label="담당자" style="width:auto;" onchange="loadStories()"><option value="">전체 담당자</option></select>
+    <select id="stReason" aria-label="주 사유" style="width:auto;" onchange="loadStories()"><option value="">모든 사유</option></select>
+    <select id="stComp" aria-label="비교 장비" style="width:auto;" onchange="loadStories()"><option value="">모든 비교 장비</option></select>
+    <select id="stClinic" aria-label="병원 유형" style="width:auto;" onchange="loadStories()"><option value="">모든 병원 유형</option></select>
+    <button class="btn ghost" onclick="loadStories()">조회</button>
+  </div>
+  <div id="stHead" class="gnote" role="status"></div>
+  <div id="stSummary"></div>
+  <div id="stList" role="tabpanel" aria-label="스토리 목록" style="margin-top:12px;"></div>
+  <button id="stMore" class="btn ghost" style="display:none" onclick="loadStories(true)">더 보기</button>
+</div></div>
+
 <!-- 영업자료 -->
 <div class="view" id="view-mat"><div class="wrap">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -1696,6 +1730,7 @@
       <tr><td style="white-space:nowrap;"><b>내 주간 목표</b></td><td>이번 주 목표·달성을 한 페이지에서 보고, 같은 페이지 아래에서 한 주 정리·제출. 그 주에 할 수 없는 목표는 「이번 주 해당 없음」과 사유 한 줄(계약·시연·연락 병원 수처럼 기록에서 자동으로 세는 목표는 제외)</td></tr>
       <tr><td style="white-space:nowrap;"><b>병원 이력</b></td><td><b>병원</b> 탭에서 병원을 찾거나, 리드·내 입력·큐돌이 목록의 <b>병원 이름</b>을 누르면 그 병원의 리드·N-Care·계획·방문기록·활동을 담당자와 관계없이 한 번에</td></tr>
       <tr><td><b>실패관리</b></td><td>데모 실패 병원 담당 배정 · 컨택 기록 · 다음 연락 관리</td></tr>
+      <tr><td style="white-space:nowrap;"><b>성공&amp;실패 스토리</b></td><td>계약·실패가 확정된 병원의 사유 모음. 계약·실패 처리 직후 주 사유와 비교 장비 2칸을 적고, 나머지는 7일 안에 보완</td></tr>
       <tr><td><b>자료</b></td><td>회사 공식 영업 자료실 (MA·C-Labs 업로드) — 항상 여기 있는 최신 자료로 배포</td></tr>
       <tr><td style="white-space:nowrap;"><b>학회/세미나</b></td><td>행사별 참석자·달성 현황, 내 모객 등록</td></tr>
       <tr><td><b>흐름</b></td><td>월별 영업 퍼널 (리드→제안→계약→입금)</td></tr>
@@ -1879,7 +1914,7 @@
 <div class="mlist" id="menu-top" style="display:none"><button type="button" class="mrow" id="more-meeting" style="display:none" onclick="show('meeting')"><div class="mi" style="background:#188d83">미</div><div class="mb2"><div class="mn">미팅 스케줄</div><div class="ms2">일일·주간·월간 미팅 · 승인 · 회의록 · 할 일</div></div><div class="mc">›</div></button></div>
 <section class="menu-group" data-menu-group="0"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-0" onclick="salesNavToggle('0')">성과·분석</button><div class="mlist" id="menu-items-0" hidden><button type="button" class="mrow" id="more-inbound" style="display:none" onclick="show('inbound')"><div class="mi" style="background:#2468cf">입</div><div class="mb2"><div class="mn">유입·데모 배정</div><div class="ms2">문의 연락 · 담당자 접수 · 예약</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-qudoli" style="display:none" onclick="show('qudoli')"><div class="mi" style="background:#2468cf">주</div><div class="mb2"><div class="mn">내 주간 목표</div><div class="ms2">큐돌이 배정 · 주간 목표 보고서 · 한 주 정리</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-performance" style="display:none" onclick="q4OpenGoals()"><div class="mi" style="background:#1b64da">성</div><div class="mb2"><div class="mn">성과관리</div><div class="ms2">직원 목표 · 4분기 달성 현황</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-dash" onclick="show('dash')"><div class="mi" style="background:#1b64da">현</div><div class="mb2"><div class="mn">현황</div><div class="ms2">방문 활동 · 영업 실적</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-flow" onclick="show('flow')"><div class="mi" style="background:#1b64da">흐</div><div class="mb2"><div class="mn">흐름</div><div class="ms2">월별 영업 퍼널 · 리드 유입</div></div><div class="mc">›</div></button></div></section>
 <section class="menu-group" data-menu-group="1"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-1" onclick="salesNavToggle('1')">영업활동</button><div class="mlist" id="menu-items-1" hidden><button type="button" class="mrow" id="more-plan" onclick="show('plan')"><div class="mi" style="background:#188d83">계</div><div class="mb2"><div class="mn">계획</div><div class="ms2">방문 계획 등록</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-log" onclick="show('log')"><div class="mi" style="background:#188d83">기</div><div class="mb2"><div class="mn">기록</div><div class="ms2">방문 결과 · 제품 · 실적 입력</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-mine" onclick="show('mine')"><div class="mi" style="background:#188d83">내</div><div class="mb2"><div class="mn">내 입력</div><div class="ms2">내가 쓴 기록 보기 · 수정</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-brief" style="display:none" onclick="show('brief')"><div class="mi" style="background:#188d83">브</div><div class="mb2"><div class="mn">병원 브리핑</div><div class="ms2">제안서 만들기 · 원장·병원 브리핑 보기</div></div><div class="mc">›</div></button></div></section>
-<section class="menu-group" data-menu-group="2"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-2" onclick="salesNavToggle('2')">고객관리</button><div class="mlist" id="menu-items-2" hidden><button type="button" class="mrow" id="more-hosp" style="display:none" onclick="show('hosp')"><div class="mi" style="background:#92703d">병</div><div class="mb2"><div class="mn">병원</div><div class="ms2">병원별 방문 · 데모 · 리드 이력</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-meta" onclick="show('meta')"><div class="mi" style="background:#92703d">M</div><div class="mb2"><div class="mn">Meta DB</div><div class="ms2">광고 문의 · 통화 · 리드 전환</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-ncare" onclick="show('ncare')"><div class="mi" style="background:#92703d">N</div><div class="mb2"><div class="mn">N-Care</div><div class="ms2">고객 케어 · 온보딩 · 노즐</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-demofail" style="display:none" onclick="show('demofail')"><div class="mi" style="background:#92703d">실</div><div class="mb2"><div class="mn">실패관리</div><div class="ms2">실패 이력 · 재접촉 · 재데모</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-mkt" onclick="show('mkt')"><div class="mi" style="background:#92703d">마</div><div class="mb2"><div class="mn">마케팅</div><div class="ms2">숙련도 · 마케팅 이력 · 인스타 순위</div></div><div class="mc">›</div></button></div></section>
+<section class="menu-group" data-menu-group="2"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-2" onclick="salesNavToggle('2')">고객관리</button><div class="mlist" id="menu-items-2" hidden><button type="button" class="mrow" id="more-hosp" style="display:none" onclick="show('hosp')"><div class="mi" style="background:#92703d">병</div><div class="mb2"><div class="mn">병원</div><div class="ms2">병원별 방문 · 데모 · 리드 이력</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-meta" onclick="show('meta')"><div class="mi" style="background:#92703d">M</div><div class="mb2"><div class="mn">Meta DB</div><div class="ms2">광고 문의 · 통화 · 리드 전환</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-ncare" onclick="show('ncare')"><div class="mi" style="background:#92703d">N</div><div class="mb2"><div class="mn">N-Care</div><div class="ms2">고객 케어 · 온보딩 · 노즐</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-demofail" style="display:none" onclick="show('demofail')"><div class="mi" style="background:#92703d">실</div><div class="mb2"><div class="mn">실패관리</div><div class="ms2">실패 이력 · 재접촉 · 재데모</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-story" style="display:none" onclick="show('story')"><div class="mi" style="background:#92703d">스</div><div class="mb2"><div class="mn">성공&amp;실패 스토리</div><div class="ms2">구매 사유 · 실패 사유 · 비교 장비</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-mkt" onclick="show('mkt')"><div class="mi" style="background:#92703d">마</div><div class="mb2"><div class="mn">마케팅</div><div class="ms2">숙련도 · 마케팅 이력 · 인스타 순위</div></div><div class="mc">›</div></button></div></section>
 <section class="menu-group" data-menu-group="3"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-3" onclick="salesNavToggle('3')">영업지원</button><div class="mlist" id="menu-items-3" hidden><button type="button" class="mrow" id="more-mat" onclick="show('mat')"><div class="mi" style="background:#7b61a8">자</div><div class="mb2"><div class="mn">자료</div><div class="ms2">공식 영업 자료실</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-evt" onclick="show('evt')"><div class="mi" style="background:#7b61a8">학</div><div class="mb2"><div class="mn">학회/세미나</div><div class="ms2">행사별 참석자 · 성과</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-handson" style="display:none" onclick="show('handson')"><div class="mi" style="background:#7b61a8">핸</div><div class="mb2"><div class="mn">핸즈온 세미나</div><div class="ms2">월별 Pool · MA 우선순위 · 일정 확정</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-guide" onclick="show('guide')"><div class="mi" style="background:#7b61a8">사</div><div class="mb2"><div class="mn">사용 가이드</div><div class="ms2">SalesOn 사용 안내</div></div><div class="mc">›</div></button></div></section>
 </div></div>
 
@@ -1898,11 +1933,12 @@
 <button id="nav-plan" data-nav-category="1" onclick="show('plan')">계획</button>
 <button id="nav-log" data-nav-category="1" onclick="show('log')">기록</button>
 <button id="nav-mine" data-nav-category="1" onclick="show('mine')">내 입력</button>
-<button type="button" class="nav-group-label" data-nav-group="2" aria-expanded="false" aria-controls="nav-hosp nav-meta nav-ncare nav-demofail nav-mkt" onclick="salesNavToggle(this.dataset.navGroup)">고객관리</button>
+<button type="button" class="nav-group-label" data-nav-group="2" aria-expanded="false" aria-controls="nav-hosp nav-meta nav-ncare nav-demofail nav-story nav-mkt" onclick="salesNavToggle(this.dataset.navGroup)">고객관리</button>
 <button id="nav-hosp" data-nav-category="2" style="display:none" onclick="show('hosp')">병원</button>
 <button id="nav-meta" data-nav-category="2" onclick="show('meta')">Meta DB</button>
 <button id="nav-ncare" data-nav-category="2" onclick="show('ncare')">N-Care</button>
 <button id="nav-demofail" data-nav-category="2" style="display:none" onclick="show('demofail')">실패관리</button>
+<button id="nav-story" data-nav-category="2" style="display:none" onclick="show('story')">성공&amp;실패 스토리</button>
 <button id="nav-mkt" data-nav-category="2" onclick="show('mkt')">마케팅</button>
 <button type="button" class="nav-group-label" data-nav-group="3" aria-expanded="false" aria-controls="nav-mat nav-evt nav-handson nav-guide" onclick="salesNavToggle(this.dataset.navGroup)">영업지원</button>
 <button id="nav-mat" data-nav-category="3" onclick="show('mat')">자료</button>
@@ -1927,6 +1963,13 @@
   <div class="card" style="max-width:480px;width:100%;margin:0;max-height:90vh;overflow-y:auto;">
     <div style="font-size:15px;font-weight:700;color:#d0223a;margin-top:2px;">리드 실패 처리</div>
     <div id="failHosp" style="margin-top:6px;font-size:13px;color:#4e5968;"></div>
+    <!-- 성공&실패 스토리(12-22) — 기능이 켜져 있고 장비 리드일 때만 보인다 -->
+    <div id="failStoryBox" style="display:none;">
+      <label class="f" for="failReason">실패 주 사유 *</label>
+      <select id="failReason"><option value="">선택</option></select>
+      <label class="f">비교 장비 * <span style="font-weight:400;color:#6b7684;">— 비교가 없었으면 「비교 없음」</span></label>
+      <div id="failComp" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+    </div>
     <label class="f">실패 요인 (상세히) *</label>
     <textarea id="failWhy" style="min-height:80px;" placeholder="예: 올해 장비 예산 소진 — 원장 관심은 높으나 내년 예산 확정 전까지 구매 불가"></textarea>
     <label class="f">재컨택 조건 — 어떤 문제가 해결되면 다시 컨택할까요?</label>
@@ -1938,6 +1981,11 @@
       <button class="btn pri" style="flex:1;background:#d22030;border-color:#d22030;" onclick="submitFail()">실패 처리</button>
     </div>
   </div>
+</div>
+
+<!-- 성공&실패 스토리 입력창 (12-22) — 필수는 주 사유·비교 장비 2칸, 나머지는 7일 내 보완 -->
+<div id="storyModal" role="dialog" aria-modal="true" aria-label="성공&amp;실패 스토리" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;align-items:center;justify-content:center;padding:16px;" onclick="if(event.target===this)stBackdrop_()">
+  <div class="card" style="max-width:560px;width:100%;margin:0;max-height:92vh;overflow-y:auto;" id="stForm"></div>
 </div>
 
 <!-- 흐름 탭 — 병원 줄을 눌러 리드 단계를 바로 바꾼다 (11-24 요청) -->
@@ -2372,7 +2420,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612220735-52eaa0a';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612220722-11a3264';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -2415,7 +2463,8 @@ function 모달표_() {
   return [
     { id: 'hospModal' }, { id: 'failModal' }, { id: 'intelModal' }, { id: 'maModal', 닫기: 'closeMA' }, { id: 'q4Modal', 닫기: 'q4Close' },
     { id: 'evtPersonModal' }, { id: 'flowStageModal' }, { id: 'calModal', 닫기: 'calClose', 확인: 'calLeaveOk_' },
-    { id: 'propModal', 닫기: 'closeProp' }, { id: 'pvModal', 닫기: 'closePropView' }, { id: 'mtModal', 닫기: 'mtClose', 확인: 'mtLeaveOk_' }, { id: 'vsModal', 닫기: 'vsClose' }
+    { id: 'propModal', 닫기: 'closeProp' }, { id: 'pvModal', 닫기: 'closePropView' }, { id: 'mtModal', 닫기: 'mtClose', 확인: 'mtLeaveOk_' }, { id: 'vsModal', 닫기: 'vsClose' },
+    { id: 'storyModal', 닫기: 'stClose', 확인: 'stLeaveOk_' }
   ];
 }
 function 모달보임_(id) { var m = document.getElementById(id); return !!(m && m.style.display && m.style.display !== 'none'); }
@@ -2751,6 +2800,7 @@ function onData(d) {
   var cl = vw && String(d.me.team || '').trim() === 'C-Labs';
   wrProbe(d);
   mgProbe(d);
+  stProbe(d);   // 성공&실패 스토리 — 켜져 있으면 메뉴를 열고 내 미작성 건수를 받는다(12-22)
   ['nav-demofail','more-demofail','quick-demofail'].forEach(function(id) {
     document.getElementById(id).style.display = DEMO_FAILURE_ON && d.dbSrc && !vw ? '' : 'none';
   });
@@ -2812,6 +2862,7 @@ function 세션비우기_() {
   if (typeof 갱신중_ !== 'undefined') { 갱신중_ = 0; var 알약 = document.getElementById('refreshBar'); if (알약) 알약.style.display = 'none'; }
   // 행사 탭 쓰기 셈도 끊는다 — 앞 세션 쓰기가 걸린 채면 새 세션 목록 응답이 「쓰기 중」으로 버려져 뼈대에 멈춘다 (반증리뷰 2판)
   if (typeof EVT쓰기중 !== 'undefined') { EVT세션++; EVT쓰기중 = 0; EVT다시받기 = false; EVT쓰기세대++; }
+  if (typeof stReset_ === 'function') stReset_();   // 성공&실패 스토리 — 다음 사람에게 앞사람의 미작성 건수·메뉴가 남지 않게
   TOKEN = ''; DATA = null; DASH = null; EVT = null; FLOW = null; KPIT = null; MATL = null; MINE = null; METAQ = null;
   NCARE = null; NCSEG = null; NCST = 0; WEEK = null; WKSEL = ''; INTEL = null;
   그린부트_ = ''; 조작함_ = false; 쓴적_ = false;
@@ -3093,8 +3144,8 @@ function doOtp() {
 }
 /* 모바일 하단 탭에 자리가 없어 '더보기' 안으로 들어간 화면들.
    이 화면에 있을 때 활성 탭이 하나도 없으면 지금 어디인지 알 수 없다 — 더보기를 켠 채로 둔다. */
-var UNDER_MORE = ['plan', 'log', 'mat', 'evt', 'guide', 'mine', 'meta', 'flow', 'performance', 'dash', 'ncare', 'demofail', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp', 'handson', 'meeting'];
-var 화면목록_ = ['home', 'plan', 'log', 'lead', 'mat', 'evt', 'flow', 'kpi', 'dash', 'guide', 'more', 'mine', 'meta', 'ncare', 'week', 'demofail', 'warroom', 'performance', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp', 'handson', 'meeting'];
+var UNDER_MORE = ['plan', 'log', 'mat', 'evt', 'guide', 'mine', 'meta', 'flow', 'performance', 'dash', 'ncare', 'demofail', 'story', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp', 'handson', 'meeting'];
+var 화면목록_ = ['home', 'plan', 'log', 'lead', 'mat', 'evt', 'flow', 'kpi', 'dash', 'guide', 'more', 'mine', 'meta', 'ncare', 'week', 'demofail', 'story', 'warroom', 'performance', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp', 'handson', 'meeting'];
 var 현재뷰_ = 'home';
 function show(v) {
   if (v === 'inbound' && !ibAllowed()) { toast('장비영업 또는 관리자 계정으로 로그인해 주세요.'); return; }
@@ -3104,6 +3155,7 @@ function show(v) {
   if (['kpi','week','lead'].indexOf(v)>=0) v=기본화면_();
   if (v === 'performance' && !q4Allowed()) { toast('DB 연결된 영업 계정에서 사용할 수 있습니다.', true); return; }
   if (v === 'demofail' && (!DEMO_FAILURE_ON || !DATA || !DATA.dbSrc || DATA.me.viewer)) { toast('데모 실패관리는 아직 사용할 수 없습니다.', true); return; }
+  if (v === 'story' && !stAllowed()) { toast('성공&실패 스토리는 아직 사용할 수 없습니다.', true); return; }
   if (v === 'warroom' && !wrAllowed()) { toast('워룸은 아직 사용할 수 없습니다.', true); return; }
   if (v === 'handson' && !hoAllowed()) { toast('핸즈온 세미나는 이 계정에서 사용할 수 없습니다.', true); return; }
   if (v === 'meeting' && !mtAllowed()) { toast('미팅 스케줄은 이 계정에서 사용할 수 없습니다.', true); return; }
@@ -3152,6 +3204,7 @@ function show(v) {
   if (v === 'mkt') { if (MKT) { renderMkt(); MKTMODE === 'post' ? loadMktPosts(true) : MKTMODE === 'inf' ? (MKTI && loadMktInf(true)) : loadMkt(true); } else loadMkt(); }
   if (v === 'week') { if (WEEK) { renderWeek(); loadWeek(true); } else loadWeek(); }
   if (v === 'demofail') loadDemoFailures();
+  if (v === 'story') loadStories();
   if (v === 'warroom') { loadWarRoom(); loadManage(); }   // 이사에게는 워룸 위쪽에 결정 대기·유닛 배정 패널
   if (v === 'handson') hoRefresh();
   if (v === 'meeting') loadMeeting();
@@ -4286,6 +4339,7 @@ function flowSetStage(i, stage) {
       if (원장) 원장.stage = stage;
       쓴적_ = true;   // 늦게 온 부트가 DATA·FLOW를 쓰기 전으로 되돌리지 않게 (onBoot·onBoot최신_)
       closeFlowStage(); toast(r.msg); 흐름다시받기_();
+      if (stage === '계약') stAfterContract({ no: c.no });
     }), function(e) {
       busy(false); toast(e.message, true);
       // 그사이 바뀐 리드(409)면 창을 닫고 흐름을 다시 받는다 — 옛 화면으로 또 누르지 않게
@@ -6063,6 +6117,7 @@ function saveLog() {
       쓴적_ = true;
       if (DATA.dbSrc) 홈받기_();
       toast(r.msg); show('mine');
+      if (f.stage === '계약' && f.cat !== 'N-Care') stAfterContract({ hname: f.hname });
     };
     var 수정실패 = function(e) {
       busy(false); document.getElementById('fSave').disabled = false; 저장실패표시_(e);
@@ -6131,6 +6186,8 @@ function saveLog() {
       ? '기록은 저장됐습니다. 계획은 홈에서 정리해 주세요'
       : ((d && d.msg) || '저장했습니다. 계획이 있으면 자동 완료됩니다'));
     document.getElementById('fSave').disabled = false;
+    // 기록만으로 계약이 잡히는 경로(딜러 판매 등) — 성공 스토리 입력창을 연다(12-22)
+    if (f.stage === '계약' && f.cat !== 'N-Care') stAfterContract({ hname: f.hname });
   };
   var 저장실패 = function(e) {
     busy(false); document.getElementById('fSave').disabled = false; 저장실패표시_(e);
@@ -6257,7 +6314,8 @@ function 관문호출_(경로, 몸통) {
     || 경로 === '/saleson-war-room' && /"action":"ledgerGet"/.test(String(몸통 || ''))   // 데모 건 원장 조회도 읽기(12-17)
     || 경로 === '/saleson-calendar' && /"action":"range"/.test(String(몸통 || ''))   // 영업 달력 조회는 읽기
     || 경로 === '/saleson-handson' && /"action":"(month|hospitals)"/.test(String(몸통 || ''))   // 핸즈온 세미나 조회는 읽기
-    || 경로 === '/saleson-meeting' && /"action":"(range|one)"/.test(String(몸통 || ''));   // 미팅 스케줄 조회는 읽기
+    || 경로 === '/saleson-meeting' && /"action":"(range|one)"/.test(String(몸통 || ''))   // 미팅 스케줄 조회는 읽기
+    || 경로 === '/saleson-deal-stories' && /"action":"(list|detail|forLead|pending)"/.test(String(몸통 || ''));   // 성공&실패 스토리 조회는 읽기(12-22)
   return fetch(GATE_URL + 경로, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -10704,6 +10762,344 @@ function wlExtend() {
   wlWrite({ action:'ledgerExtend', days:days, reason:사유 }, '기한 연장을 요청했습니다 — 이사 승인 뒤 기한에 반영됩니다');
 }
 
+/* ══ 성공&실패 스토리 (12-22, 박소연 프로 제안) ══
+   계약·실패가 확정되면 DB 트리거가 「미작성」 스토리를 만든다. 화면은 그 행을 채우기만 한다 — 그래서
+   계약 저장은 여기서 막지 않는다(계약 경로가 셋이라 막으면 실적 등록이 늦어지고 빠지는 길이 생긴다).
+   필수는 주 사유·비교 장비 2칸. 열람은 전원(조회 전용 포함), 쓰기는 본인 담당 건·관리자. GAS 폴백 없음. */
+var ST = { available: false, probed: false, pgen: 0, gen: 0, seg: '성공', rows: [], offset: null, data: null,
+  options: [], failReasons: [], sources: [], pending: 0, overdue: 0,
+  cur: null, form: null, readonly: false, dirty: false, saving: false, me: null, failOn: false, failComp: [] };
+function stCall(body) { body.토큰 = TOKEN; return 관문호출_('/saleson-deal-stories', JSON.stringify(body)); }
+function stAllowed() { return !!(ST.available && DATA && DATA.dbSrc); }
+function stNav(on) {
+  ['nav-story', 'more-story', 'quick-story'].forEach(function(id) { var e = document.getElementById(id); if (e) e.style.display = on ? '' : 'none'; });
+}
+function stOpts(cat) { return (ST.options || []).filter(function(o) { return o.category === cat; }); }
+function stLabel(cat, code) { var o = stOpts(cat).filter(function(x) { return x.code === code; })[0]; return o ? o.label : code; }
+function stTake_(r) {
+  ST.available = !!(r && r.available);
+  if (r && r.options && r.options.length) { ST.options = r.options; ST.failReasons = r.failReasons || []; ST.sources = r.sources || []; }
+  if (r && r.me) ST.me = r.me;
+  if (r && typeof r.pending === 'number') { ST.pending = r.pending; ST.overdue = Number(r.overdue || 0); }
+  stNav(stAllowed());
+  var sub = document.getElementById('quickStorySub');
+  if (sub) sub.textContent = ST.pending ? '내 미작성 ' + ST.pending + '건' : '구매 · 실패 사유 모음';
+}
+function stProbe(d) {
+  if (!d || !d.dbSrc || !d.me) { ST.pgen++; ST.available = false; ST.probed = false; stNav(false); return; }
+  if (ST.probed) return;
+  ST.probed = true;
+  var gen = ++ST.pgen;
+  stCall({ action: 'pending' }).then(function(r) { if (gen === ST.pgen) stTake_(r); },
+    function() { if (gen === ST.pgen) ST.probed = false; });   // 못 받았으면 다음 부트에서 다시 묻는다
+}
+function stPendingRefresh_() {
+  if (!stAllowed()) return;
+  var gen = ++ST.pgen;
+  stCall({ action: 'pending' }).then(function(r) { if (gen === ST.pgen) stTake_(r); }, function() {});
+}
+function stReset_() { ST.pgen++; ST.gen++; ST.available = false; ST.probed = false; ST.rows = []; ST.data = null; ST.pending = 0; ST.cur = null; ST.form = null; ST.dirty = false; stNav(false); }
+
+/* ── 탭 ── */
+function stVal_(id) { var e = document.getElementById(id); return e ? e.value : ''; }
+function stFilters() {
+  return { seg: ST.seg, q: stVal_('stQuery'), owner: stVal_('stOwner'), reason: ST.seg === '미작성' ? '' : stVal_('stReason'),
+    competitor: ST.seg === '미작성' ? '' : stVal_('stComp'), clinicType: stVal_('stClinic') };
+}
+function stSelectSeg(seg) { if (ST.seg === seg) return; ST.seg = seg; var r = document.getElementById('stReason'); if (r) r.value = ''; loadStories(); }
+function loadStories(more) {
+  if (!stAllowed()) return;
+  var gen = ++ST.gen, head = document.getElementById('stHead');
+  head.textContent = '불러오는 중…';
+  document.getElementById('stMore').disabled = true;
+  stCall({ action: 'list', filters: stFilters(), limit: 50, offset: more ? (ST.offset || 0) : 0 }).then(function(r) {
+    if (gen !== ST.gen) return;
+    if (!r.available) { stTake_(r); head.textContent = '성공&실패 스토리 기능이 아직 켜지지 않았습니다.'; document.getElementById('stList').innerHTML = ''; return; }
+    ST.data = r; ST.rows = more ? ST.rows.concat(r.items) : r.items; ST.offset = r.nextOffset;
+    if (r.options && r.options.length) { ST.options = r.options; ST.failReasons = r.failReasons || []; ST.sources = r.sources || []; }
+    ST.me = r.me || ST.me;
+    ST.pending = Number((r.pending || {}).mine || 0); ST.overdue = Number((r.pending || {}).mineOverdue || 0);
+    var sub = document.getElementById('quickStorySub');
+    if (sub) sub.textContent = ST.pending ? '내 미작성 ' + ST.pending + '건' : '구매 · 실패 사유 모음';
+    renderStories();
+  }, function(e) { if (gen !== ST.gen) return; head.textContent = ''; document.getElementById('stMore').disabled = false; toast(e.message, true); });
+}
+function stSelectFill_(id, blank, pairs) {
+  var el = document.getElementById(id), keep = el.value;
+  el.innerHTML = '<option value="">' + esc(blank) + '</option>' + pairs.map(function(p) { return '<option value="' + esc(p[0]) + '">' + esc(p[1]) + '</option>'; }).join('');
+  el.value = pairs.some(function(p) { return String(p[0]) === keep; }) ? keep : '';
+}
+function stBadge_(text, kind) {
+  var c = kind === '성공' ? ['#e5f7ef', '#05754a'] : kind === '실패' ? ['#fdecee', '#d0223a'] : ['#f2f4f6', '#4e5968'];
+  return '<span class="badge" style="margin-left:0;background:' + c[0] + ';color:' + c[1] + ';">' + esc(text) + '</span>';
+}
+function renderStories() {
+  var r = ST.data; if (!r) return;
+  var 미작성 = ST.seg === '미작성', counts = r.counts || {}, pend = r.pending || {};
+  document.getElementById('stSeg').innerHTML = [['성공', Number(counts['성공'] || 0)], ['실패', Number(counts['실패'] || 0)], ['미작성', Number(pend.n || 0)]].map(function(s) {
+    var on = s[0] === ST.seg;
+    return '<button type="button" role="tab" aria-controls="stList" aria-selected="' + on + '" class="chip' + (on ? ' on' : '') + '" data-seg="' + s[0] + '" onclick="stSelectSeg(this.dataset.seg)">' + s[0] + ' ' + s[1] + '건</button>';
+  }).join('');
+  stSelectFill_('stOwner', '전체 담당자', [['me', '내 담당']].concat((r.reps || []).map(function(p) { return [String(p.id), p.name]; })));
+  stSelectFill_('stReason', '모든 사유', ST.seg === '실패' ? ST.failReasons.map(function(x) { return [x, x]; }) : stOpts('win_reason').map(function(o) { return [o.code, o.label]; }));
+  stSelectFill_('stComp', '모든 비교 장비', stOpts('competitor').map(function(o) { return [o.code, o.label]; }));
+  stSelectFill_('stClinic', '모든 병원 유형', stOpts('clinic_type').map(function(o) { return [o.code, o.label]; }));
+  document.getElementById('stReason').disabled = 미작성; document.getElementById('stComp').disabled = 미작성;
+
+  var box = document.getElementById('stPending'), 내것 = Number(pend.mine || 0), 지남 = Number(pend.mineOverdue || 0);
+  if (내것 && !미작성) {
+    box.style.display = '';
+    box.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">'
+      + '<div><b>내 미작성 ' + 내것 + '건</b>' + (지남 ? ' <span style="color:#d0223a;font-weight:700;">· 기한 지남 ' + 지남 + '건</span>' : '')
+      + '<div class="gnote" style="margin:4px 0 0;">주 사유와 비교 장비 2칸만 먼저 적으면 됩니다.</div></div>'
+      + '<button class="btn pri" onclick="stSelectSeg(\'미작성\')">미작성 보기</button></div>';
+  } else { box.style.display = 'none'; box.innerHTML = ''; }
+
+  document.getElementById('stHead').textContent = 미작성
+    ? '작성 전인 스토리입니다. 기한은 계약·실패 처리 후 7일입니다.'
+    : '기준일 ' + (r.asOf || '') + ' · 아래 집계는 검색·담당자·병원 유형 조건이 적용된 작성 완료 건 기준입니다.';
+  document.getElementById('stSummary').innerHTML = 미작성 ? '' : stSummaryHtml_(r);
+
+  var today = r.asOf || 오늘KST_();
+  document.getElementById('stList').innerHTML = ST.rows.length ? ST.rows.map(function(s) {
+    var 안씀 = s.status === '미작성', 지난 = 안씀 && String(s.due_on || '') < today;
+    var 경로 = (s.snapshot && s.snapshot.channel) || '';
+    return '<button type="button" class="card st-card" data-id="' + esc(s.id) + '" onclick="stOpen(this.dataset.id)">'
+      + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><b style="font-size:15px;">' + esc(s.hospital_name) + '</b>'
+      + stBadge_(s.outcome, s.outcome) + (안씀 ? stBadge_('미작성', '') : '') + (s.status === '보완완료' ? stBadge_('보완 완료', '') : '') + '</div>'
+      + '<div class="st-meta">' + esc(s.owner_name || '담당 미지정') + ' · ' + esc(s.outcome_on || '') + (경로 ? ' · ' + esc(경로) : '')
+      + (s.clinic_type ? ' · ' + esc(stLabel('clinic_type', s.clinic_type)) : '') + '</div>'
+      + (안씀
+        ? '<div class="st-meta" style="' + (지난 ? 'color:#d0223a;font-weight:700;' : '') + '">작성 기한 ' + esc(s.due_on || '') + (지난 ? ' · 기한 지남' : '') + '</div>'
+        : '<div style="margin-top:8px;font-size:14px;"><b>' + esc(s.outcome === '성공' ? stLabel('win_reason', s.main_reason) : s.main_reason) + '</b>'
+          + '<span style="color:#4e5968;"> · ' + ((s.competitors || []).indexOf('비교 없음') >= 0 ? '비교 장비 없음' : '비교 장비 ' + esc((s.competitors || []).map(function(c) { return stLabel('competitor', c); }).join(', '))) + '</span></div>'
+          + (s.quote ? '<div class="st-quote">“' + esc(s.quote) + '”</div>' : ''))
+      + '</button>';
+  }).join('') : '<div class="card empty">' + (미작성 ? '작성 전인 스토리가 없습니다.' : '조건에 맞는 스토리가 없습니다.') + '</div>';
+  var more = document.getElementById('stMore'); more.style.display = ST.offset ? '' : 'none'; more.disabled = false;
+}
+function stSummaryHtml_(r) {
+  var 결과 = ST.seg;
+  var 사유 = (r.byReason || []).filter(function(x) { return x.outcome === 결과; });
+  var 줄 = function(이름, 값) { return '<div class="st-row"><span>' + esc(이름) + '</span><span>' + 값 + '</span></div>'; };
+  var 승패 = function(x) { return '성공 <b>' + Number(x.win) + '</b> · 실패 <b>' + Number(x.lose) + '</b>'; };
+  var 없음 = '<div class="gnote" style="margin:6px 0 0;">아직 없습니다.</div>';
+  return '<div class="st-grid">'
+    + '<section class="card" style="margin:0;"><h3 class="st-h">' + (결과 === '성공' ? '구매 주 사유' : '실패 주 사유') + '</h3>'
+    + (사유.length ? 사유.map(function(x) { return 줄(결과 === '성공' ? stLabel('win_reason', x.reason) : x.reason, '<b>' + Number(x.n) + '</b>건'); }).join('') : 없음) + '</section>'
+    + '<section class="card" style="margin:0;"><h3 class="st-h">비교 장비별 결과</h3>'
+    + ((r.byCompetitor || []).length ? r.byCompetitor.map(function(x) { return 줄(stLabel('competitor', x.name), 승패(x)); }).join('') : 없음) + '</section>'
+    + '<section class="card" style="margin:0;"><h3 class="st-h">판매 경로별 결과</h3>'
+    + ((r.byChannel || []).length ? r.byChannel.map(function(x) { return 줄(x.name, 승패(x)); }).join('') : 없음) + '</section>'
+    + '</div>';
+}
+
+/* ── 입력창 ── */
+function stCanEdit_(item) {
+  var me = ST.me || {};
+  return !!(item && !me.viewer && !(DATA && DATA.me && DATA.me.viewer) && item.status !== '취소' && (me.admin || Number(item.owner_rep_id) === Number(me.id)));
+}
+function stOpen(id) {
+  busy(true);
+  stCall({ action: 'detail', id: id }).then(function(r) { busy(false); stShow_(r, false); }, function(e) { busy(false); toast(e.message, true); });
+}
+function stShow_(r, 방금) {
+  if (!r || !r.item) return;
+  if (r.options && r.options.length) { ST.options = r.options; ST.failReasons = r.failReasons || []; ST.sources = r.sources || []; }
+  if (r.me) ST.me = r.me;
+  var s = r.item;
+  ST.cur = s; ST.dirty = false; ST.saving = false; ST.readonly = !stCanEdit_(s); ST.fresh = !!방금;
+  ST.form = { main_reason: s.main_reason || '', reasons: (s.reasons || []).filter(function(x) { return x !== s.main_reason; }), competitors: (s.competitors || []).slice(),
+    trigger_code: s.trigger_code || '', indications: (s.indications || []).slice(), drugs: (s.drugs || []).slice(),
+    decision_maker: s.decision_maker || '', clinic_type: s.clinic_type || '', owned_devices: (s.owned_devices || []).slice(),
+    fail_stage: s.fail_stage || '', alternative: s.alternative || '', key_materials: (s.key_materials || []).slice() };
+  stRenderForm_();
+  document.getElementById('storyModal').style.display = 'flex';
+}
+/** 칸 → 선택지. 선택지에서 꺼진 옛 값은 뒤에 붙여 계속 보이게 한다 */
+function stFieldOpts_(field) {
+  var 성공 = ST.cur && ST.cur.outcome === '성공';
+  var cat = { competitors: 'competitor', trigger_code: 'trigger', indications: 'indication', drugs: 'drug', decision_maker: 'decision_maker',
+    clinic_type: 'clinic_type', owned_devices: 'owned_device', fail_stage: 'fail_stage', alternative: 'alternative' }[field];
+  var opts = cat ? stOpts(cat).map(function(o) { return { code: o.code, label: o.label }; })
+    : 성공 ? stOpts('win_reason').map(function(o) { return { code: o.code, label: o.label }; })
+    : ST.failReasons.map(function(x) { return { code: x, label: x }; });
+  var v = ST.form[field], 가진 = Array.isArray(v) ? v : (v ? [v] : []);
+  가진.forEach(function(c) { if (!opts.some(function(o) { return o.code === c; })) opts.push({ code: c, label: c }); });
+  if (field === 'reasons') opts = opts.filter(function(o) { return o.code !== ST.form.main_reason; });
+  return opts;
+}
+function stChipGroup_(field, multi) {
+  var v = ST.form[field];
+  return '<div class="st-chips" id="stChips_' + field + '" data-field="' + field + '">' + stFieldOpts_(field).map(function(o) {
+    var on = multi ? v.indexOf(o.code) >= 0 : v === o.code;
+    return '<button type="button" class="chip' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-code="' + esc(o.code) + '" onclick="stPick(\'' + field + '\',this.dataset.code,' + (multi ? 1 : 0) + ')">' + esc(o.label) + '</button>';
+  }).join('') + '</div>';
+}
+function stPick(field, code, multi) {
+  if (ST.readonly || !ST.form) return;
+  var f = ST.form;
+  if (multi) {
+    var a = f[field].slice(), i = a.indexOf(code);
+    if (i >= 0) a.splice(i, 1); else a.push(code);
+    // 「비교 없음」은 혼자만 고른다
+    if (field === 'competitors') a = (code === '비교 없음' && i < 0) ? ['비교 없음'] : a.filter(function(x) { return x !== '비교 없음'; });
+    f[field] = a;
+  } else f[field] = f[field] === code ? '' : code;
+  ST.dirty = true;
+  var 다시 = function(이름, 여러) { var host = document.querySelector('#stForm [data-field="' + 이름 + '"]'); if (host) host.outerHTML = stChipGroup_(이름, 여러); };
+  다시(field, !!multi);
+  if (field === 'main_reason') { f.reasons = f.reasons.filter(function(x) { return x !== f.main_reason; }); 다시('reasons', true); }
+}
+function stMatAdd() {
+  var el = document.getElementById('stMatIn'), v = String(el.value || '').trim();
+  if (!v || ST.readonly) return;
+  if (ST.form.key_materials.indexOf(v) < 0) ST.form.key_materials.push(v);
+  el.value = ''; ST.dirty = true; stMatDraw_();
+}
+function stMatDel(i) { if (ST.readonly) return; ST.form.key_materials.splice(i, 1); ST.dirty = true; stMatDraw_(); }
+function stMatDraw_() {
+  var host = document.getElementById('stMats'); if (!host) return;
+  host.innerHTML = ST.form.key_materials.map(function(m, i) {
+    return '<button type="button" class="chip on" onclick="stMatDel(' + i + ')" aria-label="' + esc(m) + ' 빼기">' + esc(m) + ' ×</button>';
+  }).join('');
+}
+function stRenderForm_() {
+  var s = ST.cur, 성공 = s.outcome === '성공', 경로 = (s.snapshot && s.snapshot.channel) || '';
+  var head = '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><div style="font-size:16px;font-weight:700;">' + esc(s.hospital_name) + '</div>'
+    + stBadge_(성공 ? '성공 스토리' : '실패 스토리', s.outcome) + '</div>'
+    + '<div class="st-meta">' + esc(s.owner_name || '담당 미지정') + ' · ' + (성공 ? '계약일 ' : '실패 처리일 ') + esc(s.outcome_on || '') + (경로 ? ' · ' + esc(경로) : '') + '</div>';
+  if (ST.readonly) { document.getElementById('stForm').innerHTML = head + stReadHtml_(s); return; }
+  var 글 = function(id, 값, 자리, 줄) {
+    return 줄 ? '<textarea id="' + id + '" style="min-height:' + 줄 + 'px;" placeholder="' + esc(자리) + '" oninput="ST.dirty=true">' + esc(값 || '') + '</textarea>'
+      : '<input type="text" id="' + id + '" value="' + esc(값 || '') + '" placeholder="' + esc(자리) + '" oninput="ST.dirty=true">';
+  };
+  var h = head
+    + (ST.fresh ? '<div class="gnote" style="margin:10px 0 0;padding:10px 12px;background:#f5f7fa;border-radius:10px;">계약 처리되었습니다. 아래 2칸만 먼저 적어 주세요. 나머지는 7일 안에 보완하면 됩니다.</div>' : '')
+    + '<label class="f">' + (성공 ? '구매 주 사유' : '실패 주 사유') + ' * <span style="font-weight:400;color:#6b7684;">— 하나만</span></label>' + stChipGroup_('main_reason', false)
+    + '<label class="f">비교 장비 * <span style="font-weight:400;color:#6b7684;">— 비교가 없었으면 「비교 없음」</span></label>' + stChipGroup_('competitors', true)
+    + '<label class="f" for="stCompare">' + (성공 ? '비교 후 구매를 결정한 사유' : '비교 후 실패한 사유') + '</label>'
+    + 글('stCompare', s.compare_note, 성공 ? '예: 더마샤인보다 약물 손실이 적다는 실측 자료를 보고 결정' : '예: 소모품 단가 차이로 기존 장비를 계속 쓰기로 함', 64)
+    + '<details id="stMoreBox" style="margin-top:16px;"' + (s.status === '미작성' ? '' : ' open') + '><summary style="cursor:pointer;font-weight:700;font-size:14px;">더 적기 — 7일 안에 보완</summary>'
+    + '<label class="f">함께 작용한 사유</label>' + stChipGroup_('reasons', true)
+    + (성공
+      ? '<label class="f">결정적 계기</label>' + stChipGroup_('trigger_code', false)
+        + '<label class="f">주력으로 쓸 적응증</label>' + stChipGroup_('indications', true)
+        + '<label class="f">주로 쓸 약물</label>' + stChipGroup_('drugs', true)
+        + '<label class="f" for="stObjection">마지막 걸림돌과 해소 방법</label>' + 글('stObjection', s.last_objection, '예: 소모품 단가를 걱정 → 시술 건당 원가 계산표로 설명', 64)
+      : '<label class="f">실패한 단계</label>' + stChipGroup_('fail_stage', false)
+        + '<label class="f">병원이 선택한 대안</label>' + stChipGroup_('alternative', false))
+    + '<label class="f">의사결정자</label>' + stChipGroup_('decision_maker', false)
+    + '<label class="f">병원 유형</label>' + stChipGroup_('clinic_type', false)
+    + '<label class="f" for="stNewOpen">신규 개원 여부</label><select id="stNewOpen" onchange="ST.dirty=true"><option value="">모름</option><option value="y"' + (s.is_new_open === true ? ' selected' : '') + '>신규 개원(1년 이내)</option><option value="n"' + (s.is_new_open === false ? ' selected' : '') + '>기존 병원</option></select>'
+    + '<label class="f">보유 장비</label>' + stChipGroup_('owned_devices', true)
+    + '<label class="f" for="stMatIn">결정에 영향을 준 자료 <span style="font-weight:400;color:#6b7684;">— 자료 탭의 자료명</span></label>'
+    + '<div style="display:flex;gap:8px;"><input type="text" id="stMatIn" placeholder="자료명 입력 후 추가" style="flex:1;" onkeydown="if(event.key===\'Enter\'){event.preventDefault();stMatAdd();}"><button type="button" class="btn ghost" onclick="stMatAdd()">추가</button></div>'
+    + '<div id="stMats" class="st-chips" style="margin-top:8px;"></div>'
+    + '<label class="f" for="stQuote">원장 발언 한 줄</label>' + 글('stQuote', s.quote, '예: 손실이 적어서 약값이 덜 든다는 게 결정적이었다')
+    + '<label class="f" for="stSource">사유 출처</label><select id="stSource" onchange="ST.dirty=true"><option value="">선택 안 함</option>'
+    + ST.sources.map(function(x) { return '<option value="' + esc(x) + '"' + (x === s.reason_source ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select>'
+    + '<label class="f" for="stEtc">기타</label>' + 글('stEtc', s.etc_note, '그 밖에 다음 담당자가 알아야 할 내용', 56)
+    + '<label style="display:flex;align-items:center;gap:8px;margin:16px 4px 0;font-size:13.5px;"><input type="checkbox" id="stComplete" style="width:auto;"' + (s.status === '보완완료' ? ' checked' : '') + ' onchange="ST.dirty=true"> 원장 확인까지 마쳐 보완을 끝냈습니다</label>'
+    + '</details>'
+    + '<div style="display:flex;gap:8px;margin-top:18px;"><button type="button" class="btn" style="flex:1;" onclick="stBackdrop_()">' + (s.status === '미작성' ? '나중에 쓰기' : '닫기') + '</button>'
+    + '<button type="button" class="btn pri" style="flex:1;" id="stSaveBtn" onclick="stSave()">저장</button></div>';
+  document.getElementById('stForm').innerHTML = h;
+  stMatDraw_();
+}
+function stReadHtml_(s) {
+  if (s.status === '미작성') return '<div class="empty">담당자가 아직 작성하지 않았습니다.</div><button type="button" class="btn" style="width:100%;" onclick="stClose()">닫기</button>';
+  var 성공 = s.outcome === '성공';
+  var 줄 = function(이름, 값) { return 값 ? '<div class="st-row"><span style="color:#4e5968;flex:0 0 112px;">' + esc(이름) + '</span><span style="text-align:right;white-space:pre-wrap;">' + esc(값) + '</span></div>' : ''; };
+  var 여럿 = function(cat, arr) { return (arr || []).map(function(c) { return stLabel(cat, c); }).join(', '); };
+  return '<div style="margin-top:12px;">'
+    + 줄(성공 ? '구매 주 사유' : '실패 주 사유', 성공 ? stLabel('win_reason', s.main_reason) : s.main_reason)
+    + 줄('함께 작용한 사유', (s.reasons || []).filter(function(x) { return x !== s.main_reason; }).map(function(x) { return 성공 ? stLabel('win_reason', x) : x; }).join(', '))
+    + 줄('비교 장비', 여럿('competitor', s.competitors))
+    + 줄(성공 ? '비교 후 결정 사유' : '비교 후 실패 사유', s.compare_note)
+    + (성공 ? 줄('결정적 계기', stLabel('trigger', s.trigger_code)) + 줄('적응증', 여럿('indication', s.indications)) + 줄('약물', 여럿('drug', s.drugs)) + 줄('걸림돌과 해소', s.last_objection)
+      : 줄('실패한 단계', stLabel('fail_stage', s.fail_stage)) + 줄('선택한 대안', stLabel('alternative', s.alternative)))
+    + 줄('의사결정자', stLabel('decision_maker', s.decision_maker)) + 줄('병원 유형', stLabel('clinic_type', s.clinic_type))
+    + 줄('신규 개원', s.is_new_open === true ? '신규 개원(1년 이내)' : s.is_new_open === false ? '기존 병원' : '')
+    + 줄('보유 장비', 여럿('owned_device', s.owned_devices)) + 줄('영향을 준 자료', (s.key_materials || []).join(', '))
+    + 줄('원장 발언', s.quote) + 줄('사유 출처', s.reason_source) + 줄('기타', s.etc_note)
+    + '</div><button type="button" class="btn" style="width:100%;margin-top:16px;" onclick="stClose()">닫기</button>';
+}
+function stLeaveOk_() { return !(ST.cur && !ST.readonly && ST.dirty) || confirm('쓰던 내용이 있습니다. 닫을까요? 닫아도 미작성 목록에 남아 있습니다.'); }
+function stBackdrop_() { if (stLeaveOk_()) stClose(); }
+function stClose() {
+  ST.cur = null; ST.form = null; ST.dirty = false; ST.saving = false; ST.fresh = false;
+  var 창 = document.getElementById('storyModal'); if (창) 창.style.display = 'none';
+  var 폼 = document.getElementById('stForm'); if (폼) 폼.innerHTML = '';
+}
+function stSave() {
+  if (!ST.cur || ST.readonly || ST.saving) return;
+  var f = ST.form, s = ST.cur, 성공 = s.outcome === '성공';
+  if (!f.main_reason) return 검증실패_(성공 ? '구매 주 사유를 선택해 주세요' : '실패 주 사유를 선택해 주세요', 'stChips_main_reason');
+  if (!f.competitors.length) return 검증실패_('비교 장비를 선택해 주세요. 비교가 없었으면 「비교 없음」을 고릅니다', 'stChips_competitors');
+  var 새개원 = stVal_('stNewOpen');
+  var changes = { main_reason: f.main_reason, reasons: f.reasons, competitors: f.competitors, compare_note: stVal_('stCompare'),
+    decision_maker: f.decision_maker, clinic_type: f.clinic_type, is_new_open: 새개원 === 'y' ? true : 새개원 === 'n' ? false : null,
+    owned_devices: f.owned_devices, key_materials: f.key_materials, quote: stVal_('stQuote'), reason_source: stVal_('stSource'),
+    etc_note: stVal_('stEtc'), complete: !!(document.getElementById('stComplete') || {}).checked };
+  if (성공) { changes.trigger_code = f.trigger_code; changes.indications = f.indications; changes.drugs = f.drugs; changes.last_objection = stVal_('stObjection'); }
+  else { changes.fail_stage = f.fail_stage; changes.alternative = f.alternative; }
+  ST.saving = true; busy(true, '저장 중…');
+  stCall({ action: 'save', id: s.id, expectedVersion: s.version, changes: changes }).then(function() {
+    busy(false); stClose(); toast('스토리를 저장했습니다');
+    stPendingRefresh_();
+    if (현재뷰_ === 'story') loadStories();
+  }, function(e) { busy(false); ST.saving = false; toast(e.message, true); });
+}
+/**
+ * 계약 저장이 끝난 뒤 부른다 — 방금 생긴 미작성 성공 스토리가 내 것이면 입력창을 연다.
+ * 내 리드·흐름은 리드 번호로, 기록 화면은 병원 이름으로 찾는다. 못 찾거나 실패해도 조용히 지나간다
+ * (계약 저장은 이미 끝났고, 스토리는 미작성 목록에 남아 있다).
+ */
+function stAfterContract(arg) {
+  if (!stAllowed() || !DATA || DATA.me.viewer || !arg) return;
+  var body = { action: 'forLead', outcome: '성공' };
+  if (arg.no) body.leadNo = arg.no; else if (arg.hname) body.hname = arg.hname; else return;
+  stCall(body).then(function(r) {
+    if (r && r.me) ST.me = r.me;
+    stPendingRefresh_();
+    if (!r || !r.item || r.item.status !== '미작성' || !stCanEdit_(r.item)) return;
+    if (모달열림_()) return;   // 다른 창이 떠 있으면 끼어들지 않는다 — 미작성 목록에 남는다
+    stShow_(r, true);
+  }, function() {});
+}
+
+/* ── 실패 처리 창의 스토리 칸 ── */
+function stFailBox_(l) {
+  var box = document.getElementById('failStoryBox'); if (!box) return;
+  ST.failOn = stAllowed() && !(l && /^n-care/i.test(String(l.target || '')));
+  ST.failComp = [];
+  box.style.display = ST.failOn ? '' : 'none';
+  if (!ST.failOn) return;
+  document.getElementById('failReason').innerHTML = '<option value="">선택</option>' + ST.failReasons.map(function(x) { return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join('');
+  stFailCompDraw_();
+}
+function stFailCompDraw_() {
+  document.getElementById('failComp').innerHTML = stOpts('competitor').map(function(o) {
+    var on = ST.failComp.indexOf(o.code) >= 0;
+    return '<button type="button" class="chip' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-code="' + esc(o.code) + '" onclick="stFailCompPick(this.dataset.code)" style="font-size:13px;padding:7px 12px;">' + esc(o.label) + '</button>';
+  }).join('');
+}
+function stFailCompPick(code) {
+  var a = ST.failComp.slice(), i = a.indexOf(code);
+  if (i >= 0) a.splice(i, 1); else a.push(code);
+  ST.failComp = (code === '비교 없음' && i < 0) ? ['비교 없음'] : a.filter(function(x) { return x !== '비교 없음'; });
+  stFailCompDraw_();
+}
+/** 실패 처리 창의 스토리 칸을 읽는다 — 꺼져 있으면 null, 필수가 비면 false(멈춤) */
+function stFailRead_() {
+  if (!ST.failOn) return null;
+  var reason = stVal_('failReason');
+  if (!reason) { 검증실패_('실패 주 사유를 선택해 주세요', 'failReason'); return false; }
+  if (!ST.failComp.length) { 검증실패_('비교 장비를 선택해 주세요. 비교가 없었으면 「비교 없음」을 고릅니다', 'failComp'); return false; }
+  return { reason: reason, competitors: ST.failComp.slice() };
+}
+
 // 데모 실패관리: 서버가 권한·전이·집계를 판정한다. GAS 쓰기 폴백 없음.
 var DF = { rows:[], cursor:null, satisfaction:'', generation:0, detailGeneration:0, current:null, data:null, pending:null, dirty:false, saving:false };
 function demoFailureFromLead(row) { var l=DATA.leads.filter(function(x){return x.k===row;})[0];if(l){document.getElementById('dfQuery').value=l.hname;show('demofail');} }
@@ -10873,12 +11269,15 @@ function openFail(row) {
   document.getElementById('failWhy').value = (l && l.failWhy) || '';
   document.getElementById('failFix').value = (l && l.failFix) || '';
   document.getElementById('failRetry').value = (l && l.failRetry) || '';
+  stFailBox_(l);   // 성공&실패 스토리 칸(12-22) — 켜져 있는 장비 리드에만 보인다
   document.getElementById('failModal').style.display = 'flex';
 }
 function closeFail() { FAILBACK = ''; FAILEXPECT = null; document.getElementById('failModal').style.display = 'none'; }
 function submitFail() {
   var why = document.getElementById('failWhy').value.trim();
   if (!why) return 검증실패_('실패 요인을 입력해 주세요', 'failWhy');
+  var 스토리 = stFailRead_();   // 꺼져 있으면 null, 필수 2칸이 비면 false
+  if (스토리 === false) return;
   busy(true, '저장 중…');
   var 출처 = FAILBACK, 실패세대 = FAILSG;   // 출발 때 고정 — 뒤로가기가 FAILBACK을 비워도 응답은 출발 때 기준
   /* 이 모달은 사유를 여러 줄 쓰느라 **오래 열려 있다.** 그 사이 목록이 갈리면 열쇠로는
@@ -10893,7 +11292,8 @@ function submitFail() {
   }
   if (DATA.dbSrc && no) {
     관문호출_('/saleson-lead-act', JSON.stringify({ 토큰: TOKEN, 동작: '실패', no: no, f: {
-      why: why, fix: document.getElementById('failFix').value.trim(), retry: document.getElementById('failRetry').value },
+      why: why, fix: document.getElementById('failFix').value.trim(), retry: document.getElementById('failRetry').value,
+      reason: 스토리 ? 스토리.reason : undefined, competitors: 스토리 ? 스토리.competitors : undefined },
       기대: (출처 === 'flow' || 출처 === 'warroom') ? FAILEXPECT : undefined }))
       .then(화면갱신감싸기_(function(r) {
         var 흐름 = 출처 === 'flow', 워룸 = 출처 === 'warroom'; closeFail(); busy(false);
@@ -11193,7 +11593,8 @@ function leadStage(row, stage) {
   busy(true);
   if (DATA.dbSrc && cur && cur.no) {
     관문호출_('/saleson-lead-act', JSON.stringify({ 토큰: TOKEN, 동작: '단계변경', no: cur.no, stage: stage }))
-      .then(화면갱신감싸기_(function(r) { busy(false); toast(r.msg); DASH = null; FLOW = null; NCARE = null; 홈받기_(); }),
+      .then(화면갱신감싸기_(function(r) { busy(false); toast(r.msg); DASH = null; FLOW = null; NCARE = null; 홈받기_();
+        if (stage === '계약') stAfterContract({ no: cur.no }); }),
       function(e) { busy(false); toast(e.message, true); });
     return;
   }
