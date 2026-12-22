@@ -135,6 +135,10 @@ svg { stroke-width: 1.5; }
 .toolbar-action.is-active { color: #315dc1; background: #f0f3ff; }
 .toolbar-action.selected { color: #2c60b8; }
 .filter-dot { width: 5px; height: 5px; border-radius: 50%; background: #4573d2; }
+.mine-only { display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 5px 8px; border-radius: 4px; color: #1e1f21; font-size: 13px; white-space: nowrap; cursor: pointer; }
+.mine-only:hover { background: #f3f2f1; }
+.mine-only.selected { color: #315dc1; background: #f0f3ff; }
+.mine-only input { width: 16px; height: 16px; margin: 0; accent-color: #315dc1; cursor: pointer; }
 .toolbar-divider { height: 20px; width: 1px; background: var(--border); }
 .toolbar-menu { position: relative; padding: 0; margin: 0; border: 0; color: #050505; }
 .toolbar-menu>summary { cursor: pointer; list-style: none; }
@@ -330,6 +334,11 @@ svg { stroke-width: 1.5; }
   .toolbar-right { gap: 4px; flex: 0 0 auto; padding: 0; margin: 0; justify-content: flex-end; }
   .toolbar-action { font-size: 0; width: 28px; height: 28px; padding: 6px; gap: 0; }
   .toolbar-action svg { width: 16px; height: 16px; }
+  .toolbar { gap: 4px; }
+  .toolbar-left { gap: 4px; }
+  .toolbar-right { gap: 0; }
+  .toolbar-right .toolbar-divider { display: none; }
+  .mine-only { gap: 4px; padding: 5px 4px; font-size: 12px; }
   .toolbar-popover { min-width: 220px; }
   .content-area { padding: 0 16px 20px; min-height: 0; }
   .table-head,.task-row { grid-template-columns: minmax(260px,1fr) 120px 132px 110px 132px 48px; }
