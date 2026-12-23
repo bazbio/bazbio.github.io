@@ -2420,7 +2420,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612220722-11a3264';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612231012-5e8c436';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -9624,7 +9624,7 @@ function vsRow_(x, 오늘, 팀) {
   var c = x.content || {};
   return '<div class="vs-row"><div class="tx"><div><span class="nm">' + esc(c.hospital) + '</span> <span class="vs-b">' + esc(c.activity) + '</span>'
     + (!팀 && !x.viewed ? ' <span class="vs-b new">새 전략</span>' : '') + '</div>'
-    + '<div class="vs-sub">' + esc(vsDay_(x.visitOn, 오늘)) + (팀 ? ' · ' + esc(x.rep) : '') + '</div>'
+    + '<div class="vs-sub">' + esc(vsDay_(x.visitOn, 오늘)) + (팀 ? ' · ' + esc(x.rep) : '') + (c.sharedFrom ? ' · ' + esc(c.sharedFrom) + ' 프로 일정과 같은 전략' : '') + (x.with && x.with.length ? ' · 함께 ' + esc(x.with.join('·')) : '') + '</div>'
     + '<div class="gl">' + esc(vsLine_(c)) + '</div></div>'
     + '<button class="btn" onclick="vsOpen(' + Number(x.id) + ')">열기</button></div>';
 }
@@ -9636,10 +9636,15 @@ function 홈방문전략_() {
     vsCall_({ action: 'list' }).then(function(d) { VS.busy = false; VS.at = Date.now(); if (d && d.ok) { VS.data = d; 홈방문전략_(); } });
   }
   var d = VS.data;
-  if (!d || (!d.mine.length && !d.team.length)) { el.style.display = 'none'; return; }
+  var 없 = (d && d.none) || [];   // 전략이 없는 일정과 까닭(12-23). 옛 서버는 보내지 않는다
+  if (!d || (!d.mine.length && !d.team.length && !없.length)) { el.style.display = 'none'; return; }
   var h = '<div class="vs-h"><b>방문 전략</b><span>큐돌이가 지난 방문 기록을 읽고 정리했습니다</span></div>';
   h += d.mine.map(function(x) { return vsRow_(x, d.today, false); }).join('');
   if (d.team.length) h += '<details' + (d.mine.length ? '' : ' open') + '><summary>팀 방문 전략 ' + d.team.length + '건</summary>' + d.team.map(function(x) { return vsRow_(x, d.today, true); }).join('') + '</details>';
+  if (없.length) h += '<details><summary>전략이 없는 일정 ' + 없.length + '건</summary>' + 없.map(function(x) {
+    return '<div class="vs-row"><div class="tx"><div><span class="nm">' + esc(x.hospital || '병원명 없음') + '</span> <span class="vs-b">' + esc(x.activity) + '</span></div>'
+      + '<div class="vs-sub">' + esc(vsDay_(x.visitOn, d.today)) + ' · ' + esc(x.rep) + '</div><div class="gl">' + esc(x.reason) + '</div></div></div>';
+  }).join('') + '</details>';
   el.innerHTML = h;
   el.style.display = '';
 }
@@ -9653,7 +9658,7 @@ function vsOpen(id) {
   d.team.forEach(function(m) { if (m.id === id) x = m; });
   if (!x) return;
   var c = x.content || {}, L = c.lead, h = '';
-  h += '<h3>' + esc(c.hospital) + '</h3><div class="vs-sub">' + esc(vsDay_(c.visitOn, d.today)) + ' · ' + esc(c.activity) + (내것 ? '' : ' · ' + esc(x.rep)) + '</div>';
+  h += '<h3>' + esc(c.hospital) + '</h3><div class="vs-sub">' + esc(vsDay_(c.visitOn, d.today)) + ' · ' + esc(c.activity) + (내것 ? '' : ' · ' + esc(x.rep)) + (c.sharedFrom ? ' · ' + esc(c.sharedFrom) + ' 프로 일정과 같은 전략' : '') + '</div>';
   if (c.purpose) h += '<p class="vs-sub">계획에 적은 목적: ' + esc(c.purpose) + '</p>';
   if (L && (L.stage || L.dueOn || L.offer || L.nextAction)) {
     var 줄 = [];
