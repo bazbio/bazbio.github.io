@@ -4,39 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>생산관리</title>
+<title>마름</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-  /* 색은 남색·파랑·빨강 + 무채색. 상태는 점 하나와 글자색으로만 가른다(색띠·알약 태그를 쓰지 않는다).
-     빨강 = 바로 볼 것, 파랑 = 처리 중·주의, 남색 = 끝남, 빈 점 = 아직·판단 전 */
+  /* 마름 — AI Insight 디자인(12-25 이사 결정, 2안 슬림 머리글): 남색 머리줄 · 크림 바탕 · 흰 둥근 카드 ·
+     파란 작은 라벨 + 큰 검정 제목 · 색 번호 칩 · 살구색 강조 행.
+     상태는 점 하나와 글자색으로만 가른다. 빨강 = 바로 볼 것, 파랑 = 처리 중·주의, 남색 = 끝남, 빈 점 = 아직·판단 전.
+     색 번호 칩(청록·주황·분홍·하늘)은 순서 표시일 뿐 상태를 뜻하지 않는다 */
   :root {
-    --남: #1b2a4a; --남2: #2b3d63; --파: #2459c4; --파옅: #edf2fc; --빨: #c0392b; --빨옅: #fcf2f0;
-    --글: #1f2228; --글2: #57534d; --흐림: #85807a; --선: #e2ded7; --선옅: #eeebe5; --바탕: #f4f2ee; --칸: #fff; --면: #faf9f6;
-    --둥: 10px;
+    --남: #20318a; --남2: #18266e; --파: #2563d9; --파옅: #e8effd; --빨: #d92d20; --빨옅: #fdf1ef;
+    --글: #17181c; --글2: #5d6068; --흐림: #8d9098; --선: #e7e5e0; --선옅: #efede9; --바탕: #f5f4f1; --칸: #fff; --면: #faf9f7;
+    --청록: #1fa794; --주황: #e8610e; --분홍: #f0489f; --하늘: #4a9bf0; --살구: #fff5ec;
+    --둥: 16px;
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   html, body { margin: 0; }
-  body { font: 14px/1.5 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; letter-spacing: -0.01em;
+  body { font: 14px/1.5 "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; letter-spacing: -0.01em;
     color: var(--글); background: var(--바탕); -webkit-font-smoothing: antialiased; }
   :focus-visible { outline: 2px solid var(--파); outline-offset: 2px; }
 
   /* ── 껍데기 ── */
-  header { background: var(--남); color: #fff; padding: 0 20px; min-height: 54px; display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }
-  header h1 { font-size: 16px; margin: 0; font-weight: 600; letter-spacing: -0.02em; }
-  header h1 b { font-weight: 800; margin-right: 8px; letter-spacing: 0.02em; }
-  header .누구 { margin-left: auto; font-size: 13px; color: rgba(255,255,255,.78); }
-  header button { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.35); min-height: 32px; font-size: 13px; }
-  header button:hover { background: rgba(255,255,255,.1); }
-  nav { background: var(--칸); border-bottom: 1px solid var(--선); padding: 0 12px; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; position: sticky; top: 0; z-index: 5; }
+  /* 머리줄 하나에 이름 · 탭 · 사용자. 좁아지면 탭이 둘째 줄로 내려가 옆으로 민다 */
+  header { background: var(--남); color: #fff; padding: 0 24px; min-height: 60px; display: flex; align-items: center; gap: 6px 18px; flex-wrap: wrap; position: sticky; top: 0; z-index: 5; }
+  header h1 { font-size: 13px; margin: 0; font-weight: 500; color: rgba(255,255,255,.62); display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+  .알약 { display: inline-flex; align-items: center; height: 28px; padding: 0 13px; border-radius: 999px; background: #eef2ff; color: var(--남); font-weight: 800; font-size: 14px; letter-spacing: -0.01em; }
+  header .누구 { margin-left: auto; font-size: 13px; color: rgba(255,255,255,.78); white-space: nowrap; }
+  header > button { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.3); min-height: 32px; font-size: 13px; border-radius: 9px; }
+  header > button:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); }
+  nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
   nav::-webkit-scrollbar { display: none; }
-  nav button { border: 0; background: none; padding: 0 16px; min-height: 48px; font: inherit; font-size: 15px; color: var(--글2); border-bottom: 3px solid transparent; border-radius: 0; cursor: pointer; white-space: nowrap; }
-  nav button:hover { color: var(--남); background: none; }
-  nav button.on { color: var(--남); border-bottom-color: var(--파); font-weight: 700; }
-  main { padding: 20px 20px 80px; max-width: 1440px; margin: 0 auto; }
+  nav button { border: 0; background: none; padding: 0 13px; min-height: 36px; font: inherit; font-size: 14.5px; font-weight: 600; color: #c5cdf3; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+  nav button:hover { color: #fff; background: rgba(255,255,255,.08); }
+  nav button.on { color: #fff; background: rgba(255,255,255,.16); }
+  header :focus-visible { outline-color: #fff; }
+  main { padding: 26px 28px 40px; max-width: 1440px; margin: 0 auto; }
+  footer { max-width: 1440px; margin: 0 auto; padding: 0 28px 48px; }
+  footer div { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--선); padding-top: 14px; color: var(--흐림); font-size: 12px; }
 
-  section.카드 { background: var(--칸); border: 1px solid var(--선); border-radius: var(--둥); padding: 18px 20px; margin-bottom: 16px; min-width: 0; }
-  section.카드 > h2 { font-size: 15px; margin: 0 0 12px; color: var(--남); font-weight: 700; display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; letter-spacing: -0.02em; }
-  section.카드 > h2 small { font-weight: 400; font-size: 12.5px; color: var(--흐림); }
+  section.카드 { background: var(--칸); border: 1px solid var(--선); border-radius: var(--둥); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
+  /* 제목: 파란 작은 라벨(곁말)이 위, 큰 검정 제목이 아래 */
+  section.카드 > h2 { font-size: 20px; margin: 0 0 14px; color: var(--글); font-weight: 800; display: flex; flex-direction: column-reverse; gap: 2px; letter-spacing: -0.025em; line-height: 1.3; }
+  section.카드 > h2 small { font-weight: 700; font-size: 12.5px; color: var(--파); letter-spacing: -0.005em; line-height: 1.45; word-break: keep-all; }
   .둘 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
   .둘 > section.카드 { margin-bottom: 0; }
   .둘 + * { margin-top: 16px; }
@@ -45,14 +54,14 @@
   .줄 label { color: var(--글2); font-size: 13px; }
   .단추줄 { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 
-  input, select, textarea { font: inherit; padding: 6px 10px; min-height: 36px; border: 1px solid var(--선); border-radius: 8px; background: #fff; color: inherit; }
+  input, select, textarea { font: inherit; padding: 6px 11px; min-height: 38px; border: 1px solid var(--선); border-radius: 10px; background: #fff; color: inherit; }
   input:focus, select:focus, textarea:focus { outline: 2px solid var(--파); outline-offset: -1px; border-color: var(--파); }
   textarea { width: 100%; min-height: 96px; font-family: Consolas, "D2Coding", monospace; font-size: 13px; resize: vertical; }
-  button { font: inherit; font-weight: 500; padding: 6px 14px; min-height: 36px; border: 1px solid var(--선); border-radius: 8px; background: #fff; color: var(--글); cursor: pointer; }
-  button:hover { background: var(--면); border-color: #cfc9c0; }
-  button.주 { background: var(--파); border-color: var(--파); color: #fff; font-weight: 600; }
-  button.주:hover { background: #1d4cab; }
-  button.경 { color: var(--빨); border-color: #e3b5ae; }
+  button { font: inherit; font-weight: 600; padding: 6px 15px; min-height: 38px; border: 1px solid var(--선); border-radius: 10px; background: #fff; color: var(--글); cursor: pointer; }
+  button:hover { background: var(--면); border-color: #d3d0c9; }
+  button.주 { background: var(--남); border-color: var(--남); color: #fff; font-weight: 700; }
+  button.주:hover { background: var(--남2); border-color: var(--남2); }
+  button.경 { color: var(--빨); border-color: #efc1bb; }
   button.경:hover { background: var(--빨옅); }
   button.위험 { background: var(--빨); border-color: var(--빨); color: #fff; font-weight: 600; }
   button:disabled { opacity: .5; cursor: default; }
@@ -70,23 +79,26 @@
   .입력판.큰 input, .입력판.큰 select { min-height: 54px; font-size: 20px; padding: 8px 12px; font-variant-numeric: tabular-nums; border-radius: 10px; }
   .입력판.큰 input[type=date] { font-size: 17px; }
   .입력판.큰 + .단추줄 button, .큰단추 { min-height: 54px; font-size: 17px; padding: 0 28px; border-radius: 10px; }
-  .소제목 { font-size: 14px; font-weight: 700; color: var(--남); margin: 22px 0 10px; padding-top: 18px; border-top: 1px solid var(--선옅); }
+  .소제목 { font-size: 15.5px; font-weight: 800; color: var(--글); letter-spacing: -0.02em; margin: 24px 0 10px; padding-top: 20px; border-top: 1px solid var(--선옅); }
   .소제목:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 
   /* ── 표 ── */
-  .표틀 { overflow: auto; max-height: 62vh; border: 1px solid var(--선); border-radius: 8px; -webkit-overflow-scrolling: touch; }
-  table { border-collapse: collapse; width: 100%; font-size: 13px; }
-  th, td { padding: 7px 10px; border-bottom: 1px solid var(--선옅); text-align: left; white-space: nowrap; vertical-align: middle; }
+  .표틀 { overflow: auto; max-height: 62vh; border: 1px solid var(--선); border-radius: 14px; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { padding: 10px 13px; border-bottom: 1px solid var(--선옅); text-align: left; white-space: nowrap; vertical-align: middle; }
+  td:first-child { font-weight: 700; }
   th { position: sticky; top: 0; background: var(--면); color: var(--글2); font-weight: 600; font-size: 12.5px; z-index: 1; border-bottom-color: var(--선); }
   tbody tr:hover td { background: #fbfaf8; }
+  th.수 { text-align: right; }
   tbody tr:last-child td { border-bottom: 0; }
   td.수 { text-align: right; font-variant-numeric: tabular-nums; }
   td.긴 { white-space: normal; min-width: 220px; }
   td button { min-height: 32px; padding: 3px 11px; font-size: 13px; }
   td.단추칸 { white-space: nowrap; }
   td.단추칸 button + button { margin-left: 4px; }
-  tr.경고 td { background: var(--빨옅); }
-  tr.경고:hover td { background: #f9e9e6; }
+  /* 눈여겨볼 줄은 살구색(AI Insight의 강조 행). 무엇이 문제인지는 그 줄의 상태 점·글자가 말한다 */
+  tr.경고 td { background: var(--살구); }
+  tr.경고:hover td { background: #ffeedd; }
 
   /* 상태·판정 표시: 점 + 글자 */
   .상 { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; color: var(--글2); }
@@ -101,21 +113,29 @@
   .범례 .상 + .상 { margin-left: 0; }
 
   /* ── 현황: 수치 카드 · 할 일 ── */
-  .지표판 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
-  .지표 { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 16px 18px 14px; min-height: 0;
-    background: var(--칸); border: 1px solid var(--선); border-radius: var(--둥); cursor: pointer; font-weight: 400; }
+  .지표판 { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 14px; margin-bottom: 18px; counter-reset: 지표; }
+  .지표 { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 18px 20px 16px; min-height: 0;
+    background: var(--칸); border: 1px solid var(--선); border-radius: var(--둥); cursor: pointer; font-weight: 400; counter-increment: 지표; }
   .지표:hover { border-color: var(--파); background: var(--칸); }
-  .지표 .이름 { font-size: 13px; color: var(--글2); font-weight: 500; }
-  .지표 .값 { font-size: 30px; line-height: 1.25; font-weight: 700; color: var(--남); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  /* 색 번호 칩 — 순서만 뜻한다 */
+  .지표::before, .할일 li button::before { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 8px; color: #fff; font-weight: 800; font-size: 13px; background: var(--청록); }
+  .지표::before { content: counter(지표); margin-bottom: 10px; }
+  .지표:nth-child(4n+2)::before, .할일 li:nth-child(4n+2) button::before { background: var(--주황); }
+  .지표:nth-child(4n+3)::before, .할일 li:nth-child(4n+3) button::before { background: var(--분홍); }
+  .지표:nth-child(4n+4)::before, .할일 li:nth-child(4n+4) button::before { background: var(--하늘); }
+  .지표 .이름 { font-size: 13.5px; color: var(--글2); font-weight: 600; }
+  .지표 .값 { font-size: 30px; line-height: 1.25; font-weight: 800; color: var(--글); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
   .지표 .값 small { font-size: 14px; font-weight: 500; color: var(--흐림); margin-left: 3px; }
   .지표.빨 .값 { color: var(--빨); }
   .지표.파 .값 { color: var(--파); }
   .지표.없음 .값 { color: #b9b3aa; }
   .지표 .곁 { font-size: 12px; color: var(--흐림); }
   .지표 .곁::after { content: ' →'; }
-  .할일 { list-style: none; margin: 0; padding: 0; }
+  .할일 { list-style: none; margin: 0; padding: 0; counter-reset: 할일; }
+  .할일 li { counter-increment: 할일; }
+  .할일 li button::before { content: counter(할일); }
   .할일 li + li { border-top: 1px solid var(--선옅); }
-  .할일 button { display: flex; width: 100%; align-items: center; gap: 12px; border: 0; border-radius: 6px; padding: 12px 6px; min-height: 52px; text-align: left; background: none; font-size: 14.5px; }
+  .할일 button { display: flex; width: 100%; align-items: center; gap: 12px; border: 0; border-radius: 8px; padding: 12px 6px; min-height: 52px; text-align: left; background: none; font-size: 14.5px; font-weight: 500; }
   .할일 button:hover { background: var(--면); }
   .할일 .무엇 { flex: 1; min-width: 0; }
   .할일 .무엇 b { font-variant-numeric: tabular-nums; }
@@ -125,13 +145,13 @@
 
   .빈 { color: var(--흐림); padding: 16px 4px; }
   .도움 { color: var(--흐림); font-size: 12.5px; margin: 6px 0 8px; line-height: 1.55; word-break: keep-all; }
-  #알림 { position: fixed; right: 20px; bottom: 20px; max-width: 440px; padding: 12px 16px; border-radius: 10px; background: var(--남); color: #fff; display: none; z-index: 30; white-space: pre-wrap; box-shadow: 0 6px 24px rgba(20,24,36,.18); }
+  #알림 { position: fixed; right: 20px; bottom: 20px; max-width: 440px; padding: 14px 18px; border-radius: 14px; font-weight: 600; background: var(--남); color: #fff; display: none; z-index: 30; white-space: pre-wrap; box-shadow: 0 6px 24px rgba(20,24,36,.18); }
   #알림.오류 { background: var(--빨); }
 
   /* ── 화면 안 대화상자 ── */
   #대화 { position: fixed; inset: 0; background: rgba(22,28,42,.42); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 20; }
-  #대화폼 { background: var(--칸); border-radius: 12px; width: 100%; max-width: 440px; padding: 22px 22px 18px; box-shadow: 0 16px 48px rgba(20,24,36,.25); max-height: calc(100vh - 32px); overflow: auto; }
-  #대화제목 { font-size: 17px; margin: 0 0 6px; color: var(--남); letter-spacing: -0.02em; }
+  #대화폼 { background: var(--칸); border-radius: 18px; width: 100%; max-width: 440px; padding: 22px 22px 18px; box-shadow: 0 16px 48px rgba(20,24,36,.25); max-height: calc(100vh - 32px); overflow: auto; }
+  #대화제목 { font-size: 19px; font-weight: 800; margin: 0 0 6px; color: var(--글); letter-spacing: -0.025em; }
   #대화말 { color: var(--글2); margin: 0 0 12px; white-space: pre-wrap; word-break: keep-all; }
   #대화칸 .칸묶음 + .칸묶음 { margin-top: 12px; }
   #대화칸 input { min-height: 44px; font-size: 16px; }
@@ -141,11 +161,14 @@
 
   /* ── 로그인 · 비밀번호 변경 ── */
   .입구 { min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 12vh 16px 40px; }
-  .입구틀 { width: 100%; max-width: 380px; background: var(--칸); border: 1px solid var(--선); border-radius: 12px; overflow: hidden; }
-  .입구머리 { background: var(--남); color: #fff; padding: 16px 24px; font-size: 15px; font-weight: 600; }
-  .입구머리 b { font-weight: 800; margin-right: 8px; letter-spacing: 0.02em; }
-  .입구몸 { padding: 22px 24px 24px; }
-  .입구몸 h1 { font-size: 19px; margin: 0 0 4px; color: var(--남); letter-spacing: -0.02em; }
+  .입구틀 { width: 100%; max-width: 400px; background: var(--칸); border: 1px solid var(--선); border-radius: 18px; overflow: hidden; box-shadow: 0 10px 40px rgba(20,25,60,.08); }
+  /* AI Insight 표지를 줄인 것: 알약 배지 · 조직명 · 큰 흰 제목 */
+  .입구머리 { background: var(--남); color: #fff; padding: 20px 26px 26px; }
+  .입구머리 .윗줄 { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; color: #cfd6f7; }
+  .입구머리 strong { display: block; margin-top: 22px; font-size: 26px; line-height: 1.25; font-weight: 800; letter-spacing: -0.03em; }
+  .입구머리 p { margin: 6px 0 0; font-size: 13.5px; color: #cfd6f7; }
+  .입구몸 { padding: 24px 26px 26px; }
+  .입구몸 h1 { font-size: 19px; font-weight: 800; margin: 0 0 4px; color: var(--글); letter-spacing: -0.025em; }
   .입구몸 .칸묶음 { margin-top: 14px; }
   .입구몸 input { width: 100%; min-height: 46px; font-size: 16px; }
   .입구몸 button { width: 100%; min-height: 46px; margin-top: 18px; font-size: 15px; }
@@ -157,17 +180,20 @@
   @media (max-width: 900px) {
     .둘 { grid-template-columns: minmax(0, 1fr); }
     .둘 > section.카드 + section.카드 { margin-top: 0; }
-    main { padding: 16px 14px 80px; }
+    main { padding: 18px 16px 32px; }
+    footer { padding: 0 16px 40px; }
+    header { padding: 10px 16px 8px; }
+    header nav { order: 5; width: 100%; margin: 0 -4px; }
   }
   @media (max-width: 640px) {
-    header { padding: 8px 14px; }
-    header h1 { font-size: 15px; }
-    header .누구 { order: 3; width: 100%; margin-left: 0; font-size: 12.5px; }
-    header #비번 { margin-left: auto; }
-    nav { padding: 0 4px; }
-    nav button { padding: 0 13px; font-size: 14.5px; }
-    main { padding: 12px 10px 80px; }
-    section.카드 { padding: 14px 14px; border-radius: 8px; }
+    header { padding: 10px 12px 8px; gap: 6px 10px; }
+    header h1 .부 { display: none; }
+    header .누구 { font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1 1 0; text-align: right; }
+    header > button { padding: 4px 9px; flex: none; }
+    main { padding: 14px 10px 28px; }
+    footer { padding: 0 10px 36px; }
+    section.카드 { padding: 16px 14px; border-radius: 14px; }
+    section.카드 > h2 { font-size: 18px; }
     .지표판 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .지표 { padding: 12px 12px 10px; }
     .지표 .값 { font-size: 24px; }
@@ -185,10 +211,14 @@
 
 <div id="login" class="입구" hidden>
   <div class="입구틀">
-    <div class="입구머리"><b>BAZ</b>생산관리</div>
+    <div class="입구머리">
+      <div class="윗줄"><span class="알약">마름</span><span>BAZ BIOMEDIC · 경영관리부문</span></div>
+      <strong>재고를 보고 사고,<br>단가를 낮춥니다</strong>
+      <p>생산 · 매입 · 재고 · 원가</p>
+    </div>
     <div class="입구몸">
       <h1>들어가기</h1>
-      <div class="도움">생산관리 전용 계정입니다. 처음에는 받은 임시 비밀번호로 들어옵니다.</div>
+      <div class="도움">마름 전용 계정입니다. 처음에는 받은 임시 비밀번호로 들어옵니다.</div>
       <form id="loginForm">
         <label class="칸묶음"><span>이름</span><input id="nm" type="text" autocomplete="username" placeholder="한글 이름(예: 홍길동)" required></label>
         <label class="칸묶음"><span>비밀번호</span><input id="pw" type="password" autocomplete="current-password" required></label>
@@ -201,7 +231,9 @@
 
 <div id="pwchange" class="입구" hidden>
   <div class="입구틀">
-    <div class="입구머리"><b>BAZ</b>생산관리</div>
+    <div class="입구머리">
+      <div class="윗줄"><span class="알약">마름</span><span>BAZ BIOMEDIC · 경영관리부문</span></div>
+    </div>
     <div class="입구몸">
       <h1>비밀번호 변경</h1>
       <div class="도움" id="pwHelp"></div>
@@ -220,13 +252,14 @@
 
 <div id="app" hidden>
   <header>
-    <h1><b>BAZ</b>생산·매입·재고</h1>
+    <h1><span class="알약">마름</span><span class="부">생산 · 매입 · 재고 · 원가</span></h1>
+    <nav id="탭" aria-label="탭"></nav>
     <span class="누구" id="누구"></span>
     <button id="비번">비밀번호 변경</button>
     <button id="나가기">나가기</button>
   </header>
-  <nav id="탭"></nav>
   <main id="본문"></main>
+  <footer><div><span>마름 · 생산·매입·재고·원가</span><span>BAZ BIOMEDIC · 경영관리부문</span></div></footer>
 </div>
 
 <div id="대화" hidden>
@@ -241,7 +274,7 @@
 <div id="알림"></div>
 
 <script>
-/* 생산관리 화면 — 단일 파일. 자료는 전부 엣지 함수 saengsan을 거친다.
+/* 마름(생산관리) 화면 — 단일 파일. 자료는 전부 엣지 함수 saengsan을 거친다.
    권한은 서버가 가른다. 여기서 버튼을 숨기는 것은 편의일 뿐이다.
    화면에 넣는 값은 전부 글()로 이스케이프한다. */
 var 주소 = 'https://orttfugxziltenujdlme.supabase.co/functions/v1/saengsan';
@@ -374,7 +407,10 @@ function 표(행, 옵션) {
   옵션 = 옵션 || {};
   if (!행 || !행.length) return '<div class="빈">자료가 없습니다.</div>';
   var 열 = 옵션.열 || Object.keys(행[0]);
-  var h = '<div class="표틀"><table><thead><tr>' + 열.map(function (k) { return '<th>' + 글(k) + '</th>'; }).join('') +
+  // 머리글도 그 열의 값과 같은 쪽으로 붙인다(숫자 열은 오른쪽)
+  var 숫자열 = {};
+  열.forEach(function (k) { 숫자열[k] = 행.some(function (r) { return 칸(k, r[k]).indexOf('<td class="수">') === 0; }); });
+  var h = '<div class="표틀"><table><thead><tr>' + 열.map(function (k) { return '<th' + (숫자열[k] ? ' class="수"' : '') + '>' + 글(k) + '</th>'; }).join('') +
     (옵션.단추 ? '<th></th>' : '') + '</tr></thead><tbody>';
   행.forEach(function (r) {
     h += '<tr' + (옵션.경고 && 옵션.경고(r) ? ' class="경고"' : '') + '>' + 열.map(function (k) { return 칸(k, r[k]); }).join('') +
