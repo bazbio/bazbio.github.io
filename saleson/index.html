@@ -217,6 +217,7 @@
   input.fldbad:focus, select.fldbad:focus, textarea.fldbad:focus { border-color:#f04452; box-shadow:0 0 0 3px rgba(240,68,82,.28); }
   textarea { min-height:100px; resize:vertical; }
   .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .opt4 { font-weight:400; color:#5f6b7a; }
   .chip { font-size:14px; font-weight:500; padding:9px 15px; border:none; background:#f2f4f6; color:#4e5968; border-radius:999px; cursor:pointer; }
   .chip.on { background:#1b64da; color:#fff; font-weight:700; }
   .chip.green.on { background:#058652; }
@@ -1521,6 +1522,15 @@
     <div id="fNcFb" style="display:none;margin-bottom:6px;font-size:12px;color:#1b64da;line-height:1.6;">N-Care 방문은 피드백이 필수입니다 — <b>사용 현황(시술 횟수·노즐 소모) · 고객 반응 · 불편·요청 사항</b>을 20자 이상, 아래 <b>Follow-up(다음 조치)</b>도 적어 주세요.</div>
     <textarea id="fNote" placeholder="무슨 이야기를 했고 고객이 어떻게 답했는지 함께 적어 주세요 (다른 사람이 봐도 이해되게).&#10;MA·임상팀에 요청할 자료가 있으면 「요청: …」 한 줄로 남겨 주세요."></textarea>
     <input type="hidden" id="fReaction">
+    <!-- 네 칸(12-25, 12/22 미팅 차성민 프로 제안) — 모두 선택 입력. 약물·적응증 선택지는 성공&실패 스토리와 같은 표에서 온다 -->
+    <label class="f" for="fConsider">도입 검토 이유 <span class="opt4">(선택)</span></label>
+    <input type="text" id="fConsider" maxlength="500" placeholder="예: 두피센터를 확장하려고 약물 손실이 적은 장비를 찾는 중" autocomplete="off">
+    <label class="f">사용 약물 <span class="opt4">(선택 · 여러 개 가능)</span></label>
+    <div class="chips" id="fDrugs"></div>
+    <label class="f">적응증 <span class="opt4">(선택 · 여러 개 가능)</span></label>
+    <div class="chips" id="fIndications"></div>
+    <label class="f" for="fExpand">확장 제안 프로그램 <span class="opt4">(선택)</span></label>
+    <input type="text" id="fExpand" maxlength="500" placeholder="예: 두피 외에 흉터·모공 프로그램 추가 제안" autocomplete="off">
     <label class="f">Follow-up 사항</label>
     <input type="text" id="fFu" placeholder="예: 견적서 발송 후 재방문">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;">
@@ -2420,7 +2430,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612231012-5e8c436';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612251943-adae005';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -3150,7 +3160,7 @@ var 현재뷰_ = 'home';
 function show(v) {
   if (v === 'inbound' && !ibAllowed()) { toast('장비영업 또는 관리자 계정으로 로그인해 주세요.'); return; }
   if (v === 'qudoli' && !qdAllowed()) { toast('본인 영업 계정으로 로그인해 주세요.'); return; }
-  if(v==='log'){q4VisitLoad();저장실패맞추기_();}
+  if(v==='log'){추가칸선택지_();q4VisitLoad();저장실패맞추기_();}
   // 제거한 탭의 옛 주소·저장 후 이동은 기본 화면으로 안내한다. 기존 데이터는 보존한다.
   if (['kpi','week','lead'].indexOf(v)>=0) v=기본화면_();
   if (v === 'performance' && !q4Allowed()) { toast('DB 연결된 영업 계정에서 사용할 수 있습니다.', true); return; }
@@ -5367,7 +5377,7 @@ function renderForm() {
      `fStage`(단계 select)와 `fTypeEtc`(유형 직접 입력)가 빠져 있었다 (2026-08-16, 감사 화11) */
   var 직접칸 = document.getElementById('fTypeEtc');
   if (직접칸 && !직접칸.dataset.outcome) { 직접칸.dataset.outcome = '1'; 직접칸.addEventListener('input', function() { 결과칸맞춤_(); }); }
-  ['fHosp', 'fNote', 'fContact', 'fReaction', 'fFu', 'fNozzle', 'fNext', 'fDate', 'fStage', 'fTypeEtc'].forEach(function(id) {
+  ['fHosp', 'fNote', 'fContact', 'fReaction', 'fFu', 'fConsider', 'fExpand', 'fNozzle', 'fNext', 'fDate', 'fStage', 'fTypeEtc'].forEach(function(id) {
     var el = document.getElementById(id);
     if (el && !el.dataset.draft) { el.dataset.draft = '1'; el.addEventListener('input', 임시저장_); }
   });
@@ -5871,6 +5881,54 @@ function ncFbCheck_(f) {
   if (!String(f.fu || '').trim()) return ['N-Care 방문은 다음 조치(Follow-up)를 적어 주세요 — 없으면 「없음 · 사유」', 'fFu'];
   return null;
 }
+/* ── 방문기록 네 칸 (12-25) — 도입 검토 이유 · 사용 약물 · 적응증 · 확장 제안 프로그램 ──
+   약물·적응증 선택지는 서버(saleson-visit-act 「선택지」)가 준다. 못 받아도 기록 저장은 막지 않는다.
+   수정하는 기록이 이 칸을 모르는 옛 목록에서 왔으면(값이 undefined) 손대지 않은 칸은 서버에 안 보낸다 — 저장된 값을 지우지 않게. */
+var 추가칸_ = { 고른: { drugs: [], indications: [] }, 모름: {}, 선택지: null, 상태: '' };
+function 추가칸채우기_(x) {
+  var 글 = function(v) { return v == null ? '' : String(v); };
+  document.getElementById('fConsider').value = 글(x.consider);
+  document.getElementById('fExpand').value = 글(x.expand);
+  추가칸_.고른 = { drugs: (x.drugs || []).slice(), indications: (x.indications || []).slice() };
+  추가칸_.모름 = {};
+  if (EDITKEY) ['consider', 'drugs', 'indications', 'expand'].forEach(function(k) { if (x[k] == null) 추가칸_.모름[k] = true; });
+  추가칸그리기_();
+}
+function 추가칸값_() {
+  var v = { consider: document.getElementById('fConsider').value.trim(), expand: document.getElementById('fExpand').value.trim(),
+    drugs: 추가칸_.고른.drugs.slice(), indications: 추가칸_.고른.indications.slice() };
+  Object.keys(추가칸_.모름).forEach(function(k) { if (!v[k].length) delete v[k]; });
+  return v;
+}
+function 추가칸그리기_() {
+  [['fDrugs', 'drugs'], ['fIndications', 'indications']].forEach(function(쌍) {
+    var el = document.getElementById(쌍[0]), k = 쌍[1], 고른 = 추가칸_.고른[k];
+    if (!el) return;
+    var 목록 = ((추가칸_.선택지 || {})[k] || []).slice();
+    // 선택지에서 꺼졌거나 아직 못 받았어도 이미 고른 값은 보인다
+    고른.forEach(function(c) { if (!목록.some(function(o) { return o.code === c; })) 목록.push({ code: c, label: c }); });
+    el.innerHTML = 목록.map(function(o) {
+      var 켬 = 고른.indexOf(o.code) >= 0;
+      return '<button type="button" class="chip' + (켬 ? ' on' : '') + '" aria-pressed="' + 켬 + '" data-v="' + esc(o.code) + '" onclick="추가칸고르기_(\'' + k + '\',this)">' + esc(o.label) + '</button>';
+    }).join('') + (추가칸_.선택지 ? '' : 추가칸_.상태 === '실패'
+      ? '<button type="button" class="btn ghost" onclick="추가칸선택지_()">선택지를 불러오지 못했어요 — 다시 불러오기</button>'
+      : '<span class="opt4" style="font-size:13px;">선택지를 불러오는 중…</span>');
+  });
+}
+function 추가칸고르기_(k, el) {
+  var c = el.getAttribute('data-v'), a = 추가칸_.고른[k], i = a.indexOf(c);
+  if (i >= 0) a.splice(i, 1); else a.push(c);
+  delete 추가칸_.모름[k];   // 직접 만졌으니 비워도 그대로 보낸다
+  el.classList.toggle('on', i < 0); el.setAttribute('aria-pressed', String(i < 0));
+  임시저장_();
+}
+function 추가칸선택지_() {
+  if (추가칸_.선택지 || 추가칸_.상태 === '중' || !DATA || !DATA.dbSrc) return;
+  추가칸_.상태 = '중'; 추가칸그리기_();
+  관문호출_('/saleson-visit-act', JSON.stringify({ 토큰: TOKEN, 동작: '선택지' })).then(function(r) {
+    추가칸_.선택지 = { drugs: r.drugs || [], indications: r.indications || [] }; 추가칸_.상태 = ''; 추가칸그리기_();
+  }, function() { 추가칸_.상태 = '실패'; 추가칸그리기_(); });
+}
 function pickOutcome(el) { selOutcome = el.getAttribute('data-v'); 결과칸맞춤_(); 임시저장_(); }
 /* 새 전역은 typeof로 감싼다 — 다른 시험이 웹앱 함수만 떼어 돌린다 */
 function 전화목적값_() { return typeof selCallPurpose === 'undefined' ? '' : selCallPurpose; }
@@ -6064,6 +6122,7 @@ function saveLog() {
     type: selType === '__etc' ? 방문유형_(document.getElementById('fTypeEtc').value) : selType === '전화' && 전화목적값_() ? '전화/' + 전화목적값_() : selType,
     cat: selFCat,
     outcome: 기록결과표_(지금기록유형_(), selFCat) ? 기록결과값_() : '',
+    consider: 추가칸값_().consider, drugs: 추가칸값_().drugs, indications: 추가칸값_().indications, expand: 추가칸값_().expand,
     stage: document.getElementById('fStage').value,
     contact: document.getElementById('fContact').value,
     note: document.getElementById('fNote').value,
@@ -6267,6 +6326,7 @@ function resetForm() {
   document.getElementById('fMatDetails').innerHTML = '';
   document.querySelectorAll('#fType .chip, #fCat .chip, #fCh .chip, #fMat .chip').forEach(function(c) { c.classList.remove('on'); });
   selCallPurpose = ''; selOutcome = ''; 전화목적칸맞춤_();
+  if (typeof 추가칸채우기_ === 'function') 추가칸채우기_({});
 }
 
 /* ══════════════════════════════════════════════════════════════
@@ -6830,6 +6890,7 @@ function 임시저장_() {
       mats: selMats.slice(),
       matVals: {},
     };
+    if (typeof 추가칸값_ === 'function') d.extra = 추가칸값_();   // 네 칸(12-25)
     selMats.forEach(function(m) { d.matVals[m] = matVals[m] || ''; });
     if (!d.hname && !d.note) { localStorage.removeItem(임시저장키_); 임시저장표시_('fDraftSaved', false); return 'empty'; }
     localStorage.setItem(임시저장키_, JSON.stringify(d));
@@ -6877,6 +6938,7 @@ function 임시저장복구_() {
     selCallPurpose = d.type === '전화' && 전화목적목록_().indexOf(d.callPurpose) >= 0 ? d.callPurpose : ''; 전화목적칸맞춤_();
     document.querySelectorAll('#fCat .chip').forEach(function(c) { if (c.getAttribute('data-v') === d.cat) pickFCat(c); });
     selOutcome = String(d.outcome || ''); 결과칸맞춤_();
+    if (typeof 추가칸채우기_ === 'function') 추가칸채우기_(d.extra || {});
     // 리드 없는 병원의 판매 구분·딜러명 — checkLeadF_()가 이미 위에서 #fLeadSec을 열어 뒀다 (P58)
     document.querySelectorAll('#fCh .chip').forEach(function(c) { if (c.getAttribute('data-v') === d.ch) pickFCh(c); });
     document.getElementById('fDealer').value = d.dealer || '';
@@ -7175,6 +7237,11 @@ function 기록상세_(l) {
      다섯 칸 중 가장 많이 적힌 칸이었다. */
   if (l.contact) 줄.push(['접촉자', esc(l.contact)]);
   if (l.reaction) 줄.push(['반응', esc(l.reaction)]);
+  // 네 칸(12-25)
+  if (l.consider) 줄.push(['검토 이유', esc(l.consider)]);
+  if ((l.drugs || []).length) 줄.push(['약물', esc(l.drugs.join(' · '))]);
+  if ((l.indications || []).length) 줄.push(['적응증', esc(l.indications.join(' · '))]);
+  if (l.expand) 줄.push(['확장 제안', esc(l.expand)]);
   if (l.fu) 줄.push(['후속', esc(l.fu)]);
   if (l.next) 줄.push(['다음 방문', esc(l.next)]);
   if (l.nozzle) 줄.push(['노즐', esc(String(l.nozzle)) + '개']);
@@ -7768,6 +7835,7 @@ function editLog(k) {
   기록유형고르기_(l.type);
   document.querySelectorAll('#fCat .chip').forEach(function(c) { if (c.getAttribute('data-v') === l.cat) pickFCat(c); });
   selOutcome = String(l.outcome || ''); 결과칸맞춤_();
+  if (typeof 추가칸채우기_ === 'function') 추가칸채우기_(l);
   (l.mats || []).forEach(function(m) {
     document.querySelectorAll('#fMat .chip').forEach(function(c) {
       if (c.getAttribute('data-v') === m && !c.classList.contains('on')) toggleMat(c);
