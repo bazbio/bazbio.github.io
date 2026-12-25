@@ -91,7 +91,7 @@
   .card:focus-visible { outline:3px solid var(--on-dark); outline-offset:3px; }
 
   .card--hero { grid-row:span 2; padding:26px 26px 28px; }
-  .card--ieum, .card--boosterjet, .card--flowdesk, .card--board { grid-column:1 / -1; min-height:184px; }
+  .card--mareum, .card--boosterjet, .card--flowdesk, .card--board { grid-column:1 / -1; min-height:184px; }
   .card--haesigye { grid-column:2 / -1; }
   .card__status { font-size:11px; font-weight:700; padding:6px 10px; border:1px solid rgba(8,19,31,.24); border-radius:999px; }
 
@@ -314,22 +314,22 @@
       </div>
     </a>
 
-    <!-- 이음: 전용 시험 서버에 연결 -->
-    <a class="card t2 card--ieum" href="https://bazbio.github.io/ieum/" target="_blank" rel="noopener">
+    <!-- 마름: 생산·매입·재고·원가 (전용 계정) -->
+    <a class="card t2 card--mareum" href="https://bazbio.github.io/saengsan/" target="_blank" rel="noopener">
       <div class="card__top">
         <span class="card__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2.5" y="8" width="6" height="8" rx="2"/>
-            <rect x="15.5" y="8" width="6" height="8" rx="2"/>
-            <path d="M8.5 12h7M11.5 9l3 3-3 3"/>
+            <path d="M3 8.5 12 4l9 4.5v10.5H3z"/>
+            <path d="M7.5 19v-6.5h9V19"/>
+            <path d="M7.5 15.7h9"/>
           </svg>
         </span>
-        <span class="card__status">시범 운영</span>
+        <span class="card__status">전용 계정</span>
       </div>
       <div>
-        <span class="card__cat">부서 간 업무 협업</span>
-        <h2 class="card__name">이음</h2>
-        <p class="card__desc">요청 · 승인 · 마일스톤 · 병목 관리</p>
+        <span class="card__cat">생산 · 매입 · 재고 · 원가</span>
+        <h2 class="card__name">마름</h2>
+        <p class="card__desc">발주 제안 · 구매 승인 · 재고 판정 · 원가 추이</p>
       </div>
     </a>
 
