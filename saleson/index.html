@@ -548,6 +548,41 @@
   .gpace b { font-weight:700; }
   .gpace b.ok { color:#05754a; } .gpace b.bad { color:#d0223a; }
   .gnote { font-size:12.5px; color:#4e5968; margin:8px 4px 0; line-height:1.6; }
+  /* 수익 계산기 (12-25) */
+  #view-revcalc .rch { font-size:15px; font-weight:700; color:#191f28; margin-bottom:10px; }
+  #view-revcalc .rcsub { font-size:12.5px; font-weight:600; color:#4e5968; margin:14px 0 6px; }
+  #view-revcalc .rcrow { display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end; }
+  #view-revcalc .rcchk { display:flex; flex-wrap:wrap; gap:8px 16px; font-size:14px; color:#333d4b; }
+  #view-revcalc .rcchk label { display:flex; align-items:center; gap:6px; min-height:32px; cursor:pointer; }
+  #view-revcalc .rcpre { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; }
+  #view-revcalc .rcp { border:1px solid #e5e8eb; border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:6px; }
+  #view-revcalc .rcp.on { border-color:#1b64da; background:#f4f8ff; }
+  #view-revcalc .rcpn { font-size:14px; font-weight:700; color:#191f28; }
+  #view-revcalc .rcpn b { display:block; font-size:11.5px; font-weight:700; color:#1b64da; margin-top:2px; }
+  #view-revcalc .rcps { font-size:12px; color:#4e5968; line-height:1.5; }
+  #view-revcalc .rcp .btn { margin-top:auto; }
+  #view-revcalc .rcprog { border-top:1px solid #f2f4f6; padding:12px 0; }
+  #view-revcalc .rcprog:first-of-type { border-top:none; padding-top:0; }
+  #view-revcalc .rcgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:8px 10px; margin-top:8px; }
+  #view-revcalc .rcf { display:flex; flex-direction:column; gap:3px; font-size:12px; color:#4e5968; min-width:0; }
+  #view-revcalc .rcin { display:flex; align-items:center; gap:6px; }
+  #view-revcalc .rcin input { flex:1; min-width:0; text-align:right; }
+  #view-revcalc .rcin em { font-style:normal; font-size:12px; color:#6b7684; white-space:nowrap; }
+  #view-revcalc .rctw { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  #view-revcalc .rctb { width:100%; border-collapse:collapse; font-size:13px; min-width:520px; }
+  #view-revcalc .rctb th { text-align:right; font-size:12px; font-weight:600; color:#6b7684; padding:6px 8px; border-bottom:1px solid #e5e8eb; white-space:nowrap; }
+  #view-revcalc .rctb td { text-align:right; padding:8px; border-bottom:1px solid #f2f4f6; color:#333d4b; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  #view-revcalc .rctb th:first-child, #view-revcalc .rctb td:first-child { text-align:left; white-space:normal; word-break:keep-all; }
+  #view-revcalc .rctb small { font-size:11px; font-weight:400; color:#6b7684; }
+  #view-revcalc .rctb tr.rcme td { background:#f4f8ff; }
+  #view-revcalc .rct { font-style:normal; font-size:10.5px; font-weight:700; padding:1px 6px; border-radius:999px; margin-left:2px; }
+  #view-revcalc .rct.over { background:#1b64da; color:#fff; }
+  #view-revcalc .rct.in { background:#e8f1ff; color:#1b64da; }
+  #view-revcalc .rct.under { background:#fdecee; color:#d0223a; }
+  #view-revcalc .rcas { font-style:normal; font-size:10.5px; font-weight:700; color:#8a5a00; background:#fff7e0; border-radius:999px; padding:1px 6px; }
+  #view-revcalc .rcwarn { font-size:12.5px; color:#8a5a00; background:#fff7e0; border-radius:10px; padding:8px 12px; margin-bottom:10px; line-height:1.6; }
+  #view-revcalc .rcbox { font-size:13.5px; color:#333d4b; background:#f4f8ff; border-radius:12px; padding:12px 14px; margin-top:12px; line-height:1.6; }
+  #view-revcalc .rcfoot { font-size:12px; color:#6b7684; line-height:1.7; margin:4px 4px 24px; }
   /* 성공&실패 스토리 (12-22) */
   .st-chips { display:flex; flex-wrap:wrap; gap:6px; }
   .st-chips .chip { font-size:13px; padding:7px 12px; }
@@ -1691,6 +1726,14 @@
 </div></div>
 
 <!-- 가이드 — 팀원 온보딩 · 사용법 -->
+<!-- 수익 계산기 (12-25, 차성민 프로 제안) — 입력값은 이 기기에만 둔다 -->
+<div class="view" id="view-revcalc"><div class="wrap">
+  <div class="kicker"><div class="bar"></div><div class="lbl">수익 계산기</div></div>
+  <div class="gnote" style="margin-bottom:12px;">병원이 가진 장비에 맞는 큐어젯 프로그램을 고르고, 가격·원가·시술 시간을 넣으면 1회 공헌이익, 원장 1분당 수익(DPC·DPI), 월 매출, 장비값 회수 기간이 바로 계산됩니다. 원장님 병원 숫자로 바꿔 가며 보세요.</div>
+  <div id="rcIn"></div>
+  <div id="rcOut"></div>
+</div></div>
+
 <div class="view" id="view-guide"><div class="wrap">
   <div class="kicker" style="margin-top:0;"><div class="bar"></div><div class="lbl">SalesON 사용 가이드</div></div>
 
@@ -1925,7 +1968,7 @@
 <section class="menu-group" data-menu-group="0"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-0" onclick="salesNavToggle('0')">성과·분석</button><div class="mlist" id="menu-items-0" hidden><button type="button" class="mrow" id="more-inbound" style="display:none" onclick="show('inbound')"><div class="mi" style="background:#2468cf">입</div><div class="mb2"><div class="mn">유입·데모 배정</div><div class="ms2">문의 연락 · 담당자 접수 · 예약</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-qudoli" style="display:none" onclick="show('qudoli')"><div class="mi" style="background:#2468cf">주</div><div class="mb2"><div class="mn">내 주간 목표</div><div class="ms2">큐돌이 배정 · 주간 목표 보고서 · 한 주 정리</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-performance" style="display:none" onclick="q4OpenGoals()"><div class="mi" style="background:#1b64da">성</div><div class="mb2"><div class="mn">성과관리</div><div class="ms2">직원 목표 · 4분기 달성 현황</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-dash" onclick="show('dash')"><div class="mi" style="background:#1b64da">현</div><div class="mb2"><div class="mn">현황</div><div class="ms2">방문 활동 · 영업 실적</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-flow" onclick="show('flow')"><div class="mi" style="background:#1b64da">흐</div><div class="mb2"><div class="mn">흐름</div><div class="ms2">월별 영업 퍼널 · 리드 유입</div></div><div class="mc">›</div></button></div></section>
 <section class="menu-group" data-menu-group="1"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-1" onclick="salesNavToggle('1')">영업활동</button><div class="mlist" id="menu-items-1" hidden><button type="button" class="mrow" id="more-plan" onclick="show('plan')"><div class="mi" style="background:#188d83">계</div><div class="mb2"><div class="mn">계획</div><div class="ms2">방문 계획 등록</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-log" onclick="show('log')"><div class="mi" style="background:#188d83">기</div><div class="mb2"><div class="mn">기록</div><div class="ms2">방문 결과 · 제품 · 실적 입력</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-mine" onclick="show('mine')"><div class="mi" style="background:#188d83">내</div><div class="mb2"><div class="mn">내 입력</div><div class="ms2">내가 쓴 기록 보기 · 수정</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-brief" style="display:none" onclick="show('brief')"><div class="mi" style="background:#188d83">브</div><div class="mb2"><div class="mn">병원 브리핑</div><div class="ms2">제안서 만들기 · 원장·병원 브리핑 보기</div></div><div class="mc">›</div></button></div></section>
 <section class="menu-group" data-menu-group="2"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-2" onclick="salesNavToggle('2')">고객관리</button><div class="mlist" id="menu-items-2" hidden><button type="button" class="mrow" id="more-hosp" style="display:none" onclick="show('hosp')"><div class="mi" style="background:#92703d">병</div><div class="mb2"><div class="mn">병원</div><div class="ms2">병원별 방문 · 데모 · 리드 이력</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-meta" onclick="show('meta')"><div class="mi" style="background:#92703d">M</div><div class="mb2"><div class="mn">Meta DB</div><div class="ms2">광고 문의 · 통화 · 리드 전환</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-ncare" onclick="show('ncare')"><div class="mi" style="background:#92703d">N</div><div class="mb2"><div class="mn">N-Care</div><div class="ms2">고객 케어 · 온보딩 · 노즐</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-demofail" style="display:none" onclick="show('demofail')"><div class="mi" style="background:#92703d">실</div><div class="mb2"><div class="mn">실패관리</div><div class="ms2">실패 이력 · 재접촉 · 재데모</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-story" style="display:none" onclick="show('story')"><div class="mi" style="background:#92703d">스</div><div class="mb2"><div class="mn">성공&amp;실패 스토리</div><div class="ms2">구매 사유 · 실패 사유 · 비교 장비</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-mkt" onclick="show('mkt')"><div class="mi" style="background:#92703d">마</div><div class="mb2"><div class="mn">마케팅</div><div class="ms2">숙련도 · 마케팅 이력 · 인스타 순위</div></div><div class="mc">›</div></button></div></section>
-<section class="menu-group" data-menu-group="3"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-3" onclick="salesNavToggle('3')">영업지원</button><div class="mlist" id="menu-items-3" hidden><button type="button" class="mrow" id="more-mat" onclick="show('mat')"><div class="mi" style="background:#7b61a8">자</div><div class="mb2"><div class="mn">자료</div><div class="ms2">공식 영업 자료실</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-evt" onclick="show('evt')"><div class="mi" style="background:#7b61a8">학</div><div class="mb2"><div class="mn">학회/세미나</div><div class="ms2">행사별 참석자 · 성과</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-handson" style="display:none" onclick="show('handson')"><div class="mi" style="background:#7b61a8">핸</div><div class="mb2"><div class="mn">핸즈온 세미나</div><div class="ms2">월별 Pool · MA 우선순위 · 일정 확정</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-guide" onclick="show('guide')"><div class="mi" style="background:#7b61a8">사</div><div class="mb2"><div class="mn">사용 가이드</div><div class="ms2">SalesOn 사용 안내</div></div><div class="mc">›</div></button></div></section>
+<section class="menu-group" data-menu-group="3"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-3" onclick="salesNavToggle('3')">영업지원</button><div class="mlist" id="menu-items-3" hidden><button type="button" class="mrow" id="more-mat" onclick="show('mat')"><div class="mi" style="background:#7b61a8">자</div><div class="mb2"><div class="mn">자료</div><div class="ms2">공식 영업 자료실</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-evt" onclick="show('evt')"><div class="mi" style="background:#7b61a8">학</div><div class="mb2"><div class="mn">학회/세미나</div><div class="ms2">행사별 참석자 · 성과</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-handson" style="display:none" onclick="show('handson')"><div class="mi" style="background:#7b61a8">핸</div><div class="mb2"><div class="mn">핸즈온 세미나</div><div class="ms2">월별 Pool · MA 우선순위 · 일정 확정</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-revcalc" style="display:none" onclick="show('revcalc')"><div class="mi" style="background:#7b61a8">수</div><div class="mb2"><div class="mn">수익 계산기</div><div class="ms2">프로그램별 공헌이익 · DPI · 장비값 회수</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-guide" onclick="show('guide')"><div class="mi" style="background:#7b61a8">사</div><div class="mb2"><div class="mn">사용 가이드</div><div class="ms2">SalesOn 사용 안내</div></div><div class="mc">›</div></button></div></section>
 </div></div>
 
 <div class="nav" aria-label="주 메뉴">
@@ -1950,10 +1993,11 @@
 <button id="nav-demofail" data-nav-category="2" style="display:none" onclick="show('demofail')">실패관리</button>
 <button id="nav-story" data-nav-category="2" style="display:none" onclick="show('story')">성공&amp;실패 스토리</button>
 <button id="nav-mkt" data-nav-category="2" onclick="show('mkt')">마케팅</button>
-<button type="button" class="nav-group-label" data-nav-group="3" aria-expanded="false" aria-controls="nav-mat nav-evt nav-handson nav-guide" onclick="salesNavToggle(this.dataset.navGroup)">영업지원</button>
+<button type="button" class="nav-group-label" data-nav-group="3" aria-expanded="false" aria-controls="nav-mat nav-evt nav-handson nav-revcalc nav-guide" onclick="salesNavToggle(this.dataset.navGroup)">영업지원</button>
 <button id="nav-mat" data-nav-category="3" onclick="show('mat')">자료</button>
 <button id="nav-evt" data-nav-category="3" onclick="show('evt')">학회/세미나</button>
 <button id="nav-handson" data-nav-category="3" style="display:none" onclick="show('handson')">핸즈온 세미나</button>
+<button id="nav-revcalc" data-nav-category="3" style="display:none" onclick="show('revcalc')">수익 계산기</button>
 <button id="nav-guide" data-nav-category="3" onclick="show('guide')">사용 가이드</button>
 <button id="nav-more" onclick="show('more')">전체 메뉴</button>
 </div>
@@ -2430,7 +2474,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612251943-adae005';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612252209-b177996';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -2786,6 +2830,7 @@ function q4Navigation(){
  ['nav-brief','more-brief'].forEach(function(id){document.getElementById(id).style.display=브리핑열람_()?'':'none';});
  ['nav-hosp','more-hosp'].forEach(function(id){document.getElementById(id).style.display=병원이력가능_()?'':'none';});
  ['nav-handson','more-handson'].forEach(function(id){document.getElementById(id).style.display=hoAllowed()?'':'none';});
+ rcNav();
  ['nav-meeting','more-meeting','menu-top'].forEach(function(id){document.getElementById(id).style.display=mtAllowed()?'':'none';});
  document.querySelectorAll('.nav-group-label').forEach(function(label){var entries=Array.from(document.querySelectorAll('[data-nav-category="'+label.dataset.navGroup+'"]'));label.style.display=entries.some(function(el){return el.style.display!=='none';})?'':'none';});
  document.querySelectorAll('#view-more .menu-group').forEach(function(group){group.style.display=Array.from(group.querySelectorAll('.mrow')).some(function(el){return el.style.display!=='none';})?'':'none';});
@@ -2867,6 +2912,7 @@ function 세션비우기_() {
   if (typeof mgReset === 'function') mgReset();   // 결정 대기·유닛 배정 패널 — 이사의 화면·늦은 응답이 다음 사람에게 남지 않게
   if (typeof hoReset === 'function') hoReset();   // 핸즈온 세미나 — 앞사람의 Pool·늦은 응답이 다음 사람 화면에 남지 않게
   if (typeof mtReset === 'function') mtReset();   // 미팅 스케줄 — 앞사람의 미팅·회의록·늦은 응답이 다음 사람 화면에 남지 않게
+  if (typeof rcClear === 'function') rcClear();   // 수익 계산기 — 앞사람이 넣은 병원 가격·사입가를 화면·메모리에 남기지 않는다
   if (typeof calReset === 'function') calReset();   // 영업 달력 — 앞사람의 일정·늦은 응답이 다음 사람 화면에 남지 않게
   // 앞 세션의 「갱신 중…」 셈을 끊는다 — 그 세션 응답이 늦게 와 내려도 0 아래로는 안 간다(Math.max)
   if (typeof 갱신중_ !== 'undefined') { 갱신중_ = 0; var 알약 = document.getElementById('refreshBar'); if (알약) 알약.style.display = 'none'; }
@@ -3154,8 +3200,8 @@ function doOtp() {
 }
 /* 모바일 하단 탭에 자리가 없어 '더보기' 안으로 들어간 화면들.
    이 화면에 있을 때 활성 탭이 하나도 없으면 지금 어디인지 알 수 없다 — 더보기를 켠 채로 둔다. */
-var UNDER_MORE = ['plan', 'log', 'mat', 'evt', 'guide', 'mine', 'meta', 'flow', 'performance', 'dash', 'ncare', 'demofail', 'story', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp', 'handson', 'meeting'];
-var 화면목록_ = ['home', 'plan', 'log', 'lead', 'mat', 'evt', 'flow', 'kpi', 'dash', 'guide', 'more', 'mine', 'meta', 'ncare', 'week', 'demofail', 'story', 'warroom', 'performance', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp', 'handson', 'meeting'];
+var UNDER_MORE = ['plan', 'log', 'mat', 'evt', 'guide', 'mine', 'meta', 'flow', 'performance', 'dash', 'ncare', 'demofail', 'story', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp', 'handson', 'meeting', 'revcalc'];
+var 화면목록_ = ['home', 'plan', 'log', 'lead', 'mat', 'evt', 'flow', 'kpi', 'dash', 'guide', 'more', 'mine', 'meta', 'ncare', 'week', 'demofail', 'story', 'warroom', 'performance', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp', 'handson', 'meeting', 'revcalc'];
 var 현재뷰_ = 'home';
 function show(v) {
   if (v === 'inbound' && !ibAllowed()) { toast('장비영업 또는 관리자 계정으로 로그인해 주세요.'); return; }
@@ -3168,6 +3214,7 @@ function show(v) {
   if (v === 'story' && !stAllowed()) { toast('성공&실패 스토리는 아직 사용할 수 없습니다.', true); return; }
   if (v === 'warroom' && !wrAllowed()) { toast('워룸은 아직 사용할 수 없습니다.', true); return; }
   if (v === 'handson' && !hoAllowed()) { toast('핸즈온 세미나는 이 계정에서 사용할 수 없습니다.', true); return; }
+  if (v === 'revcalc' && !rcAllowed()) { toast('수익 계산기는 아직 사용할 수 없습니다.', true); return; }
   if (v === 'meeting' && !mtAllowed()) { toast('미팅 스케줄은 이 계정에서 사용할 수 없습니다.', true); return; }
   if (v === 'brief' && !브리핑열람_()) { toast('병원 브리핑은 아직 사용할 수 없습니다.', true); return; }
   if (v === 'hosp' && !병원이력가능_()) { toast('병원 이력은 영업·관리자 계정에서 볼 수 있습니다.', true); return; }
@@ -3217,6 +3264,7 @@ function show(v) {
   if (v === 'story') loadStories();
   if (v === 'warroom') { loadWarRoom(); loadManage(); }   // 이사에게는 워룸 위쪽에 결정 대기·유닛 배정 패널
   if (v === 'handson') hoRefresh();
+  if (v === 'revcalc' && !RC.st) rcOpen();
   if (v === 'meeting') loadMeeting();
   if (v === 'brief') renderBrief();
   if (v === 'performance') loadPerformance();
@@ -3278,6 +3326,7 @@ function 갈수있나_(v) {
   if (화면목록_.indexOf(v) < 0) return false;
   if (v === 'brief') return 브리핑열람_();
   if (v === 'handson') return hoAllowed();   // MA 조회 계정은 우선순위·주제 확정까지, 그 밖의 조회 계정은 보기만, C-Labs는 막는다 — 관문 _공유/핸즈온.mjs 역할_과 같은 선
+  if (v === 'revcalc') return rcAllowed();   // 계산만 하는 화면 — 조회 계정도 쓸 수 있다
   if (v === 'performance') return q4Allowed();
   if (!DATA || !DATA.me || !DATA.me.viewer) return !!DATA;
   var cl = String(DATA.me.team || '').trim() === 'C-Labs';
@@ -7377,12 +7426,13 @@ function hospHistBack() {
 function 병원이력머리_(제목, 아래) {
   var 뒤로 = HH && (HH.back || HH.ret);
   // 병원 탭에서 연 이력(11-20 새 디자인) — 위에 돌아가기 단추, 아래 큰 제목. #hhRoot는 그대로 모달 주인 표지다
-  if (HH && HH.full) return '<div id="hhRoot" data-seq="' + HH.seq + '" data-full="1"><button class="nh-btn" onclick="hospHistBack()">' + (뒤로 ? '← 이전 화면' : '← 병원 목록') + '</button></div>'
+  if (HH && HH.full) return '<div id="hhRoot" data-seq="' + HH.seq + '" data-full="1"><button class="nh-btn" onclick="hospHistBack()">' + (뒤로 ? '← 이전 화면' : '← 병원 목록') + '</button>' + (typeof rcHistBtn === 'function' ? ' ' + rcHistBtn('nh-btn') : '') + '</div>'
     + '<h1 class="nh-h1" style="margin-top:18px;">' + esc(제목) + '</h1>' + (아래 || '');
   return '<div id="hhRoot" data-seq="' + (HH ? HH.seq : 0) + '"' + (HH && HH.full ? ' data-full="1"' : '') + ' style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">'
     + '<div style="min-width:0;"><div style="font-size:12px;font-weight:700;color:#1b64da;">병원 이력</div>'
     + '<div style="font-size:17px;font-weight:700;color:#191f28;word-break:keep-all;overflow-wrap:anywhere;">' + esc(제목) + '</div>' + (아래 || '') + '</div>'
-    + '<button class="btn ghost" style="flex:0 0 auto;" onclick="hospHistBack()">' + (뒤로 ? '← 이전 화면' : HH && HH.full ? '← 병원 목록' : '닫기') + '</button></div>';
+    + '<div style="flex:0 0 auto;display:flex;gap:6px;">' + (typeof rcHistBtn === 'function' ? rcHistBtn('btn ghost') : '')
+    + '<button class="btn ghost" onclick="hospHistBack()">' + (뒤로 ? '← 이전 화면' : HH && HH.full ? '← 병원 목록' : '닫기') + '</button></div></div>';
 }
 function 병원이력칸_(제목, 내용) {
   return '<div style="margin-top:16px;font-size:13.5px;font-weight:700;color:#191f28;">' + 제목 + '</div>' + 내용;
@@ -9525,6 +9575,424 @@ function hoItemReopen(id) {
   hoSend({ action: 'reopenItem', id: id, expectedVersion: x.version }, '확정을 취소했습니다');
 }
 // ── 핸즈온 세미나 끝 ──
+
+/* ══ 수익 계산기 (12-25, 차성민 프로 제안) ══
+   병원에서 원장과 같이 숫자를 바꿔 가며 보는 화면. 프로그램별 1회 공헌이익·원장 1분당 수익(DPC·DPI)·월 매출·장비값 회수 기간.
+   1단계: 계산은 화면 안에서만 하고 입력값은 이 기기(localStorage)에 「로그인한 사람 × 병원」별로 둔다 — 서버·DB 없음.
+   DPI는 「1회 공헌이익 ÷ 원장 시술 시간」이다. 여기서는 노즐·기타·인건비까지 빼므로 제품원가만 빼는 DPI보다 작다(화면에 적는다).
+   REVCALC_ON이 꺼져 있어도 주소 끝에 #rcpreview를 붙여 열면 그 기기에서는 보인다(운영 확인용). 끄기는 #rcpreview=off.
+   REVCALC_BLOCK을 켜면 미리보기 표지가 있어도 아무에게도 보이지 않는다(전체 차단). 조회 계정은 누구에게 열지 정하기 전까지 막는다. */
+var REVCALC_ON = false;
+var REVCALC_BLOCK = false;
+var RC_KEY = 'salesonRevCalc2:';   // 뒤에 로그인한 사람 이름이 붙는다 — 같은 기기를 쓰는 다른 사람과 섞이지 않게
+var RC_EQUIP = [['vlaser', 'V레이저 보유'], ['erbium', '어븀프락셀 보유'], ['subcision', '서브시전 시행 중'], ['shouldering', '숄더링 시행 중']];
+/* 흉터 프로그램 4종 — 미리 채운 숫자는 전부 가정값이다(화면에 「가정값」으로 표시하고, 사람이 고치면 표시가 풀린다).
+   붉은·부분 흉터 가격은 비워 둔다. needs(장비 연결)는 잠정 */
+var RC_PRESETS = [
+  { id: 'scar-basic', name: '새살테라피 · 기본 흉터', steps: '큐어젯(쥬베룩 볼륨) → PDRN → 모델링팩', needs: [],
+    v: { price: '30', drug: '3.5', other: '', labor: '1.5', chair: '10', stay: '60', perDay: '1' }, note: '가격·원가·시간은 예시 가정값 — 원장님 값으로 고쳐 주세요' },
+  { id: 'scar-red', name: '새살테라피 · 붉은 흉터', steps: '앞 단계(V레이저) → 큐어젯(쥬베룩 볼륨) → PDRN → 모델링팩', needs: ['vlaser'],
+    v: { price: '', drug: '3.5', other: '', labor: '1.5', chair: '', stay: '60', perDay: '1' }, note: '가격·시술 시간은 비어 있습니다 — 원장님 값으로 입력' },
+  { id: 'scar-deep', name: '새살테라피 · 깊은 흉터', steps: '앞 단계(서브시전·숄더링) → 큐어젯(쥬베룩 볼륨) → PDRN → 모델링팩', needs: ['subcision', 'shouldering'],
+    v: { price: '55', drug: '3.5', other: '', labor: '1.5', chair: '15', stay: '60', perDay: '1' }, note: '가격·원가·시간은 예시 가정값 — 원장님 값으로 고쳐 주세요' },
+  { id: 'scar-part', name: '새살테라피 · 부분 흉터', steps: '앞 단계(어븀프락셀) → 큐어젯(쥬베룩 볼륨) → PDRN → 모델링팩', needs: ['erbium'],
+    v: { price: '', drug: '3.5', other: '', labor: '1.5', chair: '', stay: '60', perDay: '1' }, note: '크기별 가격은 비어 있습니다 — 원장님 값으로 입력' }
+];
+/* ══ 수익 계산기 계산 시작 ══ (test/revcalc.test.mjs가 이 구역을 그대로 떼어 돌린다 — DOM을 만지지 않는다) */
+var RC_NOZZLE = 38500;   // 노즐 1개, 부가세 포함 — _공유/제안서작성.mjs PT계산.노즐원과 같다
+var RC_BAND = { dpc: [15000, 30000], dpi: [10000, 20000] };   // 세미나 발표 기준(원/분). 업계 공통 기준이 아니다
+var RC_SCEN = [['보수', 0.5], ['일반', 1], ['적극', 2]];
+var RC_LABEL = { price: '시술 가격', drug: '약물 원가', other: '기타 비용', labor: '인건비', chair: '원장 시술 시간', stay: '환자 체류', perDay: '하루 시술 수', basePrice: '지금 가격', baseCost: '지금 원가', days: '월 진료일수', device: '장비 도입 비용', custom: '직접 입력 인원' };
+/** 입력 글자 → 0 이상의 수. 빈칸·글자·음수는 null(0과 다르다) */
+function rcNum(v) {
+  if (v == null) return null;
+  var s = String(v).replace(/,/g, '').trim();
+  if (s === '' || !/^\d*\.?\d+$|^\d+\.$/.test(s)) return null;
+  var n = parseFloat(s);
+  return isFinite(n) && n >= 0 ? n : null;
+}
+/** 칸의 상태 — 'blank'(빈칸) | 'bad'(적었는데 숫자로 못 읽음: 「25만」·음수) | 'ok'. 셋을 섞지 않는다 */
+function rcState(v) { return v == null || String(v).trim() === '' ? 'blank' : rcNum(v) == null ? 'bad' : 'ok'; }
+/** 회수 기간(개월). 장비가가 없으면 null, 월 금액이 0 이하이면 Infinity(「회수되지 않음」) */
+function rcPay(device, monthly) {
+  if (device == null || device <= 0 || monthly == null) return null;
+  return monthly > 0 ? device / monthly : Infinity;
+}
+/**
+ * st = { days, device(만 원), custom(명/일), sel(프로그램 id), progs: [{ id, name, kind('new'|'addon'), price, drug, other, labor, basePrice, baseCost(만 원), chair, stay(분), perDay }] }
+ * 돈은 원 단위 정수로 바꿔 계산한다. 월 금액은 「1회 × 하루 건수 × 영업일」을 곱한 뒤 마지막에 반올림한다.
+ * 줄마다: ok(1회 계산 가능) · why(계산 못 한 까닭) · zeros(비어서 0원으로 친 원가 칸) · bads(숫자로 못 읽은 칸) · inTotal(월 합계에 들어감) · outWhy(합계에서 빠진 까닭).
+ *  - 가격이 비었거나, 가격·원가 칸에 못 읽는 글자가 있으면 그 프로그램은 계산하지 않는다(0으로 치지 않는다).
+ *  - 원가 칸이 「비어」 있으면 0원으로 치고 zeros에 남긴다.
+ *  - 얹기 프로그램은 지금 가격·지금 원가가 둘 다 있어야 늘어나는 이익(inc)을 낸다. 하나라도 모르면 null이고 incWhy에 칸 이름이 남는다.
+ *  - 합계에서 빠진 프로그램은 excluded에 이름과 까닭이 남는다. 빠진 것 중 얹기가 있거나 넣은 것 중 inc를 모르면 늘어나는 이익 합계도 null이다.
+ */
+function rcCompute(st) {
+  var 원 = function(v) { var n = rcNum(v); return n == null ? null : Math.round(n * 10000); };
+  var days = rcNum(st.days), daysState = rcState(st.days), device = 원(st.device), deviceState = rcState(st.device);
+  var rows = (st.progs || []).map(function(p) {
+    var r = { id: p.id, name: p.name || '', kind: p.kind === 'addon' ? 'addon' : 'new', why: [], zeros: [], bads: [], incWhy: [], outWhy: [], inTotal: false };
+    var 칸 = function(k) { var s = rcState(p[k]); if (s === 'bad') r.bads.push(RC_LABEL[k]); return s; };
+    var ps = 칸('price'), 비용 = {};
+    ['drug', 'other', 'labor'].forEach(function(k) { var s = 칸(k); if (s === 'blank') r.zeros.push(RC_LABEL[k]); 비용[k] = s === 'ok' ? 원(p[k]) : 0; });
+    r.price = 원(p.price);
+    r.chair = 칸('chair') === 'ok' ? rcNum(p.chair) : null; r.stay = 칸('stay') === 'ok' ? rcNum(p.stay) : null;
+    var ds = 칸('perDay'); r.perDay = ds === 'ok' ? rcNum(p.perDay) : null;
+    var 돈못읽음 = ['price', 'drug', 'other', 'labor'].filter(function(k) { return rcState(p[k]) === 'bad'; }).map(function(k) { return RC_LABEL[k]; });
+    if (ps === 'blank') r.why.push('시술 가격 미입력');
+    if (돈못읽음.length) r.why.push(돈못읽음.join('·') + ' 칸을 숫자로 읽지 못함');
+    r.ok = !r.why.length;
+    if (!r.ok) { r.zeros = []; r.outWhy = r.why.slice(); return r; }
+    r.cost = 비용.drug + RC_NOZZLE + 비용.other + 비용.labor;
+    r.margin = r.price - r.cost;
+    r.rate = r.price > 0 ? r.margin / r.price : null;
+    r.dpc = r.chair > 0 ? r.price / r.chair : null;
+    r.dpi = r.chair > 0 ? r.margin / r.chair : null;
+    if (r.kind === 'addon') {
+      ['basePrice', 'baseCost'].forEach(function(k) { var s = 칸(k); if (s !== 'ok') r.incWhy.push(RC_LABEL[k] + (s === 'bad' ? '(숫자로 못 읽음)' : '')); });
+      r.inc = r.incWhy.length ? null : r.margin - (원(p.basePrice) - 원(p.baseCost));
+    } else r.inc = r.margin;
+    if (ds !== 'ok') r.outWhy.push(ds === 'bad' ? '하루 시술 수를 숫자로 읽지 못함' : '하루 시술 수 미입력');
+    if (days == null) r.outWhy.push(daysState === 'bad' ? '월 진료일수를 숫자로 읽지 못함' : '월 진료일수 미입력');
+    r.inTotal = !r.outWhy.length;
+    var n = r.inTotal ? r.perDay * days : null;
+    r.mCount = n; r.mRev = n == null ? null : Math.round(r.price * n); r.mMargin = n == null ? null : Math.round(r.margin * n);
+    return r;
+  });
+  var 셈 = rows.filter(function(r) { return r.inTotal; });
+  var excluded = rows.filter(function(r) { return !r.inTotal; }).map(function(r) { return { name: r.name, kind: r.kind, why: r.outWhy.slice() }; });
+  var 빠진얹기 = excluded.some(function(x) { return x.kind === 'addon'; });
+  var scen = RC_SCEN.map(function(s) {
+    var o = { name: s[0], mult: s[1], perDay: 0, count: 0, rev: 0, margin: 0, inc: 0, incKnown: !빠진얹기 };
+    셈.forEach(function(r) {
+      var n = r.perDay * s[1] * days;
+      o.perDay += r.perDay * s[1]; o.count += n; o.rev += Math.round(r.price * n); o.margin += Math.round(r.margin * n);
+      if (r.inc == null) o.incKnown = false; else o.inc += Math.round(r.inc * n);
+    });
+    o.count = Math.round(o.count * 10) / 10; o.perDay = Math.round(o.perDay * 100) / 100;
+    if (!o.incKnown) o.inc = null;
+    o.payAll = 셈.length ? rcPay(device, o.margin) : null;
+    o.payInc = 셈.length && o.incKnown ? rcPay(device, o.inc) : null;
+    return o;
+  });
+  // 수용 능력 — 원장 시간과 베드 점유(환자 체류)의 하루 합계(분). 시간이 빈 프로그램이 있으면 「미확인」
+  var doc = 0, bed = 0, docKnown = 셈.length > 0, bedKnown = 셈.length > 0;
+  셈.forEach(function(r) { if (r.chair == null) docKnown = false; else doc += r.perDay * r.chair; if (r.stay == null) bedKnown = false; else bed += r.perDay * r.stay; });
+  // 한 프로그램을 하루 1·3·5명·직접 입력 인원으로 할 때. 얹기 프로그램의 회수 기간은 늘어나는 이익으로만 낸다(모르면 null)
+  var 되는 = rows.filter(function(r) { return r.ok; });
+  var sel = 되는.filter(function(r) { return r.id === st.sel; })[0] || 되는[0] || null, quick = [];
+  if (sel && days != null) [1, 3, 5, rcNum(st.custom)].forEach(function(n, i) {
+    if (n == null) return;
+    var mg = Math.round(sel.margin * n * days), inc = sel.inc == null ? null : Math.round(sel.inc * n * days);
+    quick.push({ n: n, custom: i === 3, rev: Math.round(sel.price * n * days), margin: mg, inc: inc, bed: sel.stay == null ? null : n * sel.stay, pay: rcPay(device, sel.kind === 'addon' ? inc : mg) });
+  });
+  return { rows: rows, scen: scen, days: days, daysState: daysState, device: device, deviceState: deviceState, customState: rcState(st.custom), excluded: excluded,
+    doc: docKnown ? doc : null, bed: bedKnown ? bed : null, sel: sel, quick: quick, any: 셈.length > 0, hasAddon: 되는.some(function(r) { return r.kind === 'addon'; }) };
+}
+/** 세미나 기준 범위와의 위치 — 'over'|'in'|'under'|null */
+function rcBand(kind, v) { var b = RC_BAND[kind]; return v == null ? null : v > b[1] ? 'over' : v < b[0] ? 'under' : 'in'; }
+/* ══ 수익 계산기 계산 끝 ══ */
+
+/* ══ 수익 계산기 화면 시작 ══ (test/revcalc-store.test.mjs가 위 선언부터 「수익 계산기 끝」까지를 가짜 화면·저장소로 돌린다) */
+var RC = { st: null, saved: false, down: false, after: null, others: [] };
+/** 미리보기 표지 — 주소의 #rcpreview(켜기)·#rcpreview=off(끄기)를 이 기기에 적는다. 표지를 건드렸으면 true */
+function rcPreviewSync() {
+  var h = ''; try { h = String(location.hash || ''); } catch (e) {}
+  if (!/^#rcpreview(=|$)/.test(h)) return false;
+  try { if (/=off$/.test(h)) localStorage.removeItem('rcPreview'); else localStorage.setItem('rcPreview', '1'); } catch (e) {}
+  return true;
+}
+function rcUser() { return typeof DATA !== 'undefined' && DATA && DATA.me && DATA.me.name ? String(DATA.me.name) : ''; }
+/** 메뉴·화면·병원 이력 단추가 모두 이 답 하나를 쓴다 */
+function rcAllowed() {
+  if (REVCALC_BLOCK || !rcUser() || DATA.me.viewer) return false;
+  var p = false; try { p = localStorage.getItem('rcPreview') === '1'; } catch (e) {}
+  return !!(REVCALC_ON || p);
+}
+function rcNav() { ['nav-revcalc', 'more-revcalc'].forEach(function(id) { var e = document.getElementById(id); if (e) e.style.display = rcAllowed() ? '' : 'none'; }); }
+/** 열린 앱에서 주소만 #rcpreview로 바뀐 경우(hashchange) — 표지를 적고 메뉴를 맞춘 뒤 계산기로 보낸다 */
+function rcHash() {
+  if (!rcPreviewSync()) return;
+  rcNav();
+  if (rcAllowed()) show('revcalc'); else if (typeof 현재뷰_ !== 'undefined' && 현재뷰_ === 'revcalc') show('home');
+}
+/** 로그아웃·사람 바뀜 — 앞사람의 병원·가격을 화면과 메모리에 남기지 않는다(세션비우기_가 부른다). 저장본은 사람별 열쇠라 그대로 둔다 */
+function rcClear() {
+  RC.st = null; RC.saved = false; RC.after = null; RC.others = [];
+  ['rcIn', 'rcOut'].forEach(function(id) { var e = document.getElementById(id); if (e) e.innerHTML = ''; });
+  ['nav-revcalc', 'more-revcalc'].forEach(function(id) { var e = document.getElementById(id); if (e) e.style.display = 'none'; });   // 다음 로그인의 q4Navigation이 다시 맞춘다
+}
+/** 병원 이력 머리의 「수익 계산」 단추. 이력이 다 실리고 한 곳으로 정해진 뒤에만 그린다 — 같은 이름 거래처를 고르는 화면·이름 없는 머리에는 없다 */
+function rcHistBtn(cls) {
+  if (!rcAllowed() || typeof HH === 'undefined' || !HH || !HH.data || (HH.data.choose && HH.data.choose.length)) return '';
+  var 곳 = HH.data.hospital || {}, 이름 = HH.name || 곳.name || '', 코드 = HH.code || 곳.code || '';
+  if (!이름) return '';
+  return '<button class="' + cls + '" data-h="' + esc(이름) + '" data-c="' + esc(코드) + '" onclick="rcOpenFor(this.dataset.h,this.dataset.c)">수익 계산</button>';
+}
+function rcBlank(hosp, code) { return { hosp: hosp || '', code: code || '', equip: {}, days: '20', daysAssumed: true, device: '', custom: '', sel: 0, nid: 0, progs: [] }; }
+/** 저장 열쇠 — 거래처 코드가 있으면 코드, 없으면 띄어쓰기를 뺀 이름. 이름이 없으면 ''(저장하지 않는다) */
+function rcKeyOf(st) { var n = String(st.hosp || '').replace(/\s/g, ''); return st.code ? 'c:' + st.code : n ? 'n:' + n : ''; }
+/** 저장소는 쓸 때마다 다시 읽는다 — 다른 창이 그 사이 저장한 병원을 처음 읽은 사본으로 덮지 않게 */
+function rcRead() {
+  var s = null, u = rcUser(); if (!u) return { by: {} };
+  try { localStorage.removeItem('salesonRevCalc1'); s = JSON.parse(localStorage.getItem(RC_KEY + encodeURIComponent(u)) || 'null'); } catch (e) {}
+  return s && typeof s === 'object' && s.by && typeof s.by === 'object' ? s : { by: {} };
+}
+function rcWrite(s) {
+  try { localStorage.setItem(RC_KEY + encodeURIComponent(rcUser()), JSON.stringify(s)); return true; }
+  catch (e) { toast('이 기기에 저장하지 못했습니다 — 화면을 닫으면 입력이 사라집니다.', true); return false; }
+}
+/** 지금 병원 한 건만 바꿔 쓴다. 이름 없는 계산은 저장하지 않는다. 저장했던 계산이 저장소에서 사라졌으면(다른 창에서 지움) 되살리지 않는다 */
+function rcSave() {
+  var k = rcKeyOf(RC.st); if (!k || !rcUser()) return;
+  var s = rcRead();
+  if (RC.saved && !s.by[k]) {
+    toast('다른 창에서 이 병원 계산을 지웠습니다. 빈 계산으로 돌아갑니다.', true);
+    RC.st = rcBlank(''); RC.saved = false; rcLater(function() { rcRenderIn(); rcRenderOut(); }); return;
+  }
+  s.by[k] = RC.st; if (rcWrite(s)) RC.saved = true;
+}
+function rcLoad(k) { var 둔 = rcRead().by[k]; return 둔 && Array.isArray(둔.progs) ? 둔 : null; }
+function rcUse(st, saved, 미룸) {
+  RC.st = st; RC.saved = !!saved;
+  if (!st.equip || typeof st.equip !== 'object') st.equip = {};
+  st.nid = st.nid || 0; st.progs.forEach(function(p) { if (!p.id) p.id = ++st.nid; });
+  var 그리기 = function() { rcRenderIn(); rcRenderOut(); };
+  if (미룸) rcLater(그리기); else 그리기();   // 이름 칸을 벗어나며 누른 클릭만 기다린다
+}
+/** 메뉴로 열면 늘 빈 계산이다 — 직전 병원의 가격·사입가를 다음 병원 앞에서 먼저 띄우지 않는다. 저장본은 「저장해 둔 병원」에서 직접 고른다 */
+function rcOpen() { rcUse(rcBlank(''), false); }
+/** 병원 이력에서 그 병원으로 연다. 코드가 있으면 코드로 찾고, 코드 없이 저장해 둔 같은 이름 계산이 있으면 그것을 이어받는다 */
+function rcOpenFor(hosp, code) {
+  if (!rcAllowed()) return;
+  hosp = String(hosp || '').trim(); code = String(code || '').trim(); if (!hosp) return;
+  if (typeof HH !== 'undefined' && HH && HH.ret && !confirm('병원 이력을 열기 전 화면에 저장하지 않은 입력이 있으면 사라집니다. 수익 계산기로 갈까요?')) return;
+  if (typeof WR !== 'undefined' && WR && WR.open && typeof wrClose === 'function' && !wrClose()) return;
+  if (typeof HH !== 'undefined') { HH = null; if (typeof HH_SEQ !== 'undefined') HH_SEQ++; }
+  var m = document.getElementById('hospModal'); if (m) m.style.display = 'none';
+  show('revcalc');
+  var 새 = rcBlank(hosp, code), 둔 = rcLoad(rcKeyOf(새));
+  if (!둔 && code) { var 옛 = rcLoad(rcKeyOf({ hosp: hosp })); if (옛 && !옛.code) { var s = rcRead(); delete s.by[rcKeyOf({ hosp: hosp })]; 옛.code = code; 옛.hosp = hosp; s.by[rcKeyOf(옛)] = 옛; rcWrite(s); 둔 = 옛; } }
+  rcUse(둔 || 새, !!둔);
+}
+/** 이름으로 저장본 찾기 — 같은 열쇠가 먼저, 없으면 코드로 저장된 것 중 이름이 같은 것이 「딱 하나」일 때만 */
+function rcFind(이름) {
+  var s = rcRead(), k = rcKeyOf({ hosp: 이름 }); if (!k) return null;
+  if (s.by[k] && Array.isArray(s.by[k].progs)) return s.by[k];
+  var 같은 = Object.keys(s.by).filter(function(x) { return x.indexOf('c:') === 0 && s.by[x] && Array.isArray(s.by[x].progs) && rcKeyOf({ hosp: s.by[x].hosp }) === k; });
+  return 같은.length === 1 ? s.by[같은[0]] : null;
+}
+/** 병원 이름 칸. 이름 없던 계산에 처음 이름을 붙일 때만 숫자가 따라간다. 이름 있는 병원에서 다른 이름을 적으면 앞 계산은 그대로 두고 그 병원 계산을 따로 연다 */
+function rcHosp(v) {
+  var 새 = String(v || '').trim(), st = RC.st; if (새 === st.hosp) return;
+  var 칸 = document.getElementById('rcHospIn');
+  if (rcKeyOf(st) && 새.replace(/\s/g, '') === st.hosp.replace(/\s/g, '')) { st.hosp = 새; rcSave(); return; }   // 띄어쓰기만 다르다 — 같은 병원
+  var 둔 = rcFind(새);
+  if (!rcKeyOf(st)) {
+    if (!새) return;
+    if (둔) {
+      if (st.progs.length && !confirm('「' + 둔.hosp + '」으로 저장해 둔 계산이 있습니다. 그 계산을 열까요?\n(지금 화면에 넣은 값은 사라집니다. 취소하면 이름을 비워 둡니다.)')) { if (칸) 칸.value = ''; return; }
+      rcUse(둔, true, true); toast('「' + 둔.hosp + '」으로 저장해 둔 계산을 열었습니다.'); return;
+    }
+    st.hosp = 새; rcSave(); rcHospNote(); return;   // 처음 이름 붙이기 — 입력 칸은 다시 그리지 않는다(바로 이어 누른 단추·칸이 살아 있게)
+  }
+  if (!새) { if (칸) 칸.value = st.hosp; toast('병원 이름을 비울 수 없습니다. 다른 병원은 「새 병원」으로 시작하세요.', true); return; }
+  var 앞 = st.hosp;
+  if (둔) { rcUse(둔, true, true); toast('「' + 둔.hosp + '」으로 저장해 둔 계산을 열었습니다. 「' + 앞 + '」 계산은 그대로 있습니다.'); return; }
+  rcUse(rcBlank(새), false, true); rcSave(); toast('「' + 새 + '」 계산을 새로 시작합니다. 「' + 앞 + '」 계산은 저장해 두었습니다.');
+}
+function rcHospNote() { var e = document.getElementById('rcHospNote'); if (e) e.textContent = rcHospText(); }
+function rcHospText() {
+  var st = RC.st;
+  return !rcKeyOf(st) ? '병원 이름을 넣으면 내 계정으로 이 기기에만 저장됩니다. 이름이 없으면 화면을 닫을 때 사라집니다.'
+    : '내 계정으로 이 기기에만 저장됩니다' + (st.code ? ' · 거래처 코드 ' + st.code : '') + '.';
+}
+function rcNew() { rcUse(rcBlank(''), false); }
+/** 오타 고치기 — 숫자는 그대로 두고 이름만 바꾼다. 그 이름으로 저장해 둔 다른 계산이 있으면 바꾸지 않는다 */
+function rcRename() {
+  var st = RC.st, 앞열쇠 = rcKeyOf(st); if (!앞열쇠) return;
+  입력시트_({ 제목: '병원 이름 고치기', 안내: '넣어 둔 숫자는 그대로 두고 이름만 바꿉니다. 다른 병원을 시작하려면 「새 병원」을 누르세요.', 라벨: '병원 이름', 값: st.hosp, 확인: '고치기' },
+    function(v) { if (RC.st === st && rcKeyOf(st) === 앞열쇠) rcRenameTo(v); });
+}
+function rcRenameTo(새) {
+  var st = RC.st, 앞열쇠 = rcKeyOf(st);
+  새 = String(새 || '').trim(); if (!새 || 새 === st.hosp) return;
+  var 새열쇠 = rcKeyOf({ hosp: 새, code: st.code }), s = rcRead();
+  if (새열쇠 !== 앞열쇠 && s.by[새열쇠]) { toast('「' + 새 + '」으로 저장해 둔 계산이 이미 있습니다. 이름을 바꾸지 않았습니다.', true); return; }
+  delete s.by[앞열쇠]; st.hosp = 새; s.by[새열쇠] = st; if (rcWrite(s)) RC.saved = true;
+  rcRenderIn();
+}
+function rcPick(i) { var k = RC.others[i], 둔 = k ? rcLoad(k) : null; if (둔) rcUse(둔, true); else rcRenderIn(); }
+/** 지금 병원 한 건만 지운다 — 다시 읽어 그 열쇠만 지우고, 빈 화면은 저장하지 않는다 */
+function rcReset() {
+  var k = rcKeyOf(RC.st);
+  if (!confirm(k ? '「' + RC.st.hosp + '」 계산을 이 기기에서 지울까요?' : '지금 화면에 넣은 값을 비울까요?')) return;
+  if (k) { var s = rcRead(); delete s.by[k]; rcWrite(s); }
+  rcUse(rcBlank(''), false);
+}
+function rcEquip(k, on) { RC.st.equip[k] = !!on; rcSave(); rcRenderIn(); }
+function rcProg(id) { return RC.st.progs.filter(function(p) { return p.id === id; })[0] || null; }
+function rcAdd(pid) {
+  var st = RC.st;
+  if (st.progs.length >= 6) { toast('프로그램은 6개까지 넣을 수 있습니다.', true); return; }
+  var p = RC_PRESETS.filter(function(x) { return x.id === pid; })[0];
+  var 새 = { id: ++st.nid, name: p ? p.name : '', kind: 'new', price: '', drug: '', other: '', labor: '', chair: '', stay: '', perDay: '1', basePrice: '', baseCost: '', preset: p ? p.id : '', assumed: { perDay: 1 } };
+  if (p) Object.keys(p.v).forEach(function(k) { 새[k] = p.v[k]; if (p.v[k] !== '') 새.assumed[k] = 1; });
+  st.progs.push(새); rcSave(); rcRenderIn(); rcRenderOut();
+}
+/** 번호로 뺀다 — 이미 빠진 번호(연타)는 아무 일도 하지 않는다. 5번 표가 보던 프로그램을 뺐을 때만 선택을 첫 항목으로 옮긴다 */
+function rcDel(id) {
+  var st = RC.st, i = st.progs.indexOf(rcProg(id)); if (i < 0) return;
+  st.progs.splice(i, 1); if (st.sel === id) st.sel = st.progs.length ? st.progs[0].id : 0;
+  rcSave(); rcRenderIn(); rcRenderOut();
+}
+/** 입력 한 칸 — 입력 칸은 다시 그리지 않는다(쓰던 자리가 날아간다). 결과만 다시 그린다. 사람이 고친 칸은 「가정값」에서 뺀다 */
+function rcSet(id, k, v) {
+  if (!id) { RC.st[k] = v; if (k === 'days') RC.st.daysAssumed = false; }
+  else { var p = rcProg(id); if (!p) return; p[k] = v; if (p.assumed) delete p.assumed[k]; }
+  rcSave(); rcRenderOut();
+}
+function rcKind(id, v) { var p = rcProg(id); if (!p) return; p.kind = v; rcSave(); rcRenderIn(); rcRenderOut(); }
+function rc원(n) { return n == null ? '–' : Math.round(n).toLocaleString('ko-KR') + '원'; }
+function rc만(n) { return n == null ? '–' : (Math.round(n / 1000) / 10).toLocaleString('ko-KR') + '만 원'; }
+function rc달(m) { return m == null ? '–' : m === Infinity ? '이 가정에서는 회수되지 않음' : (Math.round(m * 10) / 10).toFixed(1) + '개월'; }
+/** 누르는 중(손가락·마우스가 내려가 있음)에는 다시 그리기를 그 클릭이 끝난 뒤로 미룬다 — 이름 칸을 벗어나며 누른 단추가 사라지지 않게 */
+function rcLater(fn) { if (RC.down) RC.after = fn; else fn(); }
+function rcUp() { RC.down = false; var f = RC.after; RC.after = null; if (f) f(); }
+/** 영역을 다시 그리되 쓰던 칸(data-k)·커서·옆으로 민 표의 자리를 되살린다 */
+function rcPaint(id, h) {
+  var box = document.getElementById(id); if (!box) return;
+  var a = document.activeElement, k = a && box.contains && box.contains(a) && a.getAttribute ? a.getAttribute('data-k') : null, 자리 = null, 민 = [];
+  if (k) { try { 자리 = a.selectionStart; } catch (e) {} }
+  if (box.querySelectorAll) box.querySelectorAll('.rctw').forEach(function(t) { 민.push(t.scrollLeft); });
+  box.innerHTML = h;
+  if (box.querySelectorAll) box.querySelectorAll('.rctw').forEach(function(t, i) { if (민[i]) t.scrollLeft = 민[i]; });
+  if (k && box.querySelector) { var e = box.querySelector('[data-k="' + k + '"]'); if (e) { e.focus(); if (자리 != null) { try { e.setSelectionRange(자리, 자리); } catch (x) {} } } }
+}
+function rc칸(id, k, 라벨, 단위, 힌트) {
+  var p = id ? rcProg(id) : RC.st, v = p[k], 가정 = id ? !!(p.assumed && p.assumed[k]) : (k === 'days' && !!p.daysAssumed);
+  return '<label class="rcf"><span>' + 라벨 + (가정 ? ' <i class="rcas">가정값</i>' : '') + '</span><span class="rcin"><input type="text" inputmode="decimal" autocomplete="off" data-k="' + id + '-' + k + '" value="' + esc(v == null ? '' : v) + '"'
+    + (힌트 ? ' placeholder="' + esc(힌트) + '"' : '') + ' oninput="rcSet(' + id + ',\'' + k + '\',this.value);var m=this.closest(\'label\').querySelector(\'.rcas\');if(m)m.remove()"><em>' + 단위 + '</em></span></label>';
+}
+function rcRenderIn() {
+  var st = RC.st, s = rcRead(), 내 = rcKeyOf(st), 둔 = Object.keys(s.by).filter(function(k) { return k !== 내 && s.by[k] && Array.isArray(s.by[k].progs); }), h = '';
+  RC.others = 둔;
+  h += '<div class="card"><div class="rch">1 · 병원</div><div class="rcrow"><input type="text" id="rcHospIn" data-k="hosp" aria-label="병원 이름" placeholder="병원 이름" value="' + esc(st.hosp) + '" onchange="rcHosp(this.value)" style="flex:1;min-width:160px;">'
+    + (내 ? '<button class="btn ghost" data-k="b-rename" onclick="rcRename()">이름 고치기</button><button class="btn ghost" data-k="b-new" onclick="rcNew()">새 병원</button>' : '')
+    + (둔.length ? '<select aria-label="저장해 둔 병원" data-k="others" onchange="if(this.value!==\'\')rcPick(+this.value)" style="width:auto;"><option value="">저장해 둔 병원 ' + 둔.length + '곳</option>'
+      + 둔.map(function(k, i) { var o = s.by[k]; return '<option value="' + i + '">' + esc(o.hosp + (o.code ? ' (' + o.code + ')' : '')) + '</option>'; }).join('') + '</select>' : '')
+    + '<button class="btn ghost" data-k="b-reset" onclick="rcReset()">' + (내 ? '지우기' : '비우기') + '</button></div>'
+    + '<div class="gnote" id="rcHospNote" style="margin:6px 0 0;">' + esc(rcHospText()) + '</div>'
+    + '<div class="rcsub">이 병원이 이미 가진 장비·술기</div><div class="rcchk">' + RC_EQUIP.map(function(e) {
+      return '<label><input type="checkbox" data-k="eq-' + e[0] + '"' + (st.equip[e[0]] ? ' checked' : '') + ' onchange="rcEquip(\'' + e[0] + '\',this.checked)"> ' + e[1] + '</label>'; }).join('') + '</div></div>';
+  // 프로그램 제안 — 가진 장비·술기에 이어지는 프로그램을 앞에 세운다
+  var 맞음 = function(p) { return !p.needs.length || p.needs.some(function(k) { return st.equip[k]; }); };
+  var 줄 = RC_PRESETS.slice().sort(function(a, b) { return (맞음(b) ? 1 : 0) - (맞음(a) ? 1 : 0); });
+  h += '<div class="card"><div class="rch">2 · 이 병원에 맞는 프로그램</div><div class="rcpre">' + 줄.map(function(p) {
+    var on = 맞음(p), 넣음 = st.progs.some(function(x) { return x.preset === p.id; });
+    return '<div class="rcp' + (on ? ' on' : '') + '"><div class="rcpn">' + esc(p.name) + (on ? '<b>' + (p.needs.length ? '보유 장비로 바로 연결' : '추가 장비 없이 시작') + '</b>' : '') + '</div>'
+      + '<div class="rcps">' + esc(p.steps) + '</div><div class="rcps">' + esc(p.note) + '</div>'
+      + '<button class="btn' + (on ? ' pri' : ' ghost') + '" data-k="add-' + p.id + '" onclick="rcAdd(\'' + p.id + '\')">' + (넣음 ? '한 번 더 넣기' : '계산에 넣기') + '</button></div>'; }).join('')
+    + '</div><div class="rcrow" style="margin-top:10px;"><button class="btn ghost" data-k="add-own" onclick="rcAdd(\'\')">＋ 이 병원만의 프로그램 직접 만들기</button></div>'
+    + '<div class="gnote">장비 연결과 앞 단계는 확인 중인 잠정 기준이며, 미리 채워지는 가격·원가·시간은 예시 가정값입니다. 시술 적용과 적응증은 의료진 판단에 따릅니다.</div></div>';
+  h += '<div class="card"><div class="rch">3 · 가격과 원가</div>';
+  if (!st.progs.length) h += '<div class="gnote" style="margin:4px 0 0;">위에서 프로그램을 넣으면 여기에 입력 칸이 생깁니다.</div>';
+  st.progs.forEach(function(p) {
+    var i = p.id;
+    h += '<div class="rcprog"><div class="rcrow"><input type="text" aria-label="프로그램 이름" data-k="' + i + '-name" placeholder="프로그램 이름" value="' + esc(p.name) + '" oninput="rcSet(' + i + ',\'name\',this.value)" style="flex:1;min-width:150px;font-weight:700;">'
+      + '<select aria-label="프로그램 성격" data-k="' + i + '-kind" onchange="rcKind(' + i + ',this.value)" style="width:auto;"><option value="new"' + (p.kind !== 'addon' ? ' selected' : '') + '>새로 하는 시술</option><option value="addon"' + (p.kind === 'addon' ? ' selected' : '') + '>하던 시술에 얹기</option></select>'
+      + '<button class="btn ghost" aria-label="이 프로그램 빼기" onclick="rcDel(' + i + ')">빼기</button></div><div class="rcgrid">'
+      + rc칸(i, 'price', '시술 가격', '만 원') + rc칸(i, 'drug', '약물 원가', '만 원') + rc칸(i, 'other', '기타(마취·팩 등)', '만 원') + rc칸(i, 'labor', '인건비(건당)', '만 원')
+      + rc칸(i, 'chair', '원장 시술 시간', '분') + rc칸(i, 'stay', '환자 체류(베드)', '분') + rc칸(i, 'perDay', '하루 시술 수', '명')
+      + (p.kind === 'addon' ? rc칸(i, 'basePrice', '지금 가격(얹기 전)', '만 원') + rc칸(i, 'baseCost', '지금 원가(얹기 전)', '만 원', '없으면 0') : '')
+      + '</div></div>';
+  });
+  h += '<div class="rcgrid" style="margin-top:12px;">' + rc칸(0, 'days', '월 진료일수', '일') + rc칸(0, 'device', '장비 도입 비용', '만 원', '견적가') + '</div>'
+    + '<div class="gnote">칸에는 숫자만 넣습니다(30만 원이면 30). 노즐은 시술 1회에 1개, ' + RC_NOZZLE.toLocaleString('ko-KR') + '원(부가세 포함)으로 자동 차감되며 약물 원가에는 노즐을 넣지 않습니다. 빈 원가 칸은 0원으로 계산하고 결과에 칸 이름을 적습니다.</div></div>';
+  rcPaint('rcIn', h);
+}
+function rcTag(kind, v) {
+  var b = rcBand(kind, v); if (!b) return '';
+  return ' <i class="rct ' + b + '">' + (b === 'over' ? '기준 위' : b === 'in' ? '기준 안' : '기준 아래') + '</i>';
+}
+function rcRenderOut() {
+  var st = RC.st, c = rcCompute(st), ok = c.rows.filter(function(r) { return r.ok; }), h = '', 이름 = function(r) { return r.name || '이름 없음'; };
+  if (!st.progs.length) { rcPaint('rcOut', ''); return; }
+  // 경고 — 계산하지 않은 것, 0원으로 친 칸, 숫자로 못 읽은 칸, 아직 가정값인 칸을 따로 말한다
+  var 경고 = [];
+  c.rows.forEach(function(r) { if (!r.ok) 경고.push('「' + 이름(r) + '」 계산 안 함 — ' + r.why.join(', ') + (r.bads.length ? ' (숫자만 넣어 주세요. 30만 원이면 30)' : '')); });
+  ok.forEach(function(r) {
+    var 못 = r.bads.filter(function(b) { return ['원장 시술 시간', '환자 체류', '하루 시술 수', '지금 가격', '지금 원가'].indexOf(b) >= 0; });
+    if (못.length) 경고.push('「' + 이름(r) + '」 ' + 못.join('·') + ' 칸을 숫자로 읽지 못했습니다 — 숫자만 넣어 주세요');
+    if (r.zeros.length) 경고.push('「' + 이름(r) + '」 ' + r.zeros.join('·') + ' 칸이 비어 0원으로 계산했습니다');
+  });
+  st.progs.forEach(function(p) {
+    var 가정 = Object.keys(p.assumed || {}).filter(function(k) { return rcState(p[k]) === 'ok'; }).map(function(k) { return RC_LABEL[k]; });
+    if (가정.length) 경고.push('「' + (p.name || '이름 없음') + '」 가정값 그대로인 칸 ' + 가정.length + '개(' + 가정.join('·') + ') — 원장님 값으로 확인해 주세요');
+  });
+  if (c.deviceState === 'bad') 경고.push('장비 도입 비용을 숫자로 읽지 못했습니다 — 숫자만 넣어 주세요(3,600만 원이면 3600)');
+  if (c.customState === 'bad') 경고.push('직접 입력 인원을 숫자로 읽지 못했습니다');
+  h += '<div class="card"><div class="rch">4 · 시술 1회와 원장 1분당 수익</div>' + (경고.length ? '<div class="rcwarn">' + 경고.map(esc).join('<br>') + '</div>' : '');
+  if (ok.length) h += '<div class="rctw"><table class="rctb"><thead><tr><th>프로그램</th><th>가격</th><th>직접비</th><th>공헌이익</th><th>시간</th><th>DPC<br><small>분당 매출</small></th><th>DPI<br><small>분당 공헌이익</small></th></tr></thead><tbody>'
+    + ok.map(function(r) {
+      return '<tr><td>' + esc(이름(r)) + (r.kind === 'addon' ? '<br><small>얹기 · 늘어나는 이익 ' + (r.inc == null ? '계산 못 함(' + esc(r.incWhy.join('·')) + ' 입력)' : rc원(r.inc)) + '</small>' : '') + '</td><td>' + rc원(r.price) + '</td><td>' + rc원(r.cost)
+        + '</td><td><b' + (r.margin < 0 ? ' style="color:#d0223a"' : '') + '>' + rc원(r.margin) + '</b>' + (r.rate == null ? '' : '<br><small>' + Math.round(r.rate * 100) + '%</small>') + '</td><td>' + (r.chair == null ? '–' : r.chair + '분')
+        + '</td><td>' + rc원(r.dpc) + rcTag('dpc', r.dpc) + '</td><td>' + rc원(r.dpi) + rcTag('dpi', r.dpi) + '</td></tr>'; }).join('')
+    + '</tbody></table></div><div class="gnote">DPC = 가격 ÷ 원장 시술 시간, DPI = 공헌이익 ÷ 원장 시술 시간. 「기준」은 세미나 발표 기준(DPC 1.5~3만 원/분, DPI 1~2만 원/분)으로, 발표 원장의 자체 지표이며 업계 공통 기준이 아닙니다. '
+    + '여기 DPI는 약물 원가에 더해 노즐(' + RC_NOZZLE.toLocaleString('ko-KR') + '원)·기타·인건비까지 뺀 값이라, 제품원가만 빼는 세미나 DPI보다 작게 나옵니다. SalesON AI 제안서의 「기여액」·회수 기간은 노즐만 뺀 값이라 이 화면 숫자와 다릅니다.</div>';
+  h += '</div>';
+  var 일수안내 = c.days == null ? '<div class="rcwarn">' + (c.daysState === 'bad' ? '월 진료일수를 숫자로 읽지 못했습니다 — 숫자만 넣어 주세요(20일이면 20).' : '월 진료일수를 넣어 주세요.') + ' 넣기 전에는 월 매출과 회수 기간을 계산하지 않습니다.</div>' : '';
+  // 하루 몇 명이면 얼마가 남는가 — 프로그램 하나
+  if (c.sel) {
+    var 얹 = c.sel.kind === 'addon';
+    h += '<div class="card"><div class="rch">5 · 하루 몇 명이면 얼마가 남는가</div>' + 일수안내 + '<div class="rcrow"><select aria-label="프로그램" data-k="sel" onchange="rcSet(0,\'sel\',+this.value)" style="flex:1;min-width:160px;">'
+      + ok.map(function(r) { return '<option value="' + r.id + '"' + (r === c.sel ? ' selected' : '') + '>' + esc(이름(r)) + '</option>'; }).join('') + '</select>'
+      + '<label class="rcf" style="flex:0 0 150px;"><span>직접 입력</span><span class="rcin"><input type="text" inputmode="decimal" data-k="0-custom" value="' + esc(st.custom || '') + '" oninput="rcSet(0,\'custom\',this.value)" id="rcCustom"><em>명/일</em></span></label></div>';
+    if (c.days != null) h += '<div class="rctw"><table class="rctb"><thead><tr><th>하루</th><th>월 매출</th><th>월 공헌이익' + (얹 ? '<br><small>시술 전체</small>' : '') + '</th>' + (얹 ? '<th>월 늘어나는 이익<br><small>얹어서 더 남는 몫</small></th>' : '') + '<th>베드 점유/일</th>'
+      + (c.device ? '<th>회수 기간' + (얹 ? '<br><small>늘어나는 이익 기준</small>' : '') + '</th>' : '') + '</tr></thead><tbody>'
+      + c.quick.map(function(q) { return '<tr' + (q.custom ? ' class="rcme"' : '') + '><td>' + q.n + '명</td><td>' + rc만(q.rev) + '</td><td><b>' + rc만(q.margin) + '</b></td>' + (얹 ? '<td>' + (q.inc == null ? '계산 못 함' : '<b>' + rc만(q.inc) + '</b>') + '</td>' : '')
+        + '<td>' + (q.bed == null ? '–' : Math.round(q.bed / 6) / 10 + '시간') + '</td>'
+        + (c.device ? '<td>' + (얹 && q.inc == null ? '계산 못 함' : rc달(q.pay)) + '</td>' : '') + '</tr>'; }).join('')
+      + '</tbody></table></div><div class="gnote">월 ' + c.days + '일 진료 기준' + (st.daysAssumed ? '(가정값)' : '') + '. ' + (얹 ? '하던 시술에 얹는 프로그램이라 회수 기간은 얹어서 늘어나는 이익만으로 계산했습니다' + (c.sel.inc == null ? '(' + esc(c.sel.incWhy.join('·')) + '을 넣어야 나옵니다)' : '') + '. ' : '')
+      + '원장 시간보다 베드·룸 점유가 하루 시술 가능 인원을 정합니다.</div>';
+    h += '</div>';
+  }
+  if (ok.length) {
+    h += '<div class="card"><div class="rch">6 · 넣은 프로그램 전체 — 월 매출과 장비값 회수</div>' + (c.sel ? '' : 일수안내);
+    if (c.excluded.length) h += '<div class="rcwarn"><b>아래 합계에서 빠진 프로그램 ' + c.excluded.length + '개</b> — ' + c.excluded.map(function(x) { return esc('「' + (x.name || '이름 없음') + '」 ' + x.why.join(', ')); }).join(' · ') + '</div>';
+    if (c.any) {
+      h += '<div class="rctw"><table class="rctb"><thead><tr><th>시나리오</th><th>하루</th><th>월 시술</th><th>월 매출</th><th>월 공헌이익' + (c.hasAddon ? '<br><small>시술 전체</small>' : '') + '</th><th>회수 기간' + (c.hasAddon ? '<br><small>시술 전체 이익 기준</small>' : '') + '</th></tr></thead><tbody>'
+        + c.scen.map(function(s) { return '<tr' + (s.mult === 1 ? ' class="rcme"' : '') + '><td>' + s.name + '</td><td>' + s.perDay + '명</td><td>' + s.count + '건</td><td>' + rc만(s.rev) + '</td><td><b>' + rc만(s.margin) + '</b></td><td>'
+          + (c.device ? rc달(s.payAll) : c.deviceState === 'bad' ? '장비 비용 확인' : '장비 비용 입력') + '</td></tr>'; }).join('') + '</tbody></table></div>';
+      var 일반 = c.scen[1];
+      if (c.hasAddon) h += '<div class="rcbox">하던 시술에 얹는 프로그램은 <b>늘어나는 이익만</b> 장비 덕으로 보는 것이 맞습니다. 위 표의 회수 기간은 하던 시술 이익까지 넣은 값입니다. 늘어나는 이익 기준 월 '
+        + (일반.inc == null ? '<b>계산 못 함</b>(얹기 프로그램의 「지금 가격」·「지금 원가」와 하루 시술 수를 모두 넣어 주세요. 원가가 없으면 0)' : '<b>' + rc만(일반.inc) + '</b>' + (c.device ? ', 회수 기간 <b>' + rc달(일반.payInc) + '</b>' : '')) + '</div>';
+      h += '<div class="gnote">월 ' + c.days + '일 진료 기준' + (st.daysAssumed ? '(가정값)' : '') + '. 일반 = 입력한 하루 시술 수, 보수 = 그 절반, 적극 = 두 배. 회수 기간 = 장비 도입 비용 ÷ 월 공헌이익(매달 같은 건수가 이어진다고 본 단순 계산).'
+        + ' 하루 원장 시간 ' + (c.doc == null ? '미확인' : Math.round(c.doc) + '분') + ', 베드 점유 ' + (c.bed == null ? '미확인' : Math.round(c.bed / 6) / 10 + '시간') + '(일반 기준).</div>';
+    }
+    h += '</div>';
+  }
+  h += '<div class="rcfoot"><b>공헌이익은 순이익이 아닙니다.</b> 시술 1건에 직접 드는 비용만 뺀 금액이며, 임대료·관리비, 고정 인건비, 원장 인건비, 부가세·소득세, 금융비용(리스·대출 이자), 감가상각, 마케팅, 카드 수수료, 장비 유지보수는 반영하지 않았습니다. '
+    + '입력값에 따른 계산 예시이며 실제 병원 수익을 뜻하지 않습니다. 임상적 효능을 보증하지 않으며 시술 적용은 의료진 판단에 따릅니다. 입력값은 내 계정으로 이 기기에만 저장됩니다.</div>';
+  rcPaint('rcOut', h);
+}
+try {
+  document.addEventListener('pointerdown', function(e) { var v = document.getElementById('view-revcalc'); if (v && v.contains(e.target)) { RC.down = true; setTimeout(function() { if (RC.down) rcUp(); }, 700); } }, true);
+  document.addEventListener('click', function() { if (RC.down || RC.after) rcUp(); });
+  document.addEventListener('pointercancel', function() { if (RC.down) rcUp(); });
+  window.addEventListener('hashchange', rcHash);
+  // 다른 창이 내 저장소를 바꿨다 — 「저장해 둔 병원」 목록을 맞추고, 보던 병원이 지워졌으면 되살리지 않게 빈 계산으로 돌린다
+  window.addEventListener('storage', function(e) {
+    if (!RC.st || !rcUser() || e.key !== RC_KEY + encodeURIComponent(rcUser())) return;
+    var k = rcKeyOf(RC.st);
+    if (RC.saved && k && !rcRead().by[k]) { toast('다른 창에서 이 병원 계산을 지웠습니다. 빈 계산으로 돌아갑니다.', true); rcUse(rcBlank(''), false); return; }
+    var a = document.activeElement, box = document.getElementById('rcIn');
+    if (!(a && box && box.contains(a) && /^(INPUT|SELECT)$/.test(a.tagName))) rcRenderIn();
+  });
+} catch (e) {}
+rcPreviewSync();
+rcNav();
+// ── 수익 계산기 끝 ──
 
 /* 결정 대기·유닛 배정(12-17 관리 탭에서 시작 → 12-18 유영환 이사 「관리 탭 삭제 · 승인만 워룸으로」) — 이사 전용 패널(#mgPanel, 워룸 화면 위쪽).
    관리 탭과 그 조회 화면(인원별 일지·계획, 데모 건 결론 기한, 기한 지난 과제)은 없앴다. 쓰는 것은 둘뿐이다: 결정 대기열 승인·반려(mgDecide), 인원의 유닛 배정(mgSetUnit).
