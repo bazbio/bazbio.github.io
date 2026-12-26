@@ -218,6 +218,43 @@
   textarea { min-height:100px; resize:vertical; }
   .chips { display:flex; flex-wrap:wrap; gap:8px; }
   .opt4 { font-weight:400; color:#5f6b7a; }
+  .xpast { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:8px; padding:8px 12px; border-radius:10px; background:#f4f8ff; font-size:13px; line-height:1.5; color:#333d4b; }
+  /* 큰 글자 화면(12-25 이사 「더 크게, 심플하면서 명확하게」) — 기록 화면과 방문 전략·계약 스토리·실패 처리 창이 같이 쓴다 */
+  .big { font-size:17px; line-height:1.6; }
+  .big label.f { font-size:17px; font-weight:700; color:#191f28; margin:28px 0 10px; }
+  .big label.f .opt4 { font-size:15px; }
+  .big input[type=text], .big input[type=date], .big select, .big textarea { font-size:17px; min-height:54px; padding:13px 16px; border-radius:12px; }
+  .big textarea { min-height:140px; line-height:1.6; }
+  .big .chips, .big .st-chips { gap:10px; }
+  .big .chip, .big .st-chips .chip { font-size:16px; min-height:48px; padding:11px 20px; border:1px solid #d8dde3; background:#fff; color:#333d4b; display:inline-flex; align-items:center; border-radius:12px; }
+  .big .chip.on, .big .st-chips .chip.on { background:#1b64da; border-color:#1b64da; color:#fff; }
+  .big .btn { font-size:16px; min-height:48px; }
+  .big .xpast { margin-top:16px; padding:14px 18px; font-size:16px; border-radius:12px; }
+  .big .row2 { gap:16px; }
+  .big details > summary { cursor:pointer; font-size:19px; font-weight:700; padding:18px 0; }
+  .bigdlg { width:100%; margin:0 !important; max-height:94vh; overflow-y:auto; scroll-padding-bottom:140px; padding:32px 36px !important; border-radius:20px !important; }
+  .bigdlg .bigttl { font-size:26px; font-weight:800; line-height:1.35; letter-spacing:-.02em; }
+  .bigdlg .bigsub { margin-top:4px; font-size:16px; color:#4e5968; }
+  .bigdlg .bigact { position:sticky; bottom:-32px; display:flex; gap:12px; margin:28px -36px -32px; padding:16px 36px; background:#fff; border-top:1px solid #e5e8eb; }
+  .bigdlg .bigact .btn { flex:1; min-height:56px; font-size:18px; font-weight:700; }
+  #fExtraBox { margin-top:36px; border-top:2px solid #191f28; border-bottom:1px solid #e5e8eb; }
+  #fExtraBox > summary { font-size:22px; font-weight:800; }
+  #fExtraBox .xpast { margin:0 0 8px; }
+  .xq { padding:22px 0; border-top:1px solid #e5e8eb; }
+  .xq > label.f { margin:0 0 12px; }
+  .xq input[type=text] { margin-top:12px; }
+  @media (min-width:900px) {
+    #view-log .wrap { max-width:1120px; }
+    #view-log .card { padding:8px 36px 32px; }
+    .xq { display:grid; grid-template-columns:200px minmax(0,1fr); gap:0 24px; }
+    .xq > label.f { margin:0; padding-top:10px; }
+  }
+  @media (max-width:899px) {
+    .bigdlg { padding:24px 20px !important; scroll-padding-bottom:130px; }
+    .bigdlg .bigttl { font-size:22px; }
+    .bigdlg .bigact { bottom:-24px; margin:24px -20px -24px; padding:12px 20px; }
+    .big .chip, .big .st-chips .chip { padding:10px 15px; }
+  }
   .chip { font-size:14px; font-weight:500; padding:9px 15px; border:none; background:#f2f4f6; color:#4e5968; border-radius:999px; cursor:pointer; }
   .chip.on { background:#1b64da; color:#fff; font-weight:700; }
   .chip.green.on { background:#058652; }
@@ -909,15 +946,21 @@
 #homeVS .vs-b.new,#vsModal .vs-b.ok{background:#e3edff;color:#1b64da}
 #vsModal .vs-b.wn{background:#fff4dd;color:#9a6200}
 #vsModal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;align-items:center;justify-content:center;padding:16px}
-#vsModal .vs-dialog{max-width:640px;width:100%;margin:0;max-height:90vh;overflow-y:auto}
-#vsModal h3{margin:0 0 2px;font-size:18px}
-#vsModal h4{margin:16px 0 4px;font-size:14px}
-#vsModal p{margin:4px 0}
-#vsModal .vs-sec{padding:8px 0;border-top:1px solid #eef0f3}
-#vsModal .vs-q{color:#6b7684;font-size:12.5px;margin:2px 0 0;padding-left:10px;border-left:2px solid #e5e8eb}
-#vsModal .vs-say{background:#f7f8fa;border-radius:8px;padding:9px 12px;margin:4px 0}
-#vsModal ol,#vsModal ul{margin:4px 0;padding-left:20px}
-#vsModal .vs-foot{display:flex;justify-content:flex-end;margin-top:14px}
+#vsModal .vs-dialog{max-width:1000px}
+#vsModal h4{margin:32px 0 10px;font-size:20px;font-weight:800}
+#vsModal h4 .vs-sub{font-size:15px;font-weight:400}
+#vsModal p{margin:6px 0}
+#vsModal .vs-sub{font-size:15px;color:#4e5968}
+#vsModal .vs-b{font-size:14px}
+#vsModal .vs-sec{padding:16px 0;border-top:1px solid #e5e8eb}
+#vsModal .vs-q{color:#4e5968;font-size:15px;margin:6px 0 0;padding-left:12px;border-left:3px solid #e5e8eb}
+#vsModal .vs-say{background:#f4f6f8;border-radius:12px;padding:16px 20px}
+#vsModal .vs-goal{background:#eaf2ff;font-size:21px;font-weight:700;line-height:1.5}
+#vsModal ol{margin:0;padding-left:26px}#vsModal ol li{padding:10px 0;font-weight:600}#vsModal ol li .vs-sub{font-weight:400}
+#vsModal .vs-kv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 20px;margin:0}
+#vsModal .vs-kv dt{color:#4e5968}#vsModal .vs-kv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+#vsModal details{border-top:1px solid #e5e8eb;margin-top:28px}#vsModal details+details{margin-top:0}
+@media(max-width:600px){#vsModal .vs-kv{grid-template-columns:104px minmax(0,1fr);gap:8px 12px}}
 #mtModal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;align-items:center;justify-content:center;padding:16px}
 #mtModal .mt-dialog{max-width:640px;width:100%;margin:0;max-height:90vh;overflow-y:auto}
 #mtModal h3{font-size:17px;margin:0 0 4px;line-height:1.4;overflow-wrap:anywhere}
@@ -1458,7 +1501,7 @@
 </div></div>
 
 <!-- 기록 입력 -->
-<div class="view" id="view-log"><div class="wrap">
+<div class="view" id="view-log"><div class="wrap big">
   <div id="draftBar" class="warnbox" style="display:none;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;">
     <span class="dtxt"></span>
     <span style="display:flex;gap:7px;"><button class="btn dload">이어서 쓰기</button><button class="btn ghost ddrop">버리기</button></span>
@@ -1473,7 +1516,7 @@
   <div id="planSummary" style="display:none;border:1px solid #c9e0ff;background:#f4f8ff;border-radius:14px;padding:12px 14px;margin-bottom:10px;"></div>
   <div class="card">
     <label class="f">병원 검색 *</label>
-    <input type="text" id="fHosp" data-ac="hosp" placeholder="병원명 입력 또는 선택" autocomplete="off" oninput="checkLeadF_();저장실패맞추기_();계획요약_()">
+    <input type="text" id="fHosp" data-ac="hosp" placeholder="병원명 입력 또는 선택" autocomplete="off" oninput="checkLeadF_();저장실패맞추기_();계획요약_();추가칸맞춤_()">
     <!-- 리드가 없는 병원이면 판매 구분을 여기서 받아 기록과 함께 리드를 만든다 (2026-08-16, P19·P49).
          계획을 안 거치고 기록만 쓰는 경로가 8월 90건 중 39건이고, 그쪽으로 들어온 병원은
          리드가 안 생겨 「리드 없이 계약까지」 가 실제로 일어났다(닥터스피부과의원 광주상무). -->
@@ -1499,7 +1542,7 @@
       </div>
     </div>
     <div class="row2">
-      <div><label class="f" for="fDate">방문일</label><input type="date" id="fDate" onchange="계획일안내_();q4VisitToggle();저장실패맞추기_()"></div>
+      <div><label class="f" for="fDate">방문일</label><input type="date" id="fDate" onchange="계획일안내_();q4VisitToggle();저장실패맞추기_();추가칸맞춤_()"></div>
       <div><label class="f" for="fNext">다음 방문 예정일</label><input type="date" id="fNext"></div>
     </div>
     <!-- 계획에서 넘어와 둘 다 채워졌으면 계획요약_()이 이 묶음을 접는다 ([계획 내용 수정]으로 다시 연다) -->
@@ -1557,15 +1600,32 @@
     <div id="fNcFb" style="display:none;margin-bottom:6px;font-size:12px;color:#1b64da;line-height:1.6;">N-Care 방문은 피드백이 필수입니다 — <b>사용 현황(시술 횟수·노즐 소모) · 고객 반응 · 불편·요청 사항</b>을 20자 이상, 아래 <b>Follow-up(다음 조치)</b>도 적어 주세요.</div>
     <textarea id="fNote" placeholder="무슨 이야기를 했고 고객이 어떻게 답했는지 함께 적어 주세요 (다른 사람이 봐도 이해되게).&#10;MA·임상팀에 요청할 자료가 있으면 「요청: …」 한 줄로 남겨 주세요."></textarea>
     <input type="hidden" id="fReaction">
-    <!-- 네 칸(12-25, 12/22 미팅 차성민 프로 제안) — 모두 선택 입력. 약물·적응증 선택지는 성공&실패 스토리와 같은 표에서 온다 -->
-    <label class="f" for="fConsider">도입 검토 이유 <span class="opt4">(선택)</span></label>
-    <input type="text" id="fConsider" maxlength="500" placeholder="예: 두피센터를 확장하려고 약물 손실이 적은 장비를 찾는 중" autocomplete="off">
-    <label class="f">사용 약물 <span class="opt4">(선택 · 여러 개 가능)</span></label>
-    <div class="chips" id="fDrugs"></div>
-    <label class="f">적응증 <span class="opt4">(선택 · 여러 개 가능)</span></label>
-    <div class="chips" id="fIndications"></div>
-    <label class="f" for="fExpand">확장 제안 프로그램 <span class="opt4">(선택)</span></label>
-    <input type="text" id="fExpand" maxlength="500" placeholder="예: 두피 외에 흉터·모공 프로그램 추가 제안" autocomplete="off">
+    <!-- 도입 검토 정보(12-25, 12/22 미팅 차성민·김유정 프로 요청) — 모두 선택 입력. 장비 판매의 첫방문·데모·제안·FU면 열리고, 그 밖에는 접혀 있다(추가칸맞춤_).
+         약물·적응증·비교 장비 선택지는 성공&실패 스토리와 같은 표에서 온다 -->
+    <details id="fExtraBox" class="xbox">
+    <summary>도입 검토 정보 <span class="opt4" style="font-size:16px;">선택 입력</span></summary>
+    <div id="fExtraPast" class="xpast" role="status" style="display:none;"></div>
+    <!-- 저장되는 글은 숨은 칸(fConsider·fExpand)이 갖고, 화면에는 고른 단추와 직접 적은 글만 나눠 보인다 — 같은 말이 두 번 보이지 않게 -->
+    <input type="hidden" id="fConsider"><input type="hidden" id="fExpand">
+    <div class="xq"><label class="f" for="fConsiderOwn">도입 검토 이유</label><div>
+      <div class="chips" id="fConsiderQuick"></div>
+      <input type="text" id="fConsiderOwn" maxlength="500" placeholder="직접 입력" autocomplete="off" oninput="추가칸직접_('consider')">
+    </div></div>
+    <div class="xq"><label class="f">관심 적응증</label><div>
+      <div class="chips" id="fIndications"></div>
+    </div></div>
+    <div class="xq"><label class="f">사용 약물</label><div>
+      <div class="chips" id="fDrugs"></div>
+      <input type="text" id="fDrugNote" maxlength="500" aria-label="약물 제품명" placeholder="제품명 (예: 쥬베룩, 리쥬란)" autocomplete="off">
+    </div></div>
+    <div class="xq"><label class="f">비교 중인 장비</label><div>
+      <div class="chips" id="fRivals"></div>
+    </div></div>
+    <div class="xq"><label class="f" for="fExpandOwn">확장 제안 프로그램</label><div>
+      <div class="chips" id="fExpandQuick"></div>
+      <input type="text" id="fExpandOwn" maxlength="500" placeholder="직접 입력" autocomplete="off" oninput="추가칸직접_('expand')">
+    </div></div>
+    </details>
     <label class="f">Follow-up 사항</label>
     <input type="text" id="fFu" placeholder="예: 견적서 발송 후 재방문">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;">
@@ -1629,7 +1689,7 @@
   <div id="mtBody"><div class="card empty">불러오는 중…</div></div>
 </div></div>
 <div id="vsModal" style="display:none" role="dialog" aria-modal="true" aria-label="방문 전략" onclick="if(event.target===this)vsClose()">
-  <div class="card vs-dialog" id="vsBody"></div>
+  <div class="card vs-dialog big bigdlg" id="vsBody"></div>
 </div>
 <div id="mtModal" style="display:none" role="dialog" aria-modal="true" aria-label="미팅" onclick="if(event.target===this)mtBackdrop_()">
   <div class="card mt-dialog" id="mtForm" oninput="mtDirty_()"></div>
@@ -2014,15 +2074,16 @@
 
 <!-- 리드 실패 처리 모달 — 실패 요인·재컨택 조건 기록 -->
 <div id="failModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;align-items:center;justify-content:center;padding:20px;">
-  <div class="card" style="max-width:480px;width:100%;margin:0;max-height:90vh;overflow-y:auto;">
-    <div style="font-size:15px;font-weight:700;color:#d0223a;margin-top:2px;">리드 실패 처리</div>
-    <div id="failHosp" style="margin-top:6px;font-size:13px;color:#4e5968;"></div>
+  <div class="card big bigdlg" style="max-width:820px;">
+    <div class="bigttl" style="color:#d0223a;">리드 실패 처리</div>
+    <div id="failHosp" class="bigsub"></div>
     <!-- 성공&실패 스토리(12-22) — 기능이 켜져 있고 장비 리드일 때만 보인다 -->
     <div id="failStoryBox" style="display:none;">
       <label class="f" for="failReason">실패 주 사유 *</label>
       <select id="failReason"><option value="">선택</option></select>
       <label class="f">비교 장비 * <span style="font-weight:400;color:#6b7684;">— 비교가 없었으면 「비교 없음」</span></label>
-      <div id="failComp" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+      <div id="failComp" class="chips"></div>
+      <div id="failPast" class="xpast" role="status" style="display:none;"></div>
     </div>
     <label class="f">실패 요인 (상세히) *</label>
     <textarea id="failWhy" style="min-height:80px;" placeholder="예: 올해 장비 예산 소진 — 원장 관심은 높으나 내년 예산 확정 전까지 구매 불가"></textarea>
@@ -2030,7 +2091,7 @@
     <textarea id="failFix" style="min-height:64px;" placeholder="예: 내년 1분기 예산 확정 후 / 신규 지점 오픈 시 / 기존 장비 리스 만료 시"></textarea>
     <label class="f">재컨택 목표일</label>
     <input type="date" id="failRetry">
-    <div style="display:flex;gap:8px;margin-top:14px;">
+    <div class="bigact">
       <button class="btn" style="flex:1;" onclick="closeFail()">취소</button>
       <button class="btn pri" style="flex:1;background:#d22030;border-color:#d22030;" onclick="submitFail()">실패 처리</button>
     </div>
@@ -2039,7 +2100,7 @@
 
 <!-- 성공&실패 스토리 입력창 (12-22) — 필수는 주 사유·비교 장비 2칸, 나머지는 7일 내 보완 -->
 <div id="storyModal" role="dialog" aria-modal="true" aria-label="성공&amp;실패 스토리" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;align-items:center;justify-content:center;padding:16px;" onclick="if(event.target===this)stBackdrop_()">
-  <div class="card" style="max-width:560px;width:100%;margin:0;max-height:92vh;overflow-y:auto;" id="stForm"></div>
+  <div class="card big bigdlg" style="max-width:920px;" id="stForm"></div>
 </div>
 
 <!-- 흐름 탭 — 병원 줄을 눌러 리드 단계를 바로 바꾼다 (11-24 요청) -->
@@ -2474,7 +2535,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612252209-b177996';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612262321-22bb851';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -3206,7 +3267,7 @@ var 현재뷰_ = 'home';
 function show(v) {
   if (v === 'inbound' && !ibAllowed()) { toast('장비영업 또는 관리자 계정으로 로그인해 주세요.'); return; }
   if (v === 'qudoli' && !qdAllowed()) { toast('본인 영업 계정으로 로그인해 주세요.'); return; }
-  if(v==='log'){추가칸선택지_();q4VisitLoad();저장실패맞추기_();}
+  if(v==='log'){추가칸선택지_();추가칸맞춤_();q4VisitLoad();저장실패맞추기_();}
   // 제거한 탭의 옛 주소·저장 후 이동은 기본 화면으로 안내한다. 기존 데이터는 보존한다.
   if (['kpi','week','lead'].indexOf(v)>=0) v=기본화면_();
   if (v === 'performance' && !q4Allowed()) { toast('DB 연결된 영업 계정에서 사용할 수 있습니다.', true); return; }
@@ -4382,7 +4443,7 @@ function flowSetStage(i, stage) {
   if (stage === '실패') {
     closeFlowStage();
     FAILBACK = 'flow'; FAILEXPECT = 기대;
-    if (원장) openFail(원장.k); else openFail(0);
+    openFail(원장 ? 원장.k : 0, c.no);
     // 일반 담당자도 본인 리드라 원장이 있다 — 없더라도 no로 쓰게 붙잡아 둔다
     FAILNO = c.no;
     document.getElementById('failHosp').textContent = c.h;
@@ -5426,7 +5487,7 @@ function renderForm() {
      `fStage`(단계 select)와 `fTypeEtc`(유형 직접 입력)가 빠져 있었다 (2026-08-16, 감사 화11) */
   var 직접칸 = document.getElementById('fTypeEtc');
   if (직접칸 && !직접칸.dataset.outcome) { 직접칸.dataset.outcome = '1'; 직접칸.addEventListener('input', function() { 결과칸맞춤_(); }); }
-  ['fHosp', 'fNote', 'fContact', 'fReaction', 'fFu', 'fConsider', 'fExpand', 'fNozzle', 'fNext', 'fDate', 'fStage', 'fTypeEtc'].forEach(function(id) {
+  ['fHosp', 'fNote', 'fContact', 'fReaction', 'fFu', 'fConsider', 'fExpand', 'fDrugNote', 'fNozzle', 'fNext', 'fDate', 'fStage', 'fTypeEtc'].forEach(function(id) {
     var el = document.getElementById(id);
     if (el && !el.dataset.draft) { el.dataset.draft = '1'; el.addEventListener('input', 임시저장_); }
   });
@@ -5685,6 +5746,7 @@ function pickFCat(el) {
   if (typeof 결과칸맞춤_ === 'function') 결과칸맞춤_();   // 새 전역은 typeof로 — 시험이 이 함수만 떼어 돌린다
   document.querySelectorAll('#fCat .chip').forEach(function(c) { c.classList.toggle('on', c === el); });
   임시저장_();   // 칩만 누르고 앱을 닫아도 남아야 한다 (감사 화11 — 계획 폼 pickP*와 같은 규칙)
+  if (typeof 추가칸맞춤_ === 'function') 추가칸맞춤_();
 }
 function toggleMat(el) {
   selMats.forEach(function(m, i) {
@@ -5930,53 +5992,265 @@ function ncFbCheck_(f) {
   if (!String(f.fu || '').trim()) return ['N-Care 방문은 다음 조치(Follow-up)를 적어 주세요 — 없으면 「없음 · 사유」', 'fFu'];
   return null;
 }
-/* ── 방문기록 네 칸 (12-25) — 도입 검토 이유 · 사용 약물 · 적응증 · 확장 제안 프로그램 ──
-   약물·적응증 선택지는 서버(saleson-visit-act 「선택지」)가 준다. 못 받아도 기록 저장은 막지 않는다.
-   수정하는 기록이 이 칸을 모르는 옛 목록에서 왔으면(값이 undefined) 손대지 않은 칸은 서버에 안 보낸다 — 저장된 값을 지우지 않게. */
-var 추가칸_ = { 고른: { drugs: [], indications: [] }, 모름: {}, 선택지: null, 상태: '' };
+/* ── 도입 검토 정보 (12-25) — 도입 검토 이유 · 적응증 · 약물(제품명) · 비교 중인 장비 · 확장 제안 프로그램 ──
+   선택지는 서버(saleson-visit-act 「선택지」)가 준다. 못 받아도 기록 저장은 막지 않는다.
+   수정하는 기록이 이 칸을 모르는 옛 목록에서 왔으면(값이 undefined) 손대지 않은 칸은 서버에 안 보낸다 — 저장된 값을 지우지 않게.
+   새 기록은 그 병원에 마지막으로 적은 값을 빈 칸에만 미리 채운다(지난값). 병원·유형·방문일이 바뀌면 가져온 값을 걷는다(추가칸대조_). */
+var 추가칸_ = { 온글: null, 보관: [], 다시: false, 고른: { drugs: [], indications: [], rivals: [] }, 모름: {}, 선택지: null, 상태: '', 직접: {}, 병원: null, 날: '', 조회: '', 비움: false, 지난: null, 번: 0, 때: 0, 대상: false };
+/* 병원·날은 지난 값을 물어본 때의 것, 조회는 '' · 중 · 됨 · 실패, 비움은 사람이 [가져온 값 비우기]를 눌렀는지.
+   온글은 지금 병원의 지난 기록에서 온 글(고쳐 쓴 뒤에도 어디서 왔는지 안다), 보관은 손댄 채로 떠난 병원의 칸들 — 병원·유형·방문일을 잘못 눌렀다 돌아오면 그대로 되돌린다 */
+var 추가글칸_ = { consider: 'fConsider', expand: 'fExpand', drugNote: 'fDrugNote' }, 추가고름칸_ = { drugs: 'fDrugs', indications: 'fIndications', rivals: 'fRivals' };
 function 추가칸채우기_(x) {
-  var 글 = function(v) { return v == null ? '' : String(v); };
-  document.getElementById('fConsider').value = 글(x.consider);
-  document.getElementById('fExpand').value = 글(x.expand);
-  추가칸_.고른 = { drugs: (x.drugs || []).slice(), indications: (x.indications || []).slice() };
+  Object.keys(추가글칸_).forEach(function(k) { document.getElementById(추가글칸_[k]).value = x[k] == null ? '' : String(x[k]); });
+  추가칸_.고른 = { drugs: (x.drugs || []).slice(), indications: (x.indications || []).slice(), rivals: (x.rivals || []).slice() };
   추가칸_.모름 = {};
-  if (EDITKEY) ['consider', 'drugs', 'indications', 'expand'].forEach(function(k) { if (x[k] == null) 추가칸_.모름[k] = true; });
-  추가칸그리기_();
+  if (EDITKEY) ['consider', 'drugs', 'indications', 'expand', 'rivals', 'drugNote'].forEach(function(k) { if (x[k] == null) 추가칸_.모름[k] = true; });
+  // 임시저장에서 왔으면 어느 병원 값으로 채웠는지도 되살린다 — 사람이 비운 칸을 다시 채우지 않게
+  var 온곳 = typeof x.pastOf === 'string' ? (x.pastOf ? { 이름: x.pastOf, 코드: '' } : null) : x.pastOf || null;
+  추가칸_.번++; 추가칸_.병원 = 온곳; 추가칸_.조회 = 온곳 ? '됨' : ''; 추가칸_.날 = 온곳 ? 온곳.날 || 추가칸방문일_() : ''; 추가칸_.비움 = !!(온곳 && 온곳.비움);
+  추가칸_.지난 = 온곳 ? x.past || null : null; 추가칸_.온글 = x.from || null; 추가칸_.보관 = []; 추가칸_.다시 = false; 추가칸_.대상 = false;
+  추가칸꺼진값_(); 추가칸그리기_(true); 추가칸지난표시_();
+  var 상자 = document.getElementById('fExtraBox');
+  if (상자) 상자.open = 추가칸찼나_();
 }
+function 추가칸원값_() {
+  var v = {};
+  Object.keys(추가글칸_).forEach(function(k) { v[k] = document.getElementById(추가글칸_[k]).value.trim(); });
+  Object.keys(추가고름칸_).forEach(function(k) { v[k] = 추가칸_.고른[k].slice(); });
+  return v;
+}
+function 추가칸찼나_() { var v = 추가칸원값_(); return Object.keys(v).some(function(k) { return v[k].length > 0; }); }
 function 추가칸값_() {
-  var v = { consider: document.getElementById('fConsider').value.trim(), expand: document.getElementById('fExpand').value.trim(),
-    drugs: 추가칸_.고른.drugs.slice(), indications: 추가칸_.고른.indications.slice() };
+  var v = 추가칸원값_();
   Object.keys(추가칸_.모름).forEach(function(k) { if (!v[k].length) delete v[k]; });
   return v;
 }
-function 추가칸그리기_() {
-  [['fDrugs', 'drugs'], ['fIndications', 'indications']].forEach(function(쌍) {
-    var el = document.getElementById(쌍[0]), k = 쌍[1], 고른 = 추가칸_.고른[k];
+/* 단추 묶음을 다시 그린다. 누른 단추에 있던 초점은 새 단추로 옮긴다 — 키보드로 여러 개를 고를 때 처음으로 돌아가지 않게 */
+function 추가칸묶음_(el, html) {
+  var 전 = document.activeElement, v = 전 && 전 !== el && el.contains && el.contains(전) ? 전.getAttribute('data-v') : null;
+  el.innerHTML = html;
+  if (v != null) Array.prototype.forEach.call(el.querySelectorAll('[data-v]'), function(b) { if (b.getAttribute('data-v') === v) b.focus({ preventScroll: true }); });
+}
+function 추가칸그리기_(다시쓰기) {
+  Object.keys(추가고름칸_).forEach(function(k) {
+    var el = document.getElementById(추가고름칸_[k]), 고른 = 추가칸_.고른[k];
     if (!el) return;
     var 목록 = ((추가칸_.선택지 || {})[k] || []).slice();
     // 선택지에서 꺼졌거나 아직 못 받았어도 이미 고른 값은 보인다
     고른.forEach(function(c) { if (!목록.some(function(o) { return o.code === c; })) 목록.push({ code: c, label: c }); });
-    el.innerHTML = 목록.map(function(o) {
+    추가칸묶음_(el, 목록.map(function(o) {
       var 켬 = 고른.indexOf(o.code) >= 0;
       return '<button type="button" class="chip' + (켬 ? ' on' : '') + '" aria-pressed="' + 켬 + '" data-v="' + esc(o.code) + '" onclick="추가칸고르기_(\'' + k + '\',this)">' + esc(o.label) + '</button>';
     }).join('') + (추가칸_.선택지 ? '' : 추가칸_.상태 === '실패'
       ? '<button type="button" class="btn ghost" onclick="추가칸선택지_()">선택지를 불러오지 못했어요 — 다시 불러오기</button>'
-      : '<span class="opt4" style="font-size:13px;">선택지를 불러오는 중…</span>');
+      : '<span class="opt4" style="font-size:13px;">선택지를 불러오는 중…</span>'));
   });
+  추가칸빠른그리기_(다시쓰기);
 }
 function 추가칸고르기_(k, el) {
   var c = el.getAttribute('data-v'), a = 추가칸_.고른[k], i = a.indexOf(c);
   if (i >= 0) a.splice(i, 1); else a.push(c);
+  // 「비교 없음」은 혼자만 고른다
+  if (k === 'rivals' && i < 0) 추가칸_.고른[k] = c === '비교 없음' ? [c] : a.filter(function(x) { return x !== '비교 없음'; });
   delete 추가칸_.모름[k];   // 직접 만졌으니 비워도 그대로 보낸다
-  el.classList.toggle('on', i < 0); el.setAttribute('aria-pressed', String(i < 0));
+  추가칸그리기_();
   임시저장_();
+}
+/* 글 칸의 빠른 고르기 — 문구를 「 · 」로 이어 넣고, 다시 누르면 뺀다. 저장되는 것은 글 칸의 글이다 */
+function 추가칸조각_(글) { return String(글 || '').split(' · ').map(function(x) { return x.trim(); }).filter(Boolean); }
+/* 직접 입력 칸은 적고 있는 중이면 다시 쓰지 않는다(끝 빈칸이 사라진다). 다시쓰기가 참이면 그래도 쓴다(값을 걷거나 되돌릴 때), 칸 이름이면 그 칸은 쓰지 않는다 */
+function 추가칸빠른그리기_(다시쓰기) {
+  [['consider', 'fConsiderQuick', 'reasons'], ['expand', 'fExpandQuick', 'programs']].forEach(function(q) {
+    var el = document.getElementById(q[1]); if (!el) return;
+    var 조각 = 추가칸조각_(document.getElementById(추가글칸_[q[0]]).value);
+    추가칸묶음_(el, ((추가칸_.선택지 || {})[q[2]] || []).map(function(t) {
+      var 켬 = 조각.indexOf(t) >= 0;
+      return '<button type="button" class="chip' + (켬 ? ' on' : '') + '" aria-pressed="' + 켬 + '" data-v="' + esc(t) + '" onclick="추가칸빠른_(\'' + q[0] + '\',this)">' + esc(t) + '</button>';
+    }).join(''));
+    var 직접칸 = document.getElementById(추가글칸_[q[0]] + 'Own');
+    if (다시쓰기 === q[0] || (다시쓰기 !== true && document.activeElement && document.activeElement === 직접칸)) return;
+    추가칸_.직접[q[0]] = 조각.filter(function(t) { return ((추가칸_.선택지 || {})[q[2]] || []).indexOf(t) < 0; });
+    직접칸.value = 추가칸_.직접[q[0]].join(' · ');
+  });
+}
+/* 직접 입력 칸 — 고른 단추 문구 뒤에 이어 저장한다 */
+function 추가칸직접_(k) {
+  var 칸 = document.getElementById(추가글칸_[k]), 옛 = 추가칸_.직접[k] || [], 새 = 추가칸조각_(document.getElementById(추가글칸_[k] + 'Own').value);
+  var 글 = 추가칸조각_(칸.value).filter(function(t) { return 옛.indexOf(t) < 0; }).concat(새).join(' · ');
+  if (글.length > 500) { 추가칸빠른그리기_(true); return toast('500자까지 적을 수 있어요', true); }
+  칸.value = 글; 추가칸_.직접[k] = 새; delete 추가칸_.모름[k];
+  추가칸빠른그리기_(k); 임시저장_();
+}
+function 추가칸빠른_(k, el) {
+  var t = el.getAttribute('data-v'), 칸 = document.getElementById(추가글칸_[k]), a = 추가칸조각_(칸.value), i = a.indexOf(t);
+  if (i >= 0) a.splice(i, 1); else a.push(t);
+  var 글 = a.join(' · ');
+  if (글.length > 500) return toast('500자까지 적을 수 있어요', true);
+  칸.value = 글; delete 추가칸_.모름[k];
+  추가칸빠른그리기_(); 임시저장_();
+}
+/* 장비 판매의 첫방문·데모·제안·FU인가 — 이 기록에서만 상자가 저절로 열리고 지난 값을 채운다 */
+function 추가칸대상_() { return selFCat === '장비 판매' && /^방문\/(첫방문|데모|동행데모|재데모|제안|FU)$/.test(지금기록유형_()); }
+/* 지금 폼의 병원. 이름이 같은 거래처가 둘이면 계획에서 받은 코드를 쓰고, 그것도 없으면 코드를 비워 서버가 고르지 않게 한다 */
+function 추가칸병원_() {
+  var 이름 = document.getElementById('fHosp').value.trim(), 코드들 = [];
+  ((DATA && DATA.hospitals) || []).forEach(function(h) { if (h.name === 이름 && h.code && 코드들.indexOf(h.code) < 0) 코드들.push(h.code); });
+  var 계획 = PREFILL && PREFILL.hname === 이름 ? String(PREFILL.hcode || '') : '';
+  return { 이름: 이름, 코드: 계획 && (!코드들.length || 코드들.indexOf(계획) >= 0) ? 계획 : 코드들.length === 1 ? 코드들[0] : '' };
+}
+function 추가칸같은병원_(a, b) { return !!a && !!b && (a.코드 && b.코드 ? a.코드 === b.코드 : norm(a.이름) === norm(b.이름)); }
+function 추가칸방문일_() { return document.getElementById('fDate').value || ''; }
+function 추가칸맞춤_() {
+  추가칸대조_();   // 걷는 것은 바로 한다 — 기다리는 사이 저장하면 앞 병원 값이 들어간다
+  var 상자 = document.getElementById('fExtraBox'), 대상 = 추가칸대상_();
+  if (상자 && 대상 !== 추가칸_.대상) { if (대상) 상자.open = true; else if (!추가칸찼나_()) 상자.open = false; }
+  추가칸_.대상 = 대상;
+  clearTimeout(추가칸_.때);
+  추가칸_.때 = setTimeout(추가칸지난_, 400);   // 조회만 늦춘다 — 병원명을 치는 동안 글자마다 부르지 않는다
+}
+/* 가져온 값이 지금 폼(병원·유형·방문일)의 것인지 본다. 아니면 걷고, 손댄 채 떠났던 병원으로 돌아왔으면 되돌린다.
+   방문일은 확정일 때(잠시 멈춘 뒤·응답·저장)만 본다 — 키보드로 치는 도중의 12-02를 바뀐 날짜로 받지 않는다 */
+function 추가칸대조_(확정) {
+  if (EDITKEY) return;
+  var 병원 = 추가칸병원_(), 날 = 추가칸방문일_(), 대상 = 추가칸대상_(), 지난 = 추가칸_.지난, 앞 = 추가칸원값_(), 고친글 = [], 바뀜 = false;
+  if (추가칸_.병원) {
+    var 같음 = 추가칸같은병원_(추가칸_.병원, 병원), 손댐 = 추가칸_.비움 || (지난 && !추가칸그대로_());
+    if (같음 && 대상) {
+      if (!확정 || !날 || 날 === 추가칸_.날) return;
+      /* 방문일까지의 기록에서 온 값은 그대로 둔다 — 화면에 보인 값이 저장에서 빠지지 않게. 날을 뒤로 미뤘으면 더 새 기록이 있을 수 있으니
+         값을 둔 채 다시 물어보고(다시), 새 기록이 왔을 때만 바꾼다. 치는 도중의 날짜 때문에 보관해 둔 손댄 값이 있으면 아래에서 그것을 되돌린다 */
+      if (추가칸_.비움 || (지난 && 지난.day <= 날)) {
+        var 뒤로 = !추가칸_.비움 && !손댐 && 날 > 추가칸_.날;
+        if (!뒤로 || !추가칸_.보관.some(function(b) { return 추가칸같은병원_(b.병원, 병원) && (!b.지난 || b.지난.day <= 날); })) { 추가칸_.번++; 추가칸_.날 = 날; 추가칸_.다시 = 뒤로; return; }
+      }
+    }
+    // 유형만 바뀌었으면 가져온 그대로인 것만 뺀다 — 고쳐 쓴 글은 이 병원 이야기다
+    var 떠남 = { 병원: 추가칸_.병원, 날: 추가칸_.날, 비움: 추가칸_.비움, 지난: 지난, 온글: JSON.parse(JSON.stringify(추가칸_.온글)), 앞: 앞 };
+    추가칸_.번++; 추가칸_.병원 = null; 추가칸_.조회 = ''; 추가칸_.비움 = false; 추가칸_.다시 = false;
+    고친글 = 추가칸걷기_(같음 && !대상); 바뀜 = !!지난 || 고친글.length > 0;
+    if (손댐) { 떠남.뒤 = 추가칸원값_(); 추가칸_.보관 = 추가칸_.보관.filter(function(b) { return !추가칸같은병원_(b.병원, 떠남.병원); }).concat(떠남); }
+  }
+  if (추가칸_.온글 && !추가칸같은병원_(추가칸_.온글.병원, 병원)) {   // 유형을 바꿔 둔 사이 병원도 바뀌었다 — 고쳐 쓴 글이 아직 남아 있다
+    var 전 = 추가칸원값_(); 고친글 = 고친글.concat(추가칸걷기_()); 바뀜 = true;
+    var 후 = 추가칸원값_();
+    추가칸_.보관.forEach(function(b) { Object.keys(후).forEach(function(k) { if (추가칸같은값_(b.뒤[k], 전[k])) b.뒤[k] = 후[k]; }); });
+  }
+  if (!추가칸_.병원 && 대상 && 추가칸되돌리기_(병원, 날)) return 임시저장_();
+  if (!바뀜) return;
+  임시저장_();
+  toast('병원·유형·방문일이 바뀌어 지난 기록에서 가져온 도입 검토 정보를 비웠어요' + (고친글.length ? ' — 고쳐 쓴 글: ' + 고친글.join(' · ') : ''));
+}
+function 추가칸같은값_(a, b) { return [].concat(a).slice().sort().join('\n') === [].concat(b).slice().sort().join('\n'); }
+function 추가칸그대로_() {
+  var p = 추가칸_.지난, v = 추가칸원값_();
+  return (p.채움 || []).every(function(k) { return 추가칸같은값_(v[k], p[k]); });
+}
+/* 손댄 채 떠난 병원으로 돌아왔다 — 그 사이 사람이 건드리지 않은 칸만 떠날 때 모습으로 */
+function 추가칸되돌리기_(병원, 날) {
+  var b = 추가칸_.보관.filter(function(x) { return 추가칸같은병원_(x.병원, 병원) && (!x.지난 || !날 || x.지난.day <= 날); })[0], v = 추가칸원값_();
+  if (!b) return false;
+  추가칸_.보관 = 추가칸_.보관.filter(function(x) { return x !== b; });
+  Object.keys(v).forEach(function(k) {
+    if (!추가칸같은값_(v[k], b.뒤[k])) return;
+    if (추가글칸_[k]) document.getElementById(추가글칸_[k]).value = b.앞[k]; else 추가칸_.고른[k] = b.앞[k].slice();
+  });
+  추가칸_.번++; 추가칸_.병원 = b.병원; 추가칸_.날 = 날 || b.날; 추가칸_.조회 = '됨'; 추가칸_.다시 = false; 추가칸_.비움 = b.비움; 추가칸_.지난 = b.지난; 추가칸_.온글 = b.온글;
+  추가칸꺼진값_(); 추가칸그리기_(true); 추가칸지난표시_();
+  var 상자 = document.getElementById('fExtraBox'); if (상자 && 추가칸찼나_()) 상자.open = true;
+  return true;
+}
+/* 새 조각이 가져온 조각을 고쳐 쓴 것인가 — 이어진 글자가 짧은 쪽의 절반 이상 같거나, 가져온 글의 토막이면 그렇다. 글자 한둘이 겹치는 것은 새로 쓴 글이다 */
+function 추가칸고친글_(새, 옛) {
+  var a = 새.replace(/\s/g, ''), b = 옛.replace(/\s/g, ''), 길이 = 0;
+  for (var i = 0; i < a.length; i++) while (i + 길이 < a.length && b.indexOf(a.slice(i, i + 길이 + 1)) >= 0) 길이++;
+  return 길이 === a.length || (길이 >= 2 && 길이 * 2 >= Math.min(a.length, b.length));
+}
+/* 지난 값에서 온 것을 뺀다. 그대로만이면 손대지 않은 것만, 아니면 고쳐 쓴 글까지 — 다른 병원의 이야기가 섞여 저장되지 않게.
+   사람이 따로 고르거나 적은 것은 남긴다. 뺀 글 가운데 사람이 고쳐 쓴 것을 돌려준다 */
+function 추가칸걷기_(그대로만) {
+  var 지난 = 추가칸_.지난, 온글 = 추가칸_.온글 || {}, v = 추가칸원값_(), 고친글 = [];
+  if (지난) (지난.채움 || []).forEach(function(k) { if (!추가글칸_[k]) 추가칸_.고른[k] = v[k].filter(function(c) { return 지난[k].indexOf(c) < 0; }); });
+  Object.keys(추가글칸_).forEach(function(k) {
+    var 옛 = 추가칸조각_(온글[k]), 지금 = 추가칸조각_(v[k]), 단추 = (추가칸_.선택지 || {})[k === 'consider' ? 'reasons' : 'programs'] || [];
+    if (!옛.length) return;
+    var 바뀐 = 옛.filter(function(t) { return 지금.indexOf(t) < 0; });
+    document.getElementById(추가글칸_[k]).value = 지금.filter(function(t) {
+      if (옛.indexOf(t) >= 0) return false;
+      if (그대로만 || (k !== 'drugNote' && 단추.indexOf(t) >= 0) || !바뀐.some(function(o) { return 추가칸고친글_(t, o); })) return true;
+      고친글.push(t); return false;
+    }).join(' · ');
+    if (그대로만) 추가칸_.온글[k] = 바뀐.join(' · ');
+  });
+  if (!그대로만) 추가칸_.온글 = null;
+  추가칸_.지난 = null; 추가칸그리기_(true); 추가칸지난표시_();
+  return 고친글;
+}
+/* 단추로 비울 때는 가져온 그대로인 것만 — 고쳐 쓴 글은 담당자의 글이다. 온글이 남아 병원을 바꾸면 그때 걷힌다 */
+function 추가칸비우기_() { 추가칸_.비움 = true; 추가칸_.다시 = false; 추가칸_.번++; 추가칸걷기_(true); 임시저장_(); }
+/* 새 기록에는 지금 꺼진 선택지를 남기지 않는다 — 서버가 받지 않아 저장이 통째로 막힌다. 저장된 기록을 고칠 때는 그대로 둔다 */
+function 추가칸꺼진값_() {
+  if (EDITKEY || !추가칸_.선택지) return;
+  var 뺌 = [];
+  Object.keys(추가고름칸_).forEach(function(k) {
+    var 켜짐 = function(c) { return (추가칸_.선택지[k] || []).some(function(o) { return o.code === c; }); };
+    뺌 = 뺌.concat(추가칸_.고른[k].filter(function(c) { return !켜짐(c); }));
+    추가칸_.고른[k] = 추가칸_.고른[k].filter(켜짐);
+    if (추가칸_.지난 && 추가칸_.지난[k]) 추가칸_.지난[k] = 추가칸_.지난[k].filter(켜짐);
+  });
+  if (뺌.length) toast('지금 고를 수 없는 선택지를 뺐어요 — ' + 뺌.join('·'), true);
+}
+function 추가칸지난_() {
+  if (EDITKEY || !DATA || !DATA.dbSrc) return;
+  추가칸대조_(true);
+  var 병원 = 추가칸병원_();
+  if (!병원.이름 || !추가칸대상_() || (추가칸_.병원 && 추가칸_.조회 !== '실패' && !추가칸_.다시)) return;
+  var 번 = ++추가칸_.번, 표 = TOKEN;
+  추가칸_.병원 = 병원; 추가칸_.날 = 추가칸방문일_(); 추가칸_.비움 = false; if (!추가칸_.다시) 추가칸_.조회 = '중'; 추가칸지난표시_();
+  var 실패 = function() { if (번 !== 추가칸_.번 || 추가칸_.다시) return; 추가칸_.조회 = '실패'; 추가칸지난표시_(); };
+  관문호출_('/saleson-visit-act', JSON.stringify({ 토큰: TOKEN, 동작: '지난값', 기록: { hname: 병원.이름, hcode: 병원.코드, date: 추가칸_.날 } })).then(function(r) {
+    if (번 !== 추가칸_.번) return;   // 그 사이 병원·기록이 바뀌었으면 버린다
+    if (표 !== TOKEN || EDITKEY) { 추가칸_.병원 = null; 추가칸_.조회 = ''; return; }   // 버린 조회를 「가져옴」으로 남기지 않는다
+    추가칸대조_(true);
+    if (번 !== 추가칸_.번) return;   // 병원·유형·방문일이 바뀌었는데 아직 맞추기 전이었다
+    if (!r || r.past === undefined) return 실패();
+    추가칸_.조회 = '됨';
+    var p = r.past;
+    if (추가칸_.다시) {   // 있던 값보다 새 기록일 때만, 그 사이 손대지 않았으면 바꾼다
+      추가칸_.다시 = false;
+      if (!p || p.day <= 추가칸_.지난.day || !추가칸그대로_()) return;
+      추가칸걷기_();
+    }
+    if (!p) return;
+    var v = 추가칸원값_();
+    p.채움 = [];
+    Object.keys(v).forEach(function(k) {
+      if (v[k].length || !p[k] || !p[k].length) return;   // 이미 적은 칸은 두고 빈 칸만
+      if (추가글칸_[k]) {
+        if (document.activeElement && document.activeElement === document.getElementById(k === 'drugNote' ? 'fDrugNote' : 추가글칸_[k] + 'Own')) return;   // 적으려는 칸은 건드리지 않는다
+        document.getElementById(추가글칸_[k]).value = p[k];
+        추가칸_.온글 = 추가칸_.온글 || { 병원: 병원 }; 추가칸_.온글[k] = [추가칸_.온글[k], p[k]].filter(Boolean).join(' · ');
+      } else 추가칸_.고른[k] = p[k].slice();
+      p.채움.push(k);
+    });
+    if (!p.채움.length) return;
+    추가칸_.지난 = p; 추가칸꺼진값_(); 추가칸그리기_(); 추가칸지난표시_(); 임시저장_();
+    var 상자 = document.getElementById('fExtraBox'); if (상자) 상자.open = true;   // 채운 값은 저장 전에 보여야 한다
+  }).then(null, 실패);
+}
+function 추가칸지난표시_() {
+  var el = document.getElementById('fExtraPast'), p = 추가칸_.지난, 실패 = !p && 추가칸_.조회 === '실패'; if (!el) return;
+  el.style.display = p || 실패 ? 'flex' : 'none';
+  el.innerHTML = p ? '<span style="flex:1;min-width:180px;">' + esc(Number(p.day.slice(5, 7)) + '/' + Number(p.day.slice(8, 10))) + ' 기록' + (p.rep ? '(' + esc(p.rep) + ')' : '') + '에서 가져왔습니다. 달라진 것만 고쳐 주세요.</span>'
+    + '<button type="button" class="btn ghost" onclick="추가칸비우기_()">가져온 값 비우기</button>'
+    : 실패 ? '<span style="flex:1;min-width:180px;">지난 값을 불러오지 못했어요. 그대로 적어 저장해도 됩니다.</span><button type="button" class="btn ghost" onclick="추가칸지난_()">다시 불러오기</button>' : '';
 }
 function 추가칸선택지_() {
   if (추가칸_.선택지 || 추가칸_.상태 === '중' || !DATA || !DATA.dbSrc) return;
   추가칸_.상태 = '중'; 추가칸그리기_();
   관문호출_('/saleson-visit-act', JSON.stringify({ 토큰: TOKEN, 동작: '선택지' })).then(function(r) {
-    추가칸_.선택지 = { drugs: r.drugs || [], indications: r.indications || [] }; 추가칸_.상태 = ''; 추가칸그리기_();
-  }, function() { 추가칸_.상태 = '실패'; 추가칸그리기_(); });
+    if (!r || !r.drugs) throw new Error('빈 응답');   // 200인데 본문이 비거나 잘리면 null로 온다
+    추가칸_.선택지 = { drugs: r.drugs || [], indications: r.indications || [], rivals: r.rivals || [], reasons: r.reasons || [], programs: r.programs || [] }; 추가칸_.상태 = ''; 추가칸꺼진값_(); 추가칸그리기_();
+  }).then(null, function() { 추가칸_.상태 = '실패'; 추가칸그리기_(); });
 }
 function pickOutcome(el) { selOutcome = el.getAttribute('data-v'); 결과칸맞춤_(); 임시저장_(); }
 /* 새 전역은 typeof로 감싼다 — 다른 시험이 웹앱 함수만 떼어 돌린다 */
@@ -6025,6 +6299,7 @@ function pickType(el) {
   var etcNote = document.getElementById('fTypeEtcNote');
   if (etcNote) etcNote.style.display = selType === '__etc' ? 'block' : 'none';
   임시저장_();   // 감사 화11
+  if (typeof 추가칸맞춤_ === 'function') 추가칸맞춤_();
 }
 /* 계획 카드 [기록 쓰기] → 기록 폼 채우기.
    예전엔 병원명과 활동 유형만 채웠다. 그래서 두 가지가 "저장이 안 된다"로 나타났다:
@@ -6149,12 +6424,15 @@ function saveLog() {
   /* 누르는 순간 지난 사유를 지운다 — 검증보다 먼저. 검증에 막히면 이번 사유는 토스트·칸 표시로 나가는데,
      상자에 지난 서버 거절이 남아 있으면 「고친 것이 또 같은 이유로 거절됐다」로 읽힌다(반증리뷰 11-02) */
   저장실패지우기_();
+  if (typeof 추가칸대조_ === 'function') 추가칸대조_(true);   // 앞 병원에서 가져온 도입 검토 정보가 남아 있으면 먼저 걷는다
   var name = document.getElementById('fHosp').value.trim();
   var code = '';
   DATA.hospitals.forEach(function(h) { if (h.name === name) code = h.code; });
   // 거래처 목록에 이름이 없으면(신규 병원, 표기 갈림) 계획에서 받은 코드를 쓴다.
   // 코드가 비면 서버가 계획을 못 찾아 '예정'으로 남는다 — 저장이 안 된 것처럼 보이는 원인이었다
   if (!code && PREFILL && PREFILL.hname === name) code = PREFILL.hcode;
+  // 이름이 같은 거래처가 둘이면 목록의 마지막 것이 아니라 계획에 적힌 그 병원이다
+  if (PREFILL && PREFILL.hname === name && PREFILL.hcode && DATA.hospitals.some(function(h) { return h.name === name && h.code === PREFILL.hcode; })) code = PREFILL.hcode;
   /* 이 기록이 홈의 계획 카드에서 왔는지 — 저장 뒤 토스트를 가르는 데 쓴다 (2026-08-16, 점검 P13).
      ⚠ **여기서 붙잡아 둔다** — 토스트는 `resetForm()`이 PREFILL을 지운 뒤에 뜬다 */
   var 계획에서온것 = !!(PREFILL && PREFILL.hname === name);
@@ -6172,6 +6450,7 @@ function saveLog() {
     cat: selFCat,
     outcome: 기록결과표_(지금기록유형_(), selFCat) ? 기록결과값_() : '',
     consider: 추가칸값_().consider, drugs: 추가칸값_().drugs, indications: 추가칸값_().indications, expand: 추가칸값_().expand,
+    rivals: 추가칸값_().rivals, drugNote: 추가칸값_().drugNote,
     stage: document.getElementById('fStage').value,
     contact: document.getElementById('fContact').value,
     note: document.getElementById('fNote').value,
@@ -6424,7 +6703,7 @@ function 관문호출_(경로, 몸통) {
     || 경로 === '/saleson-calendar' && /"action":"range"/.test(String(몸통 || ''))   // 영업 달력 조회는 읽기
     || 경로 === '/saleson-handson' && /"action":"(month|hospitals)"/.test(String(몸통 || ''))   // 핸즈온 세미나 조회는 읽기
     || 경로 === '/saleson-meeting' && /"action":"(range|one)"/.test(String(몸통 || ''))   // 미팅 스케줄 조회는 읽기
-    || 경로 === '/saleson-deal-stories' && /"action":"(list|detail|forLead|pending)"/.test(String(몸통 || ''));   // 성공&실패 스토리 조회는 읽기(12-22)
+    || 경로 === '/saleson-deal-stories' && /"action":"(list|detail|forLead|pending|past)"/.test(String(몸통 || ''));   // 성공&실패 스토리 조회는 읽기(12-22)
   return fetch(GATE_URL + 경로, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -6939,7 +7218,7 @@ function 임시저장_() {
       mats: selMats.slice(),
       matVals: {},
     };
-    if (typeof 추가칸값_ === 'function') d.extra = 추가칸값_();   // 네 칸(12-25)
+    if (typeof 추가칸값_ === 'function') { d.extra = 추가칸값_(); if (추가칸_.조회 === '됨') { d.extra.pastOf = { 이름: 추가칸_.병원.이름, 코드: 추가칸_.병원.코드, 날: 추가칸_.날, 비움: 추가칸_.비움 }; d.extra.past = 추가칸_.지난; } d.extra.from = 추가칸_.온글; }   // 도입 검토 정보(12-25)
     selMats.forEach(function(m) { d.matVals[m] = matVals[m] || ''; });
     if (!d.hname && !d.note) { localStorage.removeItem(임시저장키_); 임시저장표시_('fDraftSaved', false); return 'empty'; }
     localStorage.setItem(임시저장키_, JSON.stringify(d));
@@ -7289,7 +7568,9 @@ function 기록상세_(l) {
   // 네 칸(12-25)
   if (l.consider) 줄.push(['검토 이유', esc(l.consider)]);
   if ((l.drugs || []).length) 줄.push(['약물', esc(l.drugs.join(' · '))]);
+  if (l.drugNote) 줄.push(['약물 제품명', esc(l.drugNote)]);
   if ((l.indications || []).length) 줄.push(['적응증', esc(l.indications.join(' · '))]);
+  if ((l.rivals || []).length) 줄.push(['비교 장비', esc(l.rivals.join(' · '))]);
   if (l.expand) 줄.push(['확장 제안', esc(l.expand)]);
   if (l.fu) 줄.push(['후속', esc(l.fu)]);
   if (l.next) 줄.push(['다음 방문', esc(l.next)]);
@@ -10194,45 +10475,49 @@ function vsOpen(id) {
   d.team.forEach(function(m) { if (m.id === id) x = m; });
   if (!x) return;
   var c = x.content || {}, L = c.lead, h = '';
-  h += '<h3>' + esc(c.hospital) + '</h3><div class="vs-sub">' + esc(vsDay_(c.visitOn, d.today)) + ' · ' + esc(c.activity) + (내것 ? '' : ' · ' + esc(x.rep)) + (c.sharedFrom ? ' · ' + esc(c.sharedFrom) + ' 프로 일정과 같은 전략' : '') + '</div>';
-  if (c.purpose) h += '<p class="vs-sub">계획에 적은 목적: ' + esc(c.purpose) + '</p>';
-  if (L && (L.stage || L.dueOn || L.offer || L.nextAction)) {
-    var 줄 = [];
-    if (L.stage) 줄.push('리드 단계 ' + esc(L.stage));
-    if (L.status) 줄.push('진행 상태 ' + esc(L.status));
-    if (L.demoOn) 줄.push('데모일 ' + esc(vsDay_(L.demoOn, '0000-01-01')));
-    if (L.dueOn) 줄.push('결론 기한 ' + esc(vsDay_(L.dueOn, '0000-01-01')));
-    h += '<p class="vs-sub">' + 줄.join(' · ') + '</p>';
-    if (L.offer) h += '<p class="vs-sub">제시 조건(' + esc(L.offerState || '기록') + '): ' + esc(L.offer) + '</p>';
-    if (L.nextAction) h += '<p class="vs-sub">데모 건 원장의 다음 행동: ' + esc(L.nextAction) + '</p>';
+  h += '<h3 class="bigttl" style="margin:0">' + esc(c.hospital) + '</h3><div class="bigsub">' + esc(vsDay_(c.visitOn, d.today)) + ' · ' + esc(c.activity) + (내것 ? '' : ' · ' + esc(x.rep)) + (c.sharedFrom ? ' · ' + esc(c.sharedFrom) + ' 프로 일정과 같은 전략' : '') + '</div>';
+  var kv = function(rows) { return '<dl class="vs-kv">' + rows.map(function(r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>'; };
+  var 줄 = [];
+  if (c.purpose) 줄.push(['방문 목적', c.purpose]);
+  if (L) {
+    if (L.stage || L.status) 줄.push(['진행 상태', [L.stage, L.status].filter(Boolean).join(' · ')]);
+    if (L.demoOn) 줄.push(['데모일', vsDay_(L.demoOn, '0000-01-01')]);
+    if (L.dueOn) 줄.push(['결론 기한', vsDay_(L.dueOn, '0000-01-01')]);
+    if (L.offer) 줄.push(['제시 조건', L.offer + (L.offerState ? ' (' + L.offerState + ')' : '')]);
+    if (L.nextAction) 줄.push(['정해 둔 다음 행동', L.nextAction]);
   }
+  var 현황 = 줄.length ? '<h4>진행 현황</h4>' + kv(줄) : '';
+  var 검토 = c.review && c.review.rows && c.review.rows.length ? '<h4>도입 검토 정보 <span class="vs-sub">' + esc(vsDay_(c.review.date, '0000-01-01')) + ' 기록' + (c.review.rep ? ' · ' + esc(c.review.rep) : '') + '</span></h4>'
+    + kv(c.review.rows.map(function(r) { return [r.label, r.value]; })) : '';
   if (c.kind === 'ai') {
-    h += '<h4>이번 방문 목표</h4><div class="vs-say">' + esc(c.goal) + '</div>';
-    h += '<h4>지난 방문 분석 <span class="vs-sub">기록 ' + Number(c.records.total) + '건' + (c.records.more ? ' 이상(최근 것만 읽음)' : '') + '</span></h4>';
-    h += c.sections.map(function(s) {
-      return '<div class="vs-sec"><b>' + esc(s.label) + '</b> <span class="vs-b ' + (s.state === 'supported' ? 'ok' : s.state === 'unknown' ? '' : 'wn') + '">' + esc(s.stateLabel) + '</span><p>' + esc(s.summary) + '</p>' + vsQuotes_(s.evidence) + '</div>';
-    }).join('');
+    if (c.stale) h += '<p class="vs-sub" style="margin-top:12px">' + esc(c.stale) + '</p>';
+    h += '<h4>이번 방문 목표</h4><div class="vs-say vs-goal">' + esc(c.goal) + '</div>';
+    h += '<h4>첫 한마디</h4><div class="vs-say">「' + esc(c.opener) + '」</div>';
+    h += '<h4>질문</h4><ol>' + c.questions.map(function(q) { return '<li>「' + esc(q.question) + '」<div class="vs-sub">' + esc(q.aimLabel) + ' 확인 · ' + esc(q.why) + '</div></li>'; }).join('') + '</ol>';
+    h += '<h4>마칠 때 확보할 약속</h4><div class="vs-say">' + esc(c.next) + '</div>';
+    h += 현황 + 검토;
     if (c.promises.length) h += '<h4>지난 약속</h4>' + c.promises.map(function(p) {
       return '<div class="vs-sec">' + esc(p.item) + ' <span class="vs-b ' + (p.state === 'done' ? 'ok' : 'wn') + '">' + esc(p.stateLabel) + '</span>' + vsQuotes_(p.evidence) + '</div>';
     }).join('');
-    h += '<h4>첫 한마디</h4><div class="vs-say">「' + esc(c.opener) + '」</div>';
-    h += '<h4>질문</h4><ol>' + c.questions.map(function(q) { return '<li>「' + esc(q.question) + '」<div class="vs-sub">' + esc(q.aimLabel) + ' 확인 · ' + esc(q.why) + '</div></li>'; }).join('') + '</ol>';
     if (c.concerns.length) h += '<h4>기록에 나온 고객 우려</h4>' + c.concerns.map(function(k) {
       return '<div class="vs-sec"><b>' + esc(k.concern) + '</b><p>' + esc(k.response) + '</p>' + vsQuotes_(k.evidence) + '</div>';
     }).join('');
-    h += '<h4>마칠 때 확보할 약속</h4><div class="vs-say">' + esc(c.next) + '</div>';
+    h += '<details><summary>지난 방문 분석 <span class="vs-sub">기록 ' + Number(c.records.total) + '건' + (c.records.more ? ' 이상(최근 것만 읽음)' : '') + '</span></summary>';
+    h += c.sections.map(function(s) {
+      return '<div class="vs-sec"><b>' + esc(s.label) + '</b> <span class="vs-b ' + (s.state === 'supported' ? 'ok' : s.state === 'unknown' ? '' : 'wn') + '">' + esc(s.stateLabel) + '</span><p>' + esc(s.summary) + '</p>' + vsQuotes_(s.evidence) + '</div>';
+    }).join('') + '</details>';
   } else if (c.kind === '기록없음') {
-    h += '<p style="margin-top:12px">SalesON에 이 병원의 방문 기록이 없습니다.</p>';
+    h += 현황 + '<p style="margin-top:12px">SalesON에 이 병원의 방문 기록이 없습니다.</p>';
   } else {
-    h += '<p class="vs-sub" style="margin-top:12px">' + (c.reason === '예산한도' ? '이번 달 AI 예산 한도에 도달해 최근 기록만 정리했습니다.' : '분석 문장을 만들지 못해 최근 기록만 정리했습니다.') + '</p>';
+    h += '<p class="vs-sub" style="margin-top:12px">' + (c.reason === '예산한도' ? '이번 달 AI 예산 한도에 도달해 최근 기록만 정리했습니다.' : '분석 문장을 만들지 못해 최근 기록만 정리했습니다.') + '</p>' + 현황 + 검토;
   }
-  if (c.recent && c.recent.length) h += '<h4>최근 방문 기록</h4>' + c.recent.map(function(v) {
+  if (c.recent && c.recent.length) h += '<details' + (c.kind === 'ai' ? '' : ' open') + '><summary>최근 방문 기록</summary>' + c.recent.map(function(v) {
     return '<div class="vs-sec"><span class="vs-sub">' + esc(vsDay_(v.date, '0000-01-01')) + ' · ' + esc(v.type) + (v.rep ? ' · ' + esc(v.rep) : '') + '</span><p>' + esc(v.note) + '</p>'
       + (v.reaction ? '<p class="vs-sub">고객 반응: ' + esc(v.reaction) + '</p>' : '') + (v.followUp ? '<p class="vs-sub">후속 조치: ' + esc(v.followUp) + '</p>' : '') + '</div>';
-  }).join('');
+  }).join('') + '</details>';
   if (c.briefHint) h += '<p class="vs-sub" style="margin-top:10px">병원 장비·시술 정보는 「병원 브리핑」 메뉴에서 확인합니다.</p>';
   if (c.kind === 'ai') h += '<p class="vs-sub" style="margin-top:10px">질문과 멘트는 제안입니다. 고객의 뜻과 일정은 방문에서 직접 확인해 주세요. 방문 뒤 질문의 답을 일지에 적으면 다음 전략에 반영됩니다.</p>';
-  h += '<div class="vs-foot"><button class="btn" onclick="vsClose()">닫기</button></div>';
+  h += '<div class="bigact"><button class="btn" onclick="vsClose()">닫기</button></div>';
   document.getElementById('vsBody').innerHTML = h;
   document.getElementById('vsModal').style.display = 'flex';
   VS.open = id;
@@ -11161,7 +11446,7 @@ function wr모름_(e) {
 function wrFail() {
   var c = WR.open && WR.open.d && WR.open.d.item; if (!c || c.sheetNo == null) return;
   if (wrDirty() && !confirm('저장하지 않은 입력이 있습니다. 실패 처리하면 이 창이 닫혀 사라집니다. 계속할까요?')) return;
-  openFail(0);
+  openFail(0, c.sheetNo);
   FAILBACK = 'warroom'; FAILEXPECT = wr기대_(c); FAILNO = c.sheetNo; FAILSG = WR.sgen;
   document.getElementById('failHosp').textContent = c.hospital;
 }
@@ -11454,9 +11739,24 @@ function stShow_(r, 방금) {
     trigger_code: s.trigger_code || '', indications: (s.indications || []).slice(), drugs: (s.drugs || []).slice(),
     decision_maker: s.decision_maker || '', clinic_type: s.clinic_type || '', owned_devices: (s.owned_devices || []).slice(),
     fail_stage: s.fail_stage || '', alternative: s.alternative || '', key_materials: (s.key_materials || []).slice() };
+  stPastFill_(r.past);
   stRenderForm_();
   document.getElementById('storyModal').style.display = 'flex';
 }
+/** 미작성 스토리의 빈 칸을 방문 기록 값으로 미리 채운다(12-25). 지금 켜져 있는 선택지만 — 꺼진 값은 서버가 거절한다. 저장은 사람이 누른다 */
+function stPastFill_(p) {
+  ST.past = null;
+  if (!p || ST.readonly || ST.cur.status !== '미작성') return;
+  var 채운칸 = [];
+  [['competitors', 'competitor', '비교 장비'], ['indications', 'indication', '적응증'], ['drugs', 'drug', '약물']].forEach(function(q) {
+    if (ST.cur.outcome !== '성공' && q[0] !== 'competitors') return;
+    if (ST.form[q[0]].length) return;
+    var a = (p[q[0]] || []).filter(function(c) { return stOpts(q[1]).some(function(o) { return o.code === c; }); });
+    if (a.length) { ST.form[q[0]] = a; 채운칸.push(q[2]); }
+  });
+  if (채운칸.length) ST.past = { day: p.day, rep: p.rep, 칸: 채운칸 };
+}
+function stPastNote_(p) { return Number(p.day.slice(5, 7)) + '/' + Number(p.day.slice(8, 10)) + ' 방문 기록' + (p.rep ? '(' + p.rep + ')' : '') + '에서 가져왔습니다. 결과와 다르면 고쳐 주세요.'; }
 /** 칸 → 선택지. 선택지에서 꺼진 옛 값은 뒤에 붙여 계속 보이게 한다 */
 function stFieldOpts_(field) {
   var 성공 = ST.cur && ST.cur.outcome === '성공';
@@ -11507,9 +11807,9 @@ function stMatDraw_() {
 }
 function stRenderForm_() {
   var s = ST.cur, 성공 = s.outcome === '성공', 경로 = (s.snapshot && s.snapshot.channel) || '';
-  var head = '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><div style="font-size:16px;font-weight:700;">' + esc(s.hospital_name) + '</div>'
+  var head = '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><div class="bigttl">' + esc(s.hospital_name) + '</div>'
     + stBadge_(성공 ? '성공 스토리' : '실패 스토리', s.outcome) + '</div>'
-    + '<div class="st-meta">' + esc(s.owner_name || '담당 미지정') + ' · ' + (성공 ? '계약일 ' : '실패 처리일 ') + esc(s.outcome_on || '') + (경로 ? ' · ' + esc(경로) : '') + '</div>';
+    + '<div class="bigsub">' + esc(s.owner_name || '담당 미지정') + ' · ' + (성공 ? '계약일 ' : '실패 처리일 ') + esc(s.outcome_on || '') + (경로 ? ' · ' + esc(경로) : '') + '</div>';
   if (ST.readonly) { document.getElementById('stForm').innerHTML = head + stReadHtml_(s); return; }
   var 글 = function(id, 값, 자리, 줄) {
     return 줄 ? '<textarea id="' + id + '" style="min-height:' + 줄 + 'px;" placeholder="' + esc(자리) + '" oninput="ST.dirty=true">' + esc(값 || '') + '</textarea>'
@@ -11517,11 +11817,12 @@ function stRenderForm_() {
   };
   var h = head
     + (ST.fresh ? '<div class="gnote" style="margin:10px 0 0;padding:10px 12px;background:#f5f7fa;border-radius:10px;">계약 처리되었습니다. 아래 2칸만 먼저 적어 주세요. 나머지는 7일 안에 보완하면 됩니다.</div>' : '')
+    + (ST.past ? '<div class="xpast">' + esc(ST.past.칸.join('·') + ' — ' + stPastNote_(ST.past)) + '</div>' : '')
     + '<label class="f">' + (성공 ? '구매 주 사유' : '실패 주 사유') + ' * <span style="font-weight:400;color:#6b7684;">— 하나만</span></label>' + stChipGroup_('main_reason', false)
     + '<label class="f">비교 장비 * <span style="font-weight:400;color:#6b7684;">— 비교가 없었으면 「비교 없음」</span></label>' + stChipGroup_('competitors', true)
     + '<label class="f" for="stCompare">' + (성공 ? '비교 후 구매를 결정한 사유' : '비교 후 실패한 사유') + '</label>'
     + 글('stCompare', s.compare_note, 성공 ? '예: 더마샤인보다 약물 손실이 적다는 실측 자료를 보고 결정' : '예: 소모품 단가 차이로 기존 장비를 계속 쓰기로 함', 64)
-    + '<details id="stMoreBox" style="margin-top:16px;"' + (s.status === '미작성' ? '' : ' open') + '><summary style="cursor:pointer;font-weight:700;font-size:14px;">더 적기 — 7일 안에 보완</summary>'
+    + '<details id="stMoreBox" style="margin-top:16px;"' + (s.status === '미작성' ? '' : ' open') + '><summary>더 적기 <span class="opt4" style="font-size:16px;">7일 안에 보완</span></summary>'
     + '<label class="f">함께 작용한 사유</label>' + stChipGroup_('reasons', true)
     + (성공
       ? '<label class="f">결정적 계기</label>' + stChipGroup_('trigger_code', false)
@@ -11543,8 +11844,8 @@ function stRenderForm_() {
     + '<label class="f" for="stEtc">기타</label>' + 글('stEtc', s.etc_note, '그 밖에 다음 담당자가 알아야 할 내용', 56)
     + '<label style="display:flex;align-items:center;gap:8px;margin:16px 4px 0;font-size:13.5px;"><input type="checkbox" id="stComplete" style="width:auto;"' + (s.status === '보완완료' ? ' checked' : '') + ' onchange="ST.dirty=true"> 원장 확인까지 마쳐 보완을 끝냈습니다</label>'
     + '</details>'
-    + '<div style="display:flex;gap:8px;margin-top:18px;"><button type="button" class="btn" style="flex:1;" onclick="stBackdrop_()">' + (s.status === '미작성' ? '나중에 쓰기' : '닫기') + '</button>'
-    + '<button type="button" class="btn pri" style="flex:1;" id="stSaveBtn" onclick="stSave()">저장</button></div>';
+    + '<div class="bigact"><button type="button" class="btn" onclick="stBackdrop_()">' + (s.status === '미작성' ? '나중에 쓰기' : '닫기') + '</button>'
+    + '<button type="button" class="btn pri" id="stSaveBtn" onclick="stSave()">저장</button></div>';
   document.getElementById('stForm').innerHTML = h;
   stMatDraw_();
 }
@@ -11618,12 +11919,22 @@ function stFailBox_(l) {
   box.style.display = ST.failOn ? '' : 'none';
   if (!ST.failOn) return;
   document.getElementById('failReason').innerHTML = '<option value="">선택</option>' + ST.failReasons.map(function(x) { return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join('');
+  var note = document.getElementById('failPast'), 줄 = FAILROW, no = FAILNO;
+  if (note) note.style.display = 'none';
   stFailCompDraw_();
+  // 방문 기록에 적은 비교 장비를 미리 고른다(12-25). 그 사이 다른 리드로 바뀌었거나 사람이 먼저 골랐으면 두지 않는다
+  if (no) stCall({ action: 'past', leadNo: no }).then(function(r) {
+    if (!r || !r.past || FAILROW !== 줄 || FAILNO !== no || !ST.failOn || ST.failComp.length || document.getElementById('failModal').style.display === 'none') return;
+    ST.failComp = (r.past.competitors || []).filter(function(c) { return stOpts('competitor').some(function(o) { return o.code === c; }); });
+    if (!ST.failComp.length) return;
+    stFailCompDraw_();
+    if (note) { note.textContent = '비교 장비 — ' + stPastNote_(r.past); note.style.display = 'flex'; }
+  }, function() {});
 }
 function stFailCompDraw_() {
   document.getElementById('failComp').innerHTML = stOpts('competitor').map(function(o) {
     var on = ST.failComp.indexOf(o.code) >= 0;
-    return '<button type="button" class="chip' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-code="' + esc(o.code) + '" onclick="stFailCompPick(this.dataset.code)" style="font-size:13px;padding:7px 12px;">' + esc(o.label) + '</button>';
+    return '<button type="button" class="chip' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-code="' + esc(o.code) + '" onclick="stFailCompPick(this.dataset.code)">' + esc(o.label) + '</button>';
   }).join('');
 }
 function stFailCompPick(code) {
@@ -11801,11 +12112,13 @@ function retryLead(row) {
     .withFailureHandler(function(e) { busy(false); toast(e.message, true); })
     .웹_리드단계변경(TOKEN, 키_(row).row, '컨택', 키_(row).no);
 }
-function openFail(row) {
+/* no는 원장이 목록에 없는 리드(흐름·워룸)에서 준다 — 지난 비교 장비를 이 번호로 찾는다 */
+function openFail(row, no) {
   FAILROW = row;
   var l = DATA.leads.filter(function(x) { return x.k === row; })[0];
   // 열 때 no를 붙잡아 둔다 — 사유를 쓰는 동안 목록이 갈려도 이 리드를 놓치지 않는다 (8/14)
   FAILNO = (l && l.no) || 0;
+  if (no) FAILNO = Number(no);
   document.getElementById('failHosp').textContent = l ? l.hname + (l.contact ? ' · ' + l.contact : '') : '';
   document.getElementById('failWhy').value = (l && l.failWhy) || '';
   document.getElementById('failFix').value = (l && l.failFix) || '';
