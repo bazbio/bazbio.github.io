@@ -2535,7 +2535,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612262321-22bb851';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612270940-264355d';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -9863,7 +9863,7 @@ function hoItemReopen(id) {
    DPI는 「1회 공헌이익 ÷ 원장 시술 시간」이다. 여기서는 노즐·기타·인건비까지 빼므로 제품원가만 빼는 DPI보다 작다(화면에 적는다).
    REVCALC_ON이 꺼져 있어도 주소 끝에 #rcpreview를 붙여 열면 그 기기에서는 보인다(운영 확인용). 끄기는 #rcpreview=off.
    REVCALC_BLOCK을 켜면 미리보기 표지가 있어도 아무에게도 보이지 않는다(전체 차단). 조회 계정은 누구에게 열지 정하기 전까지 막는다. */
-var REVCALC_ON = false;
+var REVCALC_ON = true;   // 12-27 이사 「지금 켜줘」 — 영업팀 전체. 조회 계정은 rcAllowed가 계속 막는다
 var REVCALC_BLOCK = false;
 var RC_KEY = 'salesonRevCalc2:';   // 뒤에 로그인한 사람 이름이 붙는다 — 같은 기기를 쓰는 다른 사람과 섞이지 않게
 var RC_EQUIP = [['vlaser', 'V레이저 보유'], ['erbium', '어븀프락셀 보유'], ['subcision', '서브시전 시행 중'], ['shouldering', '숄더링 시행 중']];
