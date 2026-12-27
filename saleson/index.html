@@ -920,6 +920,8 @@
 #view-meeting .mt-act .bd small,#mtModal .mt-act .bd small{display:block;color:#6b7684;font-size:12.5px}
 #view-meeting .mt-act .bd small a,#mtModal .mt-act .bd small a{color:#1b64da;cursor:pointer;text-decoration:underline}
 #view-meeting .mt-act .btn,#mtModal .mt-act .btn{flex:0 0 auto;margin:0;padding:5px 10px;font-size:12.5px;min-height:0}
+#view-meeting .mt-act .as,#mtModal .mt-act .as{flex:0 0 auto;width:112px;margin:0;padding:5px 24px 5px 8px;font-size:12.5px;min-height:0;height:auto;border:1px solid #d1d6db;border-radius:8px;-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236b7684' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 9px center;color:#191f28}
+@media(max-width:899px){#view-meeting .mt-act .as,#mtModal .mt-act .as{width:132px;font-size:16px;padding:3px 24px 3px 8px}#view-meeting .mt-act:has(.as),#mtModal .mt-act:has(.as){flex-wrap:wrap;justify-content:flex-end}#view-meeting .mt-act:has(.as) .bd,#mtModal .mt-act:has(.as) .bd{flex:1 0 100%}}
 #view-meeting .mt-act .late,#mtModal .mt-act .late{color:#d0223a;font-weight:700}
 #view-meeting .mt-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
 #view-meeting .mt-chip{border:1px solid #d1d6db;background:#fff;border-radius:999px;padding:4px 11px;font:inherit;font-size:12.5px;cursor:pointer}
@@ -2535,7 +2537,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612270940-264355d';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612280846-b02141b';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -10755,6 +10757,13 @@ function mt달력글_(d, p) {
   }
   return h;
 }
+/** 담당 미정 줄의 담당자 고르기 — 고르면 바로 저장한다. 미팅에 있던 사람·관리자에게만(서버 actionAssign과 같은 선) */
+function mt담당칸_(a, m) {
+  var me = MT.data.me, 사람 = a.meetingPeople || (m ? mt미팅사람_(m) : []);
+  if (a.owner || a.status === '완료' || !(me.admin || me.approver || (me.sales && 사람.some(function(p) { return p.id === me.id; })))) return '';
+  return '<select class="as" aria-label="담당자 지정" onchange="mtAssign(' + a.id + ',this)"><option value="">담당 지정</option>'
+    + MT.data.reps.filter(function(r) { return !r.viewer; }).map(function(r) { return '<option value="' + r.id + '">' + esc(r.name) + '</option>'; }).join('') + '</select>';
+}
 /** 할 일·미결 한 줄 — 완료 단추는 담당자 본인·미팅을 잡은 사람·관리자에게만 */
 function mt할일줄_(a, today, 미팅보임) {
   var me = MT.data.me, m = mt미팅_(a.meetingId), 완료 = a.status === '완료';
@@ -10766,7 +10775,7 @@ function mt할일줄_(a, today, 미팅보임) {
     + '<small>' + [a.due ? '<span class="' + (늦음 ? 'late' : '') + '">기한 ' + esc(mt짧은날_(a.due)) + (늦음 ? ' 지남' : '') + '</span>' : '',
       완료 ? '완료' + (a.doneBy ? '(' + esc(a.doneBy) + ')' : '') : '',
       미팅보임 ? '<a onclick="mtOpen(' + a.meetingId + ')">' + esc(mt짧은날_(a.meetingDate) + ' ' + a.meetingTitle) + '</a>' : '',
-      함께 ? '<b class="wh">' + esc(함께) + '</b>' : ''].filter(Boolean).join(' · ') + '</small></div>'
+      함께 ? '<b class="wh">' + esc(함께) + '</b>' : ''].filter(Boolean).join(' · ') + '</small></div>' + mt담당칸_(a, m)
     + (닫을수 ? '<button type="button" class="btn' + (완료 ? '' : ' pri') + '" onclick="mtDone(' + a.id + ',' + (완료 ? 'false' : 'true') + ')">' + (완료 ? '되돌리기' : '완료') + '</button>' : '') + '</div>';
 }
 function mt그리기_() {
@@ -10968,9 +10977,18 @@ function mtReopen() {
   var m = MT.detail && MT.detail.meeting; if (!m) return;
   mtSend({ action: 'reopen', id: m.id, expectedVersion: m.version }, '승인 대기로 되돌렸습니다');
 }
-function mtDone(id, done) {
+function mt항목_(id) {
   var a = null, xs = (MT.data ? MT.data.open : []).concat(MT.detail ? MT.detail.actions : []);
   for (var i = 0; i < xs.length; i++) if (xs[i].id === id) a = xs[i];
+  return a;
+}
+function mtAssign(id, el) {
+  var a = mt항목_(id), 담당 = Number(el.value);
+  el.value = '';   // 저장되면 다시 그려진다. 못 보냈거나 실패했을 때 고른 이름이 지정된 것처럼 남지 않게
+  if (a && 담당) mtSend({ action: 'actionAssign', id: id, ownerId: 담당, expectedVersion: a.version }, function(r) { return r.result.owner + ' 담당으로 지정했습니다'; });
+}
+function mtDone(id, done) {
+  var a = mt항목_(id);
   if (!a) return;
   mtSend({ action: 'actionDone', id: id, done: done, expectedVersion: a.version }, done ? '완료 처리했습니다' : '다시 열었습니다');
 }
