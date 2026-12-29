@@ -416,6 +416,7 @@
   #acBox .aci { padding:11px 12px; font-size:14px; color:#191f28; border-radius:8px; cursor:pointer; line-height:1.4; }
   #acBox .aci.on { background:#f2f4f6; }
   #acBox .aci.warn { color:#B45309; }
+  #acBox .aci small { float:right; margin-left:10px; color:#5f6b7a; font-size:12px; }
   #acBox .achd { padding:9px 12px 5px; font-size:11.5px; font-weight:700; color:#5f6b7a; }
   #toast { position:fixed; left:50%; bottom:96px; transform:translateX(-50%); background:#191f28; color:#fff; font-size:14px; font-weight:600; padding:12px 22px; border-radius:22px; z-index:80; display:none; max-width:88%; width:max-content; box-sizing:border-box; }
   #toast.err { background:#d22030; }
@@ -933,6 +934,26 @@
 #view-meeting .mt-grp{font-weight:700;font-size:14px;margin:16px 0 2px}
 #view-meeting .mt-grp small{font-weight:400;color:#6b7684;font-size:12.5px}
 /* 방문 전략(12-22) — 홈 카드와 상세 창 */
+#homeToday{margin:0 0 22px}
+#homeToday>.kicker:first-child{margin-top:0}
+.ht-acts{display:flex;gap:8px;flex-wrap:wrap}
+.ht-acts .btn{flex:1 1 auto;min-height:46px}
+.ht-list{padding:2px 16px}
+.ht-row{border-top:1px solid #eef0f3}
+.ht-row:first-child{border-top:none}
+.ht-row>summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 0;cursor:pointer;list-style:none}
+.ht-row>summary::-webkit-details-marker{display:none}
+.ht-row>summary b{flex:1;min-width:0;font-size:15px;overflow-wrap:anywhere}
+.ht-row>summary span{color:#4e5968;font-size:12.5px;text-align:right}
+.ht-row>summary::after{content:'';width:7px;height:7px;border-right:1.5px solid #6b7684;border-bottom:1.5px solid #6b7684;transform:rotate(45deg);flex:0 0 auto;margin:0 3px 3px 0}
+.ht-row[open]>summary::after{transform:rotate(-135deg);margin-bottom:-3px}
+.ht-row>.card{border:none;padding:4px 0 14px;margin:0}
+#npModal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:56;align-items:flex-end;justify-content:center;padding:18px}
+#npModal .card{width:100%;max-width:460px;max-height:90vh;overflow:auto;margin:0}
+@media(min-width:900px){#npModal{align-items:center}}
+#npModal h3{margin:0 0 4px;font-size:18px}
+#npModal textarea{min-height:64px}
+#npModal .np-hosp{font-size:16.5px;font-weight:700;margin-top:12px}
 #homeVS{margin:0 0 16px}
 #homeVS .vs-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 8px}
 #homeVS .vs-h b{font-size:16px}
@@ -1329,11 +1350,14 @@
     <span id="homeLogDueTxt"></span>
     <button type="button" class="btn sm" onclick="show('log')">기록 쓰기</button>
   </div>
-  <!-- 영업 달력(12-11) — 첫 화면 맨 위. 출장·외근 등록, 월·주·일 보기, 해시계 외근·휴가·출퇴근 자동 반영. renderCal이 그린다 -->
+  <!-- 오늘 방문 계획(12-29 이사 「입력하기 편한 구성」) — 홈 맨 위. 오늘·미입력·다가오는 계획을 홈오늘_()이 그린다.
+       예전에는 맨 아래 「방문 계획·활동 현황」 안에 접혀 있어 기록 쓰기까지 멀었다. 계획 카드는 여기 한 곳에만 그린다 -->
+  <section id="homeToday" aria-label="오늘 방문 계획" style="display:none"></section>
+  <!-- 영업 달력(12-11) — 12-29부터 오늘 방문 계획·방문 전략·주간 목표 아래. 출장·외근 등록, 월·주·일 보기, 해시계 외근·휴가·출퇴근 자동 반영. renderCal이 그린다 -->
   <!-- 방문 전략(12-22) — 큐돌이가 방문 전날 지난 기록으로 만든 전략. 홈방문전략_이 그린다. 전략이 없으면 숨는다 -->
   <section id="homeVS" class="card" aria-label="방문 전략" style="display:none"></section>
-  <section id="homeCal" class="card" aria-label="영업 달력" style="display:none"></section>
   <section id="homeWork" aria-label="주간 목표와 실행 업무" style="display:none"></section>
+  <section id="homeCal" class="card" aria-label="영업 달력" style="display:none"></section>
   <!-- 데모처 제안서(2026-10-26) — 병원명으로 내 리드를 찾아 시작한다. 리드 탭이 빠졌고(10/14) 방문 계획 구역은
        성과관리 대상에게 접혀 있어 그 밖에 둔다. 제안시작버튼_이 파일럿에게만 보인다 -->
   <button class="btn pri" id="propStart" style="display:none;width:100%;margin:0 0 16px;" onclick="openPropFind()">제안서 만들기</button>
@@ -1349,8 +1373,7 @@
       <div class="kicker" style="margin-top:0;"><div class="bar"></div><div class="lbl" id="tilesTitle">이번 주 현황</div></div>
       <div class="tiles" id="homeTiles"></div>
       <div id="monthlyWrap"></div>
-      <div id="staleWrap"></div>
-      <div class="kicker"><div class="bar"></div><div class="lbl" id="planTitle">이번 주 방문 계획</div></div>
+      <div class="kicker" id="planHead"><div class="bar"></div><div class="lbl" id="planTitle">이번 주 방문 계획</div></div>
       <div id="planList"></div>
       <div class="kicker mobonly"><div class="bar"></div><div class="lbl">바로 가기</div></div>
       <div class="qgrid mobonly" id="homeQuick">
@@ -1437,7 +1460,7 @@
   </div>
   <div class="card">
     <label class="f">병원 검색 *</label>
-    <input type="text" id="pHosp" data-ac="hosp" placeholder="병원명 입력 또는 선택" autocomplete="off" oninput="checkNewHosp()">
+    <input type="text" id="pHosp" data-ac="hosp" data-recent="1" placeholder="병원명 입력 또는 선택" autocomplete="off" oninput="checkNewHosp()">
     <div id="pLeadSec" style="display:none;border:1px solid #c9e0ff;background:#e8f3ff;border-radius:14px;padding:4px 14px 14px;margin-top:10px;">
       <div id="pLeadMsg" style="margin-top:10px;font-size:13.5px;font-weight:700;color:#1b64da;">처음 보는 병원이네요 — 거래처와 리드로 함께 등록합니다</div>
       <!-- 거래처(02_거래처관리)에도 이 병원을 만든다. 지역·과는 나중에 관리자가 채워도 되지만
@@ -1520,7 +1543,7 @@
   <div id="planSummary" style="display:none;border:1px solid #c9e0ff;background:#f4f8ff;border-radius:14px;padding:12px 14px;margin-bottom:10px;"></div>
   <div class="card">
     <label class="f">병원 검색 *</label>
-    <input type="text" id="fHosp" data-ac="hosp" placeholder="병원명 입력 또는 선택" autocomplete="off" oninput="checkLeadF_();저장실패맞추기_();계획요약_();추가칸맞춤_()">
+    <input type="text" id="fHosp" data-ac="hosp" data-recent="1" placeholder="병원명 입력 또는 선택" autocomplete="off" oninput="checkLeadF_();저장실패맞추기_();계획요약_();추가칸맞춤_()">
     <!-- 리드가 없는 병원이면 판매 구분을 여기서 받아 기록과 함께 리드를 만든다 (2026-08-16, P19·P49).
          계획을 안 거치고 기록만 쓰는 경로가 8월 90건 중 39건이고, 그쪽으로 들어온 병원은
          리드가 안 생겨 「리드 없이 계약까지」 가 실제로 일어났다(닥터스피부과의원 광주상무). -->
@@ -1698,6 +1721,8 @@
 <div id="mtModal" style="display:none" role="dialog" aria-modal="true" aria-label="미팅" onclick="if(event.target===this)mtBackdrop_()">
   <div class="card mt-dialog" id="mtForm" oninput="mtDirty_()"></div>
 </div>
+<!-- 기록 저장 뒤 「계획으로 추가」(12-29) — npOpen_이 그린다 -->
+<div id="npModal" style="display:none" role="dialog" aria-modal="true" aria-label="다음 방문을 계획으로 추가"></div>
 <div id="calModal" style="display:none" role="dialog" aria-modal="true" aria-label="출장·외근 등록" onclick="if(event.target===this)calBackdrop_()">
   <div class="card cal-dialog" id="calForm"></div>
 </div>
@@ -1806,7 +1831,7 @@
     <div style="font-size:15px;font-weight:700;color:#1b64da;">① 매일 하는 일은 딱 3가지</div>
     <div style="margin-top:10px;font-size:14px;line-height:1.8;color:#4e5968;">
       <b>1. 계획 등록</b> — <b>계획 탭</b>에서 다음 주 방문 계획을 금요일까지 등록 (필수 칸만 보이고, 상세 내용·접촉 예정자·준비 사항은 [더 적기(선택)]에 접혀 있어요)<br>
-      <b>2. 방문 기록</b> — 방문 후 <b>기록 탭</b>에서 결과 입력 (홈 계획 카드의 [기록 쓰기]를 누르면 계획 내용이 자동으로 채워져요)<br>
+      <b>2. 방문 기록</b> — 방문 후 <b>기록 탭</b>에서 결과 입력 (홈 맨 위 「오늘 방문 계획」의 [기록 쓰기]를 누르면 계획 내용이 자동으로 채워져요). 다음 방문 예정일을 적고 저장하면 그 날짜를 <b>계획으로 추가</b>할 수 있어요<br>
       <b>3. 리드 관리</b> — <b>리드 탭</b>에서 내 리드의 단계를 탭해서 변경 (컨택 → 데모 → 협의 → 계약)
     </div>
     <div style="margin-top:10px;font-size:12.5px;color:#4e5968;">기록을 남기면 같은 병원의 계획이 자동으로 '완료' 처리됩니다. 방문 못 간 계획은 홈에서 [연기/취소]로 정리해 주세요 — 안 하면 매일 아침 미기록 알림이 갑니다.<br>
@@ -2560,7 +2585,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612281333-1cf4f59';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612300832-50c5e26';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -2602,7 +2627,7 @@ var 당김시작_ = 0, 당김중_ = false;
 function 모달표_() {
   return [
     { id: 'hospModal' }, { id: 'failModal' }, { id: 'intelModal' }, { id: 'maModal', 닫기: 'closeMA' }, { id: 'q4Modal', 닫기: 'q4Close' },
-    { id: 'evtPersonModal' }, { id: 'flowStageModal' }, { id: 'calModal', 닫기: 'calClose', 확인: 'calLeaveOk_' },
+    { id: 'evtPersonModal' }, { id: 'flowStageModal' }, { id: 'npModal', 닫기: 'npClose' }, { id: 'calModal', 닫기: 'calClose', 확인: 'calLeaveOk_' },
     { id: 'propModal', 닫기: 'closeProp' }, { id: 'pvModal', 닫기: 'closePropView' }, { id: 'opModal', 닫기: 'opClose' }, { id: 'mtModal', 닫기: 'mtClose', 확인: 'mtLeaveOk_' }, { id: 'vsModal', 닫기: 'vsClose' },
     { id: 'storyModal', 닫기: 'stClose', 확인: 'stLeaveOk_' }
   ];
@@ -2923,6 +2948,13 @@ function q4Navigation(){
  salesNavRender();
 }
 
+/* 한 기기를 여럿이 쓸 때 — 앞사람이 쓰던 기록·계획 폼을 다음 사람에게 넘기지 않는다.
+   같은 사람이 만료 뒤 다시 로그인했으면 쓰던 글과 고른 병원을 그대로 둔다. */
+var 폼주인_ = '';
+function 다른사람폼비우기_(이름) {
+  if (폼주인_ && 폼주인_ !== 이름) { EDITKEY = ''; resetForm(); editMode(false); resetPlanForm(''); }
+  폼주인_ = 이름;
+}
 function onData(d) {
   if (세션끝남_) return;   // 저장 전에 떠난 부트가 끝난 세션을 되살리지 못한다
   DATA = d;
@@ -2964,6 +2996,7 @@ function onData(d) {
     if (el && cl) el.style.display = 'none';
   });
   q4Navigation();
+  if (typeof 다른사람폼비우기_ === 'function') 다른사람폼비우기_(d.me.name);
   renderHome(); renderForm(); renderLeads(); 임시저장복구_();
   계획폼바인딩_(); 계획임시저장복구_();
   if (DATA.dbSrc) 홈받기_();   // 관문 읽기가 도착하면 홈·리드가 그걸로 다시 그려진다
@@ -2988,6 +3021,8 @@ function 세션비우기_() {
   q4HomeReset();
   IB.request++;IB.data=null;IB.detail=null;IB.pending=null;document.getElementById('ibDialog')?.remove();
   QD.request++;QD.data=null;QD.name='';QD.editing=null;
+  // 다음 계획 창은 모달닫기_보다 먼저 비운다 — 사용자용 닫기(npClose)를 타면 앞 세션 토큰으로 계약 스토리 조회가 나간다(12-29 반증리뷰)
+  if (typeof npReset_ === 'function') npReset_();
   // 병원 이력·현장 요청·마케팅 상세의 늦은 응답이 다음 사람 화면에 남지 않게(2판 채택14). 이 함수만 떼어 돌리는 시험이 있어 있을 때만 건드린다
   if (typeof HH !== 'undefined') { HH = null; HH_SEQ++; }
   if (typeof REQ !== 'undefined') REQ = null;
@@ -3006,6 +3041,7 @@ function 세션비우기_() {
   if (typeof EVT쓰기중 !== 'undefined') { EVT세션++; EVT쓰기중 = 0; EVT다시받기 = false; EVT쓰기세대++; }
   if (typeof stReset_ === 'function') stReset_();   // 성공&실패 스토리 — 다음 사람에게 앞사람의 미작성 건수·메뉴가 남지 않게
   TOKEN = ''; DATA = null; DASH = null; EVT = null; FLOW = null; KPIT = null; MATL = null; MINE = null; METAQ = null;
+  if (typeof 최근비우기_ === 'function') 최근비우기_();   // 앞사람의 최근 병원이 다음 사람에게 남지 않게. 쓰던 폼은 다른 사람이 로그인하면 비운다(다른사람폼비우기_)
   NCARE = null; NCSEG = null; NCST = 0; WEEK = null; WKSEL = ''; INTEL = null;
   그린부트_ = ''; 조작함_ = false; 쓴적_ = false;
   show('home');
@@ -3319,6 +3355,7 @@ function show(v) {
     if (nb) nb.classList.toggle('on', k === v);
   });
   salesNavSelect(v);
+  if ((v === 'log' || v === 'plan') && typeof 최근병원받기_ === 'function') 최근병원받기_();   // 병원 칸을 누르기 전에 받아 둔다
   var nm = document.getElementById('nav-more');
   if (nm) nm.classList.toggle('on', v === 'more' || (UNDER_MORE.indexOf(v) >= 0 && (!document.getElementById('nav-'+v) || getComputedStyle(document.getElementById('nav-'+v)).display==='none')));
   window.scrollTo(0, 0);
@@ -3643,16 +3680,74 @@ function 병원후보_(값) {
   });
   return { 정확: 정확, 일치: 앞.concat(안).slice(0, 8), 유사: 정확 ? [] : 유사.slice(0, 4) };
 }
+/* 지금 칸에 적힌 병원의 코드 — 목록에서 골랐거나 계획에서 온 것 */
+function 쓰던코드_(칸id) {
+  var 이름 = document.getElementById(칸id).value.trim();
+  return 고른코드_(칸id, 이름) || (칸id === 'fHosp' && PREFILL && PREFILL.hname === 이름 ? PREFILL.hcode || '' : '');
+}
+/* 빈 칸을 누르면 먼저 보이는 병원 (2026-12-29 이사) — 오늘 계획 → 내가 최근 방문·연락한 곳 → 내 담당(리드).
+   기록·계획 화면의 병원 칸(data-recent)만 쓴다. 글자를 치면 지금까지와 같은 검색이다.
+   최근 기록은 「내 입력」과 같은 함수(saleson-mine)로 받는다. 관리자 응답에는 남의 기록도 있어 본인 것만 고른다.
+   못 받아도 계획·담당은 보이고, 셋 다 없으면 예전 목록으로 물러난다. */
+var 최근기록_ = null, 최근받는중_ = '', 최근세대_ = 0;
+/* 기록을 저장·수정·삭제하거나 세션이 바뀌면 부른다. 그 전에 떠난 응답은 세대가 달라 버려진다 */
+function 최근비우기_() { 최근기록_ = null; 최근받는중_ = ''; 최근세대_++; }
+/* 목록에서 고른 병원의 코드 {칸id: {이름, 코드}} — 이름이 같은 거래처가 둘이면 이름만으로는 어느 곳인지 모른다.
+   칸의 이름이 고른 그대로일 때만 쓴다. 폼을 비우거나 계획에서 새로 채우면 지운다. */
+var 고른병원_ = {};
+function 고른병원맞춤_(칸id, 이름, 코드) { 고른병원_[칸id] = { 이름: String(이름 || '').trim(), 코드: 코드 || '' }; }   // 화면이 칸을 채울 때마다 같이 부른다
+function 고른코드_(칸id, 이름) {
+  var g = 고른병원_[칸id];
+  return g && g.이름 === 이름 ? g.코드 : '';
+}
+function 최근병원받기_() {
+  if (!DATA || !DATA.dbSrc || DATA.me.viewer || 최근기록_ || 최근받는중_ === TOKEN) return;
+  var 표 = TOKEN, 세대 = 최근세대_;
+  최근받는중_ = 표;
+  관문호출_('/saleson-mine', JSON.stringify({ 토큰: 표 })).then(function(d) {
+    if (세대 !== 최근세대_ || 표 !== TOKEN) return;   // 그새 기록이 바뀌었거나 다른 사람이 로그인했다
+    최근받는중_ = '';
+    // 열려 있는 목록은 다시 그리지 않는다 — 누르려던 줄이 밀려 다른 병원이 들어간다(12-29 반증리뷰). 다음에 열 때 보인다
+    if (d && Array.isArray(d.logs)) 최근기록_ = d.logs;
+  }, function() { if (세대 === 최근세대_) 최근받는중_ = ''; });
+}
+function 먼저볼병원_() {
+  if (!DATA || !DATA.me) return [];
+  var 나 = DATA.me.name, 담음 = [];
+  // 띄어쓰기만 다르고 한 곳으로 정해지면 거래처에 적힌 이름과 코드로 바꾼다. 계획·기록·리드에 적힌 코드가 있으면 그것이 먼저다
+  var 찾기 = function(이름, 코드) {
+    if (코드) return { 이름: 이름, 코드: 코드 };
+    var 맞음 = (DATA.hospitals || []).filter(function(h) { return norm(h.name) === norm(이름); });
+    return 맞음.length === 1 ? { 이름: 맞음[0].name, 코드: 맞음[0].code || '' } : { 이름: 이름, 코드: '' };
+  };
+  var 묶음 = function(제목, 목록, 최대) {
+    var 줄 = [];
+    목록.forEach(function(x) {
+      var 이름 = String(x[0] || '').trim();
+      if (!이름 || 줄.length >= 최대) return;
+      var 병원 = 찾기(이름, x[2]);
+      if (담음.some(function(y) { return 병원.코드 && y.코드 ? 병원.코드 === y.코드 : norm(병원.이름) === norm(y.이름); })) return;
+      담음.push(병원); 줄.push({ 이름: 병원.이름, 코드: 병원.코드, 곁: x[1] || '' });
+    });
+    return { 제목: 제목, 줄: 줄 };
+  };
+  return [
+    묶음('오늘 계획', (DATA.plans || []).filter(function(p) { return p.dday === 0; }).map(function(p) { return [p.hname, p.type, p.hcode]; }), 8),
+    묶음('최근 기록', (최근기록_ || []).filter(function(l) { return l.rep === 나; }).map(function(l) { return [l.hname, String(l.date || '').slice(5).replace('-', '/'), l.hcode]; }), 6),
+    묶음('내 담당 병원', (DATA.leads || []).filter(function(l) { return l.rep === 나 && l.stage !== '실패'; }).reverse().map(function(l) { return [l.hname, l.stage, l.hcode]; }), 6),
+  ].filter(function(g) { return g.줄.length; });
+}
 function ac상자_() {
   var el = document.getElementById('acBox');
   if (el) return el;
   el = document.createElement('div');
   el.id = 'acBox';
-  el.addEventListener('pointerdown', function(ev) {
+  // 누를 때는 칸의 포커스만 지키고, 고르기는 click에서 한다 — 목록이 길어 밀어 올리는 손가락까지 고르면 안 된다(12-29 반증리뷰 2판)
+  el.addEventListener('pointerdown', function(ev) { ev.preventDefault(); });
+  el.addEventListener('click', function(ev) {
     var it = ev.target && ev.target.closest ? ev.target.closest('.aci') : null;
     if (!it || !it.dataset.v) return;
-    ev.preventDefault();          // 칸이 포커스를 잃지 않게 — blur가 먼저 오면 탭이 유실된다
-    ac고르기_(it.dataset.v);
+    ac고르기_(it.dataset.v, it.dataset.code);
   });
   document.body.appendChild(el);
   return el;
@@ -3669,10 +3764,11 @@ function ac닫기_() {   // 칸에서 손을 뗀다 — 다른 칸으로 갔거�
   ac접기_();
   AC칸_ = null;
 }
-function ac고르기_(v) {
+function ac고르기_(v, 코드) {
   var 칸 = AC칸_;
   if (!칸) return;
   칸.value = v;
+  고른병원맞춤_(칸.id, v, 코드);
   // 칸에 걸린 것들이 그대로 돌게 한다 — checkNewHosp(리드 블록)·임시저장_·메타배너갱신_
   칸.dispatchEvent(new Event('input', { bubbles: true }));
   ac접기_();   // **고른 뒤에** 접는다 — 위 input 핸들러가 목록을 다시 펼치기 때문이다
@@ -3693,6 +3789,15 @@ function ac그리기_() {
   var r = 병원후보_(AC칸_.value);
   var 줄 = function(n, cls) { return '<div class="aci' + (cls || '') + '" data-v="' + esc(n).replace(/"/g, '&quot;') + '">' + esc(n) + '</div>'; };
   var h = '';
+  var 먼저 = AC칸_.dataset && AC칸_.dataset.recent && !AC칸_.value.trim() ? 먼저볼병원_() : [];
+  if (먼저.length) {
+    h = 먼저.map(function(g) {
+      return '<div class="achd">' + g.제목 + '</div>' + g.줄.map(function(x) {
+        return '<div class="aci" data-v="' + esc(x.이름) + '" data-code="' + esc(x.코드) + '">' + (x.곁 ? '<small>' + esc(x.곁) + '</small>' : '') + esc(x.이름) + '</div>';
+      }).join('');
+    }).join('');
+    r = { 유사: [], 일치: [] };
+  }
   if (r.유사.length) {
     h += '<div class="achd">비슷한 이름이 이미 있습니다 — 같은 곳인가요?</div>'
       + r.유사.map(function(n) { return 줄(n, ' warn'); }).join('');
@@ -3714,7 +3819,7 @@ function ac그리기_() {
 }
 document.addEventListener('focusin', function(e) {
   var t = e.target;
-  if (t && t.dataset && t.dataset.ac === 'hosp') { AC칸_ = t; ac그리기_(); return; }
+  if (t && t.dataset && t.dataset.ac === 'hosp') { AC칸_ = t; ac그리기_(); if (t.dataset.recent) 최근병원받기_(); return; }
   ac닫기_();
 });
 document.addEventListener('input', function(e) {
@@ -3746,7 +3851,7 @@ document.addEventListener('keydown', function(e) {
   // 아무것도 안 고른 상태의 Enter는 폼 그대로 — 적은 것이 새 병원일 수 있다
   if (e.key === 'Enter' && AC고름_ >= 0 && 것들[AC고름_]) {
     e.preventDefault();
-    ac고르기_(것들[AC고름_].dataset.v);
+    ac고르기_(것들[AC고름_].dataset.v, 것들[AC고름_].dataset.code);
   }
 });
 // 모달 안쪽 스크롤도 잡아야 자리가 안 어긋난다 — 캡처로 건다
@@ -3870,6 +3975,36 @@ function 홈임시저장알림_() {
     };
   });
 }
+/* ── 홈 맨 위 「오늘 방문 계획」 (2026-12-29 이사) ──
+   오늘 카드는 펼쳐 두고, 미입력·다가오는 계획은 한 줄로 접어 누르면 같은 카드(기록 쓰기·연기·취소)가 나온다.
+   홈은 뒤에서 자주 다시 그려진다(홈받기_·브리핑갱신_) — 펼쳐 둔 줄은 계획 열쇠로 기억해 되살린다.
+   관리자는 자기 계획이 있을 때만 보인다(팀 현황은 아래 그대로). */
+function 홈오늘_() {
+  var el = document.getElementById('homeToday');
+  if (!el) return;
+  var 계획 = DATA.plans || [], 관리 = DATA.kpi && DATA.kpi.scope === 'team';
+  if (DATA.me && DATA.me.viewer || 관리 && !계획.length) { el.innerHTML = ''; el.style.display = 'none'; return; }
+  var 열린 = {};
+  el.querySelectorAll('details[open]').forEach(function(d) { 열린[d.dataset.key] = 1; });
+  var 오늘 = 계획.filter(function(p) { return p.dday === 0; });
+  var 지난 = 계획.filter(function(p) { return p.dday < 0; });
+  var 다음 = 계획.filter(function(p) { return p.dday > 0; }).sort(function(a, b) { return a.dday - b.dday; });
+  var 줄 = function(p) {
+    var 열쇠 = [p.no || p.row || p.k, p.date, p.hname].join('|');
+    return '<details class="ht-row" data-key="' + esc(열쇠) + '"' + (열린[열쇠] ? ' open' : '') + '><summary><b>' + esc(p.hname) + '</b><span>'
+      + esc(p.date.slice(5).replace('-', '/') + ' ' + p.dow + (p.type ? ' · ' + p.type : '')) + '</span></summary>' + planCard(p) + '</details>';
+  };
+  var 제목 = function(글, 수, 빨강) {
+    return '<div class="kicker' + (빨강 ? ' red' : '') + '"><div class="bar"></div><div class="lbl">' + 글 + (수 ? ' ' + 수 + '건' : '') + '</div></div>';
+  };
+  el.innerHTML = 제목('오늘 방문 계획', 오늘.length)
+    + (오늘.length ? 오늘.map(planCard).join('') : '<div class="card empty">오늘 등록된 방문 계획이 없습니다.</div>')
+    + '<div class="ht-acts"><button type="button" class="btn' + (오늘.length ? '' : ' pri') + '" onclick="새방문기록_()">계획에 없던 방문 기록하기</button>'
+    + '<button type="button" class="btn" onclick="show(\'plan\')">+ 계획 등록</button></div>'
+    + (지난.length ? 제목('방문기록 미입력', 지난.length, true) + '<div class="card ht-list">' + 지난.map(줄).join('') + '</div>' : '')
+    + (다음.length ? 제목('다가오는 방문', 다음.length) + '<div class="card ht-list">' + 다음.map(줄).join('') + '</div>' : '');
+  el.style.display = '';
+}
 function renderHome() {
   q4HomeRender();
   var stale = DATA.plans.filter(function(p) { return p.dday < 0; });
@@ -3895,31 +4030,12 @@ function renderHome() {
 
   renderMonthly(!!team);
 
-  var sw = document.getElementById('staleWrap');
-  sw.innerHTML = '';
-  if (stale.length) {
-    sw.innerHTML = '<div class="kicker red"><div class="bar"></div><div class="lbl">방문기록 미입력 — 기록하거나 연기/취소 처리</div></div>'
-      + stale.map(planCard).join('');
-  }
-  if (team && DATA.team.week) {
-    document.getElementById('planTitle').textContent = '팀원별 이번 주 계획 · 방문 (' + DATA.team.week.period + ')';
-    /* 관리자도 자기 계획은 있다 (8/6 피드백). 팀 요약만 보여주면 본인 계획의 [기록 쓰기]에
-       닿을 길이 없다 — 내 계획 카드를 팀 현황 **위에** 먼저 그린다. */
-    document.getElementById('planList').innerHTML =
-      renderPromiseTable(DATA.약속실행)
-      + (week.length
-        ? '<div class="kicker"><div class="bar"></div><div class="lbl">내 이번 주 계획</div></div>'
-          + week.map(planCard).join('')
-          + '<div class="kicker" style="margin-top:18px;"><div class="bar"></div><div class="lbl">팀원별 현황</div></div>'
-        : '')
-      + renderTeamWeek(DATA.team.week);
-  } else {
-    document.getElementById('planTitle').textContent = '이번 주 방문 계획';
-    document.getElementById('planList').innerHTML = renderPromiseTable(DATA.약속실행)
-      + (week.length
-        ? week.map(planCard).join('')
-        : '<div class="card empty">이번 주 등록된 계획이 없습니다.<br><br><button class="btn pri" onclick="show(\'plan\')">+ 계획 등록하기</button></div>');
-  }
+  /* 계획 카드(오늘·미입력·다가오는)는 홈 맨 위 홈오늘_이 그린다(12-29). 여기에 또 그리면 같은 카드가 둘이 된다 */
+  홈오늘_();
+  var 약속 = renderPromiseTable(DATA.약속실행), 팀주간 = !!(team && DATA.team.week);
+  document.getElementById('planHead').style.display = 팀주간 ? '' : 'none';
+  if (팀주간) document.getElementById('planTitle').textContent = '팀원별 이번 주 계획 · 방문 (' + DATA.team.week.period + ')';
+  document.getElementById('planList').innerHTML = 약속 + (팀주간 ? renderTeamWeek(DATA.team.week) : '');
   renderKpi();
 }
 
@@ -5449,6 +5565,7 @@ function 연기잡기_(row) {
   연기대상_ = 키_(row);
   show('plan');
   resetPlanForm('');
+  고른병원맞춤_('pHosp', p.hname, p.hcode);
   document.getElementById('pHosp').value = p.hname;
   document.getElementById('pPurpose').value = p.purpose || '';
   /* ⚠ 이 둘을 안 되채우면 **연기한 계획만** 담당자명·준비 사항을 잃는다 (2026-08-22).
@@ -5850,10 +5967,20 @@ function pickPType(el) {
   if (selPType === '__etc') etc.focus();
   계획임시저장_();
 }
+/* 계획을 저장한 모든 입구가 같은 말을 한다 — 목록에 안 보이는 날짜면 그 사실을 알린다(아래 9/4 중복 사고) */
+function 계획저장안내_(날, 보일때) {
+  return (DATA.plans || []).some(function(p) { return p.date === 날; }) ? 보일때
+    : 날 + ' 계획으로 저장했습니다. 홈과 「내 계획」은 7일 안만 보여 지금은 목록에 없습니다';
+}
+/* 계획 저장의 결과를 모르는가. GAS는 계획 관문이 이미 저장하고 응답만 끊긴 때도 이 문구로 「거절」을 보낸다
+   (30_웹API 웹_계획저장_ — 두 문구가 같은지 easyinput.test가 대조한다). 그 밖의 거절은 저장 전에 막힌 것이다 */
+var 계획결과모름문구_ = '저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
+function 계획결과모름_(e) { return !e || e.결과 !== '거절' || e.message === 계획결과모름문구_; }
 function savePlan() {
   var name = document.getElementById('pHosp').value.trim();
   var code = '';
   DATA.hospitals.forEach(function(h) { if (h.name === name) code = h.code; });
+  if (typeof 고른코드_ === 'function') code = 고른코드_('pHosp', name) || code;
   var f = {
     hname: name, hcode: code,
     date: document.getElementById('pDate').value,
@@ -5913,10 +6040,7 @@ function savePlan() {
        있는지로 판정한다. 규칙을 두 곳에 두면 반드시 갈린다(실패대장 6번).
        날짜로만 보는 이유: 창이 날짜로만 거르므로, 창 밖이면 그 날짜 계획이 하나도 없다.
        병원명으로 맞추면 서버가 이름을 다듬었을 때 헛짚는다. */
-    var 보인다 = (DATA.plans || []).some(function(p) { return p.date === f.date; });
-    toast(보인다
-      ? '계획을 저장했습니다. 이어서 등록하세요'
-      : f.date + ' 계획으로 저장했습니다. 「내 계획」은 7일 안만 보여 지금은 목록에 없습니다');
+    toast(계획저장안내_(f.date, '계획을 저장했습니다. 이어서 등록하세요'));
     document.getElementById('pSave').disabled = false;
     /* 연기로 옮긴 계획이면 **새 계획이 실제로 생긴 지금** 원래 것을 연기 처리한다 (8/15, D5).
        먼저 처리했다가 사용자가 저장을 그만두면 미룬 방문이 그대로 증발한다 */
@@ -5934,10 +6058,12 @@ function savePlan() {
       });
     }
   }).withFailureHandler(function(e) {
-    busy(false); document.getElementById('pSave').disabled = false; toast(e.message, true);
+    busy(false); document.getElementById('pSave').disabled = false;
+    toast(계획결과모름_(e) ? '저장 결과를 확인하지 못했습니다. 이미 저장됐을 수 있으니 영업 달력에서 먼저 확인하고, 없으면 다시 눌러 주세요' : e.message, true);
   }).웹_계획저장(TOKEN, f);
 }
 function resetPlanForm(keepDate) {
+  if (typeof 고른병원_ !== 'undefined') 고른병원_.pHosp = null;
   ['pHosp', 'pPurpose', 'pContact', 'pPrep', 'pRefer', 'pDealer', 'pAccReg', 'pAccDept', 'pWebUrl'].forEach(function(id) { document.getElementById(id).value = ''; });
   계획더적기맞춤_();
   document.getElementById('pDealerWrap').style.display = 'none';
@@ -6120,7 +6246,7 @@ function 추가칸대상_() { return selFCat === '장비 판매' && /^방문\/(�
 function 추가칸병원_() {
   var 이름 = document.getElementById('fHosp').value.trim(), 코드들 = [];
   ((DATA && DATA.hospitals) || []).forEach(function(h) { if (h.name === 이름 && h.code && 코드들.indexOf(h.code) < 0) 코드들.push(h.code); });
-  var 계획 = PREFILL && PREFILL.hname === 이름 ? String(PREFILL.hcode || '') : '';
+  var 계획 = (typeof 고른코드_ === 'function' && 고른코드_('fHosp', 이름)) || (PREFILL && PREFILL.hname === 이름 ? String(PREFILL.hcode || '') : '');
   return { 이름: 이름, 코드: 계획 && (!코드들.length || 코드들.indexOf(계획) >= 0) ? 계획 : 코드들.length === 1 ? 코드들[0] : '' };
 }
 function 추가칸같은병원_(a, b) { return !!a && !!b && (a.코드 && b.코드 ? a.코드 === b.코드 : norm(a.이름) === norm(b.이름)); }
@@ -6332,6 +6458,24 @@ function pickType(el) {
    ② 병원코드가 안 실려 계획완료처리_가 계획을 못 찾아 '예정'으로 남았다 —
       기록은 저장됐는데 홈 '방문기록 미입력'에 그대로 있으니 저장이 안 된 걸로 보인다 */
 var PREFILL = null;   // 계획에서 넘어온 병원코드 — 거래처 목록에 이름이 없어도 코드를 잃지 않는다
+/* 계획에서 연 기록에 사용자가 손을 댔는지 — 칸 목록을 따로 두면 새 칸이 빠지므로 입력 사건으로 본다 */
+['input', 'change', 'click'].forEach(function(k) {
+  document.addEventListener(k, function(e) {
+    var t = e.target;
+    if (!PREFILL || !t || !t.closest || !t.closest('#view-log')) return;
+    if (k !== 'click' || t.closest('button,.chip')) PREFILL.손댐 = true;
+  });
+});
+/* 홈의 「계획에 없던 방문 기록하기」 — 앞서 연 계획의 병원·접촉자·유형이 새 기록에 섞이지 않게 비우고 연다.
+   수정 중이면 새 기록으로 가장하지 않는다. 계획과 무관하게 쓰던 초안은 그대로 둔다. */
+function 새방문기록_() {
+  if (EDITKEY) { toast('수정 중인 방문기록을 저장하거나 취소한 뒤 새 기록을 작성하세요.', true); show('log'); return; }
+  if (PREFILL) {
+    if (PREFILL.손댐 && !confirm('「' + PREFILL.hname + '」 계획의 기록을 쓰던 중입니다. 쓰던 내용을 지우고 새 기록을 쓸까요?')) { show('log'); return; }
+    resetForm(); 임시저장지우기_();
+  }
+  show('log');
+}
 function prefill(row) {
   var p = DATA.plans.filter(function(x) { return x.k === row; })[0];
   PREFILL = null;
@@ -6345,6 +6489,7 @@ function prefill(row) {
   }
   PREFILL = { hname: p.hname, hcode: p.hcode || '', date: p.date,
     plan: { hname: p.hname, date: p.date, cat: p.cat || '', type: p.type || '', purpose: p.purpose || '', contact: p.contact || '', prep: p.prep || '' } };
+  if (typeof 고른병원_ !== 'undefined') 고른병원_.fHosp = null;
   document.getElementById('fHosp').value = p.hname;
   checkLeadF_();   // 프로그램으로 넣으면 oninput이 안 뜬다 — 리드 블록을 직접 맞춘다
   document.getElementById('fContact').value = p.contact || '';
@@ -6458,6 +6603,7 @@ function saveLog() {
   if (!code && PREFILL && PREFILL.hname === name) code = PREFILL.hcode;
   // 이름이 같은 거래처가 둘이면 목록의 마지막 것이 아니라 계획에 적힌 그 병원이다
   if (PREFILL && PREFILL.hname === name && PREFILL.hcode && DATA.hospitals.some(function(h) { return h.name === name && h.code === PREFILL.hcode; })) code = PREFILL.hcode;
+  if (typeof 고른코드_ === 'function') code = 고른코드_('fHosp', name) || code;   // 목록에서 고른 병원이 가장 나중의 선택이다
   /* 이 기록이 홈의 계획 카드에서 왔는지 — 저장 뒤 토스트를 가르는 데 쓴다 (2026-08-16, 점검 P13).
      ⚠ **여기서 붙잡아 둔다** — 토스트는 `resetForm()`이 PREFILL을 지운 뒤에 뜬다 */
   var 계획에서온것 = !!(PREFILL && PREFILL.hname === name);
@@ -6520,6 +6666,7 @@ function saveLog() {
       busy(false); document.getElementById('fSave').disabled = false;
       var 고친열쇠 = EDITKEY;
       EDITKEY = ''; resetForm(); editMode(false); 임시저장지우기_();
+      if (typeof 최근비우기_ === 'function') 최근비우기_();
       DASH = null; FLOW = null; KPIT = null; NCARE = null;
       내입력_GAS만 = !DATA.dbSrc;   // 저장끝과 같은 이유 — GAS로 썼으면 관문 거울에 아직 없다
       // 쓰기 응답이 **갱신된 한 건**을 실어 온다 — 그 자리만 갈아끼운다. 예전에는 목록을
@@ -6585,6 +6732,7 @@ function saveLog() {
        방금 쓴 것이 어디에도 안 보였다 — 그것만으로 「저장이 안 됐다」고 느낀다.
        영업팀 피드백 조사(8/3)에서 나온 세 후보 중 하나다. MINE을 비워 새로 받게 한다. */
     MINE = null; MINESEG = '방문기록';
+    if (typeof 최근비우기_ === 'function') 최근비우기_();   // 방금 쓴 병원이 「최근 기록」 맨 위에 오게 다시 받는다
     /* ⚠ GAS로 쓸 때만 관문을 건너뛴다. 그때는 관문의 방문기록이 새벽 4시 거울이라
        **방금 쓴 것이 없다.** DB가 원천이면 관문에 이미 들어가 있으므로 우회가 필요 없고,
        오히려 관문으로 받는 편이 빠르다. */
@@ -6598,9 +6746,12 @@ function saveLog() {
       ? '기록은 저장됐습니다. 계획은 홈에서 정리해 주세요'
       : ((d && d.msg) || '저장했습니다. 계획이 있으면 자동 완료됩니다'));
     document.getElementById('fSave').disabled = false;
-    // 기록만으로 계약이 잡히는 경로(딜러 판매 등) — 성공 스토리 입력창을 연다(12-22)
-    if (f.stage === '계약' && f.cat !== 'N-Care') stAfterContract({ hname: f.hname });
+    // 다음 방문 예정일을 적었으면 계획에도 넣을지 묻는다(12-29 이사). 기록은 이미 저장됐다 — 닫아도 잃는 것이 없다
+    // 기록만으로 계약이 잡히는 경로(딜러 판매 등) — 성공 스토리 입력창을 연다(12-22). 두 창이 겹치지 않게 앞 창을 닫은 뒤에 연다
+    if (보낸표 !== TOKEN) return;   // 그새 다시 로그인했다 — 앞 세션의 병원으로 창을 열지 않는다
+    npOpen_(f, function() { if (f.stage === '계약' && f.cat !== 'N-Care') stAfterContract({ hname: f.hname }); });
   };
+  var 보낸표 = TOKEN;
   var 저장실패 = function(e) {
     busy(false); document.getElementById('fSave').disabled = false; 저장실패표시_(e);
   };
@@ -6611,6 +6762,149 @@ function saveLog() {
     return;
   }
   gsrun().withSuccessHandler(저장끝).withFailureHandler(저장실패).웹_방문기록저장(TOKEN, f);
+}
+/* ── 기록 저장 뒤 「계획으로 추가」 (2026-12-29 이사) ──
+   기록에 적은 병원·카테고리·날짜·접촉자를 그대로 가져와 방문 목적만 고르면 계획이 된다. 저장은 계획 화면과 같은
+   웹_계획저장을 쓴다. 자동으로 넣지 않는다 — 견적 발송 같은 후속도 다음 방문일로 적기 때문이다.
+   같은 병원의 내 「예정」 계획이 ±3일 안에 있으면 알린다. DATA.plans는 오늘+7일까지만 실려 있어 달력 조회로 본다.
+   ⚠ 저장 결과를 모를 수 있다(응답 지연·끊김). 서버는 같은 계획을 막지 않고 잠금만 45초까지 기다리므로, 한 번 보고
+     없다고 다시 누르게 하면 두 건이 된다. 보낸 날짜의 내 계획이 저장 전보다 늘었는지를 간격을 두고 확인하고, 그동안 잠근다. */
+var NP = { f: null, 뒤: null, seq: 0, 확인: '', 겹침: null, 그날: null, 저장중: false, 실패: '', 모름: null };
+var NP_재확인 = [0, 10, 20, 30, 60];   // 초 간격 — 합 120초로 잠금 대기(45초)와 실행 시간을 덮는다
+function npReset_() {
+  NP = { f: null, 뒤: null, seq: NP.seq + 1, 확인: '', 겹침: null, 그날: null, 저장중: false, 실패: '', 모름: null };
+  var m = document.getElementById('npModal');
+  if (m) { m.style.display = 'none'; m.innerHTML = ''; }
+}
+function npClose() {
+  if (NP.저장중) return;
+  var 뒤 = NP.뒤;
+  npReset_();
+  if (뒤) 뒤();
+}
+function npOpen_(f, 뒤) {
+  if (!DATA || !DATA.dbSrc || DATA.me.viewer || !f.next || f.next <= calToday_()) { 뒤(); return; }
+  npReset_();
+  NP.f = f; NP.뒤 = 뒤;
+  var m = document.getElementById('npModal');
+  m.innerHTML = '<div class="card"><h3>다음 방문도 계획에 넣을까요?</h3>'
+    + '<div class="gnote" style="margin:0">방문 기록은 저장했습니다. 적은 내용을 그대로 가져왔습니다.</div>'
+    + '<div class="np-hosp">' + esc(f.hname) + '</div><span class="tag">' + esc(f.cat) + '</span>'
+    + '<label class="f" for="npDate">방문 예정일 *</label><input type="date" id="npDate" value="' + esc(f.next) + '" onchange="npCheck_()">'
+    + '<div id="npNote" role="status"></div>'
+    + '<label class="f">방문 목적 *</label><div class="chips" id="npType">' + (DATA.types || []).map(function(t) {
+        return '<button type="button" class="chip" aria-pressed="false" data-v="' + esc(t) + '" onclick="npPick_(this)">' + esc(t) + '</button>';
+      }).join('') + '</div>'
+    + '<label class="f" for="npPurpose">상세 내용 (선택)</label><textarea id="npPurpose">' + esc(f.fu || '') + '</textarea>'
+    + '<div style="display:flex;gap:8px;margin-top:14px;"><button type="button" class="btn" id="npNo" onclick="npClose()">넣지 않기</button>'
+    + '<button type="button" class="btn pri" id="npYes" style="flex:1" onclick="npSave()">계획으로 추가</button></div></div>';
+  m.style.display = 'flex';
+  npCheck_();
+}
+function npPick_(el) {
+  document.querySelectorAll('#npType .chip').forEach(function(c) {
+    c.classList.toggle('on', c === el); c.setAttribute('aria-pressed', String(c === el));
+  });
+}
+function npPaint_() {
+  var n = document.getElementById('npNote'), y = document.getElementById('npYes');
+  if (!n || !y) return;
+  var 글 = NP.실패 ? [NP.실패] : [];
+  if (!NP.모름) {
+    if (NP.확인 === '중') 글.push('이미 있는 계획을 확인하는 중…');
+    if (NP.확인 === '못함') 글.push('이미 있는 계획을 확인하지 못했습니다. 같은 계획이 없는지 영업 달력에서 확인해 주세요.');
+    if (NP.겹침) 글.push(calMd_(NP.겹침.from) + '에 이미 이 병원 계획이 있습니다. 날짜를 바꾸거나 「넣지 않기」를 눌러 주세요.');
+  }
+  n.className = 글.length ? 'warnbox' : ''; n.style.marginTop = 글.length ? '10px' : '';
+  n.textContent = 글.join(' ');
+  y.disabled = NP.저장중 || (NP.모름 ? !NP.모름.멈춤 : NP.확인 === '중');
+  y.textContent = NP.모름 ? (NP.모름.멈춤 ? '다시 확인' : '저장됐는지 확인하는 중…') : NP.겹침 ? '그래도 추가' : '계획으로 추가';
+  document.getElementById('npDate').disabled = NP.저장중 || !!NP.모름;   // 결과를 모르는 동안 날짜를 바꾸면 앞 날짜 계획이 따로 남는다
+  var 닫기 = document.getElementById('npNo');
+  닫기.disabled = NP.저장중;
+  닫기.textContent = NP.모름 ? '닫기' : '넣지 않기';
+}
+/* 이 병원의 내 예정 계획(날짜 ±3일). 서버의 짝짓기와 같게 양쪽에 병원코드가 있으면 코드로, 아니면 공백 뺀 이름으로 본다 */
+function npPlans_(f, 날) {
+  return calCall({ action: 'range', from: calAdd_(날, -3), to: calAdd_(날, 3) }).then(function(d) {
+    if (!d || d.off || !Array.isArray(d.items) || !d.me) throw new Error('달력을 받지 못했다');
+    return d.items.filter(function(x) {
+      return x.src === 'plan' && x.state !== '완료' && Number(x.repId) === Number(d.me.id)
+        && (x.hcode && f.hcode ? x.hcode === f.hcode : norm(x.place) === norm(f.hname));
+    });
+  });
+}
+function npCheck_() {
+  if (NP.저장중 || NP.모름) return;
+  var f = NP.f, 날 = document.getElementById('npDate').value, seq = ++NP.seq;
+  NP.겹침 = null; NP.그날 = null; NP.실패 = ''; NP.확인 = 날 ? '중' : '';   // 앞 날짜의 거절 사유를 새 날짜에 남기지 않는다
+  npPaint_();
+  if (!f || !날) return;
+  npPlans_(f, 날).then(function(목록) {
+    if (seq !== NP.seq) return;
+    NP.확인 = '됨';
+    NP.겹침 = 목록.filter(function(x) { return x.from === 날; })[0] || 목록[0] || null;
+    NP.그날 = 목록.filter(function(x) { return x.from === 날; }).map(function(x) { return x.key; });
+    npPaint_();
+  }, function() { if (seq === NP.seq) { NP.확인 = '못함'; npPaint_(); } });
+}
+/* 결과를 모르는 저장을 확인한다 — 회차마다 달력을 보고, 늘었으면 성공, 끝까지 없으면 다시 누를 수 있게 한다.
+   창을 닫아도 끝까지 돌고 결과는 알림으로 말한다. 로그인이 바뀌면 멈춘다. */
+function npVerify_(모름, 회, 바로) {
+  var 날글 = calMd_(모름.날) + ' 「' + 모름.f.hname + '」 계획이 ';
+  var 열림 = function() { return NP.모름 === 모름; };
+  if (열림()) { 모름.멈춤 = false; NP.실패 = 날글 + '저장됐는지 확인하는 중입니다. 2분쯤 걸릴 수 있습니다. 닫아도 확인이 끝나면 알려 드립니다.'; npPaint_(); }
+  var 다음 = function(확인됨) {
+    if (회 + 1 < NP_재확인.length) { npVerify_(모름, 회 + 1); return; }
+    var 글 = 날글 + (확인됨 ? '저장되지 않았습니다. ' : '저장됐는지 확인하지 못했습니다. 영업 달력에서 확인해 주세요.');
+    if (!열림()) { toast(글 + (확인됨 ? '계획 화면에서 다시 등록해 주세요' : ''), true); return; }
+    if (확인됨) { NP.모름 = null; npCheck_(); } else 모름.멈춤 = true;
+    NP.실패 = 글 + (확인됨 ? '다시 눌러 주세요.' : ''); npPaint_();
+  };
+  setTimeout(function() {
+    if (모름.표 !== TOKEN) return;
+    npPlans_(모름.f, 모름.날).then(function(목록) {
+      if (모름.표 !== TOKEN) return;
+      var 그날 = 목록.filter(function(x) { return x.from === 모름.날; });
+      if (모름.전 ? 그날.some(function(x) { return 모름.전.indexOf(x.key) < 0; }) : 그날.length) {
+        // 저장 전에 못 봤으면(전 = null) 방금 넣은 것인지 가릴 수 없다 — 있다는 사실만 말한다
+        toast(날글 + (모름.전 ? '저장된 것을 확인했습니다' : '영업 달력에 있습니다') + '. 홈에는 7일 안의 계획만 보입니다');
+        홈받기_();
+        if (열림()) npClose();
+        return;
+      }
+      다음(true);
+    }, function() { if (모름.표 === TOKEN) 다음(false); });
+  }, 바로 ? 0 : NP_재확인[회] * 1000);
+}
+function npSave() {
+  if (NP.모름) { if (NP.모름.멈춤) npVerify_(NP.모름, NP_재확인.length - 1, true); return; }
+  var f = NP.f, 칩 = document.querySelector('#npType .chip.on'), 날 = document.getElementById('npDate').value;
+  if (!f || NP.저장중 || NP.확인 === '중') return;
+  if (!날) return 검증실패_('방문 예정일을 선택해 주세요', 'npDate');
+  if (날 < calToday_()) return 검증실패_('방문 예정일은 오늘 이후로 골라 주세요', 'npDate');
+  if (!칩) return 검증실패_('방문 목적을 선택해 주세요', 'npType');
+  NP.저장중 = true; NP.실패 = ''; npPaint_();
+  var 창 = NP;   // 로그아웃하면 npReset_이 NP를 새로 만든다 — 늦은 응답은 버린다
+  busy(true, '저장 중…');
+  gsrun().withSuccessHandler(function(d) {
+    busy(false);
+    if (창 !== NP) return;
+    NP.저장중 = false;
+    onData(d);
+    toast(계획저장안내_(날, calMd_(날) + ' 「' + f.hname + '」 방문을 계획에 추가했습니다'));
+    npClose();
+  }).withFailureHandler(function(e) {
+    busy(false);
+    if (창 !== NP) return;
+    NP.저장중 = false;
+    if (!계획결과모름_(e)) { NP.실패 = '저장되지 않았습니다: ' + e.message; npPaint_(); return; }
+    NP.모름 = { f: f, 표: TOKEN, 날: 날, 전: NP.그날, 멈춤: false };
+    npVerify_(NP.모름, 0);
+  }).웹_계획저장(TOKEN, {
+    hname: f.hname, hcode: f.hcode, date: 날, type: 칩.getAttribute('data-v'), cat: f.cat,
+    purpose: document.getElementById('npPurpose').value.trim(), contact: f.contact || '', prep: '', acc: { reg: '', dept: '' }, metaExtId: '',
+  });
 }
 /* 방문기록 저장이 거절되면 사유를 **버튼 바로 위에 남긴다** (2026-11-02, 영업팀 영상).
    예전에는 화면 맨 아래 토스트뿐이었다. 데모 구분 거절(「같은 날 같은 제품 데모가 이미…」)은
@@ -6657,6 +6951,7 @@ function 저장실패맞추기_() {
   if (저장실패열쇠값_ && 저장실패열쇠값_ !== 저장실패열쇠_()) 저장실패지우기_();
 }
 function resetForm() {
+  if (typeof 고른병원_ !== 'undefined') 고른병원_.fHosp = null;
   저장실패지우기_();
   q4VisitReset();
   ['fHosp', 'fNext', 'fContact', 'fNote', 'fReaction', 'fFu', 'fNozzle'].forEach(function(id) { document.getElementById(id).value = ''; });
@@ -7168,6 +7463,7 @@ function metaPlan(id) {
   // hname은 표시 전용이다 (8/15) — 배너가 「어느 문의와 연결됐는지」를 보여 주는 데만 쓴다
   META_PREFILL = { id: id, extId: q.extId, hname: q.hname2 || q.company || '' };
   show('plan');
+  고른병원맞춤_('pHosp', '', '');
   document.getElementById('pHosp').value = q.hname2 || q.company || '';
   document.getElementById('pContact').value = q.name + (q.title ? ' (' + q.title + ')' : '');
   메타배너갱신_();
@@ -7225,6 +7521,7 @@ function 임시저장_() {
     });
     var d = {
       hname: document.getElementById('fHosp').value,
+      hcode: typeof 쓰던코드_ === 'function' ? 쓰던코드_('fHosp') : '',   // 동명 거래처 — 이름만 되돌리면 다른 병원이 된다
       date: document.getElementById('fDate').value,
       next: document.getElementById('fNext').value,
       stage: document.getElementById('fStage').value,
@@ -7277,6 +7574,8 @@ function 임시저장복구_() {
   el.querySelector('.dtxt').textContent =
     '저장하지 않은 기록이 있습니다 — ' + (d.hname || '(병원 미입력)');
   el.querySelector('.dload').onclick = function() {
+    고른병원맞춤_('fHosp', d.hname, d.hcode);
+    if (PREFILL) PREFILL.손댐 = true;   // 불러온 글은 사용자가 쓴 것이다
     document.getElementById('fHosp').value = d.hname || '';
     checkLeadF_();
     document.getElementById('fDate').value = d.date || DATA.today;
@@ -7328,7 +7627,7 @@ function 계획임시저장_() {
   try {
     var 값 = function(id) { var el = document.getElementById(id); return el ? el.value : ''; };
     var d = {
-      hname: 값('pHosp'), date: 값('pDate'),
+      hname: 값('pHosp'), hcode: typeof 쓰던코드_ === 'function' ? 쓰던코드_('pHosp') : '', date: 값('pDate'),
       purpose: 값('pPurpose'), contact: 값('pContact'), prep: 값('pPrep'),
       typeEtc: 값('pTypeEtc'),
       // 신규 병원일 때만 열리는 리드 블록 — 필수칸이 여기 몰려 있다
@@ -7420,6 +7719,7 @@ function 계획임시저장복구_() {
     META_PREFILL = null;
     메타배너갱신_();
     var 넣기 = function(id, v) { var e2 = document.getElementById(id); if (e2) e2.value = v || ''; };
+    고른병원맞춤_('pHosp', d.hname, d.hcode);
     넣기('pHosp', d.hname);
     /* 병원명을 넣은 **뒤에** 부른다 — 리드 블록(#pLeadSec)을 여는 것이 이 함수다.
        열기 전에 그 안의 칸을 채우면 화면에 안 보이는 값이 되고, 저장 때 검증이
@@ -7648,6 +7948,7 @@ function deleteLog(열쇠) {
     busy(false);
     // 목록에서 그 카드만 걷어낸다 — 목록을 다시 부르면 왕복이 하나 는다
     MINE.logs = (MINE.logs || []).filter(function(x) { return 열쇠_(x) !== 열쇠; });
+    if (typeof 최근비우기_ === 'function') 최근비우기_();
     DASH = null; FLOW = null; KPIT = null; NCARE = null;
     renderMine();
     toast(r.msg || '지웠습니다.');
@@ -13663,6 +13964,7 @@ function ncPlan(id) {
   META_PREFILL = null;
   메타배너갱신_();
   show('plan');
+  고른병원맞춤_('pHosp', p.hname, p.code);
   document.getElementById('pHosp').value = p.hname;
   // 방문 주기 대상(미가입 병원)은 카테고리를 N-Care로 골라 둔다 — 주기 방문은 케어 방문이다. 바꾸고 싶으면 칩을 다시 누르면 된다
   var 케어칩 = p.visit && p.visit.state && p.visit.state !== 'none' && document.querySelector('#pCat .chip[data-v="N-Care"]');
