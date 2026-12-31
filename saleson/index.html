@@ -954,6 +954,22 @@
 #npModal h3{margin:0 0 4px;font-size:18px}
 #npModal textarea{min-height:64px}
 #npModal .np-hosp{font-size:16.5px;font-weight:700;margin-top:12px}
+#homeRoute,#homeFB{margin:0 0 16px}
+.dc-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 8px}.dc-h b{font-size:16px}
+.dc-h~.dc-h{margin-top:18px}
+.dc-h span,.dc-sub{color:#4e5968;font-size:12.5px;font-weight:400}
+.dc-kv{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px 12px;margin:8px 0}
+.dc-kv dt{color:#4e5968;font-size:13.5px}.dc-kv dd{margin:0;overflow-wrap:anywhere}.dc-kv dd.wrong .tx{text-decoration:line-through;color:#8b95a1}
+.dc-kv.sm{font-size:13.5px;margin:6px 0}
+#homeFB details{border-top:1px solid #eef0f3;padding:8px 0 0;margin-top:8px}#homeFB summary{cursor:pointer;font-weight:700;font-size:13.5px;min-height:28px}
+.dc-v{border-top:1px solid #eef0f3;padding:10px 0;margin-top:8px}
+.dc-q{color:#4e5968;font-size:13px;padding-left:10px;border-left:3px solid #e5e8eb;margin-top:4px}
+.dc-help{background:#fff4dd;color:#6b4400;border-radius:10px;padding:8px 12px;margin-top:6px;font-size:13.5px}
+.dc-flag{color:#b42318;font-size:12.5px;margin-top:4px}
+.dc-fb{display:block;border:0;background:none;color:#4e5968;text-decoration:underline;font-size:12.5px;padding:6px 0;cursor:pointer}
+.dc-b{display:inline-block;border-radius:6px;padding:1px 7px;font-size:11.5px;background:#fff4dd;color:#6b4400}
+.dc-stops{margin:0 0 6px;padding-left:22px}.dc-stops li{padding:5px 0}
+.dc-say{background:#f4f6f8;border-radius:12px;padding:12px 16px;margin-top:10px}.dc-say ol{margin:4px 0 0;padding-left:20px}.dc-say li{padding:2px 0}.dc-say b+.dc-sub{margin-top:8px}
 #homeVS{margin:0 0 16px}
 #homeVS .vs-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 8px}
 #homeVS .vs-h b{font-size:16px}
@@ -1355,6 +1371,9 @@
   <!-- 팀장이 오늘 정한 것(12-31) — 이사에게만. 유닛(조) 변경·기한 연장을 당일 알 수 있게. mg알림_이 그린다 -->
   <section id="mgNotice" aria-label="팀장이 오늘 정한 것"></section>
   <section id="homeToday" aria-label="오늘 방문 계획" style="display:none"></section>
+  <!-- 신입 오늘 동선 카드·다음 날 피드백(12-31) — 홈코치_가 그린다. 서버에서 꺼져 있으면 숨는다 -->
+  <section id="homeRoute" class="card" aria-label="오늘 동선" style="display:none"></section>
+  <section id="homeFB" class="card" aria-label="활동 피드백" style="display:none"></section>
   <!-- 영업 달력(12-11) — 12-29부터 오늘 방문 계획·방문 전략·주간 목표 아래. 출장·외근 등록, 월·주·일 보기, 해시계 외근·휴가·출퇴근 자동 반영. renderCal이 그린다 -->
   <!-- 방문 전략(12-22) — 큐돌이가 방문 전날 지난 기록으로 만든 전략. 홈방문전략_이 그린다. 전략이 없으면 숨는다 -->
   <section id="homeVS" class="card" aria-label="방문 전략" style="display:none"></section>
@@ -2587,7 +2606,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612311335-74c37fe';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202612311850-a499d9d';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -4017,6 +4036,7 @@ function renderHome() {
   홈임시저장알림_();
   홈일지알림_();
   if (typeof 홈방문전략_ === 'function') 홈방문전략_();
+  if (typeof 홈코치_ === 'function') 홈코치_();
   제안시작버튼_();
   브리핑갱신_();
 
@@ -7069,6 +7089,8 @@ function 관문호출_(경로, 몸통) {
         throw Object.assign(new Error(문구), { 상태: res.status, 결과: res.status === 409 && /^같은 내용이 이미 저장돼/.test(문구) ? '이미저장'
           : res.status >= 400 && res.status < 500 ? '거절' : 읽기 ? '오류' : '모름' });
       }
+      // 일정·기록·재연락일이 바뀌면 홈의 피드백·동선 카드를 다시 받는다(12-31)
+      if (!읽기 && typeof dc무효_ === 'function' && /^\/saleson-(plan-act|visit-act|lead-act|calendar|weekly|inbound|demo-failures)$/.test(경로)) dc무효_();
       return j;
     });
   }, function(e) {
@@ -11170,6 +11192,154 @@ function vsClose() {
   var 창 = document.getElementById('vsModal'); if (창) 창.style.display = 'none';
   var 몸 = document.getElementById('vsBody'); if (몸) 몸.innerHTML = '';
 }
+
+/* 다음 날 피드백·신입 오늘 동선 카드(12-31, 유영환 이사) — 홈 카드. 서버 saleson-day-coach가 본인 것(mine)과, 팀장·이사에게만 팀 것(team)을 준다.
+   홈이 저절로 부르는 조회라 관문호출_을 거치지 않는다 — 함수가 없거나 꺼져 있으면 카드만 숨는다. 받은 내용은 그 로그인(tok)에게만 그린다. */
+var DC = { tok: '', at: 0, seq: 0, busy: false, data: null, msg: {}, 저장: {} };
+function dc오늘_() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
+var DC_줄 = [['good', '잘한 점'], ['fix', '보완'], ['today', '오늘 할 일']];
+var DC_목표 = { met: '이뤘습니다', partly: '일부 이뤘습니다', not_met: '이루지 못했습니다', unknown: '기록에서 확인되지 않음', unread: '비교하지 않음' };
+function dcCall_(body) {
+  body.토큰 = TOKEN;
+  var 제어 = typeof AbortController !== 'undefined' ? new AbortController() : null, 시계 = 제어 ? setTimeout(function() { 제어.abort(); }, API_TIMEOUT) : 0;   // 응답이 오지 않는 요청이 카드를 잠그지 않게
+  return fetch(GATE_URL + '/saleson-day-coach', { signal: 제어 ? 제어.signal : undefined, method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+    .then(function(res) { if (body.action === 'list' && (res.status === 401 || res.status === 403 || res.status === 404)) return { ok: true, feedback: null, route: null };   // 함수를 내렸거나 로그인이 무효면 카드도 내린다
+      return res.json().catch(function() { return null; }); }).catch(function() { return null; }).then(function(d) { if (제어) clearTimeout(시계); return d; });
+}
+function dcQ_(xs) { return (xs || []).map(function(e) { return '<div class="dc-q">' + esc(vsDay_(e.date, '0000-01-01')) + ' 기록 · 「' + esc(e.quote) + '」</div>'; }).join(''); }
+function dcFlag_(x, part, 관리) {
+  var g = x.flags && x.flags[part], 키 = Number(x.id) + ':' + part, 말 = DC.msg[키] ? DC.msg[키].text : '';
+  return (g ? '<div class="dc-flag">' + esc(g.by) + ' 님이 사실과 다르다고 표시했습니다' + (g.note ? ' · ' + esc(g.note) : '') + '</div>' : '')
+    + (관리 ? '<button type="button" class="dc-fb" data-dc="' + 키 + '"' + (DC.저장[키] ? ' aria-disabled="true"' : '') + ' onclick="dcFlag(' + Number(x.id) + ',\'' + part + '\',' + (g ? 'false' : 'true') + ')">' + (DC.저장[키] ? '저장 중' : g ? '표시 취소' : '틀림 표시') + '</button>' : '')
+    + (말 ? '<div class="dc-flag" role="status">' + esc(말) + '</div>' : '');
+}
+function dcLines_(x, 관리) {
+  return '<dl class="dc-kv">' + DC_줄.map(function(r) {
+    var v = x[r[0]]; if (!v || (r[0] === 'today' && x.지난날)) return '';   // 받은 날이 지나면 「오늘 할 일」은 보이지 않는다
+    var g = x.flags && x.flags[r[0]];
+    return '<dt>' + r[1] + '</dt><dd' + (g ? ' class="wrong"' : '') + '>' + (v.gone ? '<span class="dc-sub">근거 기록이 바뀌어 이 줄은 보이지 않습니다.</span>'
+      : '<span class="tx">' + (v.hospital ? '<b>' + esc(v.hospital) + '</b> ' : '') + esc(v.text) + '</span>' + dcFlag_(x, r[0], 관리)) + '</dd>';
+  }).join('') + '</dl>';
+}
+function dcVisit_(v, x, 관리) {
+  if (v.gone) return '<div class="dc-v dc-sub">지워졌거나 담당자가 바뀐 기록입니다.</div>';
+  var h = '<div class="dc-v"><b>' + esc(v.hospital || '병원명 없음') + '</b> <span class="dc-sub">' + esc(vsDay_(v.date, '0000-01-01')) + ' · ' + esc(v.activity) + (v.late ? ' · 늦게 들어온 기록' : v.carried ? ' · 전날 다 다루지 못한 기록' : '') + '</span>';
+  if (v.changed) return h + '<div class="dc-sub">피드백을 만든 뒤 기록이 바뀌었습니다.</div></div>';
+  var n = v.next, 줄 = [];
+  if (v.goalState !== 'none') 줄.push(['방문 목표', esc(v.goal) + '<div class="dc-sub">' + esc(v.goalSource) + ' · 결과: ' + esc(DC_목표[v.goalState] || '') + (v.goalReason ? ' · ' + esc(v.goalReason) : '') + '</div>' + dcQ_(v.goalEvidence)]);
+  줄.push(['다음 날짜', n.date ? esc(vsDay_(n.date, '0000-01-01')) : n.dateSaid.length ? dcQ_(n.dateSaid) : '기록에 없습니다']);
+  줄.push(['다음 할 일', n.action ? esc(n.action) : n.actionSaid.length ? dcQ_(n.actionSaid) : '기록에 없습니다']);
+  줄.push(['고객의 말', v.customerSaid.length ? dcQ_(v.customerSaid) : v.customer === 'field' ? '「고객 반응」 칸에 적혀 있습니다' : v.customer === 'no' ? '기록에서 찾지 못했습니다' : '확인하지 않았습니다']);
+  h += '<dl class="dc-kv sm">' + 줄.map(function(r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl>';
+  if (v.blocked) h += '<div class="dc-help"><b>같은 이유로 다시 막혔습니다. 팀장 동행을 상의해 보세요.</b><div>' + esc(v.blocked.reason) + '</div>' + dcQ_(v.blocked.evidence) + '</div>';
+  return h + dcFlag_(x, 'visit:' + Number(v.log), 관리) + '</div>';
+}
+function dcMore_(x, 관리, 열림) {
+  if (!x.visits.length && !x.missing.length) return '';
+  return '<details data-key="v' + Number(x.id) + '"' + (열림['v' + x.id] ? ' open' : '') + ' ontoggle="dcOpen(this,' + Number(x.id) + ')"><summary>방문별로 보기' + (x.visits.length ? ' ' + x.visits.length + '건' : '') + '</summary>'
+    + x.visits.map(function(v) { return dcVisit_(v, x, 관리); }).join('')
+    + (x.missing.length ? '<div class="dc-v"><b>기록이 없는 방문 계획</b>' + x.missing.map(function(m) { return '<div class="dc-sub">' + esc(m.hospital) + ' · ' + esc(vsDay_(m.date, '0000-01-01')) + ' · ' + esc(m.activity) + '</div>'; }).join('')
+      + '<div class="dc-sub">다녀왔으면 기록을, 가지 않았으면 계획을 연기하거나 취소해 주세요.</div></div>' : '')
+    + (x.rest ? '<div class="dc-sub">남은 기록 ' + Number(x.rest) + '건은 다음 영업일에 다룹니다.</div>' : '')
+    + (x.kind === '요약' ? '<div class="dc-sub">' + (x.reason === '예산한도' ? '이번 달 AI 예산 한도에 도달해 기록의 칸만 보고 정리했습니다.' : 'AI 분석 없이 기록의 칸만 보고 정리했습니다.') + '</div>' : '') + '</details>';
+}
+function dcRoute_(r, 열림) {
+  var 곳 = function(x, i) {
+    return '<li><b>' + esc(x.hospital) + '</b> <span class="dc-sub">' + esc([x.time, x.region, x.activity].filter(Boolean).join(' · ')) + (x.last ? ' · 지난 기록 ' + esc(vsDay_(x.last, '0000-01-01')) : '') + '</span>'
+      + (x.demo ? '<div class="dc-help">데모 일정입니다. 팀장이나 선배와 함께 가는지 먼저 확인해 주세요.</div>' : '') + '</li>';
+  };
+  var h = '<div class="dc-h"><b>오늘 동선</b><span>' + esc(vsDay_(r.today, r.today)) + '</span></div>';
+  h += r.stops.length ? '<ol class="dc-stops">' + r.stops.map(곳).join('') + '</ol><div class="dc-sub">같은 지역끼리 묶고 시각과 등록 순서로 놓았습니다. 이동 시간은 계산하지 않았습니다.</div>'
+    : '<p>' + (r.addedToday.length ? '오늘 등록한 일정(' + esc(r.addedToday.join(', ')) + ')은 저장돼 있습니다. 동선은 전날까지 등록한 일정으로 만듭니다.' : '전날까지 등록한 오늘 방문 일정이 없습니다. 갈 병원을 일정에 등록해 주세요.') + '</p>'
+      + '<button type="button" class="btn" onclick="show(\'plan\')">+ 계획 등록</button>';
+  if (r.stops.length && r.addedToday.length) h += '<div class="dc-sub">오늘 추가한 일정(' + esc(r.addedToday.join(', ')) + ')은 순서에 넣지 않았습니다.</div>';
+  if (r.unknown) h += '<div class="dc-sub">SalesON 병원으로 확인되지 않은 장소 ' + Number(r.unknown) + '건은 뺐습니다.</div>';
+  h += r.say.map(function(s) { return '<div class="dc-say"><div class="dc-sub">' + esc(s.when) + '에서 여는 말</div><b>「' + esc(s.opener) + '」</b><div class="dc-sub">꼭 물을 질문</div><ol>' + s.questions.map(function(q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol></div>'; }).join('');
+  var 연락 = function(c) { return '<div>' + esc(c.hospital) + ' <span class="dc-sub">' + esc([c.region, vsDay_(c.due, '0000-01-01') + '에 다시 연락하기로 적음'].filter(Boolean).join(' · ')) + '</span></div>'; };
+  if (r.callbacks.length) h += '<div class="dc-v"><b>다시 연락할 병원</b>' + r.callbacks.slice(0, 3).map(연락).join('')
+    + (r.callbacks.length > 3 ? '<details data-key="cb"' + (열림.cb ? ' open' : '') + '><summary>' + (r.callbacks.length - 3) + '곳 더 보기</summary>' + r.callbacks.slice(3).map(연락).join('') + '</details>' : '') + '</div>';
+  return h;
+}
+function 홈코치_() {
+  var 동 = document.getElementById('homeRoute'), 피 = document.getElementById('homeFB');
+  if (!동 || !피 || typeof TOKEN === 'undefined') return;
+  if (DC.tok !== TOKEN) DC = { tok: TOKEN, at: 0, seq: 0, busy: false, data: null, msg: {}, 저장: {} };   // 다른 사람이 로그인하면 앞 사람 것을 버린다
+  var 오늘 = dc오늘_();
+  if (TOKEN && !DC.busy && Date.now() >= DC.at) {   // at = 다음에 물어도 되는 때
+    var 내 = DC, 번호 = ++내.seq; 내.busy = true; 내.물은날 = 오늘;
+    dcCall_({ action: 'list' }).then(function(d) {
+      if (내 !== DC || 번호 !== 내.seq) return;   // 그사이 저장했거나 다시 물었으면 옛 목록이다
+      내.busy = false; 내.at = Date.now() + (d && d.ok ? 5 * 60000 : 30000);   // 실패하면 30초 뒤부터 다시 묻는다
+      if (d && d.ok) { DC.data = d; DC.옛것 = 0; DC.day = (d.route || d.feedback || {}).today || dc오늘_(); dc안내_(); }   // 기준일은 서버의 날짜 — 자정에 걸친 응답을 오늘 것으로 보지 않는다
+      else if (DC.옛것) DC.옛것 = 2;
+      홈코치_();
+      clearTimeout(DC.시계); DC.시계 = setTimeout(dc다시_, Math.max(1000, 내.at - Date.now()));   // 홈을 켜 둔 동안 새로 만든 장과 끄기를 따라간다
+    });
+  }
+  var r = DC.data && DC.data.route, f = DC.data && DC.data.feedback, 지난날 = !!DC.data && DC.day !== 오늘;
+  if (지난날) { r = null; if (!DC.busy && DC.물은날 !== 오늘) { DC.at = 0; return 홈코치_(); } }   // 어제 받은 동선을 「오늘」로 보이지 않는다
+  var 열림 = {}, 앞 = document.activeElement, 앞키 = '';
+  [동, 피].forEach(function(칸) {
+    칸.querySelectorAll('details[open]').forEach(function(d) { 열림[d.dataset.key] = 1; });
+    if (앞 && 칸.contains && 칸.contains(앞)) 앞키 = 앞.dataset.dc ? '[data-dc="' + 앞.dataset.dc + '"]' : 앞.tagName === 'SUMMARY' ? '[data-key="' + 앞.parentNode.dataset.key + '"]>summary' : '';
+  });
+  // 일정을 저장한 뒤에는 새로 받을 때까지 옛 동선을 보이지 않는다
+  동.innerHTML = !r ? '' : !DC.옛것 ? dcRoute_(r, 열림) : '<div class="dc-h"><b>오늘 동선</b></div><p>' + (DC.옛것 === 2 ? '바뀐 일정을 불러오지 못했습니다. <button type="button" class="btn" onclick="DC.at=0;홈코치_()">다시 불러오기</button>' : '바뀐 일정을 불러오는 중입니다.') + '</p>';
+  동.style.display = r ? '' : 'none';
+  var 초점 = function() { var 새 = 앞키 && document.querySelector(앞키); if (새) 새.focus({ preventScroll: true }); };   // 카드 안에 있던 초점만 되돌린다
+  if (!f || (!f.mine && !f.team.length)) { 피.innerHTML = ''; 피.style.display = 'none'; 초점(); return; }
+  [f.mine].concat(f.team).forEach(function(x) { if (x) x.지난날 = 지난날 || !!DC.옛것; });
+  var h = '', m = f.mine;
+  if (m) h += '<div class="dc-h"><b>지난 활동 피드백</b><span>' + esc(vsDay_(m.on, 오늘)) + ' · 본인과 팀장, 담당임원만 봅니다</span></div>' + dcLines_(m, false) + dcMore_(m, false, 열림);
+  if (f.team.length) h += '<div class="dc-h"><b>팀 활동 피드백</b><span>' + f.team.length + '명</span></div>' + f.team.map(function(x) {
+    var k = 't' + x.id, 도움 = (x.escort || []).length;
+    return '<details data-key="' + k + '"' + (열림[k] ? ' open' : '') + '><summary>' + esc(x.rep) + ' <span class="dc-sub">' + esc(vsDay_(x.on, 오늘)) + ' · 방문 ' + x.visits.length + '건' + (x.missing.length ? ' · 기록 없음 ' + x.missing.length + '건' : '') + '</span>' + (도움 ? ' <span class="dc-b">동행 상의 ' + 도움 + '곳</span>' : '') + '</summary>' + dcLines_(x, true) + dcMore_(x, true, 열림) + '</details>';
+  }).join('');
+  피.innerHTML = h; 피.style.display = '';
+  초점();
+}
+/** 새 목록으로 앞서 확인하지 못한 표시를 다시 본다 — 저장돼 있으면 안내를 지우고, 아니면 그때 다시 누르라고 한다. */
+function dc안내_() {
+  var f = DC.data.feedback, 팀 = (f && f.team) || [];
+  Object.keys(DC.msg).forEach(function(키) {
+    var m = DC.msg[키], i = 키.indexOf(':'), x = 팀.filter(function(y) { return String(y.id) === 키.slice(0, i); })[0];
+    if (!x || !!(x.flags && x.flags[키.slice(i + 1)]) === m.on) delete DC.msg[키];
+    else if (m.모름) DC.msg[키] = { on: m.on, text: '저장되지 않았습니다. 다시 눌러 주세요' };
+  });
+}
+/** 화면으로 돌아왔거나 정한 시간이 됐을 때 — 홈을 보고 있고 다시 물을 때가 됐으면 묻는다. */
+function dc다시_() {
+  if (!document.hidden && typeof 현재뷰_ !== 'undefined' && 현재뷰_ === 'home' && (Date.now() >= DC.at || DC.물은날 !== dc오늘_())) 홈코치_();
+}
+function dcOpen(el, id) {
+  var m = DC.data && DC.data.feedback && DC.data.feedback.mine;
+  if (el.open && m && m.id === id && !m.viewed) { m.viewed = true; dcCall_({ action: 'open', id: id }); }
+}
+/** 일정·기록을 저장하면 받아 둔 카드는 옛것이다 — 떠 있는 조회를 버리고 다시 받는다. 홈에 있으면 바로. */
+function dc무효_() {
+  DC.seq++; DC.busy = false; DC.at = 0; if (DC.data) DC.옛것 = 1;
+  if (typeof 현재뷰_ !== 'undefined' && 현재뷰_ === 'home') setTimeout(홈코치_, 0);
+}
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('visibilitychange', dc다시_);
+function dcFlag(id, part, on) {
+  var 키 = id + ':' + part;
+  if (DC.저장[키]) return;
+  var note = on ? window.prompt('무엇이 사실과 다른가요? (비워도 됩니다)', '') : '';
+  if (note === null) return;
+  var 내 = DC, 찾 = function() { var f = DC.data && DC.data.feedback; return f && f.team.filter(function(x) { return x.id === id; })[0]; }, 장 = 찾();
+  DC.저장[키] = 1; delete DC.msg[키]; 홈코치_();
+  dcCall_({ action: 'flag', id: id, part: part, on: on, note: note, print: 장 && 장.prints ? 장.prints[part] : undefined }).then(function(d) {
+    if (내 !== DC) return;
+    delete DC.저장[키];
+    if (d && d.ok) {
+      var x = 찾();   // 다시 받지 못해도 저장된 표시는 바로 보인다
+      if (x) { x.flags = x.flags || {}; if (d.flag) x.flags[part] = d.flag; else delete x.flags[part]; }
+      if (typeof toast === 'function') toast(d.already && d.flag ? '이미 ' + d.flag.by + ' 님이 표시했습니다' : on ? '틀림으로 표시했습니다' : '표시를 취소했습니다');
+    } else DC.msg[키] = d && d.error && d.error !== '처리에 실패했습니다' ? { on: on, text: d.error } : { on: on, 모름: 1, text: '저장됐는지 확인하는 중입니다' };
+    DC.seq++; DC.busy = false; DC.at = 0; 홈코치_();
+  });
+}
+/* 다음 날 피드백·동선 카드 끝 */
 
 /* 미팅 스케줄(12-18, 유영환 이사) — 영업활동 탭. 서버 saleson-meeting(_공유/미팅.mjs)이 권한·상태·판 번호를 판정한다.
    화면은 서버가 준 me(sales·admin·approver)로 단추만 가린다 — 막는 것은 서버다. GAS 폴백 없음.
