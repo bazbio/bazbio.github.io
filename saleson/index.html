@@ -2610,7 +2610,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202701011747-69a95df';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202701012137-32d7db8';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -9204,7 +9204,7 @@ function Q4HomeSafeLabel(){return Q4H.period?q4HomePeriodLabel():'4분기';}
    칸에 모이는 것: SalesON 출장·외근(고칠 수 있음) · 방문 계획(계획 화면이 원천) · 해시계 외근·휴가(국내영업, 읽기만).
    12-12 이사 결정: 출퇴근 시각은 해시계에서만 보고 여기는 일정만(ⓑ), 모든 활동은 방문 목적이 앞에 오고 방문처가 뒤에 온다(ⓔ).
    ⚠ 시험(test/fieldcalendar-ui.test.mjs)이 아래 CAL 선언부터 「영업 달력 끝」 표지까지를 떼어 돌린다. 표지를 지우지 않는다. */
-var CAL = { mode: 'month', anchor: '', anchorAuto: true, filter: 'all', filterLabel: '', data: null, key: '', seq: 0, sess: 0, gen: 0, err: '', stale: '', saving: false, edit: null, snap: '' };
+var CAL = { mode: 'week', anchor: '', anchorAuto: true, filter: 'all', filterLabel: '', data: null, key: '', seq: 0, sess: 0, gen: 0, err: '', stale: '', saving: false, edit: null, snap: '' };
 // seq: 조회 차례, sess: 로그인 세션, gen: 등록 창 세대(늦은 쓰기 응답이 새로 연 창을 닫지 않게)
 // anchorAuto: 기준일이 '오늘'로 자동으로 잡힌 것인가 — 사용자가 옮기지 않았으면 날짜가 넘어갈 때 오늘로 따라간다(반증리뷰 2판)
 // stale: 같은 기간을 다시 받다 실패 — 받아 둔 달력은 그대로 보이고 작은 줄만 붙는다
@@ -9237,7 +9237,7 @@ function calRange_(mode, a) {
   var last = calAdd_(calMonth_(a, 1), -1), end = calAdd_(last, 6 - calD_(last).getUTCDay());
   return { from: start, to: end };
 }
-function calReset() { CAL.seq++; CAL.sess++; CAL.data = null; CAL.key = ''; CAL.err = ''; CAL.saving = false; CAL.filter = 'all'; CAL.filterLabel = ''; CAL.anchor = ''; CAL.anchorAuto = true; CAL.stale = ''; CAL.mode = 'month'; calClose(); var b = document.getElementById('homeCal'); if (b) { b.innerHTML = ''; b.style.display = 'none'; } }
+function calReset() { CAL.seq++; CAL.sess++; CAL.data = null; CAL.key = ''; CAL.err = ''; CAL.saving = false; CAL.filter = 'all'; CAL.filterLabel = ''; CAL.anchor = ''; CAL.anchorAuto = true; CAL.stale = ''; CAL.mode = 'week'; calClose(); var b = document.getElementById('homeCal'); if (b) { b.innerHTML = ''; b.style.display = 'none'; } }
 
 /** 받기. force가 아니면 같은 기간의 그려 둔 것을 쓴다. force면 그려 둔 것을 먼저 보이고 뒤에서 다시 받는다(홈 들어올 때·오늘·저장 뒤).
  *  돌려주는 약속은 이 조회가 화면에 반영된 뒤(또는 더 새 조회에 밀린 뒤) 풀린다 */
