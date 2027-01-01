@@ -1169,6 +1169,10 @@
 .cal-line.l-eq{background:#f76707}
 .cal-line.l-nc{background:#0ca678}
 .cal-visit .cal-line{margin-right:2px}
+/* 병원의 N-Care 가입 여부(2027-01-01 이사) — 방문 목적 딱지(채운 색)와 헷갈리지 않게 병원 이름 아래 테두리 표지로 */
+.cal-nc{display:inline-block;font-size:11px;font-weight:600;line-height:1.45;padding:0 6px;border-radius:6px;border:1px solid #d1d6db;background:#fff;color:#6b7684;white-space:nowrap}
+.cal-nc.on{border-color:#05754a;color:#05754a;background:#e5f7ef;font-weight:700}
+.cal-week td .cal-nc{margin:2px 0 3px 2px}
 .cal-legend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}
 .cal-legend .cal-chip{display:inline-block}
 .cal-note{font-size:12px;color:#6b7684;margin-left:4px}
@@ -2606,7 +2610,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202612311850-a499d9d';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202701011747-69a95df';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -9317,6 +9321,13 @@ function calSrc_(x) {
 }
 /** 영업 구분 딱지 — 방문 계획의 장비·N-Care(12-13 이사). 색만으로 가르지 않게 글도 넣는다 */
 function calLine_(line) { return line === '장비' ? '<b class="cal-line l-eq">장비</b>' : line === 'N-Care' ? '<b class="cal-line l-nc">N-Care</b>' : ''; }
+/** 병원의 N-Care 가입 여부 표지(2027-01-01 이사) — 서버가 nc를 준 방문 계획에만. full이면 미가입 까닭(해지·장비 없음)까지 쓴다 */
+function calNcWhy_(nc) { return nc.joined ? '' : nc.churned ? '해지 ' + calMd_(nc.churned) : nc.eq ? '' : '장비 없음'; }
+function calNc_(x, full) {
+  if (!x.nc) return '';
+  var 까닭 = calNcWhy_(x.nc), 글 = x.nc.joined ? '✓ N-Care 가입' : 'N-Care 미가입';
+  return '<span class="cal-nc' + (x.nc.joined ? ' on' : '') + '"' + (까닭 ? ' title="' + esc(까닭) + '"' : '') + '>' + 글 + (full && 까닭 ? ' · ' + esc(까닭) : '') + '</span>';
+}
 /** 칩 본문 — 방문 목적이 앞, 방문처가 뒤(12-12 이사 결정 ⓔ). 휴가는 place가 종류(연차·오전반차 등)이고 목적이 없다 */
 function calBody_(x) { return (x.category ? '[' + x.category + '] ' : '') + (x.place || x.kind); }
 function calChip_(x, short) {
@@ -9397,6 +9408,8 @@ function renderCal() {
     h += CAL.mode === 'month' ? calMonthHtml_(d) : CAL.mode === 'week' ? calWeekHtml_(d) : calDayHtml_(d);
     h += '<div class="cal-legend"><span class="cal-chip k-out">외근(해시계 승인)</span><span class="cal-chip k-out src-sl">외근(SalesON 등록)</span><span class="cal-chip k-trip src-sl">출장</span>'
       + '<span class="cal-chip k-leave">휴가</span><span class="cal-chip k-visit">방문 계획</span><span class="cal-chip k-visit"><b class="cal-line l-eq">장비</b>장비 판매</span><span class="cal-chip k-visit"><b class="cal-line l-nc">N-Care</b>N-Care</span><span class="cal-chip k-plan">기타 계획(결제·세미나 등)</span><span class="cal-chip k-out wait">승인 대기</span>'
+      + (CAL.mode === 'month' ? '' : '<span class="cal-nc on">✓ N-Care 가입</span><span class="cal-nc">N-Care 미가입</span>')
+      + (d.ncOk === false ? '<span class="cal-note err">병원의 N-Care 가입 여부를 불러오지 못했습니다</span>' : '')
       + calHsNote_(d) + '</div>';
   }
   box.innerHTML = h;
@@ -9467,7 +9480,7 @@ function calWeekHtml_(d) {
     h += '<tr><th scope="row">' + esc(p.name) + (p.team ? '<small>' + esc(p.team) + '</small>' : '') + 표지 + '</th>' + 날.map(function(x) {
       var xs = d.items.filter(function(i) { return i.repId === p.id && i.from <= x && x <= i.to; });
       return '<td class="' + calDayCls_(x, d) + '">'
-        + xs.map(function(i) { var 때 = calWhen_(i); return calChip_(i, false) + (때 && 때 !== '종일' ? '<span class="cal-t">' + esc(때) + '</span>' : ''); }).join('') + '</td>';
+        + xs.map(function(i) { var 때 = calWhen_(i); return calChip_(i, false) + calNc_(i, false) + (때 && 때 !== '종일' ? '<span class="cal-t">' + esc(때) + '</span>' : ''); }).join('') + '</td>';
     }).join('') + '</tr>';
   });
   return h + '</tbody></table></div>';
@@ -9490,7 +9503,7 @@ function calDayHtml_(d) {
       + '</div>';
     o.xs.forEach(function(x) {
       var 때 = calWhen_(x);
-      h += '<div class="cal-row">' + calChip_(x, false) + (때 ? '<span class="cal-rt">' + esc(때) + '</span>' : '')
+      h += '<div class="cal-row">' + calChip_(x, false) + calNc_(x, true) + (때 ? '<span class="cal-rt">' + esc(때) + '</span>' : '')
         + (x.purpose ? '<span class="cal-rp">' + esc(x.purpose) + '</span>' : '')
         + '<i class="cal-src">' + esc(calSrc_(x)) + '</i>'
         + (x.canEdit ? '<button type="button" class="btn cal-edit" onclick="calOpen(\'' + esc(x.key) + '\')">고치기</button>' : '') + '</div>';
