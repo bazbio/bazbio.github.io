@@ -742,6 +742,93 @@
 .wkdoc .wktools .btn{padding:10px 12px;font-size:13px;white-space:nowrap}
 .wkdialog{border:0;border-radius:18px;max-width:460px;width:calc(100% - 40px);padding:24px}.wkdialog::backdrop{background:#17233788}.wkdialog input,.wkdialog textarea{box-sizing:border-box;width:100%}
 @media(max-width:850px){.wkgrid{grid-template-columns:minmax(0,1fr)}.wktoolbar{align-items:flex-start}.wktoolbar>div{width:100%}.wkqueue{font-size:13px}.wkdoc{padding:16px}.wktools .btn{flex:1}.wktools select{min-width:0}.wkactivity select{max-width:100%}}
+/* IC-CSS-START */
+/* 내 인센티브(2027-01-01) */
+#view-incentive .wrap{max-width:860px}
+#icBody[aria-busy=true]{opacity:.6}
+#icBody .ic-head{display:flex;align-items:center;gap:8px;margin:4px 0 12px}
+#icBody .ic-head label{font-size:13px;color:#4e5968}
+#icBody .ic-head select{width:auto;flex:0 1 170px}
+#icBody .ic-head .btn{margin-left:auto}
+#icBody .ic-note{background:#fff7e0;color:#7a4b00;border-radius:12px;padding:11px 14px;font-size:13px;line-height:1.55;margin-bottom:12px}
+#icBody small{font-size:12px;font-weight:500;color:#5f6b7a}
+#icBody .ic-chip{display:inline-block;font-size:11.5px;font-weight:600;border-radius:6px;padding:2px 7px;margin-left:4px;white-space:nowrap;background:#eef0f3;color:#4e5968}
+#icBody .ic-chip.blue{background:#e8f1ff;color:#1b64da}
+#icBody .ic-chip.green{background:#e3f6ed;color:#04693f}
+#icBody .ic-chip.amber{background:#fff1cc;color:#7a4b00}
+#icBody .ic-lbl{font-size:13px;color:#4e5968;font-weight:600}
+#icBody .ic-big{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.25;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+#icBody .ic-wait{display:flex;justify-content:space-between;gap:10px;background:#fff7e0;color:#7a4b00;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+#icBody .ic-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;margin:12px 0 6px}
+#icBody .ic-row span{color:#4e5968}
+#icBody .ic-row b{font-size:16px;text-align:right;font-variant-numeric:tabular-nums}
+#icBody .ic-track{display:block;height:8px;border-radius:4px;background:#eef0f3;overflow:hidden}
+#icBody .ic-track i{display:block;height:100%;background:#1b64da;border-radius:4px}
+#icBody .ic-next{font-size:14px;margin-top:8px;color:#333d4b;line-height:1.55}
+#icBody .ic-demo{margin-top:12px;padding-top:12px;border-top:1px solid #eef0f3;font-size:14px;line-height:1.55}
+#icBody .ic-parts{margin-top:12px;border-top:1px solid #eef0f3;padding-top:4px}
+#icBody .ic-parts>div:not(.gnote){display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:6px 0;color:#4e5968}
+#icBody .ic-parts b{color:#191f28;white-space:nowrap}
+#icBody .ic-seg{display:flex;gap:8px;margin-bottom:12px}
+#icBody .ic-step{display:grid;grid-template-columns:62px minmax(0,1fr) 118px;align-items:center;gap:10px;min-height:42px}
+#icBody .ic-step.is-now{border-bottom:1px solid #eef0f3;padding-bottom:6px;margin-bottom:6px}
+#icBody .ic-k{font-size:14px;font-weight:700}
+#icBody .ic-k small,#icBody .ic-v small{display:block}
+#icBody .ic-bar{height:18px;display:block}
+#icBody .ic-bar i{display:block;height:100%;background:#1b64da;border-radius:0 4px 4px 0}
+#icBody .ic-bar i.wait{background:#f2cf7a}
+#icBody .ic-v{text-align:right;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+#icBody .ic-item{padding:12px 0;border-bottom:1px solid #eef0f3;font-size:14px;line-height:1.55}
+#icBody .ic-item:last-child{border-bottom:0}
+#icBody .ic-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+#icBody .ic-top b{overflow-wrap:anywhere}
+#icBody .ic-top span:last-child{text-align:right}
+#icBody .ic-sub{font-size:13px;color:#5f6b7a;line-height:1.55;overflow-wrap:anywhere}
+#icBody .ic-eq{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;color:#4e5968;font-variant-numeric:tabular-nums}
+#icBody .ic-eq b{color:#191f28}
+#icBody .ic-flag{font-size:12.5px;color:#7a4b00;background:#fff9ea;border-radius:8px;padding:8px 10px;margin-top:6px;line-height:1.55;overflow-wrap:anywhere}
+#icBody .ic-link{font:inherit;font-size:13px;font-weight:600;color:#1b64da;background:none;border:0;padding:10px 0;min-height:40px;cursor:pointer}
+#icBody .ic-gap{margin-top:10px}
+#icBody summary{cursor:pointer;font-size:14px;font-weight:600;padding:12px 0;min-height:44px}
+#icBody .ic-items details{border-bottom:1px solid #eef0f3}
+#icBody .ic-items details:last-child{border-bottom:0}
+#icBody .ic-rule p{font-size:13.5px;line-height:1.65;color:#333d4b}
+#icBody .ic-h{font-size:13px;font-weight:700;color:#4e5968;margin:14px 0 4px}
+#icBody .ic-h:first-child{margin-top:0}
+#icBody .ic-line{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:7px 0;line-height:1.5}
+#icBody .ic-line b{font-weight:600}
+#icBody .ic-line span{color:#5f6b7a;text-align:right}
+#icBody .ic-line .ic-chip{text-align:left}
+#icBody .ic-ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+#icBody .ic-ladder>div{background:#f4f5f7;border-radius:10px;padding:8px 4px;text-align:center}
+#icBody .ic-ladder>div.hit{background:#e8f1ff}
+#icBody .ic-ladder span,#icBody .ic-ladder small,#icBody .ic-ladder b{display:block;font-size:12px}
+#icBody .ic-ladder small{font-size:11px}
+#icBody .ic-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#icBody .ic-sum span{display:block;font-size:12.5px;color:#4e5968}
+#icBody .ic-sum b{font-size:19px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#icBody .ic-sum b.warn{color:#b45309}
+#icBody .ic-people{padding-top:4px;padding-bottom:4px}
+#icBody .ic-person{display:grid;grid-template-columns:64px minmax(0,1fr) 128px;align-items:center;gap:12px;width:100%;font:inherit;text-align:left;background:none;border:0;border-bottom:1px solid #eef0f3;padding:12px 0;min-height:60px;cursor:pointer;color:inherit}
+#icBody .ic-person:last-child{border-bottom:0}
+#icBody .ic-person:hover .ic-nm{color:#1b64da}
+#icBody .ic-nm{font-weight:700;font-size:14.5px}
+#icBody .ic-pg small{display:block;margin-top:4px}
+#icBody .ic-back{margin-bottom:10px}
+#icBody .ic-who{font-size:20px;font-weight:700;margin:0 4px 10px}
+#icBody .ic-form{background:#f7f8fa;border-radius:12px;padding:12px;margin:8px 0}
+#icBody .ic-form label{display:block;font-size:12.5px;font-weight:600;color:#4e5968;margin:8px 0 4px}
+#icBody .ic-form input,#icBody .ic-form select,#icBody .ic-form textarea{width:100%;min-width:0;background:#fff}
+#icBody .ic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}
+#icBody .ic-acts{display:flex;gap:8px;margin-top:12px}
+#icBody .ic-tiers>div{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:6px;align-items:center;font-size:13px;margin-bottom:6px;max-width:380px}
+#icBody .ic-roles{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+#icBody .ic-stage{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 0}
+#icBody .ic-stage>i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#eef0f3;color:#4e5968;display:grid;place-items:center;font-size:13px;font-weight:700}
+#icBody .ic-stage.done>i{background:#e3f6ed;color:#04693f}
+#icBody .ic-stage .btn{margin-top:6px}
+@media(max-width:600px){#icBody .ic-sum{grid-template-columns:repeat(2,minmax(0,1fr))}#icBody .ic-grid{grid-template-columns:minmax(0,1fr)}#icBody .ic-person{grid-template-columns:52px minmax(0,1fr) 112px;gap:8px}#icBody .ic-step{grid-template-columns:50px minmax(0,1fr) 112px;gap:8px}#icBody .ic-big{font-size:30px}}
+/* IC-CSS-END */
 /* Q4-CSS-START */
 /* 4분기 실적관리 — 기존 SalesON 카드·버튼·색상 유지 */
 
@@ -1701,6 +1788,11 @@
 </div></div>
 
 <!-- 영업자료 — MA·C-Labs 공식 배포 자료 -->
+<!-- 내 인센티브(2027-01-01) — 성과·분석. 직원은 본인 것만, 팀장·이사는 전원. 공개 스위치가 꺼져 있으면 직원에게 메뉴가 없다 -->
+<div class="view" id="view-incentive"><div class="wrap">
+  <div class="kicker"><div class="bar"></div><div class="lbl">내 인센티브</div></div>
+  <div id="icBody"><div class="card empty">불러오는 중…</div></div>
+</div></div>
 <!-- Q4-MARKUP-START -->
 <div class="view" id="view-performance"><div class="wrap q4-wrap">
   <div class="q4-head"><div><div class="q4-eyebrow">2026년 4분기 · SalesON</div><h2>목표·실적 관리</h2><div class="gnote">목표에서 병원별 다음 행동까지</div></div><button class="btn pri" onclick="q4Record()">데모 기록</button></div>
@@ -2079,7 +2171,7 @@
 <div class="view" id="view-more"><div class="wrap">
 <div class="kicker"><div class="bar"></div><div class="lbl">전체 메뉴</div></div>
 <div class="mlist" id="menu-top" style="display:none"><button type="button" class="mrow" id="more-meeting" style="display:none" onclick="show('meeting')"><div class="mi" style="background:#188d83">미</div><div class="mb2"><div class="mn">미팅 스케줄</div><div class="ms2">일일·주간·월간 미팅 · 승인 · 회의록 · 할 일</div></div><div class="mc">›</div></button></div>
-<section class="menu-group" data-menu-group="0"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-0" onclick="salesNavToggle('0')">성과·분석</button><div class="mlist" id="menu-items-0" hidden><button type="button" class="mrow" id="more-inbound" style="display:none" onclick="show('inbound')"><div class="mi" style="background:#2468cf">입</div><div class="mb2"><div class="mn">유입·데모 배정</div><div class="ms2">문의 연락 · 담당자 접수 · 예약</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-qudoli" style="display:none" onclick="show('qudoli')"><div class="mi" style="background:#2468cf">주</div><div class="mb2"><div class="mn">내 주간 목표</div><div class="ms2">큐돌이 배정 · 주간 목표 보고서 · 한 주 정리</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-performance" style="display:none" onclick="q4OpenGoals()"><div class="mi" style="background:#1b64da">성</div><div class="mb2"><div class="mn">성과관리</div><div class="ms2">직원 목표 · 4분기 달성 현황</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-dash" onclick="show('dash')"><div class="mi" style="background:#1b64da">현</div><div class="mb2"><div class="mn">현황</div><div class="ms2">방문 활동 · 영업 실적</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-flow" onclick="show('flow')"><div class="mi" style="background:#1b64da">흐</div><div class="mb2"><div class="mn">흐름</div><div class="ms2">월별 영업 퍼널 · 리드 유입</div></div><div class="mc">›</div></button></div></section>
+<section class="menu-group" data-menu-group="0"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-0" onclick="salesNavToggle('0')">성과·분석</button><div class="mlist" id="menu-items-0" hidden><button type="button" class="mrow" id="more-inbound" style="display:none" onclick="show('inbound')"><div class="mi" style="background:#2468cf">입</div><div class="mb2"><div class="mn">유입·데모 배정</div><div class="ms2">문의 연락 · 담당자 접수 · 예약</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-qudoli" style="display:none" onclick="show('qudoli')"><div class="mi" style="background:#2468cf">주</div><div class="mb2"><div class="mn">내 주간 목표</div><div class="ms2">큐돌이 배정 · 주간 목표 보고서 · 한 주 정리</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-performance" style="display:none" onclick="q4OpenGoals()"><div class="mi" style="background:#1b64da">성</div><div class="mb2"><div class="mn">성과관리</div><div class="ms2">직원 목표 · 4분기 달성 현황</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-incentive" style="display:none" onclick="show('incentive')"><div class="mi" style="background:#1b64da">인</div><div class="mb2"><div class="mn">내 인센티브</div><div class="ms2">받을 금액 · 다음 기준까지 · 팀 목표</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-dash" onclick="show('dash')"><div class="mi" style="background:#1b64da">현</div><div class="mb2"><div class="mn">현황</div><div class="ms2">방문 활동 · 영업 실적</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-flow" onclick="show('flow')"><div class="mi" style="background:#1b64da">흐</div><div class="mb2"><div class="mn">흐름</div><div class="ms2">월별 영업 퍼널 · 리드 유입</div></div><div class="mc">›</div></button></div></section>
 <section class="menu-group" data-menu-group="1"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-1" onclick="salesNavToggle('1')">영업활동</button><div class="mlist" id="menu-items-1" hidden><button type="button" class="mrow" id="more-plan" onclick="show('plan')"><div class="mi" style="background:#188d83">계</div><div class="mb2"><div class="mn">계획</div><div class="ms2">방문 계획 등록</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-log" onclick="show('log')"><div class="mi" style="background:#188d83">기</div><div class="mb2"><div class="mn">기록</div><div class="ms2">방문 결과 · 제품 · 실적 입력</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-mine" onclick="show('mine')"><div class="mi" style="background:#188d83">내</div><div class="mb2"><div class="mn">내 입력</div><div class="ms2">내가 쓴 기록 보기 · 수정</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-brief" style="display:none" onclick="show('brief')"><div class="mi" style="background:#188d83">브</div><div class="mb2"><div class="mn">병원 브리핑</div><div class="ms2">제안서 만들기 · 원장·병원 브리핑 보기</div></div><div class="mc">›</div></button></div></section>
 <section class="menu-group" data-menu-group="2"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-2" onclick="salesNavToggle('2')">고객관리</button><div class="mlist" id="menu-items-2" hidden><button type="button" class="mrow" id="more-hosp" style="display:none" onclick="show('hosp')"><div class="mi" style="background:#92703d">병</div><div class="mb2"><div class="mn">병원</div><div class="ms2">병원별 방문 · 데모 · 리드 이력</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-meta" onclick="show('meta')"><div class="mi" style="background:#92703d">M</div><div class="mb2"><div class="mn">Meta DB</div><div class="ms2">광고 문의 · 통화 · 리드 전환</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-ncare" onclick="show('ncare')"><div class="mi" style="background:#92703d">N</div><div class="mb2"><div class="mn">N-Care</div><div class="ms2">고객 케어 · 온보딩 · 노즐</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-demofail" style="display:none" onclick="show('demofail')"><div class="mi" style="background:#92703d">실</div><div class="mb2"><div class="mn">실패관리</div><div class="ms2">실패 이력 · 재접촉 · 재데모</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-story" style="display:none" onclick="show('story')"><div class="mi" style="background:#92703d">스</div><div class="mb2"><div class="mn">성공&amp;실패 스토리</div><div class="ms2">구매 사유 · 실패 사유 · 비교 장비</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-mkt" onclick="show('mkt')"><div class="mi" style="background:#92703d">마</div><div class="mb2"><div class="mn">마케팅</div><div class="ms2">숙련도 · 마케팅 이력 · 인스타 순위</div></div><div class="mc">›</div></button></div></section>
 <section class="menu-group" data-menu-group="3"><button type="button" class="menu-category" aria-expanded="false" aria-controls="menu-items-3" onclick="salesNavToggle('3')">영업지원</button><div class="mlist" id="menu-items-3" hidden><button type="button" class="mrow" id="more-mat" onclick="show('mat')"><div class="mi" style="background:#7b61a8">자</div><div class="mb2"><div class="mn">자료</div><div class="ms2">공식 영업 자료실</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-evt" onclick="show('evt')"><div class="mi" style="background:#7b61a8">학</div><div class="mb2"><div class="mn">학회/세미나</div><div class="ms2">행사별 참석자 · 성과</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-handson" style="display:none" onclick="show('handson')"><div class="mi" style="background:#7b61a8">핸</div><div class="mb2"><div class="mn">핸즈온 세미나</div><div class="ms2">월별 Pool · MA 우선순위 · 일정 확정</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-revcalc" style="display:none" onclick="show('revcalc')"><div class="mi" style="background:#7b61a8">수</div><div class="mb2"><div class="mn">수익 계산기</div><div class="ms2">프로그램별 공헌이익 · DPI · 장비값 회수</div></div><div class="mc">›</div></button><button type="button" class="mrow" id="more-guide" onclick="show('guide')"><div class="mi" style="background:#7b61a8">사</div><div class="mb2"><div class="mn">사용 가이드</div><div class="ms2">SalesOn 사용 안내</div></div><div class="mc">›</div></button></div></section>
@@ -2094,6 +2186,7 @@
 <button id="nav-inbound" data-nav-category="0" style="display:none" onclick="show('inbound')">유입·데모 배정</button>
 <button id="nav-qudoli" data-nav-category="0" style="display:none" onclick="show('qudoli')">내 주간 목표</button>
 <button id="nav-performance" data-nav-category="0" style="display:none" onclick="q4OpenGoals()">성과관리</button>
+<button id="nav-incentive" data-nav-category="0" style="display:none" onclick="show('incentive')">내 인센티브</button>
 <button id="nav-dash" data-nav-category="0" onclick="show('dash')">현황</button>
 <button id="nav-flow" data-nav-category="0" onclick="show('flow')">흐름</button>
 <button type="button" class="nav-group-label" data-nav-group="1" aria-expanded="false" aria-controls="nav-plan nav-log nav-mine" onclick="salesNavToggle(this.dataset.navGroup)">영업활동</button>
@@ -2610,7 +2703,7 @@ document.addEventListener('input', function () { 조작함_ = true; }, true);
    불일치의 실제 원인이었다. Pages 배포 스크립트가 버전을 찍고(version.txt + 아래 상수),
    화면은 앱으로 돌아올 때마다 대조해 다르면 상단 배너를 띄운다. 강제 새로고침은 안 한다 —
    쓰던 입력이 날아간다. */
-var 빌드버전_ = '202701012137-32d7db8';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
+var 빌드버전_ = '202701012248-40bca0f';   // pages배포.js가 배포 시각으로 바꿔 넣는다. 저장소 원본은 dev
 function 버전확인_() {
   if (빌드버전_ === 'dev') return;   // 하네스·GAS 미리보기에서는 조용히
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -2998,6 +3091,7 @@ function onData(d) {
   var cl = vw && String(d.me.team || '').trim() === 'C-Labs';
   wrProbe(d);
   mgProbe(d);
+  icProbe(d);   // 내 인센티브 — 서버가 열어 준 계정에만 메뉴를 보인다(2027-01-01)
   stProbe(d);   // 성공&실패 스토리 — 켜져 있으면 메뉴를 열고 내 미작성 건수를 받는다(12-22)
   ['nav-demofail','more-demofail','quick-demofail'].forEach(function(id) {
     document.getElementById(id).style.display = DEMO_FAILURE_ON && d.dbSrc && !vw ? '' : 'none';
@@ -3057,6 +3151,7 @@ function 세션비우기_() {
   if (typeof wrReset === 'function') wrReset();   // 워룸 목록·상세·늦은 응답(반증리뷰 채택12)
   if (typeof mgReset === 'function') mgReset();   // 결정 대기·유닛 배정 패널 — 이사의 화면·늦은 응답이 다음 사람에게 남지 않게
   if (typeof hoReset === 'function') hoReset();   // 핸즈온 세미나 — 앞사람의 Pool·늦은 응답이 다음 사람 화면에 남지 않게
+  if (typeof icReset === 'function') icReset();   // 내 인센티브 — 앞사람 금액·늦은 응답이 다음 사람 화면에 남지 않게
   if (typeof mtReset === 'function') mtReset();   // 미팅 스케줄 — 앞사람의 미팅·회의록·늦은 응답이 다음 사람 화면에 남지 않게
   if (typeof rcClear === 'function') rcClear();   // 수익 계산기 — 앞사람이 넣은 병원 가격·사입가를 화면·메모리에 남기지 않는다
   if (typeof calReset === 'function') calReset();   // 영업 달력 — 앞사람의 일정·늦은 응답이 다음 사람 화면에 남지 않게
@@ -3347,8 +3442,8 @@ function doOtp() {
 }
 /* 모바일 하단 탭에 자리가 없어 '더보기' 안으로 들어간 화면들.
    이 화면에 있을 때 활성 탭이 하나도 없으면 지금 어디인지 알 수 없다 — 더보기를 켠 채로 둔다. */
-var UNDER_MORE = ['plan', 'log', 'mat', 'evt', 'guide', 'mine', 'meta', 'flow', 'performance', 'dash', 'ncare', 'demofail', 'story', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp', 'handson', 'meeting', 'revcalc'];
-var 화면목록_ = ['home', 'plan', 'log', 'lead', 'mat', 'evt', 'flow', 'kpi', 'dash', 'guide', 'more', 'mine', 'meta', 'ncare', 'week', 'demofail', 'story', 'warroom', 'performance', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp', 'handson', 'meeting', 'revcalc'];
+var UNDER_MORE = ['plan', 'log', 'mat', 'evt', 'guide', 'mine', 'meta', 'flow', 'performance', 'dash', 'ncare', 'demofail', 'story', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp', 'handson', 'meeting', 'revcalc', 'incentive'];
+var 화면목록_ = ['home', 'plan', 'log', 'lead', 'mat', 'evt', 'flow', 'kpi', 'dash', 'guide', 'more', 'mine', 'meta', 'ncare', 'week', 'demofail', 'story', 'warroom', 'performance', 'qudoli', 'inbound', 'mkt', 'brief', 'hosp', 'handson', 'meeting', 'revcalc', 'incentive'];
 var 현재뷰_ = 'home';
 function show(v) {
   if (v === 'inbound' && !ibAllowed()) { toast('장비영업 또는 관리자 계정으로 로그인해 주세요.'); return; }
@@ -3360,6 +3455,7 @@ function show(v) {
   if (v === 'demofail' && (!DEMO_FAILURE_ON || !DATA || !DATA.dbSrc || DATA.me.viewer)) { toast('데모 실패관리는 아직 사용할 수 없습니다.', true); return; }
   if (v === 'story' && !stAllowed()) { toast('성공&실패 스토리는 아직 사용할 수 없습니다.', true); return; }
   if (v === 'warroom' && !wrAllowed()) { toast('워룸은 아직 사용할 수 없습니다.', true); return; }
+  if (v === 'incentive' && !icAllowed()) { toast('내 인센티브는 아직 사용할 수 없습니다.', true); return; }
   if (v === 'handson' && !hoAllowed()) { toast('핸즈온 세미나는 이 계정에서 사용할 수 없습니다.', true); return; }
   if (v === 'revcalc' && !rcAllowed()) { toast('수익 계산기는 아직 사용할 수 없습니다.', true); return; }
   if (v === 'meeting' && !mtAllowed()) { toast('미팅 스케줄은 이 계정에서 사용할 수 없습니다.', true); return; }
@@ -3412,6 +3508,7 @@ function show(v) {
   if (v === 'story') loadStories();
   mg다시_();   // 이사 — 팀장이 오늘 정한 것을 다시 묻는다(30초에 한 번까지)
   if (v === 'warroom') { loadWarRoom(); loadManage(); }   // 이사에게는 워룸 위쪽에 결정 대기·유닛 배정 패널
+  if (v === 'incentive') { IC.rep = 0; icLoad(); }
   if (v === 'handson') hoRefresh();
   if (v === 'revcalc' && !RC.st) rcOpen();
   if (v === 'meeting') loadMeeting();
@@ -3474,6 +3571,7 @@ function 갈수있나_(v) {
   if (['kpi','week','lead'].indexOf(v)>=0) return false;
   if (화면목록_.indexOf(v) < 0) return false;
   if (v === 'brief') return 브리핑열람_();
+  if (v === 'incentive') return icAllowed();
   if (v === 'handson') return hoAllowed();   // MA 조회 계정은 우선순위·주제 확정까지, 그 밖의 조회 계정은 보기만, C-Labs는 막는다 — 관문 _공유/핸즈온.mjs 역할_과 같은 선
   if (v === 'revcalc') return rcAllowed();   // 계산만 하는 화면 — 조회 계정도 쓸 수 있다
   if (v === 'performance') return q4Allowed();
@@ -7049,6 +7147,7 @@ function 관문호출_(경로, 몸통) {
     || 경로 === '/saleson-war-room' && /"action":"(list|detail|probe)"/.test(String(몸통 || ''))   // 워룸 조회는 읽기(반증리뷰 채택18)
     || 경로 === '/saleson-war-room' && /"action":"ledgerGet"/.test(String(몸통 || ''))   // 데모 건 원장 조회도 읽기(12-17)
     || 경로 === '/saleson-calendar' && /"action":"range"/.test(String(몸통 || ''))   // 영업 달력 조회는 읽기
+    || 경로 === '/saleson-incentive' && /"action":"(probe|read|history)"/.test(String(몸통 || ''))   // 내 인센티브 조회는 읽기
     || 경로 === '/saleson-handson' && /"action":"(month|hospitals)"/.test(String(몸통 || ''))   // 핸즈온 세미나 조회는 읽기
     || 경로 === '/saleson-meeting' && /"action":"(range|one)"/.test(String(몸통 || ''))   // 미팅 스케줄 조회는 읽기
     || 경로 === '/saleson-deal-stories' && /"action":"(list|detail|forLead|pending|past)"/.test(String(몸통 || ''));   // 성공&실패 스토리 조회는 읽기(12-22)
@@ -7063,6 +7162,10 @@ function 관문호출_(경로, 몸통) {
       if (res.status === 401 && 경로 === '/saleson-calendar') {
         // 달력은 홈이 저절로 부른다 — 이 함수 설정 실수(verify_jwt 등)가 전원 로그아웃 고리가 되지 않게 달력 카드 오류로만 둔다(반증리뷰 2판)
         throw Object.assign(new Error('달력 서버가 로그인을 확인하지 못했습니다. 잠시 뒤 다시 불러와 주세요.'), { 상태: 401, 결과: '거절' });
+      }
+      if (res.status === 401 && 경로 === '/saleson-incentive' && !(j && j.ok === false && typeof j.error === 'string')) {
+        // onData가 저절로 묻는다 — 게이트가 낸 401(함수 설정 실수)이 전원 로그아웃이 되지 않게 화면 오류로만 둔다. 함수 자신의 401은 아래 일반 갈래로 간다
+        throw Object.assign(new Error('인센티브 서버가 로그인을 확인하지 못했습니다. 잠시 뒤 [새로고침]을 눌러 주세요.'), { 상태: 401, 결과: '거절' });
       }
       if (res.status === 401 && 경로 === '/saleson-handson' && !(j && j.ok === false && typeof j.error === 'string')) {
         // 핸즈온 세미나도 자체 토큰 관문이다 — 함수 설정 실수(verify_jwt 누락 등)로 게이트가 낸 401이 탭을 연 사람을 로그아웃시키지 않게 화면 오류로만 둔다.
@@ -8683,6 +8786,362 @@ function failCard(l) {
     + (DEMO_FAILURE_ON && DATA.dbSrc ? '<button class="btn ghost" onclick="demoFailureFromLead(' + l.k + ')">실패 이력</button>' : '')
     + '</div></div>';
 }
+/* IC-JS-START */
+/* 내 인센티브(2027-01-01, 유영환 이사) — 성과·분석 탭. 서버 saleson-incentive(_공유/인센티브저장.mjs)가 권한·공개 스위치·계산·확정을 판정한다.
+   화면은 계산하지 않는다 — 받은 금액을 그대로 보인다. 직원에게는 서버가 본인 것만 주고, 팀장·이사에게만 전원 것을 준다.
+   공개 스위치가 꺼져 있으면 직원에게는 probe가 available:false라 메뉴가 없다. GAS 폴백 없음.
+   ⚠ 시험(test/incentive-ui.test.mjs)이 아래 IC 선언부터 「내 인센티브 끝」 표지까지를 떼어 돌린다. 표지를 지우지 않는다. */
+var IC = { on: false, probed: false, gen: 0, seq: 0, data: null, period: '', rep: 0, type: '직판', form: null, draft: {}, busy: false, hist: null, open: {} };
+function icAllowed() { return !!(DATA && DATA.dbSrc && DATA.me && !DATA.me.viewer && IC.on); }
+function icCall(body) { body.토큰 = TOKEN; return 관문호출_('/saleson-incentive', JSON.stringify(body)); }
+function icNav(on) { IC.on = !!on; ['nav-incentive', 'more-incentive'].forEach(function(id) { var el = document.getElementById(id); if (el) el.style.display = on ? '' : 'none'; }); }
+function icReset() {
+  IC.gen++; IC.seq++; IC.probed = false; IC.data = null; IC.period = ''; IC.rep = 0; IC.type = '직판'; IC.form = null; IC.draft = {}; IC.busy = false; IC.hist = null; IC.open = {};
+  icNav(false); var 몸 = document.getElementById('icBody'); if (몸) 몸.innerHTML = '';   // 앞사람 금액을 화면에 남기지 않는다
+}
+function icProbe(d) {
+  if (!d || !d.dbSrc || !d.me || d.me.viewer) { icNav(false); return; }
+  if (IC.probed) return;
+  IC.probed = true; var gen = IC.gen;
+  icCall({ action: 'probe' }).then(function(r) { if (gen !== IC.gen) return; icNav(!!(r && r.available)); if (typeof q4Navigation === 'function') q4Navigation(); },
+    function(e) { if (gen !== IC.gen) return; if (e && e.결과 === '거절') icNav(false); else IC.probed = false; });   // 끊김이면 다음 onData 때 다시 묻는다
+}
+function icLoad() {
+  var seq = ++IC.seq, gen = IC.gen, 몸 = document.getElementById('icBody'); if (!몸) return Promise.resolve();
+  if (!IC.data) 몸.innerHTML = '<div class="card empty">불러오는 중…</div>'; else 몸.setAttribute('aria-busy', 'true');
+  return icCall(IC.period ? { action: 'read', period: IC.period } : { action: 'read' }).then(function(r) {
+    if (seq !== IC.seq || gen !== IC.gen) return;
+    몸.removeAttribute('aria-busy'); IC.data = r; IC.stale = false; IC.period = r.period; icRender();
+  }, function(e) {
+    if (seq !== IC.seq || gen !== IC.gen) return;
+    몸.removeAttribute('aria-busy');
+    if (e && e.결과 === '거절') { ic읽기_(); IC.period = ''; IC.data = null; 실패카드_('icBody', e, function() { icLoad(); }); return; }   // 못 보게 된 분기를 되풀이해 묻지 않는다
+    if (IC.data) { IC.stale = true; icRender(); toast((e && e.message) || '새로 받지 못했습니다.', true); return; }   // 끊김이면 보던 화면과 쓰던 글을 남긴다
+    실패카드_('icBody', e, function() { icLoad(); });
+  });
+}
+function icPeriod(v) { IC.period = v; IC.form = null; IC.draft = {}; IC.data = null; icLoad(); }
+function icPick(id) { IC.rep = id; IC.form = null; IC.draft = {}; icRender(); window.scrollTo(0, 0); }
+function icType(t) { IC.type = t; icRender(); }
+function ic원(n) { return n == null ? '확인 필요' : Math.round(n).toLocaleString('en-US') + '원'; }
+function ic억(n) { return n == null ? '확인 필요' : (Math.floor(n / 1e6) / 100).toFixed(2).replace(/\.?0+$/, '') + '억원'; }
+function ic날(d) { return d ? Number(d.slice(5, 7)) + '/' + Number(d.slice(8, 10)) : ''; }
+function ic분기글(p) { return p.slice(0, 4) + '년 ' + p.slice(6) + '분기'; }
+function ic칩(t, c) { return '<span class="ic-chip ' + (c || '') + '">' + esc(t) + '</span>'; }
+function ic상태칩(s) { return ic칩(s, { '예상': 'gray', '확인 대기': 'amber', '실적 인정': 'blue', '확정': 'green', '지급': 'green' }[s]); }
+function ic단위(p) { return p.role === 'DS' ? '대' : '건'; }
+
+/* ── 개인 화면: ① 지금 나의 상태 ② 더 팔면 얼마 ③ 건별 내역 ④ 다음 판매가 나올 곳 ⑤ 팀 목표 ── */
+function ic상태(p, d) {
+  if (p.added) return '<div class="card ic-now"><div class="ic-lbl">정정으로 정한 금액</div><div class="ic-big">' + ic원(p.final) + '</div><div class="gnote">' + p.adjustments.map(function(a) { return ic원(a.delta) + ' (' + esc(a.reason) + ')'; }).join(', ') + '</div></div>';
+  var u = ic단위(p), 확정 = d.state === '확정' || d.state === '지급', 진행 = d.state === '진행', 대기 = p.waiting > 0 && !p.met, 폭 = Math.min(100, p.count / p.min * 100), 다음;
+  var h = '<div class="card ic-now"><div class="ic-lbl">' + (확정 ? (d.state === '지급' ? '지급한 금액' : '확정 금액') : 진행 ? '지금 받을 금액 (예상)' : '마감한 금액 (확정 전)') + '</div><div class="ic-big">' + ic원(p.final) + '</div>';
+  if (p.adjustments.length) h += '<div class="gnote">확정 ' + ic원(p.payable) + '에서 정정: ' + p.adjustments.map(function(a) { return (a.delta > 0 ? '+' : '−') + ic원(Math.abs(a.delta)) + ' (' + esc(a.reason) + ')'; }).join(', ') + '</div>';
+  if (p.due) h += '<div class="ic-wait"><span>' + (p.due > 0 ? '추가 지급 전' : '회수 전') + '</span><b>' + ic원(Math.abs(p.due)) + '</b></div>';
+  if (대기) h += '<div class="ic-wait"><span>기준 미달로 대기 중</span><b>' + ic원(p.waiting) + '</b></div>';
+  if (p.role === 'DS') {
+    var t = d.rule.ds.tiers.filter(function(x) { return x.from <= p.count + 1; }).pop();
+    다음 = p.left ? '기준 ' + p.min + '대까지 <b>' + p.left + '대</b> 남았습니다' : '기준 ' + p.min + '대를 넘었습니다. 다음 ' + (p.count + 1) + '대째에는 <b>' + t.pct + '%</b>가 적용됩니다';
+  } else 다음 = p.left ? '소모품 ' + d.rule.es.consumablePct + '% 지급 기준 ' + p.min + '건까지 <b>' + p.left + '건</b> 남았습니다' : '신규 가입 기준 ' + p.min + '건을 채웠습니다';
+  if (!진행) 다음 = p.left ? '기준 ' + p.min + u + '에 <b>' + p.left + u + '</b> 모자랐습니다' : '기준 ' + p.min + u + '를 채웠습니다';
+  h += '<div class="ic-row"><span>' + (p.role === 'DS' ? '분기 판매' : '분기 신규 가입') + '</span><b>' + p.count + u + (p.role === 'DS' ? ' <small>직판 ' + p.direct + ' · 딜러 ' + p.dealer + '</small>' : '') + '</b></div>'
+    + '<div class="ic-track" role="img" aria-label="기준 ' + p.min + u + ' 중 ' + p.count + u + '"><i style="width:' + 폭 + '%"></i></div><div class="ic-next">' + 다음 + '</div>';
+  if (p.role === 'ES') {
+    h += '<div class="ic-parts"><div><span>소모품 매출 ' + ic원(p.sales) + ' × ' + d.rule.es.consumablePct + '%</span><b>' + ic원(p.consumable) + (p.met ? '' : ' 대기') + '</b></div><div><span>소개한 직판 ' + p.referrals + '대 × ' + ic원(d.rule.es.referralPerUnit) + '</span><b>' + ic원(p.referral) + '</b></div>'
+      + p.months.map(function(m) { return '<div><span>' + Number(m.month.slice(5)) + '월 소모품 매출 ' + ic원(m.sales) + ' / 기준 ' + ic억(d.rule.es.monthlyThreshold) + '</span><b>' + (m.bonus ? (d.rule.es.monthlyConfirmed ? '+' : '확인 대기 ') + ic원(m.bonus) : '추가 없음') + '</b></div>'; }).join('')
+      + (d.rule.es.monthlyConfirmed ? '' : '<div class="gnote">월 매출 추가 ' + d.rule.es.monthlyPct + '%와 기준액은 대표님 확인 대기라 지급액에 넣지 않았습니다.</div>') + '</div>';
+  }
+  if (!p.count && d.state === '진행' && p.next) h += '<div class="ic-demo">이번 달 데모처 <b>' + p.next.demoSites + '곳</b>' + (p.next.demoGoal == null ? ' · 월 목표가 아직 등록되지 않았습니다' : p.next.demoSites >= p.next.demoGoal ? ' · 목표 ' + p.next.demoGoal + '곳을 채웠습니다' : ' · 목표까지 <b>' + (p.next.demoGoal - p.next.demoSites) + '곳</b> 남았습니다') + '</div>';
+  return h + '</div>';
+}
+function ic계단(p, d) {
+  if (d.state !== '진행') return '';
+  if (p.role === 'ES' && p.met) return '<div class="kicker"><div class="bar"></div><div class="lbl">더 받으려면</div></div><div class="card"><div class="ic-row"><span>소모품 매출이 1,000만원 늘 때마다</span><b>+' + ic원(1e7 * d.rule.es.consumablePct / 100) + '</b></div><div class="ic-row"><span>소개한 직판이 1대 늘 때마다</span><b>+' + ic원(d.rule.es.referralPerUnit) + '</b></div><div class="gnote">가입 기준을 이미 채워서 가입 건수가 더 늘어도 지급 요율은 그대로입니다.</div></div>';
+  var ds = p.role === 'DS', xs = ds ? p.steps[IC.type] : p.steps['가입'], 큰 = Math.max.apply(null, xs.map(function(x) { return Math.max(x.payable, x.waiting); }).concat([1])), u = ic단위(p);
+  return '<div class="kicker"><div class="bar"></div><div class="lbl">' + (ds ? '몇 대 더 팔면 얼마' : '몇 건 더 가입하면 얼마') + '</div></div><div class="card">'
+    + (ds ? '<div class="ic-seg" role="group" aria-label="더 파는 방식">' + ['직판', '딜러'].map(function(t) { return '<button type="button" class="chip' + (IC.type === t ? ' on' : '') + '" aria-pressed="' + (IC.type === t) + '" onclick="icType(\'' + t + '\')">' + t + '로 더 팔면</button>'; }).join('') + '</div>' : '')
+    + xs.map(function(x) {
+      var 지급 = x.payable > 0;
+      return '<div class="ic-step' + (x.add ? '' : ' is-now') + '"><span class="ic-k">' + (x.add ? '+' + x.add + u : '지금') + '<small>' + x.count + u + '</small></span><span class="ic-bar"><i class="' + (지급 ? '' : 'wait') + '" style="width:' + Math.max(x.payable || x.waiting ? 2 : 0, (지급 ? x.payable : x.waiting) / 큰 * 100) + '%"></i></span><span class="ic-v">' + ic원(x.payable) + (x.waiting ? '<small>대기 ' + ic원(x.waiting) + '</small>' : '') + '</span></div>';
+    }).join('')
+    + '<div class="gnote">' + (ds ? '분기 누적 지급액입니다. 더 파는 장비는 표준단가(' + (IC.type === '직판' ? '판매금액' : '판매금액에서 딜러수수료를 뺀 금액') + ', 부가세 제외)로 계산했습니다.' : '소모품 매출은 지금 그대로라고 보고 신규 가입 건수만 더했습니다.') + '</div></div>';
+}
+function ic건줄(x, i, p, d, 내것) {
+  var 식 = x.base != null && x.pct != null ? ic원(x.base) + ' × ' + x.pct + '% = <b>' + ic원(x.amount) + '</b>' : x.amount != null ? '<b>' + ic원(x.amount) + '</b>' : '기준 건수에 포함';
+  var 이의 = (d.disputes || []).filter(function(q) { return q.itemKey === x.key && q.repId === p.repId; })[0], 폼 = IC.form && IC.form.kind === 'dispute' && IC.form.key === x.key;
+  return '<div class="ic-item"><div class="ic-top"><b>' + esc(x.hospital || '병원 이름 없음') + '</b><span>' + (x.counted ? '' : ic칩('기준 미달 대기', 'amber')) + ic상태칩(x.status) + '</span></div><div class="ic-sub">' + esc(ic날(x.date) + ' · ' + x.kind) + (x.no ? ' · ' + x.no + '대째' : '') + (x.estimated ? ' · 표준단가' : '') + '</div><div class="ic-eq"><span>' + 식 + '</span>' + (내것 && !(이의 && !이의.answer) && !폼 ? '<button type="button" class="ic-link" onclick="icDispute(' + i + ')">이의 제기</button>' : '') + '</div>'
+    + (x.dealKey ? ic건단추(x.dealKey, 'i' + x.key, d) : '') + (d.people && ic열림(d) && /^소모품|^신규 가입/.test(x.kind) ? '<div class="ic-links">' + (x.code && (d.care || {})[x.code] ? ic담당단추(x.code, x.hospital, 'i' + x.key) : '') + ic넣기단추(x.key, x.hospital, 'i' + x.key, d) + '</div>' : '')
+    + (x.flags || []).map(function(f) { return '<div class="ic-flag">' + esc(f) + '</div>'; }).join('')
+    + (이의 ? ic이의답(이의) : '')
+    + (내것 && 폼 ? ic이의폼() : '') + '</div>';
+}
+function ic이의답(q) { return '<div class="ic-flag">' + (q.orphan ? esc(q.itemLabel) + ' — 지금 내역에서 이 건을 찾지 못했습니다.<br>' : '') + '이의 제기: ' + esc(q.message) + '<br>' + (q.answer ? '답(' + esc(q.resolvedBy || '') + '): ' + esc(q.answer) : '답을 기다리는 중입니다.') + '</div>'; }
+function ic이의폼() { return '<div class="ic-form"><label for="icF_message">무엇이 다른지 적어 주세요</label><textarea id="icF_message" rows="3" maxlength="500">' + esc(ic값('message', '')) + '</textarea>' + ic단추('보내기', 'icDisputeSend()') + '</div>'; }
+function ic내역(p, d, 내것) {
+  var xs = p.items.map(function(x, i) { return { x: x, i: i }; }), 소모 = xs.filter(function(o) { return /^소모품/.test(o.x.kind); }), 가입 = xs.filter(function(o) { return o.x.kind === '신규 가입'; }), 주 = xs.filter(function(o) { return !/^소모품|^신규 가입/.test(o.x.kind); }), 줄 = function(o) { return ic건줄(o.x, o.i, p, d, 내것); };
+  var 일반 = (d.disputes || []).filter(function(q) { return (q.itemKey === 'general' || q.orphan) && q.repId === p.repId; }), 열림 = IC.form && IC.form.kind === 'dispute' && IC.form.key === 'general';
+  return '<div class="kicker"><div class="bar"></div><div class="lbl">건별 내역 ' + p.items.length + '건</div></div><div class="card ic-items">'
+    + (주.length ? 주.map(줄).join('') : p.items.length ? '' : '<div class="empty">이 분기에 잡힌 건이 없습니다.</div>')
+    + (가입.length ? '<details' + (IC.open.joins ? ' open' : '') + ' ontoggle="IC.open.joins=this.open"><summary>신규 가입 ' + 가입.length + '건</summary>' + 가입.map(줄).join('') + '</details>' : '')
+    + (소모.length ? '<details' + (IC.open.sales ? ' open' : '') + ' ontoggle="IC.open.sales=this.open"><summary>소모품 매출 ' + 소모.length + '건 · ' + ic원(p.sales) + '</summary>' + 소모.map(줄).join('') + '</details>' : '')
+    + 일반.map(ic이의답).join('')
+    + (내것 && !일반.some(function(q) { return !q.answer && !q.orphan; }) ? (열림 ? ic이의폼() : '<button type="button" class="btn ghost ic-gap" onclick="icDispute(-1)">빠진 건이 있어요</button>') : '') + '</div>';
+}
+function ic다음(p, d) {
+  if (d.state !== '진행' || !p.next || d.period !== d.periods[0]) return '';
+  var n = p.next, 줄 = function(a, b) { return '<div class="ic-line"><b>' + esc(a || '병원 이름 없음') + '</b><span>' + esc(b) + '</span></div>'; };
+  return '<div class="kicker"><div class="bar"></div><div class="lbl">다음 판매가 나올 곳</div></div><div class="card"><div class="ic-h">진행 중인 데모·협의 ' + n.demoTotal + '곳</div>'
+    + (n.demos.length ? n.demos.map(function(x) { return 줄(x.hospital, x.stage + (x.demoOn ? ' · 데모 ' + ic날(x.demoOn) : '')); }).join('') + (n.demoTotal > n.demos.length ? '<div class="gnote">외 ' + (n.demoTotal - n.demos.length) + '곳</div>' : '') : '<div class="gnote">진행 중인 데모가 없습니다.</div>')
+    + '<div class="ic-h">다음 약속 ' + n.planTotal + '건</div>' + (n.plans.length ? n.plans.map(function(x) { return 줄(x.hospital, ic날(x.on) + ' · ' + x.what); }).join('') + (n.planTotal > n.plans.length ? '<div class="gnote">외 ' + (n.planTotal - n.plans.length) + '건</div>' : '') : '<div class="gnote">잡힌 약속이 없습니다. 계획 탭에서 다음 방문을 잡아 주세요.</div>') + '</div>';
+}
+function ic팀(d) {
+  var t = d.team, 이름 = t.year + '년 ' + (t.half === 'H1' ? '상반기' : '하반기'), 내몫 = d.level === 'lead' ? '팀장 몫' : '팀원 1인 몫', 몫 = function(x) { return d.level === 'lead' ? x.lead : x.member; };
+  return '<div class="kicker"><div class="bar"></div><div class="lbl">' + 이름 + ' 팀 목표</div></div><div class="card"><div class="ic-row"><span>국내 매출 / 목표 ' + ic억(t.target) + '</span><b>' + (t.sales == null ? '확인 필요' : ic억(t.sales) + ' <small>' + t.rate + '%</small>') + '</b></div>'
+    + '<div class="ic-track"><i style="width:' + Math.min(100, t.rate || 0) + '%"></i></div>'
+    + '<div class="gnote">' + (t.sales == null ? '이 기간의 국내 매출이 아직 올라오지 않았습니다.' : t.months.map(function(m) { return m + '월'; }).join('·') + ' 매출 기준입니다.') + (t.missing.length ? ' ' + t.missing.map(function(m) { return m + '월'; }).join('·') + ' 매출이 빠져 있습니다.' : '') + '</div>'
+    + '<div class="ic-row"><span>지금 달성률로 ' + 내몫 + '</span><b>' + ic원(몫(t)) + '</b></div><div class="ic-row"><span>100% 달성하면 ' + 내몫 + '</span><b>' + ic원(몫(t.expected)) + '</b></div>'
+    + '<div class="ic-ladder">' + t.ladder.map(function(x) { return '<div class="' + (t.pct != null && t.rate >= x.from ? 'hit' : '') + '"><span>' + x.from + '%</span><small>' + ic억(x.sales) + '</small><b>' + Math.round(몫(x) / 10000).toLocaleString('en-US') + '만원</b></div>'; }).join('') + '</div>'
+    + '<div class="gnote">팀장 ' + t.leadSharePct + '%, 나머지를 팀원 ' + t.memberCount + '명이 똑같이 나눕니다. 위 개인 금액에는 들어 있지 않습니다.</div></div>';
+}
+function ic규칙(d) {
+  var r = d.rule;
+  return '<details class="card ic-rule"><summary>지급 규칙 보기</summary><div class="ic-h">DS</div><p>분기 ' + r.ds.minUnits + '대부터 지급합니다. ' + r.ds.tiers.map(function(t) { return t.from + '대째부터 ' + t.pct + '%'; }).join(', ') + '이고, 높은 요율은 그 대수부터만 적용합니다. 직판은 판매금액, 딜러는 딜러수수료를 뺀 금액이 기준입니다.</p><div class="ic-h">ES</div><p>분기 N-Care 신규 가입 ' + r.es.minJoins + '건부터 담당 병원 소모품 매출의 ' + r.es.consumablePct + '%를 지급합니다. 소개한 직판은 건수와 관계없이 1대당 ' + ic원(r.es.referralPerUnit) + '입니다. 한 달 소모품 매출이 ' + ic억(r.es.monthlyThreshold) + ' 이상이면 그달 매출의 ' + r.es.monthlyPct + '%를 따로 더합니다' + (r.es.monthlyConfirmed ? '.' : '(대표님 확인 대기).') + '</p><div class="gnote">모든 금액은 부가세를 뺀 금액입니다. ' + esc(r.effectiveFrom) + '부터 적용하는 규정입니다.</div></details>';
+}
+function ic개인(p, d, 내것) { if (p.added) return ic상태(p, d) + ic팀(d); return ic상태(p, d) + ic계단(p, d) + ic내역(p, d, 내것) + ic다음(p, d) + ic팀(d); }
+
+/* ── 팀장·이사 화면 ── */
+function ic열림(d) { return d.state !== '확정' && d.state !== '지급'; }
+function ic지난일(d) {
+  var 줄 = function(x, 글) { return '<div class="ic-note">' + ic분기글(x.period) + ' ' + 글 + ' <button type="button" class="ic-link" onclick="icPeriod(\'' + x.period + '\')">그 분기 보기</button></div>'; };
+  return (d.waitingDisputes || []).map(function(x) { return 줄(x, '이의 제기 ' + x.n + '건이 답을 기다립니다.'); }).join('') + (d.past || []).map(function(x) { return 줄(x, '확정본과 지금 자료가 다른 것이 ' + x.n + '건 있습니다.'); }).join('');
+}
+/* 소모품 결제·신규 가입 한 건을 넣을지 뺄지 — 확인값은 기록 열쇠에 묶인다 */
+function ic넣기단추(key, 이름, 곳, d) {
+  var 지금 = (d.rowFacts || []).filter(function(f) { return f.key === key; })[0];
+  if (ic폼자리('row', key, 곳)) return '<div class="ic-form">' + ic칸('use', '이 건을 금액과 건수에', ic고르기('use', ic값('use', IC.form.use), [['', '고르세요'], ['in', '넣기'], ['out', '빼기']].concat(지금 ? [['clear', '정한 것 지우기']] : []))) + ic칸('reason', '정한 이유', ic글칸('reason', '')) + ic단추('저장', 'icRowSave()') + '</div>';
+  return '<button type="button" class="ic-link" data-k="' + esc(key) + '" data-w="' + esc(곳) + '" onclick="icRow(this.dataset.k, this.dataset.w)">' + (지금 ? (지금.use === 'in' ? '넣기로 정함 · 고치기' : '빼기로 정함 · 고치기') : '넣을지 정하기') + '</button>';
+}
+function ic전원(d) {
+  var 할것 = d.checks.filter(function(c) { return !c.info; }).length, 미답 = d.disputes.filter(function(q) { return !q.answer; }).length;
+  var h = '<div class="card ic-sum"><div><span>' + ({ '진행': '지급 예상 합계', '마감': '확정 전 합계' }[d.state] || d.state + ' 합계') + '</span><b>' + ic원(d.total) + '</b></div><div><span>기준 미달 대기</span><b>' + ic원(d.waiting) + '</b></div><div><span>확인할 것</span><b class="' + (할것 ? 'warn' : '') + '">' + 할것 + '건</b></div><div><span>답할 이의 제기</span><b class="' + (미답 ? 'warn' : '') + '">' + 미답 + '건</b></div></div>';
+  h += ['DS', 'ES', 'FIX'].map(function(role) {
+    if (!d.people.some(function(p) { return p.role === role; })) return '';
+    return '<div class="kicker"><div class="bar"></div><div class="lbl">' + { DS: 'DS 장비 판매', ES: 'ES N-Care 가입·소모품', FIX: '정정만 있는 사람' }[role] + '</div></div><div class="card ic-people">' + d.people.filter(function(p) { return p.role === role; }).map(function(p) {
+      return '<button type="button" class="ic-person" onclick="icPick(' + p.repId + ')"><span class="ic-nm">' + esc(p.name) + '</span><span class="ic-pg"><span class="ic-track"><i style="width:' + Math.min(100, p.count / p.min * 100) + '%"></i></span><small>' + (p.added ? '확정본에 없던 사람' : p.count + ' / ' + p.min + ic단위(p) + (p.left ? ' · ' + p.left + ic단위(p) + (d.state === '진행' ? ' 남음' : ' 모자람') : ' · 기준 달성')) + '</small></span><span class="ic-v">' + ic원(p.final) + (p.waiting ? '<small>대기 ' + ic원(p.waiting) + '</small>' : '') + '</span></button>';
+    }).join('') + '</div>';
+  }).join('');
+  return h + ic확인(d) + ic이의(d) + ic확정(d) + ic팀(d) + ic규칙(d) + ic설정(d);
+}
+function ic확인(d) {
+  var 묶음 = {}, 순서 = []; d.checks.forEach(function(c, i) { if (!묶음[c.kind]) { 묶음[c.kind] = []; 순서.push(c.kind); } 묶음[c.kind].push([c, i]); });
+  return '<div class="kicker"><div class="bar"></div><div class="lbl">확인할 것</div></div><div class="card ic-items">' + (순서.length ? 순서.map(function(k) {
+    return '<details' + (IC.open['c' + k] ? ' open' : '') + ' ontoggle="IC.open[this.dataset.k]=this.open" data-k="' + esc('c' + k) + '"><summary>' + esc(k) + ' ' + 묶음[k].length + '건' + (d.checks[묶음[k][0][1]].info ? ' (참고)' : '') + '</summary>' + 묶음[k].map(function(o) {
+      var c = o[0], 곳 = 'c' + c.kind + (c.key || ''), 떨어짐 = c.kind === '확인값이 떨어진 건' && d.state !== '확정' && d.state !== '지급';
+      return '<div class="ic-item"><div class="ic-top"><b>' + esc(c.label) + '</b></div><div class="ic-sub">' + esc(c.detail) + '</div>' + (c.dealKey ? ic건단추(c.dealKey, 곳, d) : '') + (c.code && ic열림(d) && (d.care || {})[c.code] ? ic담당단추(c.code, c.label, 곳) : '') + (c.rowKey && ic열림(d) ? ic넣기단추(c.rowKey, c.label, 곳, d) : '') + (/^rowfact:/.test(c.key || '') && ic열림(d) ? ic넣기단추(c.key.slice(8), c.label, 곳, d) : '')
+        + (떨어짐 ? (ic폼자리('drop', c.key, 곳) ? '<div class="ic-form">' + ic칸('reason', '지우는 이유', ic글칸('reason', '')) + ic단추('이 확인값 지우기', 'icDropSave()') + '</div>' : '<button type="button" class="ic-link" onclick="icDrop(' + o[1] + ')">이 확인값 지우기</button>') : '') + '</div>';
+    }).join('') + '</details>';
+  }).join('') : '<div class="empty">확인할 것이 없습니다.</div>') + '</div>';
+}
+function ic고르기(id, 값, 목록) { return '<select id="icF_' + id + '">' + 목록.map(function(o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(값) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>'; }
+function ic칸(id, 이름, 안) { return '<div><label for="icF_' + id + '">' + 이름 + '</label>' + 안 + '</div>'; }
+function ic글칸(id, 값, 숫자) { return '<input type="text" id="icF_' + id + '" maxlength="500"' + (숫자 ? ' inputmode="numeric"' : '') + ' value="' + esc(ic값(id, 값 == null ? '' : 값)) + '">'; }
+function ic단추(글, 부름) { return '<div class="ic-acts"><button type="button" class="btn pri"' + (IC.busy ? ' disabled' : '') + ' onclick="' + 부름 + '">' + 글 + '</button><button type="button" class="btn ghost" onclick="icClose()">닫기</button></div>'; }
+/* 입력 폼은 순번이 아니라 건의 열쇠에 묶는다 — 새로고침으로 순서가 바뀌어도 다른 병원 아래로 가지 않는다 */
+function ic폼자리(kind, key, 곳) { var f = IC.form; if (!f || f.kind !== kind || f.key !== key || f.where !== 곳 || f.drawn) return false; f.drawn = true; return true; }
+function ic건찾기(d, key) { return (d.deals || []).filter(function(x) { return x.key === key; })[0]; }
+function ic건단추(key, 곳, d) {
+  if (ic폼자리('deal', key, 곳)) return ic건폼(d);
+  return '<button type="button" class="ic-link" data-k="' + esc(key) + '" data-w="' + esc(곳) + '" onclick="icDeal(this.dataset.k, this.dataset.w)">확인한 값 넣기</button>';
+}
+function ic담당단추(code, 이름, 곳) {
+  var d = IC.data, 병 = d.care[code] || { ownerId: null, rows: [] }, 사람 = function(id) { var r = d.reps.filter(function(y) { return y.id === id; })[0]; return id == null ? '담당 없음' : r ? r.name : '명단에 없는 사람'; };
+  if (!ic폼자리('owner', code, 곳)) return '<button type="button" class="ic-link" data-k="' + esc(code) + '" data-w="' + esc(곳) + '" onclick="icOwner(this.dataset.k, this.dataset.w)">담당 기간 고치기</button>';
+  var 지금 = IC.form.now;
+  return '<div class="ic-form">' + (병.ownerId !== 지금 ? '<div class="ic-flag">그사이 N-Care 담당이 ' + esc(사람(병.ownerId)) + '(으)로 바뀌었습니다. 이 칸을 닫고 다시 열어 주세요.</div>' : '') + '<div class="ic-sub">' + esc(이름) + ' · 지금 N-Care 담당 <b>' + esc(사람(지금)) + '</b></div>'
+    + 병.rows.map(function(r) { return '<div class="ic-line"><b>' + esc(r.from) + '부터 ' + esc(사람(r.ownerId)) + '</b><span>' + (r.manual ? '직접 적음 <button type="button" class="ic-link" data-f="' + r.from + '" onclick="icOwnerDrop(this.dataset.f)">지우기</button>' : '자동 기록') + '</span></div>'; }).join('')
+    + '<div class="ic-grid">' + ic칸('ownerId', '담당', ic고르기('ownerId', ic값('ownerId', 지금 == null ? '' : 지금), [['', '고르세요']].concat(d.reps.map(function(r) { return [r.id, r.name]; })))) + ic칸('from', '맡기 시작한 날', '<input type="date" id="icF_from" max="' + d.today + '" value="' + esc(ic값('from', '')) + '">') + '</div>' + ic칸('reason', '확인한 근거', ic글칸('reason', '')) + '<div class="gnote">이날부터 다음 줄 전날까지 이 사람이 맡은 것으로 계산합니다. N-Care의 담당은 바뀌지 않습니다.</div>' + ic단추('담당 기간 저장', 'icOwnerSave()') + '</div>';
+}
+function ic건처음(x) { return { saleType: x.set.saleType, ownerId: String(x.set.ownerId), referrerId: String(x.set.referrerId), amount: x.amount == null ? '' : String(x.amount), dealerFee: x.dealerFee == null ? '' : String(x.dealerFee), excluded: x.excluded ? '1' : '', linkKey: x.link || (x.apart ? 'apart' : ''), apartSettled: x.apartSettled ? '1' : '' }; }
+function ic건폼(d) {
+  var f = IC.form, x = ic건찾기(d, f.key), 알림 = '';
+  if (!x) { x = f.deal; 알림 = '새로고침하니 이 건이 내역에서 사라졌습니다. 적던 내용은 남겨 두었습니다. 다른 건에 적어야 하면 옮겨 적어 주세요.'; }
+  else if (x.version !== f.deal.version) {   // 손대지 않은 칸은 새 값으로 바꾸고, 내가 고친 칸은 남긴다
+    var 옛 = ic건처음(f.deal); Object.keys(옛).forEach(function(k) { if (IC.draft[k] === 옛[k]) delete IC.draft[k]; }); f.deal = x; f.changed = true;
+  }
+  if (!알림 && f.changed) 알림 = '그사이 다른 사람이 이 건을 고쳤습니다(' + x.reason + '). 지금 값을 확인한 뒤 저장하세요.';
+  var v = ic건처음(x), 이름 = function(id) { var r = d.reps.filter(function(y) { return y.id === id; })[0]; return r ? r.name : id ? '명단에 없는 사람' : '없음'; };
+  var 사람 = function(원래) { return [['', '원래 자료 따름 (' + 원래 + ')'], ['none', '없음으로 확인']].concat(d.reps.map(function(r) { return [r.id, r.name + (r.role === 'NONE' ? '' : ' (' + r.role + ')')]; })); };
+  var 잇기 = x.inCrm ? null : [['', '아직 모름'], ['apart', '다른 장비로 확인']].concat((d.contracts || []).slice().sort(function(a, b) { return (x.similar.indexOf(b.key) >= 0) - (x.similar.indexOf(a.key) >= 0); }).map(function(c) { return [c.key, (x.similar.indexOf(c.key) >= 0 ? '이름 비슷 · ' : '') + c.hospital + ' · ' + ic날(c.date) + ' · ' + (c.owner || '담당 없음')]; }));
+  if (잇기 && x.link && !잇기.some(function(o) { return o[0] === x.link; })) 잇기.push([x.link, '지금 이어진 계약']);
+  if (!잇기 && x.link) 잇기 = [[x.link, '지금 이어진 계약'], ['', '잇지 않음']];
+  return '<div class="ic-form">' + (알림 ? '<div class="ic-flag">' + esc(알림) + '</div>' : '') + '<div class="ic-sub">' + esc(x.hospital + ' · ' + x.date) + '</div>'
+    + (잇기 ? ic칸('linkKey', '같은 장비인 SalesON 계약', ic고르기('linkKey', ic값('linkKey', v.linkKey), 잇기)) : '') + (x.maybe || x.apartSettled ? ic칸('apartSettled', '다른 분기에 확정한 장비와', ic고르기('apartSettled', ic값('apartSettled', v.apartSettled), [['', '같은 장비이거나 확인 전'], ['1', '다른 장비로 확인']])) : '')
+    + ((x.ack || []).length ? '<div class="ic-flag">' + x.ack.map(esc).join('<br>') + '<br>확인한 근거를 적고 저장하면 이 알림이 꺼집니다. 내용이 바뀌면 다시 뜹니다.</div>' : '')
+    + '<div class="ic-grid">' + ic칸('saleType', '판매 구분', ic고르기('saleType', ic값('saleType', v.saleType), [['', '원래 자료 따름 (' + (x.sourceType || '모름') + ')'], ['직판', '직판'], ['딜러', '딜러']])) + ic칸('ownerId', '판 사람', ic고르기('ownerId', ic값('ownerId', v.ownerId), 사람(이름(x.sourceOwnerId)))) + ic칸('referrerId', '소개한 직원', ic고르기('referrerId', ic값('referrerId', v.referrerId), 사람(x.sourceReferrerId ? 이름(x.sourceReferrerId) : x.referrerText || '없음')))
+    + ic칸('amount', '실제 판매금액(부가세 제외)', ic글칸('amount', v.amount, true)) + ic칸('dealerFee', '실제 딜러수수료(부가세 제외)', ic글칸('dealerFee', v.dealerFee, true)) + ic칸('excluded', '대수에 넣기', ic고르기('excluded', ic값('excluded', v.excluded), [['', '넣음'], ['1', '제외']])) + '</div>'
+    + ic칸('reason', '확인한 근거', ic글칸('reason', '')) + '<div class="gnote">바꾼 칸만 저장합니다. 금액을 비우면 표준단가로 계산합니다. SalesON 계약과 판매리스트는 바뀌지 않습니다.</div>' + ic단추('저장', 'icDealSave()') + '</div>';
+}
+function ic이의(d) {
+  if (!d.disputes.length) return '';
+  return '<div class="kicker"><div class="bar"></div><div class="lbl">이의 제기</div></div><div class="card ic-items">' + d.disputes.map(function(q) {
+    var 폼 = IC.form && IC.form.kind === 'answer' && IC.form.id === q.id;
+    return '<div class="ic-item"><div class="ic-top"><b>' + esc(q.name) + '</b><span>' + ic칩(q.answer ? '답함' : '답 필요', q.answer ? 'gray' : 'amber') + '</span></div><div class="ic-sub">' + esc(q.itemLabel) + '</div><div>' + esc(q.message) + '</div>' + (q.answer ? '<div class="ic-flag">' + esc((q.resolvedBy || '') + ': ' + q.answer) + '</div>' : 폼 ? '<div class="ic-form">' + ic칸('answer', '답', ic글칸('answer', '')) + ic단추('답 보내기', 'icAnswerSend()') + '</div>' : '<button type="button" class="ic-link" onclick="icForm({kind:\'answer\',id:' + q.id + '})">답하기</button>') + '</div>';
+  }).join('') + '</div>';
+}
+function ic때(s) { var t = new Date(Date.parse(s) + 9 * 3600000).toISOString(); return ic날(t) + ' ' + t.slice(11, 16); }
+function ic확정(d) {
+  var 이사 = d.level === 'director', v = d.review, s = d.settlement, 할것 = d.checks.filter(function(c) { return !c.info; }).length, 미답 = d.disputes.filter(function(q) { return !q.answer; }).length, 폼 = IC.form && IC.form.kind, 끝 = d.today >= d.quarter.end;
+  var 단 = function(n, 됨, 글, 안) { return '<div class="ic-stage' + (됨 ? ' done' : '') + '"><i>' + (됨 ? '✓' : n) + '</i><div><b>' + 글 + '</b>' + 안 + '</div></div>'; };
+  var 일 = s || v && v.fresh ? '<div class="ic-sub">' + (v ? esc(v.by) + ' · ' + ic때(v.at) + (v.note ? ' · ' + esc(v.note) : '') : '') + '</div>'
+    : (v ? '<div class="ic-sub">검토한 뒤 숫자가 바뀌어 다시 검토해야 합니다.</div>' : '') + (d.level === 'lead' ? (폼 === 'review' ? '<div class="ic-form">' + ic칸('note', '검토 의견(선택)', ic글칸('note', '')) + ic단추('검토 마침', 'icReview()') + '</div>' : '<button type="button" class="btn pri" onclick="icForm({kind:\'review\'})">검토하기</button>') : '<div class="ic-sub">천상훈 팀장 검토를 기다립니다.</div>');
+  var 막힘 = !끝 ? '분기가 끝난 뒤 확정할 수 있습니다.' : d.rule.status !== 'approved' ? '규정이 대표님 승인 전이라 확정할 수 없습니다.' : 미답 ? '답하지 않은 이의 제기가 ' + 미답 + '건 있습니다.' : !(v && v.fresh) ? '팀장 검토가 먼저 필요합니다.' : '';
+  var 이 = s ? '<div class="ic-sub">' + esc(s.by) + ' · ' + ic때(s.at) + ' · ' + ic원(s.total) + (s.note ? ' · ' + esc(s.note) : '') + '</div>' : 막힘 ? '<div class="ic-sub">' + 막힘 + '</div>' : !이사 ? '<div class="ic-sub">유영환 이사 승인을 기다립니다.</div>'
+    : 폼 === 'confirm' ? '<div class="ic-form">' + (할것 ? '<div class="ic-flag">확인할 것이 ' + 할것 + '건 남아 있습니다. 그대로 확정하려면 이유를 적어 주세요.</div>' : '') + ic칸('note', 할것 ? '그대로 확정하는 이유' : '확정 의견(선택)', ic글칸('note', '')) + '<div class="gnote">확정하면 금액이 고정됩니다. 그 뒤에는 정정만 할 수 있습니다.</div>' + ic단추(ic원(d.total) + ' 확정', 'icConfirm()') + '</div>' : '<button type="button" class="btn pri" onclick="icForm({kind:\'confirm\'})">승인하고 확정하기</button>';
+  var 삼 = s && s.paidOn ? '<div class="ic-sub">지급일 ' + esc(s.paidOn) + '</div>' : !s ? '<div class="ic-sub">확정한 뒤 표시합니다.</div>' : !이사 ? '<div class="ic-sub">지급 전입니다.</div>'
+    : 폼 === 'pay' ? '<div class="ic-form">' + ic칸('paidOn', '지급한 날', '<input type="date" id="icF_paidOn" min="' + d.quarter.end + '" max="' + d.today + '" value="' + esc(ic값('paidOn', d.today)) + '">') + ic단추('지급으로 표시', 'icPay()') + '</div>' : '<button type="button" class="btn pri" onclick="icForm({kind:\'pay\'})">지급으로 표시</button>';
+  var 정정 = s && 이사 ? (폼 === 'correct' ? ic정정폼(d) : '<button type="button" class="ic-link" onclick="icForm({kind:\'correct\'})">확정 금액 정정</button>') : '';
+  var 밀린 = d.people.reduce(function(a, p) { return a.concat(s && s.paidOn ? p.adjustments.filter(function(x) { return !x.paidOn && x.delta; }).map(function(x) { return [p, x]; }) : []); }, []);
+  if (밀린.length) 삼 += '<div class="ic-h">지급한 뒤의 정정</div>' + 밀린.map(function(o) {
+    var x = o[1]; return '<div class="ic-line"><b>' + esc(o[0].name) + ' ' + ic원(Math.abs(x.delta)) + ' ' + (x.delta > 0 ? '추가 지급 전' : '회수 전') + '</b><span>' + esc(x.reason) + '</span></div>' + (!이사 ? '' : IC.form && IC.form.kind === 'payFix' && IC.form.id === x.id ? '<div class="ic-form">' + ic칸('paidOn', x.delta > 0 ? '추가로 지급한 날' : '회수한 날', '<input type="date" id="icF_paidOn" min="' + d.quarter.end + '" max="' + d.today + '" value="' + esc(ic값('paidOn', d.today)) + '">') + ic단추('처리함으로 표시', 'icPayFix()') + '</div>' : '<button type="button" class="ic-link" onclick="icForm({kind:\'payFix\',id:' + x.id + '})">처리함으로 표시</button>');
+  }).join('');
+  return '<div class="kicker"><div class="bar"></div><div class="lbl">' + ic분기글(d.period) + ' 확정</div></div><div class="card">' + 단(1, !!s || !!(v && v.fresh), '팀장 검토', 일) + 단(2, !!s, '이사 승인·확정', 이) + 단(3, !!(s && s.paidOn), '지급', 삼) + 정정
+    + (d.drift.length ? '<div class="ic-flag">확정본과 지금 자료가 다른 것이 ' + d.drift.length + '건 있습니다. 확정 금액은 그대로입니다. 금액을 바꿔야 하면 정정하고, 그대로 두려면 0원으로 정정해 확인을 남겨 주세요.</div>' + d.drift.map(function(x) { return '<div class="ic-item"><div class="ic-top"><b>' + esc(x.label) + '</b><span>' + ic칩(x.kind, 'amber') + '</span></div><div class="ic-sub">' + esc(x.detail) + '</div></div>'; }).join('') : '') + '</div>';
+}
+var IC_정정 = [['', '고르세요'], ['add', '빠진 건을 지급'], ['cancel', '지급한 건을 인정 취소'], ['amount', '금액만 고침']];
+function ic정정폼(d) {
+  var 일 = ic값('effect', ''), 사람 = Number(ic값('repId', 0)), 건 = (d.targets || []).filter(function(x) { return 일 === 'add' ? x.state !== 'own' : x.state === 'own' && x.repId === 사람; }), 고른 = 건.filter(function(x) { return x.id === ic값('item', ''); })[0];
+  return '<div class="ic-form"><div class="ic-grid">' + ic칸('repId', '정정할 사람', ic고르기('repId', ic값('repId', ''), [['', '고르세요']].concat(IC.form.people)).replace('<select', '<select onchange="icRender()"')) + ic칸('effect', '무엇을 정정하나요', ic고르기('effect', 일, IC_정정).replace('<select', '<select onchange="icRender()"')) + '</div>'
+    + (일 ? ic칸('item', '어느 건인가요', ic고르기('item', 고른 ? 고른.id : ic값('item', '') === 'none' && 일 === 'amount' ? 'none' : '', [['', '고르세요']].concat(일 === 'amount' ? [['none', '특정 건과 상관없음']] : []).concat(건.map(function(x) { return [x.id, x.label + (x.state === 'other' ? ' — ' + ic분기글(x.period) + '에 이미 지급' : x.near ? ' — ' + ic분기글(x.period) + '에 비슷한 건 있음' : '')]; }))).replace('<select', '<select onchange="icRender()"')) : '')
+    + (고른 && 고른.near ? ic칸('different', ic분기글(고른.period) + '에 정한 비슷한 건과', ic고르기('different', ic값('different', ''), [['', '확인 전'], ['1', '다른 건으로 확인']])) : '')
+    + ic칸('delta', 일 === 'cancel' ? '뺄 금액(숫자만)' : 일 === 'add' ? '더할 금액' : '더할 금액(뺄 때는 −)', ic글칸('delta', '')) + ic칸('reason', '정정 사유', ic글칸('reason', ''))
+    + '<div class="gnote">' + ({ add: '지급한 건은 다른 분기에서 다시 세지 않습니다. 이 정정으로 판매 기준을 넘겼으면 기준 미달로 기다리던 「예상」 장비의 금액까지 더해 주세요. 그 장비도 함께 지급한 것으로 봅니다.', cancel: '인정 취소한 건이 나중에 실제로 팔리면 그 분기에 다시 셉니다.', amount: '건은 그대로 두고 금액만 고칩니다.' }[일] || '') + '</div>' + ic단추('정정 저장', 'icCorrect()') + '</div>';
+}
+var IC_규정칸 = [['price.unitGross', '표준단가(부가세 포함)'], ['price.dealerFeeGross', '딜러수수료(부가세 포함)'], ['ds.minUnits', 'DS 지급 시작 대수'], ['es.minJoins', 'ES 지급 시작 가입 건수'], ['es.consumablePct', 'ES 소모품 요율 %'], ['es.referralPerUnit', '소개 직판 1대당 금액'], ['es.monthlyThreshold', '월 소모품 매출 기준'], ['es.monthlyPct', '월 매출 추가 요율 %'], ['team.targets.H1', '상반기 팀 목표'], ['team.targets.H2', '하반기 팀 목표'], ['team.leadSharePct', '팀장 몫 %'], ['team.memberCount', '팀원 수'], ['demoGoalMonthly', '1인 월 데모처 목표(비우면 미등록)']];
+var IC_구분글 = { DS: 'DS', ES: 'ES', LEAD: '팀장', NONE: '대상 아님' };
+function ic꺼내기(o, 길) { return 길.split('.').reduce(function(x, k) { return x == null ? x : x[k]; }, o); }
+function ic설정(d) {
+  var 이사 = d.level === 'director', 폼 = IC.form && IC.form.kind, 상태 = { approved: '승인', proposed: '대표님 승인 전' };
+  var h = '<div class="kicker"><div class="bar"></div><div class="lbl">규정과 공개</div></div><div class="card"><div class="ic-row"><span>직원 화면 공개</span><b>' + (d.staffOpen ? '공개 중' : '꺼짐') + '</b></div><div class="gnote">' + (d.staffOpen ? '직원은 자기 금액만 봅니다.' : '지금은 팀장과 이사만 볼 수 있고 직원에게는 메뉴가 없습니다.') + '</div>'
+    + (이사 ? (폼 === 'open' ? '<div class="ic-form"><div>' + (d.staffOpen ? '직원 화면을 닫을까요? 직원에게서 메뉴가 사라집니다.' : '직원 9명에게 자기 인센티브 화면을 공개할까요?') + '</div>' + ic단추(d.staffOpen ? '닫기로 바꾸기' : '공개하기', 'icOpenSave()') + '</div>' : '<button type="button" class="ic-link" onclick="icForm({kind:\'open\'})">' + (d.staffOpen ? '공개 끄기' : '직원에게 공개') + '</button>') : '');
+  h += '<div class="ic-h">규정</div>' + d.rules.map(function(r, i) {
+    return '<div class="ic-line"><b>' + esc(r.effectiveFrom) + '부터 · ' + r.revision + '판 ' + ic칩(상태[r.status], r.status === 'approved' ? 'green' : 'amber') + (r.used ? ic칩('이 분기 적용', 'blue') : '') + '</b><span>' + esc(r.reason) + (이사 ? ' <button type="button" class="ic-link" onclick="icForm({kind:\'rule\',at:' + i + '})">고치기·승인</button>' : '') + '</span></div>';
+  }).join('') + (폼 === 'rule' && 이사 ? ic규정폼(IC.form.rule, d) : '');
+  h += '<div class="ic-h">구분</div><div class="ic-roles">' + d.reps.map(function(r) { return '<span>' + esc(r.name) + ' <b>' + IC_구분글[r.role] + '</b>' + (r.since || []).filter(function(s, i, 줄) { return s.from > d.quarter.start && i === 줄.length - 1; }).map(function(s) { return ' <small>' + ic날(s.from) + '부터 ' + IC_구분글[s.role] + '</small>'; }).join('') + '</span>'; }).join('') + '</div>'
+    + (이사 ? (폼 === 'role' ? '<div class="ic-form"><div class="ic-grid">' + ic칸('repId', '직원', ic고르기('repId', ic값('repId', ''), [['', '고르세요']].concat(d.reps.map(function(r) { return [r.id, r.name]; })))) + ic칸('role', '구분', ic고르기('role', ic값('role', 'DS'), Object.keys(IC_구분글).map(function(k) { return [k, IC_구분글[k]]; }))) + ic칸('effectiveFrom', '적용 시작일(분기 첫날)', '<input type="date" id="icF_effectiveFrom" value="' + esc(ic값('effectiveFrom', d.quarter.start)) + '">') + '</div>' + ic칸('reason', '바꾸는 이유', ic글칸('reason', '')) + '<div class="gnote">고른 날이 들어 있는 분기 전체와 그 뒤 분기에 적용됩니다.</div>' + ic단추('구분 저장', 'icRoleSave()') + '</div>' : '<button type="button" class="ic-link" onclick="icForm({kind:\'role\'})">구분 바꾸기</button>') : '');
+  h += '<div class="ic-h">변경 이력</div>' + (IC.hist ? IC.hist.map(function(x) { return '<div class="ic-line"><b>' + esc(IC_이력글[x.action] || x.action) + '</b><span>' + ic때(x.at) + ' · ' + esc(x.by) + ' · ' + esc(ic이력풀이(x)) + '</span></div>'; }).join('') || '<div class="gnote">아직 바뀐 것이 없습니다.</div>' : '<button type="button" class="ic-link" onclick="icHistory()">이력 불러오기</button>');
+  return h + '</div>';
+}
+var IC_이력글 = { dispute: '이의 제기', answer: '이의에 답함', dealSave: '장비 건 확인', factDrop: '떨어진 확인값 지움', rowSave: '결제·가입 확인', ownerSave: '담당 기간', ownerDrop: '담당 줄 지움', payFix: '정정 처리 표시', review: '팀장 검토', confirm: '확정', pay: '지급 표시', correct: '정정', ruleSave: '규정 변경', roleSave: '구분 변경', setOpen: '공개 변경' };
+function ic이력풀이(x) {
+  var a = x.after || {};
+  if (x.action === 'setOpen') return a.staff_open ? '직원에게 공개' : '공개 끔';
+  if (x.action === 'roleSave') return x.target + ' → ' + (IC_구분글[a.role] || '') + ' (' + a.effectiveFrom + '부터) ' + (a.reason || '');
+  if (x.action === 'correct') return (a.name || '') + ' ' + ic원((x.before || {}).final) + ' → ' + ic원(a.final) + ' ' + ({ add: '빠진 건 지급 ', cancel: '인정 취소 ', amount: '' }[a.effect] || '') + (a.reason || '') + (a.item ? ' (' + a.item + ')' : '');
+  if (x.action === 'review' || x.action === 'confirm') return x.target + ' ' + ic원(a.total);
+  if (x.action === 'ownerSave') return x.target + ' ' + (a.owner || '') + ' ' + a.from + '부터 ' + (a.reason || '');
+  return [x.target, a.reason || a.answer || a.message || a.paidOn || ''].filter(Boolean).join(' · ');
+}
+function ic규정폼(r, d) {
+  var 바뀜 = icTop(d) !== IC.form.top, p = r.params, 단계 = function(id, xs, 단위) { return '<div class="ic-tiers">' + xs.concat([{ from: '', pct: '' }]).map(function(t, i) { return '<div>' + ic글칸(id + i + 'f', t.from, true) + '<span>' + 단위 + '부터</span>' + ic글칸(id + i + 'p', t.pct, true) + '<span>%</span></div>'; }).join('') + '</div>'; };
+  return '<div class="ic-form">' + (바뀜 ? '<div class="ic-flag">그사이 새 규정 판이 저장됐습니다. 이 칸을 닫고 최신 판에서 다시 열어 주세요.</div>' : '') + '<div class="ic-grid">' + IC_규정칸.map(function(c, i) { return ic칸('r' + i, c[1], ic글칸('r' + i, ic꺼내기(p, c[0]), true)); }).join('') + '</div><div class="ic-h">DS 대수별 요율</div>' + 단계('d', p.ds.tiers, '대째') + '<div class="ic-h">팀 달성률별 요율</div>' + 단계('t', p.team.tiers, '%')
+    + '<div class="ic-grid">' + ic칸('monthly', '월 매출 추가 지급', ic고르기('monthly', ic값('monthly', p.es.monthlyConfirmed ? '1' : ''), [['', '대표님 확인 대기'], ['1', '확인 완료']])) + ic칸('effectiveFrom', '적용 시작일(분기 첫날)', '<input type="date" id="icF_effectiveFrom" min="2027-01-01" value="' + esc(ic값('effectiveFrom', r.effectiveFrom)) + '">') + ic칸('status', '승인 상태', ic고르기('status', ic값('status', r.status), [['proposed', '대표님 승인 전'], ['approved', '대표님 승인 완료']])) + '</div>' + ic칸('reason', '바꾸는 이유', ic글칸('reason', '')) + ic단추('새 판으로 저장', 'icRuleSave()') + '</div>';
+}
+
+/* ── 그리기와 쓰기 ── */
+function ic값(id, 처음) { return Object.prototype.hasOwnProperty.call(IC.draft, id) ? IC.draft[id] : 처음; }
+function ic읽기_() { var 몸 = document.getElementById('icBody'); if (몸 && 몸.querySelectorAll) Array.prototype.forEach.call(몸.querySelectorAll('[id^="icF_"]'), function(el) { IC.draft[el.id.slice(4)] = el.value; }); }
+function icTop(d) { return Math.max.apply(null, d.rules.map(function(x) { return x.id; })); }
+/** 폼을 연 때의 값을 폼에 붙들어 둔다 — 쓰는 사이 새로고침돼도 사람이 본 값으로 견준다 */
+function icForm(f) {
+  var d = IC.data;
+  if (f.kind === 'rule') { f.rule = d.rules[f.at]; f.top = icTop(d); }
+  if (f.kind === 'correct') { f.finals = {}; f.people = d.people.map(function(p) { f.finals[p.repId] = p.final; return [p.repId, p.name + ' · ' + ic원(p.final)]; }).concat(d.reps.filter(function(r) { return f.finals[r.id] == null; }).map(function(r) { f.finals[r.id] = 0; return [r.id, r.name + ' · 확정본에 없음']; })); }
+  IC.form = f; IC.draft = {}; icRender(true); var el = document.querySelector && document.querySelector('#icBody [id^="icF_"]'); if (el) el.focus(); }
+function icClose() { IC.form = null; IC.draft = {}; icRender(true); }
+function icRender(새로) {
+  var d = IC.data, 몸 = document.getElementById('icBody'); if (!d || !몸) return;
+  if (!새로 && IC.form) ic읽기_();   // 쓰던 글은 다시 그려도 남긴다
+  if (IC.form) IC.form.drawn = false;
+  var 대상 = d.people && IC.rep ? d.people.filter(function(p) { return p.repId === IC.rep; })[0] : null;
+  var h = '<div class="ic-head"><label for="icPeriodSel">분기</label><select id="icPeriodSel" onchange="icPeriod(this.value)">' + d.periods.map(function(p) { return '<option value="' + p + '"' + (p === d.period ? ' selected' : '') + '>' + ic분기글(p) + '</option>'; }).join('') + '</select>' + ic칩({ '진행': '진행 중', '마감': '마감 · 확정 전' }[d.state] || d.state, { '진행': 'gray', '마감': 'amber' }[d.state] || 'green') + '<button type="button" class="btn ghost" onclick="icLoad()">새로고침</button></div>';
+  if (d.rule.status !== 'approved') h += '<div class="ic-note">규정이 아직 대표님 승인 전입니다. 금액은 제안된 규정으로 계산한 예상입니다.</div>';
+  if (!d.sheetAt) h += '<div class="ic-note">판매리스트를 아직 받지 못했습니다. 소모품 매출과 가입 건수는 확인이 필요합니다.</div>';
+  else h += '<div class="gnote ic-asof">판매리스트 ' + ic때(d.sheetAt) + ' 기준' + (d.state === '마감' && Date.parse(d.sheetAt) + 9 * 3600000 < Date.parse(d.quarter.end) ? ' — 분기 마지막 날 자료가 아직 들어오지 않았습니다.' : '') + '</div>';
+  if (IC.stale) h += '<div class="ic-note">새로 받지 못해 앞서 받은 내용을 보여 주고 있습니다. 「새로고침」을 다시 눌러 주세요.</div>';
+  if (d.people) h += ic지난일(d);
+  var 머리 = h; h = '';
+  if (d.people) h += 대상 ? '<button type="button" class="btn ghost ic-back" onclick="icPick(0)">‹ 전체 보기</button><div class="ic-who">' + esc(대상.name) + ' <small>' + (대상.added ? '' : 대상.role) + '</small></div>' + ic개인(대상, d, false) : ic전원(d);
+  else h += d.person ? ic개인(d.person, d, true) + ic규칙(d) : '<div class="card empty">이 분기에는 인센티브 구분이 등록되어 있지 않습니다.</div>' + ic팀(d);
+  // 쓰던 건이 새로고침으로 목록에서 빠졌으면 폼을 맨 위에 남긴다
+  if (IC.form && IC.form.kind === 'deal' && !IC.form.drawn) h = '<div class="card">' + ic건폼(d) + '</div>' + h;
+  몸.innerHTML = 머리 + h;
+}
+/** 쓰기 하나 — 폼 하나는 저장될 때까지 같은 요청 ID를 쓴다(끊긴 뒤 새로고침하고 다시 눌러도 두 번 저장되지 않는다) */
+function icWrite(body, 말) {
+  if (IC.busy || !IC.data || !IC.form) return Promise.resolve(false);
+  ic읽기_(); var 폼 = IC.form, 분기 = IC.data.period, gen = IC.gen; 폼.rid = 폼.rid || crypto.randomUUID(); body.period = 분기; body.requestId = 폼.rid; IC.busy = true; icRender();
+  return icCall(body).then(function(r) {
+    if (gen !== IC.gen) return false;
+    IC.busy = false; IC.hist = null; if (IC.form === 폼) { IC.form = null; IC.draft = {}; }   // 그사이 연 다른 폼의 글은 건드리지 않는다
+    toast(typeof 말 === 'function' ? 말(r || {}) : 말); if (IC.period !== 분기) { icRender(); return true; }
+    return icLoad().then(function() { return true; });
+  }, function(e) { if (gen !== IC.gen) return false; IC.busy = false; icRender(); toast((IC.form === 폼 ? '' : '앞서 누른 저장: ') + ((e && e.message) || '저장하지 못했습니다.'), true); return false; });
+}
+function ic글(id) { var el = document.getElementById('icF_' + id); return el ? String(el.value).trim() : ''; }
+function ic숫자(id) { var s = ic글(id).replace(/[,\s원]/g, '').replace(/^[−–]/, '-'); return s === '' ? null : Number(s); }
+function ic틀린숫자(xs) { return xs.some(function(n) { return n !== null && !isFinite(n); }); }
+function ic필수(id, 말) { if (ic글(id)) return true; toast(말, true); var el = document.getElementById('icF_' + id); if (el && el.focus) el.focus(); return false; }
+function icDispute(i) { icForm({ kind: 'dispute', key: i < 0 ? 'general' : IC.data.person.items[i].key }); }
+function icDisputeSend() { if (ic필수('message', '무엇이 다른지 적어 주세요.')) icWrite({ action: 'dispute', itemKey: IC.form.key, message: ic글('message') }, '이의 제기를 보냈습니다. 답이 오면 이 화면에 보입니다.'); }
+function icAnswerSend() { if (ic필수('answer', '답을 적어 주세요.')) icWrite({ action: 'answer', id: IC.form.id, answer: ic글('answer') }, '답을 보냈습니다.'); }
+function icDeal(key, 곳) { icForm({ kind: 'deal', key: key, where: 곳, deal: ic건찾기(IC.data, key) }); }
+function icDealSave() {
+  ic읽기_(); var x = IC.form.deal, v = ic건처음(x), body = { action: 'dealSave', dealKey: x.key, reason: ic글('reason'), expectedVersion: x.version }, 바뀜 = function(id) { var 새 = ic글(id); return document.getElementById('icF_' + id) && 새 !== v[id]; };
+  if (!ic건찾기(IC.data, x.key)) { toast('이 건이 내역에서 사라져 저장할 수 없습니다.', true); return; }
+  if (ic틀린숫자([ic숫자('amount'), ic숫자('dealerFee')])) { toast('금액은 숫자로 적어 주세요.', true); return; }
+  if (바뀜('saleType')) body.saleType = ic글('saleType') || null;
+  ['ownerId', 'referrerId'].forEach(function(k) { if (바뀜(k)) body[k] = ic글(k) === 'none' ? 'none' : Number(ic글(k)) || null; });
+  ['amount', 'dealerFee'].forEach(function(k) { if (바뀜(k)) body[k] = ic숫자(k); });
+  if (바뀜('excluded')) body.excluded = ic글('excluded') === '1';
+  body.seen = x.ack || [];
+  if (바뀜('linkKey')) { var 짝 = ic글('linkKey'); if (짝 === 'apart') body.apart = true; else { body.linkKey = 짝 || null; if (x.apart) body.apart = false; } }
+  if (바뀜('apartSettled')) body.apartSettled = ic글('apartSettled') === '1';
+  if (ic필수('reason', '확인한 근거를 적어 주세요.')) icWrite(body, '확인한 값을 저장했습니다.');
+}
+function icDrop(i) { var c = IC.data.checks[i]; icForm({ kind: 'drop', key: c.key, where: 'c' + c.kind + c.key }); }
+function icDropSave() { if (ic필수('reason', '지우는 이유를 적어 주세요.')) icWrite({ action: 'factDrop', dealKey: IC.form.key.slice(5), reason: ic글('reason') }, '확인값을 지웠습니다.'); }
+function icOwner(code, 곳) { icForm({ kind: 'owner', key: code, where: 곳, now: (IC.data.care[code] || { ownerId: null }).ownerId }); }
+function icOwnerSave() { if (ic필수('ownerId', '담당을 고르세요.') && ic필수('from', '맡은 날을 고르세요.') && ic필수('reason', '확인한 근거를 적어 주세요.')) icWrite({ action: 'ownerSave', code: IC.form.key, ownerId: Number(ic글('ownerId')), expectedOwnerId: IC.form.now, from: ic글('from'), reason: ic글('reason') }, function(r) { return r.from + '부터 ' + r.owner + ' 담당으로 저장했습니다.'; }); }
+function icOwnerDrop(from) { if (ic필수('reason', '지우는 이유를 「확인한 근거」에 적어 주세요.')) icWrite({ action: 'ownerDrop', code: IC.form.key, from: from, reason: ic글('reason') }, '직접 적은 담당 줄을 지웠습니다.'); }
+function icRow(key, 곳) { var f = (IC.data.rowFacts || []).filter(function(x) { return x.key === key; })[0]; icForm({ kind: 'row', key: key, where: 곳, use: f ? f.use : '', version: f ? f.version : 0 }); }
+function icRowSave() { var u = ic글('use'); if (ic필수('use', '넣을지 뺄지 고르세요.') && ic필수('reason', '정한 이유를 적어 주세요.')) icWrite({ action: 'rowSave', rowKey: IC.form.key, use: u === 'clear' ? null : u, expectedVersion: IC.form.version, reason: ic글('reason') }, '저장했습니다.'); }
+function icReview() { icWrite({ action: 'review', print: IC.data.print, note: ic글('note') }, '검토를 마쳤습니다.'); }
+function icConfirm() {
+  var n = IC.data.checks.filter(function(c) { return !c.info; }).length; if (n && !ic필수('note', '그대로 확정하는 이유를 적어 주세요.')) return;
+  icWrite({ action: 'confirm', print: IC.data.print, note: ic글('note'), acknowledge: n }, '확정했습니다.');
+}
+function icPay() { if (ic필수('paidOn', '지급한 날을 고르세요.')) icWrite({ action: 'pay', paidOn: ic글('paidOn') }, '지급으로 표시했습니다.'); }
+function icPayFix() { if (ic필수('paidOn', '처리한 날을 고르세요.')) icWrite({ action: 'payFix', id: IC.form.id, paidOn: ic글('paidOn') }, '처리함으로 표시했습니다.'); }
+function icCorrect() {
+  var id = Number(ic글('repId')), 전 = IC.form.finals[id], 일 = ic글('effect'), 빈 = ic글('delta') === '', n = ic숫자('delta'); if (전 == null) { toast('정정할 사람을 고르세요.', true); return; }
+  if (!ic필수('effect', '무엇을 정정하는지 고르세요.') || !ic필수('item', '어느 건 때문인지 고르세요.')) return;
+  if (빈 || !isFinite(n)) { toast('금액을 숫자로 적어 주세요. 바뀌는 금액이 없으면 0을 적습니다.', true); return; }
+  if (일 === 'cancel') n = n ? -Math.abs(n) : 0;
+  if (ic필수('reason', '정정 사유를 적어 주세요.')) icWrite({ action: 'correct', effect: 일, repId: id, delta: n, item: ic글('item'), different: ic글('different') === '1', reason: ic글('reason'), expectedFinal: 전 }, '정정을 저장했습니다.');
+}
+function icRoleSave() { if (ic필수('repId', '직원을 고르세요.') && ic필수('reason', '바꾸는 이유를 적어 주세요.')) icWrite({ action: 'roleSave', repId: Number(ic글('repId')), role: ic글('role'), effectiveFrom: ic글('effectiveFrom'), reason: ic글('reason') }, function(r) { return '구분을 저장했습니다.' + (r.later ? ' ' + r.later.from + '부터는 앞서 정한 「' + IC_구분글[r.later.role] + '」가 적용됩니다.' : ''); }); }
+function icOpenSave() { var 열기 = !IC.data.staffOpen; icWrite({ action: 'setOpen', open: 열기 }, 열기 ? '직원에게 공개했습니다.' : '직원 화면을 닫았습니다.'); }
+function icRuleSave() {
+  var r = IC.form.rule, p = JSON.parse(JSON.stringify(r.params)), 나쁨 = false;
+  IC_규정칸.forEach(function(c, i) { var n = ic숫자('r' + i), 길 = c[0].split('.'), 끝 = 길.pop(), o = 길.reduce(function(x, k) { return x[k]; }, p); if (n !== null && !isFinite(n) || n === null && 끝 !== 'demoGoalMonthly') 나쁨 = true; o[끝] = n; });
+  var 단계 = function(id, 수) { var xs = []; for (var i = 0; i <= 수; i++) { var a = ic숫자(id + i + 'f'), b = ic숫자(id + i + 'p'); if (a === null && b === null) continue; if (a === null || b === null || !isFinite(a) || !isFinite(b)) 나쁨 = true; xs.push({ from: a, pct: b }); } return xs; };
+  p.ds.tiers = 단계('d', r.params.ds.tiers.length); p.team.tiers = 단계('t', r.params.team.tiers.length); p.es.monthlyConfirmed = ic글('monthly') === '1';
+  if (나쁨) { toast('빈칸이나 숫자가 아닌 값이 있습니다.', true); return; }
+  if (ic필수('reason', '바꾸는 이유를 적어 주세요.')) icWrite({ action: 'ruleSave', effectiveFrom: ic글('effectiveFrom'), status: ic글('status'), params: p, reason: ic글('reason'), expectedRuleId: IC.form.top }, '규정을 새 판으로 저장했습니다.');
+}
+function icHistory() { var gen = IC.gen; icCall({ action: 'history' }).then(function(r) { if (gen !== IC.gen) return; IC.hist = r.items; icRender(); }, function(e) { if (gen === IC.gen) toast((e && e.message) || '이력을 받지 못했습니다.', true); }); }
+// ── 내 인센티브 끝 ──
+/* IC-JS-END */
 /* Q4-JS-START */
 // 기존 API의 개인별 확정 집계를 그대로 표시한다. 단위가 다른 목표를 평균 점수로 합치지 않는다.
 var Q4G={person:'',status:'all',detail:null};
